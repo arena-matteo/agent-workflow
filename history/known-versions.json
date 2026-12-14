@@ -1,0 +1,199 @@
+{
+  "schema": 1,
+  "note": "Hashes are SHA-256 of text with CRLF/CR folded to LF. Signature paths are template-relative (the engine maps the installed layout first). Heuristics are best effort: they never decide a destructive action on their own.",
+  "versions": {
+    "1.5.2": {
+      "archive": "legacy-1.5.2.zip",
+      "files": {
+        "ARCHITECTURE.md": "0bc41bdc7e99092be5637f283fdbcb133c0e8089e2a399f6a50f53e6985825df",
+        "CHANGELOG.md": "529a4645278e6685c1cd09e77d5e0ba52932a524a7423248c77f2f89d2bb1aee",
+        "INDEX.md": "103563d213ea4c3f1a1a995628b7c8e7599bacaf65b280ebe0c7093228f69254",
+        "INTEGRATED_FLOW_EXAMPLE.md": "fcf08494ddcb233a117574a50b33db677623b2bf3c190e4cb2389a87fd129c09",
+        "OPERATIONS_GUIDE.md": "02247cc0b3c4a40e2ef02ea3374876775fc62af38cc2e125e3f4e8069bfa480d",
+        "QUICKSTART.md": "21c7f8a6b5537e502717994fdfef50a79fd087d80662afcdaebbff6c95204c4b",
+        "README.md": "2a839f11ae2b7b997959699106d1bb3625d2e5a9d0622c6c1bfa51c14c3f2ccf",
+        "agents/executor.agent.md": "6d0f6d6471b7b7dd15fa84780daa59d2e9283cfd8982ff1015c84715d065f9b2",
+        "agents/mcp-agent.agent.md": "8799ac664952d99aebc69d8caa93a79ea61b9353004442f35f2270b4c41d020a",
+        "agents/planner.agent.md": "a1c16ae8505be6f06d7b4cce8f7f116fb1c6dced8a9d129d7955f58fb1549cf7",
+        "agents/prompter.agent.md": "56456f3267e74ff444941217b7c943c54982c37e7bc680748c3953a616011a47",
+        "agents/promptizer.agent.md": "45f6c341e4afb8c39aa127544a839910d510d561e33f6e196d8e34a86ce57c89",
+        "instructions/create-prompt.instructions.md": "9dd472150cdc57e003491227f801b518cceae23f0238d62fea29e6499aeb3a40",
+        "instructions/mcp-integration.instructions.md": "140dfdbec6e3e2451716eb7fe9fb232893b4b8eaa91cbee1e2508757a3a1e701",
+        "project-context.example.md": "404ba2a796b88930c94bf333601f371e98fe53f092719799a6c93394f303ed20",
+        "skills/acceptance-criteria-checks/SKILL.md": "72024dd36af9bc9efd24bf0b6833afaf91d0aa17851703496636bae836bb1702",
+        "skills/agent-workflow/SKILL.md": "59c7153018162ffdf14a464ca0c11845e0b440f8aff8b2252365839130f4a341",
+        "skills/agent-workflow/handoff.example.json": "9654ebe8db93ceaafedd48a185ce034f2aa8f34d8857ce82d2550d33218fef97",
+        "skills/agent-workflow/handoff.schema.json": "2012c1a62df3fbbe736c23613a409bd1ac9e3b8f7b51803e33f106dd310c3d10",
+        "skills/agent-workflow/validate_handoff.py": "f19253f0f766f12d101c69605c1b98766cf08e0a0924919746a891749c692c25",
+        "skills/agent-workflow/workflow_state.py": "b2a0503daa90037da97460a87f602c5b3a4f4be6510b4a35842f3639ccc468db",
+        "skills/approval-gate/SKILL.md": "7a27c70849ab73b67fd810ae1b3f70abce3e7e0e707e6ec98f1d79e9d365949e",
+        "skills/ask-questions/SKILL.md": "930818500fbf639e9b3a49a642c73af1dc7fbf06efd9ec8da0ff984ff7a59488",
+        "skills/audit-logging/SKILL.md": "239017c4caefd424e8f0cad700b2850a6f61e0dbe044fe6e3c7860776525dca4",
+        "skills/audit-logging/audit_log.py": "856b5d21caceffbc3c46c8103575826748954bc0a9f48c0b66d69366eb4ccb56",
+        "skills/change-assurance/SKILL.md": "d597a40aec5c1fad24a2e4c0277c72f3f3156b716bdc529e5ab83f382d807f7c",
+        "skills/change-assurance/certify_change.py": "d1a54af38dfc8bfa6e149f12d5eb71d7e6e57c2bccede4f9bae94d3663a53df6",
+        "skills/change-assurance/change-record.example.json": "ea1153926b8cd91a61b22832c3a3ae417074971047b4ad255c256f1c2bb8822f",
+        "skills/change-assurance/test_certify_change.py": "efee9b199fa439475bfbad4eee2534c800fcdf6e5e805b7aab6713ef231ca07a",
+        "skills/context-budget-tracking/SKILL.md": "0b677b7fe6bf5ecff9bad388c176fadf55d8a21c7ee8301e1acabdfbc16228cf",
+        "skills/context-efficiency/SKILL.md": "bd6fc6a179e968c1b6b3827f49cb58206118125528c714097dab722bf3cbf571",
+        "skills/create-plan/SKILL.md": "c84ae884d0e1153f213285183b1a0cd868e084798f21af1e5f288de89e252068",
+        "skills/feedback-loop/SKILL.md": "5593a4943bab9af4c94fdecc8435ca3de49ec20786a7042163c021713637bd2c",
+        "skills/model-selection/SKILL.md": "76be94394c29902a136a67773447bbf548e4826fdaac81cccb85957ccf18bd47",
+        "skills/multi-agent-scalability/SKILL.md": "a5bacad5a01ba428d2eb1b73cffe1de66aeeac962609e263168c9710585f9878",
+        "skills/orchestration-guide/SKILL.md": "15dec4d0e063887809ea8a1eea2ac16238b0c82e4bac0b409aebf83c71b1cf2e",
+        "skills/promptizer/prompter-system-instructions.md": "6c9893c065b3179ae81d857908fd2ca3ed8bc03f886584271a227dfa6e27605f",
+        "skills/task-patterns/SKILL.md": "d278f55eecfd35cfe0d51569f08e62540b106442bb6cdb9c566c63ca89341b0b",
+        "skills/usage-analysis/SKILL.md": "65a91086df76f516767d9d4754ff4b66e55fdeb52b32addd3901c0ba794ebe72",
+        "skills/validate-output/SKILL.md": "c0ec6f448dade92695c1c49c6c53db577b25d55263b8f32c21ecc16bb3769e98"
+      }
+    }
+  },
+  "signatures": [
+    {
+      "version": "1.5.2",
+      "label": "1.5.2",
+      "all_of": [
+        {
+          "contains": {
+            "path": "skills/change-assurance/certify_change.py",
+            "text": "certify_change.py/1.2"
+          }
+        }
+      ]
+    },
+    {
+      "version": "1.5.1",
+      "label": "1.5.1",
+      "all_of": [
+        {
+          "contains": {
+            "path": "skills/change-assurance/certify_change.py",
+            "text": "certify_change.py/1.1"
+          }
+        }
+      ]
+    },
+    {
+      "version": "1.5.0",
+      "label": "1.5.0",
+      "all_of": [
+        {
+          "contains": {
+            "path": "skills/multi-agent-scalability/SKILL.md",
+            "text": "opt-in"
+          }
+        },
+        {
+          "exists": "skills/change-assurance/SKILL.md"
+        }
+      ]
+    },
+    {
+      "version": "1.4.x",
+      "label": "~1.4.x",
+      "all_of": [
+        {
+          "exists": "skills/change-assurance/SKILL.md"
+        },
+        {
+          "missing": "skills/multi-agent-scalability/SKILL.md"
+        },
+        {
+          "missing": "skills/context-budget-tracking-v2/SKILL.md"
+        }
+      ]
+    },
+    {
+      "version": "1.3.x",
+      "label": "~1.3.x",
+      "all_of": [
+        {
+          "exists": "skills/change-assurance/SKILL.md"
+        },
+        {
+          "exists": "skills/context-budget-tracking-v2/SKILL.md"
+        }
+      ]
+    },
+    {
+      "version": "1.2.x",
+      "label": "~1.2.x",
+      "all_of": [
+        {
+          "exists": "skills/context-budget-tracking-v2/SKILL.md"
+        },
+        {
+          "missing": "skills/change-assurance/SKILL.md"
+        }
+      ]
+    },
+    {
+      "version": "1.1.x",
+      "label": "~1.1.x",
+      "all_of": [
+        {
+          "exists": "skills/agent-workflow/workflow_state.py"
+        }
+      ]
+    },
+    {
+      "version": "1.0.x",
+      "label": "~1.0.x",
+      "all_of": [
+        {
+          "exists": "skills/agent-workflow/SKILL.md"
+        }
+      ]
+    }
+  ],
+  "obsolete": [
+    {
+      "path": "skills/context-budget-tracking-v2",
+      "since": "1.4.0",
+      "kind": "skill",
+      "reason": "merged into skills/context-budget-tracking"
+    },
+    {
+      "path": "skills/agent-workflow/handoff.schema.v1.1.json",
+      "since": "1.4.0",
+      "kind": "skill",
+      "reason": "legacy envelope schema; schemas 1.0 (frozen) and 2.0 supersede it"
+    },
+    {
+      "path": "skills/promptizer",
+      "since": "2.0.0",
+      "kind": "skill",
+      "reason": "renamed to skills/prompter (it holds the Prompter instructions)"
+    },
+    {
+      "path": "COMPLETION_SUMMARY.md",
+      "since": "1.4.0",
+      "kind": "doc",
+      "reason": "removed legacy summary"
+    },
+    {
+      "path": "FOUR_FEATURES_SUMMARY.md",
+      "since": "1.4.0",
+      "kind": "doc",
+      "reason": "removed legacy summary"
+    },
+    {
+      "path": "QUICK_REFERENCE.md",
+      "since": "1.4.0",
+      "kind": "doc",
+      "reason": "merged into QUICKSTART.md"
+    },
+    {
+      "path": "SESSION_COMPLETION.md",
+      "since": "1.4.0",
+      "kind": "doc",
+      "reason": "superseded by CHANGELOG.md"
+    },
+    {
+      "path": "IMPLEMENTATION_SUMMARY.md",
+      "since": "1.4.0",
+      "kind": "doc",
+      "reason": "superseded by CHANGELOG.md"
+    }
+  ]
+}

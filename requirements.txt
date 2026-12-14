@@ -1,0 +1,3 @@
+# Needed only by the handoff validator (`wf validate`, `validate_handoff.py`, `wf approve`, `wf step start`).
+# Everything else in the tooling uses the Python standard library (Python >= 3.9; the validator documents >= 3.11).
+jsonschema>=4.23.0
