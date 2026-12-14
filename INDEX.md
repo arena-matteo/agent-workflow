@@ -4,6 +4,7 @@
 
 | Situation | Go to |
 | --- | --- |
+| I want to know what this is for and how to use it, end to end | [docs/USER_GUIDE.md](./docs/USER_GUIDE.md) |
 | I want to run my first task | [QUICKSTART.md](./QUICKSTART.md) (5 min) |
 | My project already exists (even partly built without the method) | [ADOPTION_GUIDE.md](./ADOPTION_GUIDE.md) |
 | My project uses an older version of the method | [UPGRADE_GUIDE.md](./UPGRADE_GUIDE.md) |

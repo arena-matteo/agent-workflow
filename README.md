@@ -2,6 +2,31 @@
 
 A reusable template for AI-assisted maintenance workflows with concise prompts, verifiable plans, and human-mediated handoffs.
 
+## What It Is For
+
+AI coding agents are fast but, left alone, they start editing before the goal is clear, expand the scope, declare success without a real check, and leave no record of who approved what. Agent Workflow puts a small, tool-agnostic structure around the agent so that AI-assisted work stays **small, verifiable, human-approved and traceable**:
+
+- **four focused roles** (Promptizer → Prompter → Planner → Executor) instead of one long chat, with a human carrying every handoff;
+- **plans as JSON files** with atomic steps, a deterministic check per step and a computed risk level;
+- **content-bound approval**: `wf approve` (human only) writes an approval bound to a digest of the exact plan reviewed;
+- **one step per Executor session**, ended by PASS / FAIL / BLOCKED with real evidence;
+- **an audit trail committed with the code** under `WORKFLOW_HANDOFFS/<task>/`;
+- **a change path for late fixes** with regression baseline, post-change run and a quality certificate;
+- **an install engine** (`wf adopt`, `wf upgrade`, `wf rollback`) that brings the method into existing projects without touching their code.
+
+It works with any AI tool that loads custom agents, instructions or skills from the repository, and with any stack: a "check" is any deterministic command. The tooling is Python standard library (jsonschema only for validation).
+
+**Complete user guide** (purpose, installation, a task end to end, optional features, FAQ, troubleshooting): [docs/USER_GUIDE.md](./docs/USER_GUIDE.md).
+
+```sh
+git clone https://github.com/arena-matteo/agent-workflow.git
+python -m pip install -r agent-workflow/requirements.txt
+cd /path/to/your-project
+python /path/to/agent-workflow/skills/agent-workflow/wf.py detect           # what is installed, what to do
+python /path/to/agent-workflow/skills/agent-workflow/wf.py adopt            # dry run
+python /path/to/agent-workflow/skills/agent-workflow/wf.py adopt --apply    # install (backup + rollback available)
+```
+
 **New in 2.0:** bring the method into a project that already exists and upgrade projects that use an earlier version, without touching project code or in-flight work; approvals bound to the exact plan content; the `wf` command line (scaffolding, step preflight, evidence, reports, status); envelope schema 2.0 (1.0 stays valid); optional LOW-risk batches; optional guard hooks and per-harness agent files; a leaner skill layout; many fixes. Details: [CHANGELOG.md](./CHANGELOG.md).
 
 **Where to start**
@@ -141,3 +166,7 @@ The method is domain-agnostic: a "check" can be any deterministic verification, 
 ## Sources
 
 For model availability and pricing, use the current official links in the `model-selection` skill.
+
+## Contributing and License
+
+Development rules of this repository (commit convention, `main` / `env/dev` branches, `feat/` `fix/` `chore/` task branches, releases): [CONTRIBUTING.md](./CONTRIBUTING.md). Released under the [MIT License](./LICENSE).

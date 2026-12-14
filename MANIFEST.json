@@ -41,8 +41,8 @@
       "path": "INDEX.md",
       "role": "doc",
       "install": false,
-      "sha256": "686bc6698a85ea846200b28bd7f5b3b76e0c050e39367c259a3f29af3f2b8072",
-      "bytes": 8023
+      "sha256": "20511e426d6c268abb68034c6ad2a6eb7b86b3858364e9777a21c74ac4e0c7dd",
+      "bytes": 8134
     },
     {
       "path": "INTEGRATED_FLOW_EXAMPLE.md",
@@ -69,8 +69,8 @@
       "path": "README.md",
       "role": "doc",
       "install": false,
-      "sha256": "17bc72cd605029afe9852f79718cd6ee8444fbacf9248fee3218d01e011d24ef",
-      "bytes": 14771
+      "sha256": "11a2e7db110bad1962c032eaeb8209791d58bbdd163ef9fdfa1676b9f90e6e8b",
+      "bytes": 17005
     },
     {
       "path": "UPGRADE_GUIDE.md",
