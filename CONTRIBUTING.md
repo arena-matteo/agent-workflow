@@ -105,4 +105,4 @@ chore/<slug>─┘                    ▲                                       
 
 ## Files that are not part of the method release
 
-`CONTRIBUTING.md`, `LICENSE`, `docs/`, `.githooks/` and `.github/PULL_REQUEST_TEMPLATE.md` belong to this repository only. They are not listed in `MANIFEST.json` and `wf adopt` never installs them in a target project.
+`CONTRIBUTING.md`, `SECURITY.md`, `LICENSE`, `docs/`, `.githooks/` and `.github/PULL_REQUEST_TEMPLATE.md` belong to this repository only. They are not listed in `MANIFEST.json` and `wf adopt` never installs them in a target project.
