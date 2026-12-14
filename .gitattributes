@@ -2,3 +2,7 @@
 # Handoff digests are computed over raw bytes: keep artifacts LF on every platform (Windows autocrlf).
 WORKFLOW_HANDOFFS/** text eol=lf
 *.zip binary
+# The frozen schema 1.0 and its example stay byte-identical to the 1.5.2 copy in history/ (CRLF):
+# store them as-is, never convert their line endings.
+skills/agent-workflow/handoff.schema.json -text
+skills/agent-workflow/handoff.example.json -text
