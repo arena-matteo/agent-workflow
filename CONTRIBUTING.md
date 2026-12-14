@@ -96,7 +96,7 @@ chore/<slug>─┘                    ▲                                       
 
 ## What every change must keep true
 
-- `wf selftest` passes on Linux and Windows, Python 3.9 to 3.15 (the CI matrix in `.github/workflows/ci.yml`).
+- `wf selftest` passes on Linux and Windows, Python 3.9 to 3.15 (3.9 on Windows only; the CI matrix in `.github/workflows/ci.yml`).
 - `MANIFEST.json` is current: any change to a release file (agents, instructions, skills, root docs, `VERSION`, `requirements.txt`, `.gitignore`, CI, `history/`) needs `wf manifest --write`.
 - The frozen schema 1.0 (`skills/agent-workflow/handoff.schema.json`) and its example stay byte-identical; legacy parity tests must keep passing.
 - The `wf` command line stays standard library only; jsonschema stays optional and limited to validation.
