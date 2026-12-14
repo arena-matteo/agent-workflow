@@ -6,8 +6,8 @@
       "path": ".github/workflows/ci.yml",
       "role": "ci",
       "install": false,
-      "sha256": "f2a320c1895c0bbeefeb4ce543899d58b7a14131b233d8304c8c4a0ee7e1c258",
-      "bytes": 1027
+      "sha256": "687110eda716e2cd938e7056bd3e4fc2df32183e37ca15415a98274f51c92672",
+      "bytes": 1334
     },
     {
       "path": ".gitignore",
