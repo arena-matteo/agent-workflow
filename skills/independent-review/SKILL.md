@@ -30,7 +30,10 @@ After the steps that do the work and after the human's own trial, if the plan ha
 python skills/independent-review/check_review.py check <slug>
 ```
 
-**Change path** (`skills/change-assurance/SKILL.md`): declare the step with the role `change` (it may correct the work) and place it after the other `change` steps and before `verify` and `post`. Keep its rounds in the change folder, one folder per plan revision, and add `--dir change/review-r<N>` to the command. The certifier needs nothing else.
+**Change path** (`skills/change-assurance/SKILL.md`): declare the step with the role `change` (it may correct the work) and place it after the other `change` steps and before `verify` and `post`. The certifier needs nothing else. A task has one review folder for its whole life:
+
+- The task was already reviewed: continue in the same folder with the next round, `start <slug> --base <commit the change starts from>`. The earlier review step is reopened like every step that touches the affected paths, and its own criterion passes again after the new round: the `verify` step covers it. List the review folder in `expected_collateral`.
+- The task was never reviewed: use `--dir change/review` in both commands, and `--from-revision <N>` with the revision of the change, so that the earlier work is not required.
 
 ## Who reviews
 
@@ -44,7 +47,7 @@ The Executor does not invoke another agent: when the reviewer is one, the human 
 
 ## Procedure
 
-1. `python skills/independent-review/check_review.py start <slug>` writes `review.r1.json`, with the files changed by the steps that passed and their digests. Use `--from-revision <N>` when only the work since plan revision N counts (always in the change path).
+1. `python skills/independent-review/check_review.py start <slug> --base <branch or commit the work started from>` writes `review.r1.json`: the files that differ from the base or that a step changed, with their digests. Without `--base` it records the present commit, which finds only what is committed from now on; without git only the step reports count.
 2. Review every listed file. Move to `excluded`, with a reason, only what cannot be read usefully (generated or binary files). Say in `compared` what was read and in `limits` what was not verified.
 3. Write every finding with a severity: `important` (wrong result, lost data, security, broken behavior or an unmet criterion) or `minor`. Leave its status `open`.
 4. Reproduce each important finding before correcting it, when possible with a check that fails. Tell the human about the confirmed ones.
@@ -60,7 +63,7 @@ Rounds are never edited once the next one exists, nor removed. The example is in
 | --- | --- | --- |
 | `PASS` | 0 | Every changed file reviewed in its present form; no important finding open |
 | `PASS_WITH_RESERVATIONS` | 0 | As above, but a named human accepted an important finding (`accepted`, with `reason` and `accepted_by`) or files not reviewed in their last form (`"reviewed": false`, with `acceptance` `{accepted_by, statement}`) |
-| `FAIL` | 1 | No review, a changed file missing from it, a file changed since, or an important finding not settled |
+| `FAIL` | 1 | No review or no reviewed file, a changed file missing from it, a file changed since, or an important finding not settled |
 | `BLOCKED` | 2 | A missing, incomplete or malformed record |
 
 Only a human accepts: an agent never writes an acceptance that the human did not state. Report every reservation and note with the verdict.

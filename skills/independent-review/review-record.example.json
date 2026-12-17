@@ -4,6 +4,7 @@
   "round": 2,
   "created_at": "2026-01-02T11:00:00Z",
   "plan": {"path": "WORKFLOW_HANDOFFS/example-orders/plan.r1.approved.json", "from_revision": 1},
+  "base": "0123456789abcdef0123456789abcdef01234567",
   "reviewer": {"kind": "agent", "name": "reviewer in a new session (synthetic example)"},
   "compared": "correction of F1: commits 1111111..2222222",
   "limits": ["The payment provider was not called."],
