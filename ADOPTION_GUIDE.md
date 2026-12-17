@@ -8,6 +8,16 @@ Run the commands of the template folder you downloaded, against your project:
 python <template>\skills\agent-workflow\wf.py <command> --target <your project>
 ```
 
+## Is this the right command?
+
+| Your project | Command |
+| --- | --- |
+| Never had the method | `wf adopt` ([ADOPTION_GUIDE.md](./ADOPTION_GUIDE.md)) |
+| Has any earlier version, also one before 1.5.0 or copied by hand | `wf upgrade` ([UPGRADE_GUIDE.md](./UPGRADE_GUIDE.md)) |
+| You do not know | `wf detect`: it only reads, and recommends one of the two |
+
+The folders do not matter: an earlier version is found in `agents/`, `instructions/`, `skills/` at the root, under `.github/` or `.claude/`. If `wf adopt` reports "an earlier install of the method was found", stop before `--apply` and use `wf upgrade`: adopting in other folders would leave two copies.
+
 ## What adoption does and does not do
 
 | It does | It never does |
@@ -60,6 +70,8 @@ python <template>\skills\agent-workflow\wf.py <command> --target <your project>
    This writes an evidence pack (`WORKFLOW_HANDOFFS/<slug>/context/as-is.json` and `as-is.md`: branch, commits since the base, changed files with digests, tests, commands; without git it records a snapshot of the most recently modified files instead). Start the Promptizer on the remaining work and tell it to use that pack: it indexes it as an artifact, so the brief is grounded in the real state and the plan covers only what is left. New work simply starts as a new task (`wf new brief <slug>` or the Promptizer).
 
 7. **Changes to work that predates the method** follow the change path ([change-assurance](./skills/change-assurance/SKILL.md)): the baseline run records what passes today; failing checks are declared as `known_failures`, and paths without any check need a characterization check or a `coverage_waiver` (cases K1/K2). A project without automated tests (common for prototypes, scripts, documents or infrastructure) can still use the method: use `observation` criteria with a precise checklist, add `command` checks such as a build, a linter, a document or schema validator, or a scripted smoke test where you can, and expect `CERTIFIED_WITH_RESERVATIONS` until real regression checks exist.
+
+8. **Independent review.** New plans of MEDIUM and HIGH risk include a review step ([independent-review](./skills/independent-review/SKILL.md)); say in `project-context.md` who reviews and whether your project wants more. Code written before the adoption is not reviewed by itself: plan a task for it if you want that.
 
 ## Existing AI setup
 

@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "task_id": "independent-review",
+  "plan_path": "WORKFLOW_HANDOFFS/independent-review/plan.r1.approved.json",
+  "plan_sha256": "2eb7d76f1936ee166ac42f988c7126c545f2c7cbef6f3ae2ea0bfac1ea354820",
+  "step_id": "S4",
+  "criterion_ref": "AC5",
+  "command": "git diff --exit-code origin/env/dev -- skills/agent-workflow/handoff.schema.json skills/agent-workflow/handoff.schema.v2.json skills/agent-workflow/validate_handoff.py skills/change-assurance/certify_change.py",
+  "cwd": ".",
+  "started_at": "2026-12-17T22:10:29Z",
+  "duration_seconds": 0.003,
+  "exit_code": 0,
+  "timed_out": false,
+  "output_tail": "",
+  "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "match": {
+    "exit_code": 0
+  },
+  "match_result": true
+}

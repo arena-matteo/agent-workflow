@@ -1,6 +1,6 @@
 {
   "manifest_version": 1,
-  "method_version": "2.0.0",
+  "method_version": "2.1.0",
   "files": [
     {
       "path": ".github/workflows/ci.yml",
@@ -20,29 +20,29 @@
       "path": "ADOPTION_GUIDE.md",
       "role": "doc",
       "install": false,
-      "sha256": "d8218fb19e0fc8f309c07808bc499442b0b4bacbc2424e91c949c625390f4fff",
-      "bytes": 9312
+      "sha256": "ddfb5796bf0ccce16a4f314234bdd3a657cc3298c1ff1d370c38e22471aa8ee9",
+      "bytes": 10295
     },
     {
       "path": "ARCHITECTURE.md",
       "role": "doc",
       "install": false,
-      "sha256": "8db1c608f9760b09366a692076efc24f04d519954d056bfd63e89268486af976",
-      "bytes": 16124
+      "sha256": "841367838e59d0d7980ae4f5033f70f6a5dd7dd7a480a0a8d73e0d547c00e392",
+      "bytes": 16357
     },
     {
       "path": "CHANGELOG.md",
       "role": "doc",
       "install": false,
-      "sha256": "5226e9f95e8b7a5f7f00fe94ef407b3887c8a74fcfe4237711e49cbff983e154",
-      "bytes": 13383
+      "sha256": "ab464e9391015aa9b19a749ea65ef97d1b99d5d6c04ba86c6bcbc25d57b15575",
+      "bytes": 14537
     },
     {
       "path": "INDEX.md",
       "role": "doc",
       "install": false,
-      "sha256": "20511e426d6c268abb68034c6ad2a6eb7b86b3858364e9777a21c74ac4e0c7dd",
-      "bytes": 8134
+      "sha256": "101af692e8465585970318adc2cc74221cbd225cb3a308bb402f51fd7dc86cbc",
+      "bytes": 8565
     },
     {
       "path": "INTEGRATED_FLOW_EXAMPLE.md",
@@ -62,28 +62,28 @@
       "path": "QUICKSTART.md",
       "role": "doc",
       "install": false,
-      "sha256": "e5e091d2ce20b14800d9888be22d756e627503ddcb4d7800bdc1bb3ab17b25a4",
-      "bytes": 7864
+      "sha256": "e444e350dca103d696129779a57d0b2734f4d2e722d9564a4ff50b56b3b66267",
+      "bytes": 7973
     },
     {
       "path": "README.md",
       "role": "doc",
       "install": false,
-      "sha256": "11a2e7db110bad1962c032eaeb8209791d58bbdd163ef9fdfa1676b9f90e6e8b",
-      "bytes": 17005
+      "sha256": "eea81debff228aaaea9c9e7bdbda10e7ebd700ab80e473100986077d0fae0029",
+      "bytes": 17962
     },
     {
       "path": "UPGRADE_GUIDE.md",
       "role": "doc",
       "install": false,
-      "sha256": "e4a85cc74f247d0f9635a583d6374365e7a5bc400197fcc0347779e3941f2606",
-      "bytes": 5845
+      "sha256": "7f588457712bfffe2e33d70a8bf2dd59c699ab13ac4b85cb1a805b0da1b0ef4a",
+      "bytes": 6813
     },
     {
       "path": "VERSION",
       "role": "meta",
       "install": false,
-      "sha256": "c28fcca53637bc88e124af1725df13cb98c69dedefd62fb3cdbe1cdb6b760624",
+      "sha256": "c89b87c262e9d5ffd20e73aac74a1772adcc9f5a21682cc33adcf5086e5fef5c",
       "bytes": 6
     },
     {
@@ -183,8 +183,8 @@
       "path": "skills/adoption-upgrade/SKILL.md",
       "role": "skill",
       "install": true,
-      "sha256": "b2079245e5739f32cd0660cfbc5dba276127de2a0e9517a9bf8aba559eab1f85",
-      "bytes": 5911
+      "sha256": "61d9c50ca514294ce856d5acbd8a760d3408931935bb606574458b84e902ac60",
+      "bytes": 6213
     },
     {
       "path": "skills/agent-workflow/SKILL.md",
