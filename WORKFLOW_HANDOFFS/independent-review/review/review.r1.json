@@ -7,13 +7,15 @@
     "path": "WORKFLOW_HANDOFFS/independent-review/plan.r1.approved.json",
     "from_revision": 1
   },
+  "base": "925442532b9cb2402330449e0d525e37b6228c1b",
   "reviewer": {
     "kind": "tool",
     "name": "/code-review high, separate context"
   },
   "compared": "origin/env/dev...9249b2a",
   "limits": [
-    "The archive history/legacy-2.0.0.zip was not read by the reviewer; its content is compared with the tag v2.0.0 when it is built and by the upgrade tests."
+    "The archive history/legacy-2.0.0.zip was not read by the reviewer; its content is compared with the tag v2.0.0 when it is built and by the upgrade tests.",
+    "The field base was added to this file afterwards: it did not exist when the round was written."
   ],
   "files": [
     {
