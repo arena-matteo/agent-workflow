@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "task_id": "independent-review",
+  "plan_path": "WORKFLOW_HANDOFFS/independent-review/plan.r1.approved.json",
+  "plan_sha256": "2eb7d76f1936ee166ac42f988c7126c545f2c7cbef6f3ae2ea0bfac1ea354820",
+  "step_id": "S3",
+  "criterion_ref": "AC3",
+  "command": "python skills/agent-workflow/wf.py selftest",
+  "cwd": ".",
+  "started_at": "2026-12-17T22:06:50Z",
+  "duration_seconds": 26.547,
+  "exit_code": 1,
+  "timed_out": false,
+  "output_tail": "..................................................................................................................................................................................................................................................sss......................................................................................................................................................FF.........................................................s.....................................................................................................................................................................................................................................................................................................\n======================================================================\nFAIL: test_rendering_does_not_alter_engine_files (test_layout.EngineSourcesAreLayoutNeutralTests.test_rendering_does_not_alter_engine_files) (file='test_install.py', layout='github')\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/home/semola/Documents/workspace/agent-workflow/skills/agent-workflow/tests/test_layout.py\", line 252, in test_rendering_does_not_alter_engine_files\n    self.assertEqual(L.render_text(text, layout), text)\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: '\"\"\"T[149917 chars]t, {\".github/agents/planner.agent.md\": \"# my o[221 chars]()\\n' != '\"\"\"T[149917 chars]t, {\"agents/planner.agent.md\": \"# my own agent[205 chars]()\\n'\n\n======================================================================\nFAIL: test_rendering_does_not_alter_engine_files (test_layout.EngineSourcesAreLayoutNeutralTests.test_rendering_does_not_alter_engine_files) (file='test_install.py', layout='custom')\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/home/semola/Documents/workspace/agent-workflow/skills/agent-workflow/tests/test_layout.py\", line 252, in test_rendering_does_not_alter_engine_files\n    self.assertEqual(L.render_text(text, layout), text)\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: '\"\"\"T[149917 chars]t, {\"x/agents/planner.agent.md\": \"# my own age[209 chars]()\\n' != '\"\"\"T[149917 chars]t, {\"agents/planner.agent.md\": \"# my own agent[205 chars]()\\n'\n\n----------------------------------------------------------------------\nRan 747 tests in 26.160s\n\nFAILED (failures=2, skipped=4)\nunit tests: 747 run, 2 problem(s)\nconsistency checks: 0 problem(s)\nselftest: FAILED\n",
+  "output_sha256": "69e1bb8466cce3dcc56731b6fc2fe0d80d217b98bb40079f296508d639fe1340",
+  "match": {
+    "exit_code": 0,
+    "regex": "selftest: OK"
+  },
+  "match_result": false
+}
