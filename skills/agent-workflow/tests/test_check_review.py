@@ -271,6 +271,73 @@ class InputTests(ReviewCase):
         self.verdict(2, "BLOCKED", "excluded without a reason")
 
 
+class MethodTests(unittest.TestCase):
+    """The review is an ordinary step: the validator and the certifier do not know about it."""
+
+    COMMAND = "python skills/independent-review/check_review.py check %s"
+
+    @staticmethod
+    def change_assurance():
+        spec = importlib.util.spec_from_file_location(
+            "certify_scenarios", SKILL.parent / "change-assurance" / "test_certify_change.py")
+        module = importlib.util.module_from_spec(spec)
+        sys.path.insert(0, str(SKILL.parent / "change-assurance"))
+        try:
+            spec.loader.exec_module(module)
+        finally:
+            sys.path.pop(0)
+        return module
+
+    def test_a_plan_with_a_review_step_validates(self):
+        try:
+            import jsonschema  # noqa: F401
+        except ImportError:
+            self.skipTest("jsonschema is not installed")
+        import validate_handoff as vh
+
+        plan = json.loads((SKILL / "templates" / "plan.template.json").read_text(encoding="utf-8"))
+        plan = json.loads(json.dumps(plan).replace("<FILL", "filled").replace(">", ""))
+        verification = {"kind": "command", "instruction": self.COMMAND % plan["task_id"], "expected_result": "REVIEW: PASS",
+                        "match": {"exit_code": 0, "regex": "REVIEW: PASS"}}
+        folder = "WORKFLOW_HANDOFFS/%s/review" % plan["task_id"]
+        plan["scope"]["allowed_paths"].append(folder)
+        plan["acceptance_criteria"].append({"id": "AC2", "condition": "The work is reviewed.", "verification": verification})
+        work = plan["payload"]["steps"][0]
+        work["paths"] = plan["scope"]["allowed_paths"][:1]
+        plan["payload"]["steps"].append({
+            "id": "review", "action": "Independent review and its corrections.", "paths": work["paths"] + [folder],
+            "depends_on": [work["id"]], "acceptance_refs": ["AC2"], "verification": verification})
+        self.assertEqual(vh.validate_handoff(plan, vh.schema_for(plan)), [])
+
+    def test_a_change_with_a_review_step_is_certified(self):
+        ca = self.change_assurance()
+        docs = ca.make_documents()
+        review = ca.step("C2-REVIEW", ["src/orders", "tests/orders", ca.BASE + "/change"], ["CR1"], ["C2-CHANGE"])
+        steps = docs[ca.NEW_PLAN]["payload"]["steps"]
+        steps.insert([item["id"] for item in steps].index("C3-VERIFY"), review)
+        docs[ca.BASE + "/report.C2-REVIEW.r1.json"] = ca.report(
+            ca.NEW_PLAN, "C2-REVIEW", "2026-01-02T10:15:00Z",
+            changed=["src/orders/service.py", ca.BASE + "/change/review-r2/review.r1.json"])
+        docs[ca.RECORD]["replan"].append(
+            {"step_id": "C2-REVIEW", "disposition": "added", "role": "change", "reason": "Independent review."})
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            for rel, document in docs.items():
+                path = root / rel
+                path.parent.mkdir(parents=True, exist_ok=True)
+                path.write_text(document if isinstance(document, str) else json.dumps(document), encoding="utf-8")
+            certificate = ca.cc.certify(root / ca.RECORD, root, root / ca.BASE)
+        self.assertEqual(certificate["verdict"], "CERTIFIED", certificate["gates"])
+
+    def test_the_rule_is_where_each_role_reads_it(self):
+        base = SKILL.parent.parent
+        if not (base / "VERSION").is_file() or not (base / "MANIFEST.json").is_file():
+            self.skipTest("an installed project may customize these files")
+        for rel in ("agents/planner.agent.md", "agents/executor.agent.md", *(
+                "skills/%s/SKILL.md" % name for name in ("agent-workflow", "approval-gate", "change-assurance", "create-plan"))):
+            self.assertIn("independent-review/SKILL.md", (base / rel).read_text(encoding="utf-8"), rel)
+
+
 class ExampleTests(ReviewCase):
     def test_the_example_is_a_valid_round(self):
         example = json.loads((REVIEW / "review-record.example.json").read_text(encoding="utf-8"))
