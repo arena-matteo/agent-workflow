@@ -298,6 +298,13 @@
       "bytes": 6810
     },
     {
+      "path": "skills/agent-workflow/tests/test_check_review.py",
+      "role": "skill",
+      "install": true,
+      "sha256": "d84111dfcc19496dee7ca29c2258ef729cec7e0a7a4cfd301ab9c73129e6f4f1",
+      "bytes": 12768
+    },
+    {
       "path": "skills/agent-workflow/tests/test_common.py",
       "role": "skill",
       "install": true,
@@ -744,6 +751,27 @@
       "install": true,
       "sha256": "38bb4ea999a21575b177e663db3d3f6d60a47c3e14848f3519eddd5cc083e437",
       "bytes": 3301
+    },
+    {
+      "path": "skills/independent-review/SKILL.md",
+      "role": "skill",
+      "install": true,
+      "sha256": "dd7fe2fd46663cbebab27c32a7fe3c2dee281bf6781f4a768dfb1a38e177ce53",
+      "bytes": 5030
+    },
+    {
+      "path": "skills/independent-review/check_review.py",
+      "role": "skill",
+      "install": true,
+      "sha256": "9b89f366945f38c8aced6ea220a77f2a1e5be97981612d9dff5b0be4fb84c618",
+      "bytes": 15812
+    },
+    {
+      "path": "skills/independent-review/review-record.example.json",
+      "role": "skill",
+      "install": true,
+      "sha256": "b43ccd845a9d14e16ecebf9fd1b5a1610d8c30b8f026993928c7cabdc50d6eee",
+      "bytes": 1264
     },
     {
       "path": "skills/model-selection/SKILL.md",
