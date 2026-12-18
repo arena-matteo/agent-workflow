@@ -1,0 +1,97 @@
+Trials of method 2.1.0 on copies of projects, 2026-12-18, Linux. Each is applied and rolled back.
+== project without the method, .github: wf adopt --layout github
+   exit 0
+   summary: add 103, context-create 1, state-write 1
+   task files unchanged: 0
+   skill installed: ./.github/skills/independent-review/SKILL.md
+   doctor: doctor: 0 problem(s), 1 warning(s)
+   checker runs: REVIEW: BLOCKED   task folder not found: none 
+   rollback: identical
+== folder without the method and without git, .claude: wf adopt --agents-dir .claude/agents --skills-dir .claude/skills --instructions-dir .claude/instructions
+   exit 0
+   summary: add 103, context-create 1, state-write 1
+   task files unchanged: 0
+   skill installed: ./.claude/skills/independent-review/SKILL.md
+   doctor: doctor: 0 problem(s), 0 warning(s)
+   checker runs: REVIEW: BLOCKED   task folder not found: none 
+   rollback: identical
+== real project A, method about 1.0, mixed folders: wf upgrade 
+   exit 0
+   current:  earlier install without state file: ~1.0.x (approx.), 7 pristine / 10 modified / 15 missing of 32 known files
+   summary: add 86, block-update 1, legacy-replace 9, noop 2, remove-obsolete 1, replace 5, state-write 1
+   task files unchanged: 76
+   skill installed: ./skills/independent-review/SKILL.md
+   doctor: doctor: 0 problem(s), 2 warning(s)
+   checker runs: REVIEW: BLOCKED   task folder not found: none 
+   rollback: identical
+== real project B, method about 1.0: wf upgrade 
+   exit 0
+   current:  earlier install without state file: ~1.0.x (approx.), 7 pristine / 10 modified / 15 missing of 32 known files
+   summary: add 86, block-update 1, legacy-replace 9, noop 2, remove-obsolete 1, replace 5, state-write 1
+   task files unchanged: 55
+   skill installed: ./skills/independent-review/SKILL.md
+   doctor: doctor: 0 problem(s), 2 warning(s)
+   checker runs: REVIEW: BLOCKED   task folder not found: none 
+   rollback: identical
+== 1.5.2: wf upgrade 
+   exit 0
+   current:  earlier install without state file: 1.5.2, 32 pristine / 0 modified / 0 missing of 32 known files
+   summary: add 71, noop 3, remove-obsolete 1, replace 28, state-write 1
+   task files unchanged: 0
+   skill installed: ./skills/independent-review/SKILL.md
+   doctor: doctor: 0 problem(s), 1 warning(s)
+   checker runs: REVIEW: BLOCKED   task folder not found: none 
+   rollback: identical
+== real project C, 2.0.0 installed: wf upgrade 
+   exit 0
+   current:  method 2.0.0 (install.json)
+   summary: add 4, noop 88, replace 10, report-update 1, state-write 1
+   task files unchanged: 1504
+   skill installed: ./skills/independent-review/SKILL.md
+   doctor: doctor: 0 problem(s), 0 warning(s)
+   checker runs: REVIEW: BLOCKED   task folder not found: none 
+   rollback: identical
+== 2.0.0 installed, customized agent: wf upgrade 
+   exit 1
+   current:  method 2.0.0 (install.json)
+   summary: add 4, conflict-new 1, noop 88, replace 9, report-update 1, state-write 1
+   FINDING: conflict: agents/planner.agent.md was kept; review agents/planner.agent.md.new
+   task files unchanged: 1504
+   skill installed: ./skills/independent-review/SKILL.md
+   doctor: doctor: 1 problem(s), 1 warning(s)
+   checker runs: REVIEW: BLOCKED   task folder not found: none 
+   rollback: identical
+== 2.0.0 copied by hand, customized agent: wf upgrade 
+   exit 1
+   current:  earlier install without state file: 2.0.0, 96 pristine / 1 modified / 0 missing of 97 known files
+   summary: add 5, conflict-new 1, noop 87, replace 9, state-write 1
+   FINDING: conflict: agents/planner.agent.md was kept; review agents/planner.agent.md.new
+   task files unchanged: 0
+   skill installed: ./skills/independent-review/SKILL.md
+   doctor: doctor: 1 problem(s), 2 warning(s)
+   checker runs: REVIEW: BLOCKED   task folder not found: none 
+   rollback: identical
+== wrong command: adopt elsewhere on real project B: wf adopt --layout github
+   exit 1
+   summary: add 103, block-update 1, context-create 1, state-write 1
+   FINDING: an earlier install of the method was found in skills (~1.0.x (approx.)); this adoption would add a second copy in .github/skills: use `wf upgrade` instead
+   task files unchanged: 55
+   skill installed: ./.github/skills/independent-review/SKILL.md
+   doctor: doctor: 0 problem(s), 1 warning(s)
+   checker runs: REVIEW: BLOCKED   task folder not found: none 
+   rollback: identical
+== using the review in the upgraded copy of real project C
+-- start without --base
+   REVIEW: BLOCKED
+     name the branch this work goes into (or the commit it started from) with --base
+-- start --base env/dev: one edited and one untracked file
+   Created WORKFLOW_HANDOFFS/m1-file-icons/review-try/review.r1.json
+   files: ['src/main.ts', 'src/new-file.txt'] target refs/heads/env/dev
+   REVIEW: PASS
+-- an edit after the review
+   REVIEW: FAIL
+     PROBLEM: src/main.ts changed after its last review
+-- second round, then commit
+   Created WORKFLOW_HANDOFFS/m1-file-icons/review-try/review.r2.json
+   files: ['src/main.ts'] target refs/heads/env/dev
+   REVIEW: PASS

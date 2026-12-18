@@ -1,0 +1,15 @@
+{
+  "record_version": "1.0",
+  "task_id": "independent-review",
+  "closed_at": "2026-12-18T10:28:00Z",
+  "last_round": 3,
+  "reports": [
+    "report.S1.r1.json",
+    "report.S2.r1.json",
+    "report.S3.r1.json",
+    "report.S4.r1.json",
+    "report.S5.r1.json",
+    "report.S7.r1.json",
+    "report.S8.r1.json"
+  ]
+}

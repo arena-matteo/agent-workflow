@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "task_id": "independent-review",
+  "plan_path": "WORKFLOW_HANDOFFS/independent-review/plan.r3.approved.json",
+  "plan_sha256": "1550eb061fb1e83b6495b8166b43baa4c7fa0e2caf07c9a0144d8333425fef30",
+  "step_id": "S8",
+  "criterion_ref": "AC6",
+  "command": "python skills/independent-review/check_review.py check independent-review --dir review-r3",
+  "cwd": ".",
+  "started_at": "2026-12-18T10:27:59Z",
+  "duration_seconds": 0.077,
+  "exit_code": 0,
+  "timed_out": false,
+  "output_tail": "REVIEW: PASS\n  NOTE: limit of round 1: history/legacy-2.0.0.zip was not read: it is the archive of release v2.0.0\n",
+  "output_sha256": "b717da50a0bdf9a0d2d9c1f92a34c8d01ce600b929d4f955501f4fd099b5ec4d",
+  "match": {
+    "exit_code": 0,
+    "regex": "REVIEW: PASS"
+  },
+  "match_result": true
+}

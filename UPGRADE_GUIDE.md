@@ -1,6 +1,12 @@
-# Upgrading a Project to Method 2.0
+# Upgrading a Project to Method 2.1
 
-For a project of any kind that already uses the method in this template, at the current version or any earlier one (1.0.0 to 1.5.2), for example a code package or a document set you were building with an older copy. The upgrade moves the method files to 2.0, keeps your customizations and your in-flight work, and lets you continue the project with the new rules.
+For a project of any kind that already uses the method in this template, at any earlier version (1.0.0 to 2.0.0), for example a code package or a document set you were building with an older copy. The upgrade moves the method files to the version of the template, keeps your customizations and your in-flight work, and lets you continue the project with the new rules.
+
+| Your project | Command |
+| --- | --- |
+| Never had the method | `wf adopt` ([ADOPTION_GUIDE.md](./ADOPTION_GUIDE.md)) |
+| Has any earlier version, also one before 1.5.0 or copied by hand | `wf upgrade` ([UPGRADE_GUIDE.md](./UPGRADE_GUIDE.md)) |
+| You do not know | `wf detect`: it only reads, and recommends one of the two |
 
 Always run the command of the **new** template (the folder you downloaded), against the project:
 
@@ -14,7 +20,7 @@ python <new template>\skills\agent-workflow\wf.py <command> --target <your proje
 wf detect --target <project>
 ```
 
-It reports the layout it found (`agents/`, `instructions/`, `skills/` at the root, or under `.github/`), the version (exact when `.agent-workflow/install.json` exists or the files match the published hashes of 1.5.2; otherwise an approximate label such as `~1.3.x`), the files you modified, obsolete files and a read-only scan of `WORKFLOW_HANDOFFS/`.
+It reports the layout it found (`agents/`, `instructions/`, `skills/` at the root, or under `.github/`), the version (exact when `.agent-workflow/install.json` exists or the files match the published hashes of 1.5.2 or 2.0.0; otherwise an approximate label such as `~1.3.x`), the files you modified, obsolete files and a read-only scan of `WORKFLOW_HANDOFFS/`.
 
 ## 2. Before you start
 
@@ -62,6 +68,8 @@ In-flight tasks: keep going with the artifacts you have. An unapproved schema-1.
 
 ## 6. Version notes
 
+- **From 2.0.0**: one new skill (`independent-review`) and a rule for new plans of MEDIUM and HIGH risk; schemas, approvals, reports and certificates are the same. Plans already approved, with or without a review, continue unchanged. Add the line "Independent review" of `project-context.example.md` to your `project-context.md` (the upgrade never edits that file), above all if your project already has a stricter rule. A 2.0.0 copied by hand, without `.agent-workflow/install.json`, is recognised: its customized files become conflicts (`.new`) and are not replaced.
+- **From any 1.x**: the notes below, then the one above.
 - **From 1.5.x**: no layout or schema surprises; files are recognised exactly. Review the `skills/promptizer/` to `skills/prompter/` rename and the narrowed `applyTo` of the two instruction files.
 - **From 1.4.x / 1.3.x**: as above; additionally `skills/multi-agent-scalability` (1.5.0 re-added it as opt-in) is created if missing.
 - **From 1.2.x or older**: the removed v1.2 features (`context-budget-tracking-v2`, schema `v1.1`, the summary files) are listed as obsolete; their parallel/auto-replan behaviour is gone since 1.4.0 and replaced by the deterministic rules in `feedback-loop` and `orchestration-guide`. Artifacts using `context_usage` or other pre-1.4 fields do not validate against any current schema: keep them as history and start new revisions from the 2.0 templates.

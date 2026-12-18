@@ -1,0 +1,152 @@
+{
+  "record_version": "1.0",
+  "task_id": "independent-review",
+  "round": 2,
+  "created_at": "2026-12-17T22:18:20Z",
+  "plan": {
+    "path": "WORKFLOW_HANDOFFS/independent-review/plan.r1.approved.json",
+    "from_revision": 1
+  },
+  "base": "925442532b9cb2402330449e0d525e37b6228c1b",
+  "reviewer": {
+    "kind": "tool",
+    "name": "/code-review medium, separate context"
+  },
+  "compared": "9249b2a..c0c461d",
+  "limits": [
+    "Round stopped by the human rule of the skill itself: the corrections keep bringing important findings, so the approach of the git base is reconsidered before more corrections."
+  ],
+  "files": [
+    {
+      "path": "skills/agent-workflow/tests/test_check_review.py",
+      "sha256": "26ebdf59314c9870e5375b2285d6edb502c522c7a3e301f6c0add0a527b830bd"
+    },
+    {
+      "path": "skills/independent-review/SKILL.md",
+      "sha256": "ed3564e1f35c84d1f21660f8b81efd62472771efa2395ffd778196a741b5c462"
+    },
+    {
+      "path": "skills/independent-review/check_review.py",
+      "sha256": "88d2c9e8fa9a9baee22deb073d1f453cbaee9efa6725d97869c8515bcc2815ea"
+    },
+    {
+      "path": "skills/independent-review/review-record.example.json",
+      "sha256": "3470661fe6f46d82937b56d81fcee08a638e92fad47259d4528af0471fbc05bf"
+    }
+  ],
+  "excluded": [],
+  "findings": [
+    {
+      "id": "F1",
+      "severity": "important",
+      "path": "skills/independent-review/check_review.py",
+      "summary": "PASS for a review that covers no files when from_revision is above every report",
+      "status": "fixed",
+      "check": "test_a_review_of_nothing_fails, test_a_revision_that_does_not_exist_is_blocked"
+    },
+    {
+      "id": "F2",
+      "severity": "important",
+      "path": "skills/independent-review/check_review.py",
+      "summary": "Files left by a step that did not pass are not required",
+      "status": "fixed",
+      "check": "test_the_work_of_steps_that_did_not_pass_is_required_too"
+    },
+    {
+      "id": "F3",
+      "severity": "important",
+      "path": "skills/independent-review/check_review.py",
+      "summary": "A file first touched and committed during a step is missed",
+      "status": "fixed",
+      "check": "test_a_file_committed_during_the_review_is_required"
+    },
+    {
+      "id": "F4",
+      "severity": "important",
+      "path": "skills/independent-review/SKILL.md",
+      "summary": "A later change to reviewed work cannot be certified by following the text",
+      "status": "fixed",
+      "check": "test_a_later_change_to_reviewed_work_is_certified"
+    },
+    {
+      "id": "F5",
+      "severity": "important",
+      "path": "skills/independent-review/check_review.py",
+      "summary": "A path excluded once is never listed again by start, although a later round reviewed it",
+      "status": "fixed",
+      "check": "test_a_path_reviewed_after_its_exclusion_comes_back"
+    },
+    {
+      "id": "F6",
+      "severity": "important",
+      "path": "skills/independent-review/check_review.py",
+      "summary": "Paths written as ./a or a//b in a report never match the reviewed ones",
+      "status": "fixed",
+      "check": "test_paths_are_compared_in_one_form"
+    },
+    {
+      "id": "G1",
+      "severity": "important",
+      "path": "skills/independent-review/check_review.py",
+      "summary": "Untracked new files are not required",
+      "status": "open"
+    },
+    {
+      "id": "G2",
+      "severity": "important",
+      "path": "skills/independent-review/check_review.py",
+      "summary": "--base with a branch records its tip, not the merge base: files changed only by others are required",
+      "status": "open"
+    },
+    {
+      "id": "G3",
+      "severity": "important",
+      "path": "skills/independent-review/check_review.py",
+      "summary": "A task whose changed files are all excluded can never pass",
+      "status": "open"
+    },
+    {
+      "id": "G4",
+      "severity": "important",
+      "path": "skills/independent-review/check_review.py",
+      "summary": "The criterion of a finished task fails as soon as later work changes any file: the diff against the base has no upper end",
+      "status": "open"
+    },
+    {
+      "id": "G5",
+      "severity": "important",
+      "path": "skills/independent-review/check_review.py",
+      "summary": "A later round with a later base silently drops paths found through the earlier base",
+      "status": "open"
+    },
+    {
+      "id": "G6",
+      "severity": "important",
+      "path": "skills/independent-review/SKILL.md",
+      "summary": "One folder for the life of a task makes a later change re-review files that other tasks changed",
+      "status": "open"
+    },
+    {
+      "id": "G7",
+      "severity": "important",
+      "path": "skills/independent-review/SKILL.md",
+      "summary": "The never-reviewed change path does not ask for --base",
+      "status": "open"
+    },
+    {
+      "id": "G8",
+      "severity": "important",
+      "path": "skills/independent-review/check_review.py",
+      "summary": "A git path with a backslash or a colon writes a round that blocks every later command",
+      "status": "open"
+    },
+    {
+      "id": "G9",
+      "severity": "important",
+      "path": "skills/independent-review/check_review.py",
+      "summary": "A null base is copied to every later round instead of falling back to HEAD",
+      "status": "open"
+    }
+  ],
+  "acceptance": null
+}

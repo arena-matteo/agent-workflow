@@ -1,0 +1,140 @@
+{
+  "record_version": "1.0",
+  "task_id": "independent-review",
+  "round": 1,
+  "created_at": "2026-12-18T10:17:00Z",
+  "plan": {
+    "path": "WORKFLOW_HANDOFFS/independent-review/plan.r3.approved.json",
+    "from_revision": 1
+  },
+  "reviewer": {
+    "kind": "tool",
+    "name": "code-review (high) in a separate context"
+  },
+  "compared": "origin/env/dev 9254425 with 3e85c96; check_review.py, its skill and its tests whole",
+  "limits": [
+    "history/legacy-2.0.0.zip was not read: it is the archive of release v2.0.0"
+  ],
+  "files": [
+    {
+      "path": "ADOPTION_GUIDE.md",
+      "sha256": "ddfb5796bf0ccce16a4f314234bdd3a657cc3298c1ff1d370c38e22471aa8ee9"
+    },
+    {
+      "path": "ARCHITECTURE.md",
+      "sha256": "841367838e59d0d7980ae4f5033f70f6a5dd7dd7a480a0a8d73e0d547c00e392"
+    },
+    {
+      "path": "CHANGELOG.md",
+      "sha256": "fb0fea9d9446604f1a6b4adcd3d1742a57c5634607922852ad69cb2eb92f8aae"
+    },
+    {
+      "path": "INDEX.md",
+      "sha256": "91e505cad897bc1520f9042fa592eaba9db39e71a5e7780f03ea886154ae23b3"
+    },
+    {
+      "path": "MANIFEST.json",
+      "sha256": "b989260ea58089840023c65042be590afded0ced4e308595c7ec51fd2c42b6a3"
+    },
+    {
+      "path": "QUICKSTART.md",
+      "sha256": "e444e350dca103d696129779a57d0b2734f4d2e722d9564a4ff50b56b3b66267"
+    },
+    {
+      "path": "README.md",
+      "sha256": "eea81debff228aaaea9c9e7bdbda10e7ebd700ab80e473100986077d0fae0029"
+    },
+    {
+      "path": "UPGRADE_GUIDE.md",
+      "sha256": "7f588457712bfffe2e33d70a8bf2dd59c699ab13ac4b85cb1a805b0da1b0ef4a"
+    },
+    {
+      "path": "VERSION",
+      "sha256": "c89b87c262e9d5ffd20e73aac74a1772adcc9f5a21682cc33adcf5086e5fef5c"
+    },
+    {
+      "path": "agents/executor.agent.md",
+      "sha256": "7576d598eaf127b3e084343e5a4ec49a93ca932c50e47adfb2504b591c8fbfc5"
+    },
+    {
+      "path": "agents/planner.agent.md",
+      "sha256": "82aaeeb6aead86d5c9177824de6d61359eba4e69a67646786c7e19a2bdd300ba"
+    },
+    {
+      "path": "docs/USER_GUIDE.md",
+      "sha256": "6abbd3143d901af78a172305fb037074d8bcdf34670f12fabc5c366d10f3a210"
+    },
+    {
+      "path": "history/known-versions.json",
+      "sha256": "416d484f6bf2ffc4cdc97fa8cca19068bf4ceb6ce6774ddb0e60ef40f6f9c571"
+    },
+    {
+      "path": "history/legacy-2.0.0.zip",
+      "sha256": "bceeaa21ccfe674b917e8e74bff2716b8667cfa1cbd970e1e8151ebd84cda4c8"
+    },
+    {
+      "path": "project-context.example.md",
+      "sha256": "6df9b173ad4c73a0bffc8e951351cd644b5b75e49a1651aba17dd80dfaa261cf"
+    },
+    {
+      "path": "skills/adoption-upgrade/SKILL.md",
+      "sha256": "61d9c50ca514294ce856d5acbd8a760d3408931935bb606574458b84e902ac60"
+    },
+    {
+      "path": "skills/agent-workflow/SKILL.md",
+      "sha256": "7fa00fd3d3ff277fbb0b45c2ea887989bb790103690e5c6e7673f4f5381beda6"
+    },
+    {
+      "path": "skills/agent-workflow/references/validation.md",
+      "sha256": "589e6c5e3053b4dbf5e25098f986d62a6233220bbfe193f864978fb0b28da407"
+    },
+    {
+      "path": "skills/agent-workflow/tests/test_check_review.py",
+      "sha256": "63d261722bca7bc9207c31ec9894ec13d607bb349b123ea77c1c84ccebfd6096"
+    },
+    {
+      "path": "skills/agent-workflow/tests/test_install.py",
+      "sha256": "0f27a88ca8a7691c884d55c3d93dc253f9f6d11cd3f402358de121a95cf06a09"
+    },
+    {
+      "path": "skills/agent-workflow/wflib/inst_plan.py",
+      "sha256": "928a88f02ffde69955bec4b73b4ce88165f5c55b1584f9b767459ec029fdd5d4"
+    },
+    {
+      "path": "skills/approval-gate/SKILL.md",
+      "sha256": "24d720a14067c8bc9f8309bcdf4f3f9994744b94fb9a5ea88a965f458be9e77b"
+    },
+    {
+      "path": "skills/change-assurance/SKILL.md",
+      "sha256": "9274a0d2457ab2e7d7b39579690535849e470542ac59985a4088b8158f10939e"
+    },
+    {
+      "path": "skills/create-plan/SKILL.md",
+      "sha256": "b4c15385b69e2e5cc1a7455f86fc11a2079c11f617e9e3f5acd951c9287d58c4"
+    },
+    {
+      "path": "skills/independent-review/SKILL.md",
+      "sha256": "3bbab012ee54eafc0a52566ccc11c4917a8485c85acd083d68df7f6b79168edf"
+    },
+    {
+      "path": "skills/independent-review/check_review.py",
+      "sha256": "bcf459c007a787760bbc796635170823042e78520da2972b7ef947b51f2f6361"
+    },
+    {
+      "path": "skills/independent-review/review-record.example.json",
+      "sha256": "b43ccd845a9d14e16ecebf9fd1b5a1610d8c30b8f026993928c7cabdc50d6eee"
+    }
+  ],
+  "excluded": [],
+  "findings": [
+    {
+      "id": "K1",
+      "severity": "important",
+      "path": "skills/independent-review/check_review.py",
+      "line": 302,
+      "summary": "A HIGH plan whose steps change no project file can never pass its mandatory review step.",
+      "status": "open"
+    }
+  ],
+  "acceptance": null
+}

@@ -14,6 +14,8 @@ This workflow distributes work across five specialized roles:
 
 No role invokes another automatically. Every transition is a human decision point.
 
+Work of MEDIUM or HIGH risk is reviewed before it is integrated by someone or something that did not write it. The review is an ordinary plan step ([independent-review](./skills/independent-review/SKILL.md)), not a role or a stage.
+
 When testing or review of delivered work reveals a fix, change request, or evolution, the same roles run the **Change Control Path** ([Change Assurance](#change-assurance)).
 
 ---

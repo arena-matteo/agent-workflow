@@ -1,5 +1,18 @@
 # Changelog — Agent Workflow
 
+## [2.1.0] — Independent review before integration
+
+**Compatibility.** Schemas 1.0 and 2.0, the validator, approvals, reports and the certifier are byte-identical to 2.0.0. Plans approved earlier stay valid; the new rule applies to plans written from this version on.
+
+### Added
+- **Independent review** (`skills/independent-review`): an ordinary plan step, by default for MEDIUM risk, always for HIGH, optional for LOW. `check_review.py start` writes the skeleton of a round; `check_review.py check` fails when there is no review, a file of the work is missing from it or changed afterwards, or an important finding is not settled. The work is what the step reports and the active step changed, the same with and without git; `check_review.py close` records that it is finished, so that later tasks may change the same files. In the change path the step has the role `change`, so the certifier needs no new role.
+- `wf upgrade` recognises an untracked copy of 2.0.0 (`history/legacy-2.0.0.zip`).
+- `wf adopt` reports a finding when an earlier install exists in other folders, instead of silently adding a second copy.
+- A table "which command do I need" in the guides.
+
+### Fixed
+- A 2.0.0 copied by hand was labelled 1.5.0 and its customized files were replaced (with a backup) instead of being kept as conflicts.
+
 ## [2.0.0] — Adoption and upgrade, content-bound approvals, hardened tooling
 
 **Compatibility.** Everything that is valid under 1.5.2 stays valid. The 1.0 envelope schema and its example are frozen byte for byte; the validator output and exit codes for schema-1.0 documents, the certifier verdicts and gate details, and the state/audit file formats are unchanged. The test suite proves it: it extracts the 1.5.2 scripts from `history/legacy-1.5.2.zip` and compares them with the current ones on hundreds of mutated schema-1.0 documents, the change-assurance scenarios, and the state/audit command line. The only behavior changes are the fixes listed below. To move an existing installation, see [UPGRADE_GUIDE.md](./UPGRADE_GUIDE.md).

@@ -1,4 +1,4 @@
-# AI Agent Workflow — Method 2.0
+# AI Agent Workflow — Method 2.1
 
 A reusable template for AI-assisted maintenance workflows with concise prompts, verifiable plans, and human-mediated handoffs.
 
@@ -12,6 +12,7 @@ AI coding agents are fast but, left alone, they start editing before the goal is
 - **one step per Executor session**, ended by PASS / FAIL / BLOCKED with real evidence;
 - **an audit trail committed with the code** under `WORKFLOW_HANDOFFS/<task>/`;
 - **a change path for late fixes** with regression baseline, post-change run and a quality certificate;
+- **an independent review** of MEDIUM and HIGH risk work before it is integrated, by someone or something that did not write it, checked by a command;
 - **an install engine** (`wf adopt`, `wf upgrade`, `wf rollback`) that brings the method into existing projects without touching their code.
 
 It works with any AI tool that loads custom agents, instructions or skills from the repository, and with any stack: a "check" is any deterministic command. The tooling is Python standard library (jsonschema only for validation).
@@ -27,6 +28,8 @@ python /path/to/agent-workflow/skills/agent-workflow/wf.py adopt            # dr
 python /path/to/agent-workflow/skills/agent-workflow/wf.py adopt --apply    # install (backup + rollback available)
 ```
 
+**New in 2.1:** plans of MEDIUM and HIGH risk include an [independent review](./skills/independent-review/SKILL.md) by default; a 2.0.0 copied by hand is recognised by the upgrade. Formats and approvals are unchanged: every earlier plan stays valid.
+
 **New in 2.0:** bring the method into a project that already exists and upgrade projects that use an earlier version, without touching project code or in-flight work; approvals bound to the exact plan content; the `wf` command line (scaffolding, step preflight, evidence, reports, status); envelope schema 2.0 (1.0 stays valid); optional LOW-risk batches; optional guard hooks and per-harness agent files; a leaner skill layout; many fixes. Details: [CHANGELOG.md](./CHANGELOG.md).
 
 **Where to start**
@@ -37,6 +40,14 @@ python /path/to/agent-workflow/skills/agent-workflow/wf.py adopt --apply    # in
 - Everything else: [INDEX.md](./INDEX.md).
 
 The role files in `agents/`, `instructions/`, and `skills/` are the runtime configuration of this template. `wf adopt` copies them to the locations your AI tool loads them from (`.github/agents|instructions|skills`, or the root layout) and keeps track of what it installed.
+
+### Which command do I need?
+
+| Your project | Command |
+| --- | --- |
+| Never had the method | `wf adopt` ([ADOPTION_GUIDE.md](./ADOPTION_GUIDE.md)) |
+| Has any earlier version, also one before 1.5.0 or copied by hand | `wf upgrade` ([UPGRADE_GUIDE.md](./UPGRADE_GUIDE.md)) |
+| You do not know | `wf detect`: it only reads, and recommends one of the two |
 
 ## Structure Around the Future Project
 
@@ -110,13 +121,14 @@ agent-workflow/
   README.md  INDEX.md  QUICKSTART.md  ARCHITECTURE.md  OPERATIONS_GUIDE.md  INTEGRATED_FLOW_EXAMPLE.md
   ADOPTION_GUIDE.md  UPGRADE_GUIDE.md  CHANGELOG.md  project-context.example.md
   .github/workflows/ci.yml
-  history/                      known-versions.json, legacy-1.5.2.zip (reference copy of the previous release)
+  history/                      known-versions.json, legacy-1.5.2.zip, legacy-2.0.0.zip (reference copies of earlier releases)
   agents/                       promptizer, prompter, planner, executor, mcp-agent (optional)
   instructions/                 create-prompt, mcp-integration
   skills/
     agent-workflow/             SKILL.md, references/, templates/, schemas 1.0 (frozen) and 2.0, validate_handoff.py,
                                 wf.py + wflib/, hooks/, harness/, workflow_state.py, tests/
     change-assurance/           SKILL.md, certify_change.py, change-record.example.json, test_certify_change.py
+    independent-review/         SKILL.md, check_review.py, review-record.example.json
     adoption-upgrade/  prompter/  acceptance-criteria-checks/  approval-gate/  ask-questions/  audit-logging/
     context-budget-tracking/  context-efficiency/  create-plan/  feedback-loop/  model-selection/
     multi-agent-scalability/  orchestration-guide/  task-patterns/  usage-analysis/  validate-output/
@@ -129,6 +141,7 @@ agent-workflow/
 | `agent-workflow` (+ `references/`, `templates/`) | Every role; the reference matching your role is listed in its core file. |
 | `adoption-upgrade` | Bringing the method into an existing project or upgrading an older installation. |
 | `change-assurance` | Testing or review reveals a fix, change request, or evolution of work already prompted, planned, or implemented. |
+| `independent-review` | Planning or executing the review step of MEDIUM and HIGH risk work. |
 | `feedback-loop` | A plan step failed its check. |
 | `approval-gate` | The Planner computes the risk level; the human approves the exact plan revision. |
 | `orchestration-guide` | The Planner orders steps, declares independence or a LOW-risk batch. |

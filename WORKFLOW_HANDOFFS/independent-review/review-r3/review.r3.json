@@ -1,0 +1,56 @@
+{
+  "record_version": "1.0",
+  "task_id": "independent-review",
+  "round": 3,
+  "created_at": "2026-12-18T10:26:09Z",
+  "plan": {
+    "path": "WORKFLOW_HANDOFFS/independent-review/plan.r3.approved.json",
+    "from_revision": 1
+  },
+  "reviewer": {
+    "kind": "tool",
+    "name": "code-review (medium) in a separate context"
+  },
+  "compared": "commit 34b4c1a, the corrections of K2 and K3, with check_review.py whole",
+  "limits": [],
+  "files": [
+    {
+      "path": "MANIFEST.json",
+      "sha256": "692e8432e4ec802f87b585e96ed40e21b6baadf8bbb97fd5665f40167cdf9a87"
+    },
+    {
+      "path": "skills/agent-workflow/tests/test_check_review.py",
+      "sha256": "9d4e1484f4a4a4285e5ead072c1d44c8f8db204036532bb275e6b0e0387c6eb4"
+    },
+    {
+      "path": "skills/independent-review/SKILL.md",
+      "sha256": "e3fde931b95d96efde5ea3da17d4252ab1992b864549eb95f0cecedd22205893"
+    },
+    {
+      "path": "skills/independent-review/check_review.py",
+      "sha256": "c13f347c64986b1f62f7ee0a83114ca2c8dd768f3cb79bea444f65e5235a351f"
+    }
+  ],
+  "excluded": [],
+  "findings": [
+    {
+      "id": "K2",
+      "severity": "important",
+      "path": "skills/independent-review/check_review.py",
+      "line": 302,
+      "summary": "The acceptance of closed work without files also passes later work without files.",
+      "status": "fixed",
+      "check": "test_an_acceptance_does_not_cover_work_after_the_closing"
+    },
+    {
+      "id": "K3",
+      "severity": "important",
+      "path": "skills/independent-review/check_review.py",
+      "line": 301,
+      "summary": "A task without any step report can pass as work that changed no path.",
+      "status": "fixed",
+      "check": "test_missing_reports_cannot_be_accepted"
+    }
+  ],
+  "acceptance": null
+}

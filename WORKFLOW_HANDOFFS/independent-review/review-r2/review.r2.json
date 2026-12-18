@@ -1,0 +1,179 @@
+{
+  "record_version": "1.0",
+  "task_id": "independent-review",
+  "round": 2,
+  "created_at": "2026-12-18T08:27:23Z",
+  "plan": {
+    "path": "WORKFLOW_HANDOFFS/independent-review/plan.r2.approved.json",
+    "step": "S6",
+    "from_revision": 1
+  },
+  "target": "refs/remotes/origin/env/dev",
+  "base": "925442532b9cb2402330449e0d525e37b6228c1b",
+  "head": "236bd7fa70114930531712f41cf35b5cc60c0b76",
+  "reviewer": {
+    "kind": "tool",
+    "name": "code-review (high) in a separate context"
+  },
+  "compared": "origin/env/dev 9254425 with 236bd7f, and the corrections of 236bd7f",
+  "limits": [
+    "J1-J5 were reproduced; J6-J9 were read in the code only"
+  ],
+  "files": [
+    {
+      "path": "MANIFEST.json",
+      "sha256": "586947b7d9c45bd6570440a77554395a6af2b85bb5d05eb351478ecc9b12a48e"
+    },
+    {
+      "path": "skills/agent-workflow/tests/test_check_review.py",
+      "sha256": "f88e6bf81c4118cf3ada44996aa21eab9785ccfccb9613e50d291a3775948348"
+    },
+    {
+      "path": "skills/independent-review/SKILL.md",
+      "sha256": "3b6f651a33a462f136cd3fd0aae985826c7782c7547ade2f77a39f5c582fdf08"
+    },
+    {
+      "path": "skills/independent-review/check_review.py",
+      "sha256": "06fedbc0886bcae2f835d9f60d74c957b70b615ba68c8698e81afdd742d5c00e"
+    }
+  ],
+  "excluded": [],
+  "findings": [
+    {
+      "id": "H1",
+      "severity": "important",
+      "file": "skills/independent-review/check_review.py",
+      "line": 206,
+      "summary": "`check --open` reads only the project folder: a file corrected but not committed hides the content that would be merged.",
+      "status": "fixed",
+      "check": "test_contents_that_are_not_committed_cannot_be_integrated"
+    },
+    {
+      "id": "H2",
+      "severity": "important",
+      "file": "skills/independent-review/check_review.py",
+      "line": 278,
+      "summary": "A review is not closed when its step is reported under a later plan revision.",
+      "status": "fixed",
+      "check": "test_a_report_of_a_later_revision_closes"
+    },
+    {
+      "id": "H3",
+      "severity": "important",
+      "file": "skills/independent-review/check_review.py",
+      "line": 313,
+      "summary": "A round started during an ordinary work step is closed by the report of that step, and later work is ignored.",
+      "status": "fixed",
+      "check": "test_a_work_step_does_not_hold_a_review"
+    },
+    {
+      "id": "H4",
+      "severity": "important",
+      "file": "skills/independent-review/check_review.py",
+      "line": 264,
+      "summary": "A new finding with an id already used replaces the earlier one, even one accepted by a person.",
+      "status": "fixed",
+      "check": "test_an_id_stands_for_one_finding"
+    },
+    {
+      "id": "H5",
+      "severity": "important",
+      "file": "skills/independent-review/check_review.py",
+      "line": 207,
+      "summary": "Files written by the method itself (.agent-workflow, bytecode) count as work when they are not ignored.",
+      "status": "fixed",
+      "check": "test_files_of_the_method_itself_are_not_work"
+    },
+    {
+      "id": "H6",
+      "severity": "important",
+      "file": "skills/independent-review/SKILL.md",
+      "line": 35,
+      "summary": "For a change whose delivered work is not merged yet, `--base <branch>` lists the whole task and not the change only.",
+      "status": "fixed",
+      "check": "skills/independent-review/SKILL.md, Change path"
+    },
+    {
+      "id": "H7",
+      "severity": "important",
+      "file": "skills/independent-review/check_review.py",
+      "line": 315,
+      "summary": "No round can be added to the same folder while a later step (integration) is active.",
+      "status": "fixed",
+      "check": "test_a_round_during_a_later_step"
+    },
+    {
+      "id": "J1",
+      "severity": "important",
+      "path": "skills/independent-review/check_review.py",
+      "line": 345,
+      "summary": "A second review step passes from the closed history of the first when --dir is forgotten.",
+      "status": "open"
+    },
+    {
+      "id": "J2",
+      "severity": "important",
+      "path": "skills/independent-review/check_review.py",
+      "line": 301,
+      "summary": "A step that only has the same id in a later plan closes an unfinished review.",
+      "status": "open"
+    },
+    {
+      "id": "J3",
+      "severity": "important",
+      "path": "skills/independent-review/check_review.py",
+      "line": 429,
+      "summary": "A conflict solved by dropping the change of others keeps the reviewed digest and passes --open.",
+      "status": "open"
+    },
+    {
+      "id": "J4",
+      "severity": "important",
+      "path": "skills/independent-review/check_review.py",
+      "line": 207,
+      "summary": "Files changed outside a project that is a subfolder of the repository are ignored without a note.",
+      "status": "open"
+    },
+    {
+      "id": "J5",
+      "severity": "important",
+      "path": "skills/independent-review/check_review.py",
+      "line": 417,
+      "summary": "An untracked local file excluded with a reason still fails --open.",
+      "status": "open"
+    },
+    {
+      "id": "J6",
+      "severity": "important",
+      "path": "skills/independent-review/SKILL.md",
+      "line": 35,
+      "summary": "With a fixed commit as base, the files merged from the integration branch are asked for.",
+      "status": "open"
+    },
+    {
+      "id": "J7",
+      "severity": "important",
+      "path": "skills/independent-review/check_review.py",
+      "line": 241,
+      "summary": "Without git, bytecode named by the reports counts as work.",
+      "status": "open"
+    },
+    {
+      "id": "J8",
+      "severity": "important",
+      "path": "skills/independent-review/check_review.py",
+      "line": 490,
+      "summary": "start records uncommitted contents that a reviewer of commits did not read.",
+      "status": "open"
+    },
+    {
+      "id": "J9",
+      "severity": "important",
+      "path": "skills/independent-review/check_review.py",
+      "line": 392,
+      "summary": "With the guard hooks the Executor cannot complete the round that start creates.",
+      "status": "open"
+    }
+  ],
+  "acceptance": null
+}
