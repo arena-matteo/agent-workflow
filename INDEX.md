@@ -71,7 +71,7 @@
 ```text
 wf validate <file> [--check-files] [--require-approved-plan] [--strict]    exit 0 valid | 1 invalid | 2 blocked
 python skills/change-assurance/certify_change.py <change-record.rN.json> [--root DIR] [--task-dir DIR] [--write]   exit 0 certified | 1 not certified | 2 blocked
-python skills/independent-review/check_review.py start|check <slug> [--base REF] [--open] [--dir DIR] [--root DIR]   exit 0 passed | 1 failed | 2 blocked
+python skills/independent-review/check_review.py start|check|close <slug> [--dir DIR] [--root DIR]   exit 0 passed | 1 failed | 2 blocked
 wf selftest [--quick]                                                       unit tests + documentation checks
 ```
 

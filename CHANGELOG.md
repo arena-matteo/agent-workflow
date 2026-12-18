@@ -5,7 +5,7 @@
 **Compatibility.** Schemas 1.0 and 2.0, the validator, approvals, reports and the certifier are byte-identical to 2.0.0. Plans approved earlier stay valid; the new rule applies to plans written from this version on.
 
 ### Added
-- **Independent review** (`skills/independent-review`): an ordinary plan step, by default for MEDIUM risk, always for HIGH, optional for LOW. `check_review.py start` writes the skeleton of a round; `check_review.py check` fails when there is no review, a file of the work is missing from it or changed afterwards, or an important finding is not settled. With git the work is what the branch would bring into its integration branch; without git, the paths named by the step reports. In the change path the step has the role `change`, so the certifier needs no new role.
+- **Independent review** (`skills/independent-review`): an ordinary plan step, by default for MEDIUM risk, always for HIGH, optional for LOW. `check_review.py start` writes the skeleton of a round; `check_review.py check` fails when there is no review, a file of the work is missing from it or changed afterwards, or an important finding is not settled. The work is what the step reports and the active step changed, the same with and without git; `check_review.py close` records that it is finished, so that later tasks may change the same files. In the change path the step has the role `change`, so the certifier needs no new role.
 - `wf upgrade` recognises an untracked copy of 2.0.0 (`history/legacy-2.0.0.zip`).
 - `wf adopt` reports a finding when an earlier install exists in other folders, instead of silently adding a second copy.
 - A table "which command do I need" in the guides.
