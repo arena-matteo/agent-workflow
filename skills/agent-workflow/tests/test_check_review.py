@@ -49,7 +49,14 @@ class ReviewCase(unittest.TestCase):
         path.write_bytes(content)
 
     def plan(self, revision):
-        self.put("%s/plan.r%d.approved.json" % (TASK, revision), {"revision": revision})
+        self.put("%s/plan.r%d.approved.json" % (TASK, revision), {
+            "revision": revision,
+            "acceptance_criteria": [
+                {"id": "AC", "verification": {"kind": "command", "instruction": "python check_review.py check " + SLUG}},
+                {"id": "WORK", "verification": {"kind": "command", "instruction": "python -m unittest"}}],
+            "payload": {"steps": [
+                {"id": "REVIEW", "acceptance_refs": ["AC"]}, {"id": "REVIEW2", "acceptance_refs": ["AC"]},
+                {"id": "S5", "acceptance_refs": ["WORK"]}, {"id": "MERGE", "acceptance_refs": ["WORK"]}]}})
 
     def report(self, step, revision, changed, status="PASS", number=1):
         self.put("%s/report.%s.r%d.json" % (TASK, step, number), {
@@ -176,7 +183,7 @@ class VerdictTests(ReviewCase):
 
     def test_the_paths_changed_by_the_active_step_are_required(self):
         self.round()
-        self.activate("S3")
+        self.activate("REVIEW")
         self.verdict(0, "PASS")
         self.put("src/new.py", "new\n")
         self.verdict(1, "FAIL", "src/new.py was changed by the task and not reviewed")
@@ -285,7 +292,42 @@ class ClosingTests(ReviewCase):
         self.put("src/a.py", "changed\n")
         self.verdict(1, "FAIL", "src/a.py changed")
 
-    def test_a_report_of_another_revision_does_not_close(self):
+    def test_a_report_of_a_later_revision_closes(self):
+        self.activate("REVIEW")
+        self.round()
+        self.plan(2)
+        self.finish("REVIEW", revision=2)
+        self.put("src/a.py", "another task\n")
+        self.verdict(0, "PASS", "closed by the report of step REVIEW")
+
+    def test_a_step_that_runs_again_opens_its_review(self):
+        self.close()
+        self.activate("REVIEW")
+        self.put("src/a.py", "changed\n")
+        self.verdict(1, "FAIL", "src/a.py changed")
+
+    def test_a_work_step_does_not_hold_a_review(self):
+        self.activate("S5")
+        code, out = self.run_tool("start")
+        self.assertEqual(code, 2)
+        self.assertIn("S5", out)
+        self.assertFalse((self.root / TASK / "review").exists())
+
+    def test_a_review_without_its_step_says_that_it_never_closes(self):
+        self.round()
+        self.verdict(0, "PASS", "no round was started in the review step")
+
+    def test_a_round_during_a_later_step(self):
+        self.close()
+        self.activate("MERGE")
+        self.put("src/a.py", "conflict solved\n")
+        self.verdict(1, "FAIL", "src/a.py changed", options=("--open",))
+        record = self.round(2)
+        self.assertEqual(([item["path"] for item in record["files"]], record["plan"]["step"]), (["src/a.py"], None))
+        self.verdict(0, "PASS", options=("--open",))
+        self.verdict(0, "PASS", "closed by the report of step REVIEW")
+
+    def test_a_report_of_an_earlier_revision_does_not_close(self):
         self.plan(2)
         self.activate("REVIEW", revision=2)
         self.round()
@@ -314,11 +356,23 @@ class ClosingTests(ReviewCase):
         self.verdict(0, "PASS", options=("--open",))
 
     def test_another_review_step_needs_its_own_folder(self):
-        self.close()
+        self.activate("REVIEW")
+        self.round()
         self.activate("REVIEW2")
         code, out = self.run_tool("start")
         self.assertEqual(code, 2)
         self.assertIn("--dir", out)
+
+
+class IdentifierTests(ReviewCase):
+    def test_an_id_stands_for_one_finding(self):
+        self.round(findings=[finding(status="accepted", reason="rare", accepted_by="Ann")])
+        self.round(2, findings=[finding(summary="another defect", status="fixed", check="c")])
+        self.verdict(2, "BLOCKED", "F1", "another finding")
+
+    def test_start_names_the_ids_in_use(self):
+        self.round(findings=[finding(status="accepted", reason="rare", accepted_by="Ann"), finding(id="F2")])
+        self.assertIn("F1, F2", self.run_tool("start")[1])
 
 
 class RevisionTests(ReviewCase):
@@ -363,6 +417,31 @@ class GitTests(ReviewCase):
         return self.git("rev-parse", "HEAD")
 
     BASE = ("--base", "main")
+
+    def test_contents_that_are_not_committed_cannot_be_integrated(self):
+        self.work("defect\n")
+        self.put("src/a.py", "corrected\n")
+        self.round(start=self.BASE)
+        self.verdict(0, "PASS", "not committed yet: src/a.py")
+        self.verdict(1, "FAIL", "src/a.py is not committed", options=("--open",))
+        self.commit()
+        self.assertNotIn("not committed", self.verdict(0, "PASS", options=("--open",)))
+
+    def test_a_change_undone_only_in_the_folder_cannot_be_integrated(self):
+        self.branch()
+        self.put("src/a.py", "work\n")
+        self.put("src/c.py", "defect\n")
+        self.commit()
+        (self.root / "src/c.py").unlink()
+        self.round(start=self.BASE)
+        self.verdict(1, "FAIL", "src/c.py is not committed", options=("--open",))
+
+    def test_files_of_the_method_itself_are_not_work(self):
+        self.work()
+        for path in (".agent-workflow/hook-state.json", ".agent-workflow/hook.log", "skills/x/__pycache__/x.cpython-314.pyc"):
+            self.put(path, "1\n")
+        self.put(".agent-workflow/detectors.json", "{}\n")
+        self.assertEqual(self.paths(self.round(start=self.BASE)), [".agent-workflow/detectors.json", "src/a.py"])
 
     def branch(self):
         """The project as it is becomes ``main``; the work continues on a branch."""

@@ -23,7 +23,7 @@ from typing import Any, Callable, Dict, Iterable, List, Optional, Tuple
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "agent-workflow"))
 
 from wflib.common import (  # noqa: E402
-    WORKFLOW_DIR, WfError, dump_json, find_project_root, git_available, load_json, normalized_sha256_bytes, parse_ts, run_git,
+    STATE_DIR, WORKFLOW_DIR, WfError, dump_json, find_project_root, git_available, load_json, normalized_sha256_bytes, parse_ts, run_git,
     sha256_bytes, task_dir, utc_now,
 )
 from wflib.scf_baseline import compute_changed_paths, read_marker  # noqa: E402
@@ -37,6 +37,7 @@ ROUND_RE = re.compile(r"review\.r([1-9]\d*)\.json")
 COMMIT_RE = re.compile(r"[0-9a-f]{40}|[0-9a-f]{64}")
 PLACEHOLDER = "<FILL"
 FOLDER = "folder"
+HOOK_FILES = (STATE_DIR + "/hook-state.json", STATE_DIR + "/hook.log")  # rewritten whenever a guard hook runs
 
 
 class Blocked(Exception):
@@ -204,7 +205,21 @@ def merge_base(root: Path, target: str) -> str:
 
 def work_from_git(root: Path, target: str) -> List[str]:
     names = git(root, "diff", "--name-only", "--relative", "--no-renames", "-z", merge_base(root, target), "--").split("\0")
-    names += git(root, "ls-files", "--others", "--exclude-standard", "-z").split("\0")
+    return git_paths(names + untracked(root))
+
+
+def uncommitted(root: Path) -> List[str]:
+    """Paths whose content in the project folder is not the one of the present commit."""
+    return git_paths(git(root, "diff", "--name-only", "--relative", "--no-renames", "-z", "HEAD", "--").split("\0") + untracked(root))
+
+
+def untracked(root: Path) -> List[str]:
+    """New files that are not ignored, without the bytecode that running the method's own scripts leaves."""
+    names = git(root, "ls-files", "--others", "--exclude-standard", "-z").split("\0")
+    return [name for name in names if "__pycache__" not in name.split("/")]
+
+
+def git_paths(names: List[str]) -> List[str]:
     need(not any("\ufffd" in name for name in names), "a file name is not UTF-8: rename it")
     return own_work(name.rstrip("/") for name in names if name)
 
@@ -223,7 +238,7 @@ def work_from_reports(root: Path, slug: str, from_revision: int) -> List[str]:
 
 
 def own_work(paths: Iterable[str]) -> List[str]:
-    return sorted({path for path in paths if not path.startswith(WORKFLOW_DIR + "/")})
+    return sorted({path for path in paths if not path.startswith(WORKFLOW_DIR + "/") and path not in HOOK_FILES})
 
 
 # --------------------------------------------------------------------------- what the rounds say
@@ -259,6 +274,8 @@ def last_status(records: List[Dict[str, Any]]) -> Dict[str, Dict[str, Any]]:
     for record in records:
         for item in record.get("findings", []):
             earlier = findings.get(item["id"])
+            need(earlier is None or earlier["summary"] == item["summary"],
+                 "%s already names another finding (%s): use a new id, or keep its summary" % (item["id"], (earlier or {}).get("summary")))
             if earlier is not None and earlier["severity"] == "important" and item["severity"] != "important":
                 need(text(item.get("reason")), "%s: lowered to minor without a reason" % item["id"])
             findings[item["id"]] = item
@@ -266,16 +283,22 @@ def last_status(records: List[Dict[str, Any]]) -> Dict[str, Dict[str, Any]]:
 
 
 def closing_step(root: Path, slug: str, records: List[Dict[str, Any]]) -> Optional[str]:
-    """The review step, once its latest report against the plan of the review is PASS: the review is then history."""
+    """The review step, once its latest report is PASS: the review is then history, unless the step runs again.
+
+    The report names the plan of the last round, or a later revision that kept the step.
+    """
     stepped = [record["plan"] for record in records if record["plan"]["step"] is not None]
     if not stepped:
         return None
     step, revision = stepped[-1]["step"], int(load_json(root / stepped[-1]["path"])["revision"])
+    marker = read_marker(root, slug)
+    if marker is not None and marker["step_id"] == step:
+        return None
     reports = []
     for path in task_dir(root, slug).glob("report.*.json"):
         match = REPORT_RE.fullmatch(path.name)
         report = load_json(path)
-        if match is not None and report["payload"]["step_id"] == step and plan_revision(root, report, path.name) == revision:
+        if match is not None and report["payload"]["step_id"] == step and plan_revision(root, report, path.name) >= revision:
             reports.append((int(match.group(1)), report["payload"]["status"]))
     return step if reports and max(reports)[1] == "PASS" else None
 
@@ -304,6 +327,13 @@ def present_work(root: Path, slug: str, records: List[Dict[str, Any]], problems:
     return work_from_reports(root, slug, since)
 
 
+def is_review_step(root: Path, marker: Dict[str, Any]) -> bool:
+    """Whether the active step has this checker among its criteria."""
+    plan = load_json(root / marker["plan_path"])
+    wanted = {name for step in plan["payload"]["steps"] if step["id"] == marker["step_id"] for name in step["acceptance_refs"]}
+    return any(item["id"] in wanted and Path(__file__).name in item["verification"]["instruction"] for item in plan["acceptance_criteria"])
+
+
 def start(root: Path, slug: str, folder: Path, from_revision: int, base: Optional[str]) -> Path:
     records = load_rounds(root, slug, folder)
     plans = approved_plans(root, slug)
@@ -312,7 +342,11 @@ def start(root: Path, slug: str, folder: Path, from_revision: int, base: Optiona
     if marker is not None:
         plan, step = marker["plan_path"], marker["step_id"]
         earlier = last_value(records, lambda record: record["plan"]["step"])
-        need(earlier in (None, step), "this folder holds the review of step %s; name another one with --dir" % earlier)
+        if step != earlier and closing_step(root, slug, records) is not None:
+            step = None  # a later step, such as the integration, adds a round to a closed review
+        else:
+            need(is_review_step(root, marker), "the active step %s is not a review step: no criterion of it runs this checker" % step)
+        need(step is None or earlier in (None, step), "this folder holds the review of step %s; name another one with --dir" % earlier)
     if records:
         from_revision = min(record["plan"]["from_revision"] for record in records)
     need(1 <= from_revision <= plans[-1][0], "--from-revision: the task has no approved plan revision %d" % from_revision)
@@ -376,6 +410,13 @@ def check(root: Path, slug: str, folder: Path, still_open: bool = False) -> Dict
         work = sorted(set(files) | set(excluded))
     else:
         work = present_work(root, slug, records, problems, notes)
+        if last_value(records, lambda record: record["plan"]["step"]) is None:
+            notes.append("no round was started in the review step: this review never closes, and later changes will make it fail")
+        pending = uncommitted(root) if has_git(root) else []
+        if still_open:
+            problems.extend("%s is not committed: the commit to integrate does not hold its present content" % path for path in pending)
+        elif pending:
+            notes.append("not committed yet: %s" % ", ".join(pending))
     if not work and not problems:
         problems.append("there is no work to review: nothing differs from the base, or no step report names a path")
     for path in work:
@@ -445,7 +486,10 @@ def main(argv: Optional[List[str]] = None) -> int:
         folder = review_dir(root, args.slug, args.dir)
         need(task_dir(root, args.slug).is_dir(), "task folder not found: %s" % args.slug)
         if args.command == "start":
+            used = sorted(last_status(load_rounds(root, args.slug, folder)))
             print("Created %s" % start(root, args.slug, folder, args.from_revision, args.base).relative_to(root).as_posix())
+            if used:
+                print("Finding ids in use: %s" % ", ".join(used))
             return 0
         result = check(root, args.slug, folder, args.open)
     except (Blocked, WfError) as error:
