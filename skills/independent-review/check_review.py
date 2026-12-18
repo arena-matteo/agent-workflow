@@ -299,7 +299,11 @@ def check(root: Path, slug: str, folder: Path) -> Dict[str, List[str]]:
     if finished:
         notes.append("%d path(s) belong to closed work: later changes to them are not considered" % len(finished))
     if not current and not finished:
-        problems.append("there is no work to review: no step changed a path")
+        person = accepted_by(records[-1].get("acceptance"))
+        if person is None:
+            problems.append("there is no work to review: no step changed a path and no named person accepted it")
+        else:
+            reservations.append("there is no work to review: no step changed a path, accepted by %s" % person)
     for path in current + finished:
         item = files.get(path)
         if item is None:

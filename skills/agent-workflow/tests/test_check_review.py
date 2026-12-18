@@ -123,6 +123,19 @@ class VerdictTests(ReviewCase):
         self.round()
         self.verdict(1, "FAIL", "there is no work to review")
 
+    def test_work_without_project_files_is_accepted_by_a_person(self):
+        for path in (self.root / TASK).glob("report.*.json"):
+            path.unlink()
+        self.report("DEPLOY", 1, [TASK + "/evidence/deploy.txt"])
+        record = self.round()
+        self.verdict(1, "FAIL", "there is no work to review")
+        self.put(TASK + "/review/review.r1.json", dict(record, acceptance={"accepted_by": "Ann", "statement": "I read the runbook"}))
+        self.verdict(0, "PASS_WITH_RESERVATIONS", "no step changed a path, accepted by Ann")
+        self.verdict(0, "PASS_WITH_RESERVATIONS", "Created", command="close")
+        self.put("src/a.py", "new work\n")
+        self.report("S9", 1, ["src/a.py"])
+        self.verdict(1, "FAIL", "src/a.py was changed by the task and not reviewed")
+
     def test_when_everything_is_excluded_a_person_accepts(self):
         excluded = [{"path": "src/a.py", "reason": "generated"}, {"path": "src/b.py", "reason": "generated"}]
         record = self.round(files=[], excluded=excluded)

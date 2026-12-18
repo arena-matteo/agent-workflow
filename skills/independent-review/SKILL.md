@@ -72,8 +72,8 @@ The work is what the steps of the task changed: the `changed_paths` of every rep
 | Verdict | Exit | Meaning |
 | --- | --- | --- |
 | `PASS` | 0 | Every file of the work reviewed with its present content; no important finding open |
-| `PASS_WITH_RESERVATIONS` | 0 | As above, but a named human accepted an important finding (`accepted`, with `reason` and `accepted_by`), files not reviewed in their last form (`"reviewed": false`), or a work made only of excluded files (both with `acceptance` `{accepted_by, statement}` in the round) |
-| `FAIL` | 1 | No review, no work to review, a changed file missing from it, a file changed since, or an important finding not settled |
+| `PASS_WITH_RESERVATIONS` | 0 | As above, but a named human accepted an important finding (`accepted`, with `reason` and `accepted_by`), files not reviewed in their last form (`"reviewed": false`), a work made only of excluded files, or one that changed no project file, such as a deployment whose runbook was reviewed (all with `acceptance` `{accepted_by, statement}` in the round) |
+| `FAIL` | 1 | No review, no work to review and nobody accepted it, a changed file missing from it, a file changed since, or an important finding not settled |
 | `BLOCKED` | 2 | An incomplete or malformed record, or `close` while a step is active |
 
 Only a human accepts: an agent never writes an acceptance that the human did not state. Report every reservation and note with the verdict.
