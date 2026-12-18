@@ -1,5 +1,9 @@
 """Independent review checker.
 
+The work of a task is compared by content. With git it is what the branch would bring into its integration branch
+now: the files that differ from the merge base, committed or not, and the untracked files that are not ignored.
+Without git it is what the step reports name.
+
 ``start`` writes the skeleton of the next review round of a task; ``check`` decides, from the persisted rounds
 only, whether the delivered work was reviewed, its important findings are settled and nothing changed since.
 It only reads (files and git), and it does not prove that the review was good or that a named person is real.
@@ -10,16 +14,17 @@ Exit codes: 0 passed (possibly with reservations), 1 failed, 2 blocked (missing,
 from __future__ import annotations
 
 import argparse
+import os
 import re
 import sys
-from pathlib import Path, PurePosixPath
-from typing import Any, Dict, List, Optional, Tuple
+from pathlib import Path, PurePosixPath, PureWindowsPath
+from typing import Any, Callable, Dict, Iterable, List, Optional, Tuple
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "agent-workflow"))
 
 from wflib.common import (  # noqa: E402
-    WORKFLOW_DIR, WfError, dump_json, find_project_root, load_json, normalized_sha256_bytes, parse_ts, run_git, sha256_bytes,
-    task_dir, utc_now,
+    WORKFLOW_DIR, WfError, dump_json, find_project_root, git_available, load_json, normalized_sha256_bytes, parse_ts, run_git,
+    sha256_bytes, task_dir, utc_now,
 )
 from wflib.scf_baseline import compute_changed_paths, read_marker  # noqa: E402
 
@@ -27,9 +32,11 @@ RECORD_VERSION = "1.0"
 REVIEWER_KINDS = ("tool", "agent", "human")
 SEVERITIES = ("important", "minor")
 STATUSES = ("open", "fixed", "rejected", "accepted")
+REPORT_RE = re.compile(r"report\..+\.r([1-9]\d*)\.json")
 ROUND_RE = re.compile(r"review\.r([1-9]\d*)\.json")
 COMMIT_RE = re.compile(r"[0-9a-f]{40}|[0-9a-f]{64}")
 PLACEHOLDER = "<FILL"
+FOLDER = "folder"
 
 
 class Blocked(Exception):
@@ -48,19 +55,22 @@ def need(condition: bool, message: str) -> None:
 
 
 def project_path(value: Any, label: str) -> str:
-    """A normalized path inside the project, as reports write it (forward slashes, relative)."""
-    need(text(value) and "\\" not in value, "%s: invalid path %r" % (label, value))
+    """A path inside the project in one form (``./a//b`` is ``a/b``); every other name is taken as it is."""
+    need(isinstance(value, str) and value != "", "%s: invalid path %r" % (label, value))
     parts = PurePosixPath(value).parts
-    need(bool(parts) and not value.startswith("/") and ":" not in parts[0] and ".." not in parts,
+    need(bool(parts) and not value.startswith("/") and ".." not in parts and not (os.name == "nt" and PureWindowsPath(value).drive),
          "%s: path outside the project: %s" % (label, value))
     return "/".join(parts)
 
 
 def digest(root: Path, rel: str) -> Optional[str]:
-    """SHA-256 of a file, None when it does not exist. Line endings of text are folded: a checkout may change them."""
+    """SHA-256 of a file, None when nothing is there. Line endings of text are folded: a checkout may change them."""
     path = root / rel
-    if not path.is_file():
-        need(not path.exists(), "%s is not a regular file" % rel)
+    if path.is_symlink():
+        return sha256_bytes(b"link:" + os.fsencode(os.readlink(str(path))))
+    if path.is_dir():
+        return FOLDER
+    if not path.exists():
         return None
     data = path.read_bytes()
     return sha256_bytes(data) if b"\0" in data[:8192] else normalized_sha256_bytes(data)
@@ -90,7 +100,7 @@ def rows(record: Dict[str, Any], key: str, label: str) -> List[Dict[str, Any]]:
     return value
 
 
-def load_round(root: Path, path: Path, number: int, slug: str) -> Dict[str, Any]:
+def load_round(path: Path, number: int, slug: str) -> Dict[str, Any]:
     record = load_json(path)
     label = path.name
     need(isinstance(record, dict), "%s: not a JSON object" % label)
@@ -104,9 +114,11 @@ def load_round(root: Path, path: Path, number: int, slug: str) -> Dict[str, Any]
     plan = record.get("plan")
     need(isinstance(plan, dict), "%s: plan is missing" % label)
     project_path(plan.get("path"), label)
+    need("step" in plan and (plan["step"] is None or text(plan["step"])), "%s: plan.step must name the review step, or be null" % label)
     need(isinstance(plan.get("from_revision"), int) and plan["from_revision"] >= 1, "%s: plan.from_revision must be a number from 1" % label)
-    need("base" in record and (record["base"] is None or (isinstance(record["base"], str) and COMMIT_RE.fullmatch(record["base"]) is not None)),
-         "%s: base must be a full commit id, or null without git" % label)
+    git = [record.get(key) for key in ("target", "base", "head")]
+    need(all(item is None for item in git) or (text(git[0]) and all(isinstance(item, str) and COMMIT_RE.fullmatch(item) for item in git[1:])),
+         "%s: target, base and head go together: a branch or commit and two full commit ids, or three nulls without git" % label)
     reviewer = record.get("reviewer")
     need(isinstance(reviewer, dict) and reviewer.get("kind") in REVIEWER_KINDS and text(reviewer.get("name")),
          "%s: reviewer needs a kind (%s) and a name" % (label, ", ".join(REVIEWER_KINDS)))
@@ -151,6 +163,12 @@ def approved_plans(root: Path, slug: str) -> List[Tuple[int, Path]]:
     return found
 
 
+def git(root: Path, *args: str) -> str:
+    result = run_git(root, *args, timeout=120)
+    need(result is not None and result[0] == 0, "`git %s` failed" % " ".join(args))
+    return result[1]  # type: ignore[index]
+
+
 def commit_id(root: Path, reference: str) -> Optional[str]:
     """The full id of a commit, None when git does not know it."""
     if reference.startswith("-"):
@@ -159,28 +177,66 @@ def commit_id(root: Path, reference: str) -> Optional[str]:
     return result[1].strip() if result is not None and result[0] == 0 else None
 
 
-def delivered_paths(root: Path, slug: str, from_revision: int, base: Optional[str]) -> List[str]:
-    """What had to be reviewed: every path that a step changed since a plan revision (whatever its outcome: the
-    edits of a failed step stay in the project), that the active step changes, and that differs from ``base``.
+def has_git(root: Path) -> bool:
+    """A repository without commits has nothing to compare with: it counts as a project without git."""
+    return git_available(root) and commit_id(root, "HEAD") is not None
 
-    The base finds what the reports miss, above all files committed while a step was active.
-    """
-    folder = task_dir(root, slug)
+
+def stored_target(root: Path, reference: str) -> str:
+    """The full name of another branch or of a tag, which is followed when it moves; everything else is a fixed commit."""
+    commit = commit_id(root, reference)
+    need(commit is not None, "--base: git does not know %s" % reference)
+    named = run_git(root, "rev-parse", "--symbolic-full-name", reference)
+    name = named[1].strip() if named is not None and named[0] == 0 else ""
+    present = run_git(root, "symbolic-ref", "--quiet", "HEAD")
+    own = present[1].strip() if present is not None and present[0] == 0 else "HEAD"
+    return name if name.startswith("refs/") and name != own else commit  # type: ignore[return-value]
+
+
+def merge_base(root: Path, target: str) -> str:
+    commit = commit_id(root, target)
+    need(commit is not None, "git does not know %s, the branch this work goes into; fetch it, or start a review in another folder" % target)
+    result = run_git(root, "merge-base", commit, "HEAD")  # type: ignore[arg-type]
+    need(result is not None and result[0] == 0 and bool(result[1].strip()),
+         "%s and the present commit have no common commit (a shallow clone?)" % target)
+    return result[1].split()[0]  # type: ignore[index]
+
+
+def work_from_git(root: Path, target: str) -> List[str]:
+    names = git(root, "diff", "--name-only", "--relative", "--no-renames", "-z", merge_base(root, target), "--").split("\0")
+    names += git(root, "ls-files", "--others", "--exclude-standard", "-z").split("\0")
+    need(not any("\ufffd" in name for name in names), "a file name is not UTF-8: rename it")
+    return own_work(name.rstrip("/") for name in names if name)
+
+
+def work_from_reports(root: Path, slug: str, from_revision: int) -> List[str]:
+    """Whatever the outcome of a step, its edits stay in the project: reports of every status count."""
     paths = set()
-    for path in sorted(folder.glob("report.*.json")):
+    for path in sorted(task_dir(root, slug).glob("report.*.json")):
         report = load_json(path)
         if plan_revision(root, report, path.name) >= from_revision:
             paths.update(project_path(item, path.name) for item in report["payload"]["changed_paths"])
     marker = read_marker(root, slug)
     if marker is not None:
         paths.update(project_path(item, "active step") for item in compute_changed_paths(root, marker))
-    paths = {item for item in paths if not item.startswith("%s/%s/" % (WORKFLOW_DIR, slug))}
-    if base is not None:
-        need(commit_id(root, base) == base, "the base commit %s is not in this repository; fetch it or name another one with `start --base`" % base)
-        result = run_git(root, "diff", "--name-only", "--relative", "--no-renames", "-z", base, "--", timeout=120)
-        need(result is not None and result[0] == 0, "git cannot compare the project with the base commit %s" % base)
-        paths.update(item for item in result[1].split("\0") if item and not item.startswith(WORKFLOW_DIR + "/"))  # type: ignore[index]
-    return sorted(paths)
+    return own_work(paths)
+
+
+def own_work(paths: Iterable[str]) -> List[str]:
+    return sorted({path for path in paths if not path.startswith(WORKFLOW_DIR + "/")})
+
+
+# --------------------------------------------------------------------------- what the rounds say
+
+def load_rounds(root: Path, slug: str, folder: Path) -> List[Dict[str, Any]]:
+    records = [load_round(path, number, slug) for number, path in enumerate(round_files(folder), 1)]
+    need(len({record["target"] for record in records} - {None}) <= 1, "a round names another target: each review has its own folder (--dir)")
+    need(len({record["plan"]["step"] for record in records} - {None}) <= 1, "a round names another step: each review step has its own folder (--dir)")
+    return records
+
+
+def last_value(records: List[Dict[str, Any]], read: Callable[[Dict[str, Any]], Any]) -> Any:
+    return next((read(record) for record in reversed(records) if read(record) is not None), None)
 
 
 def replay(records: List[Dict[str, Any]]) -> Tuple[Dict[str, Dict[str, Any]], Dict[str, str]]:
@@ -197,45 +253,6 @@ def replay(records: List[Dict[str, Any]]) -> Tuple[Dict[str, Dict[str, Any]], Di
     return files, excluded
 
 
-# --------------------------------------------------------------------------- commands
-
-def start(root: Path, slug: str, folder: Path, from_revision: int, base: Optional[str]) -> Path:
-    rounds = round_files(folder)
-    plans = approved_plans(root, slug)
-    records = [load_round(root, path, number, slug) for number, path in enumerate(rounds, 1)]
-    if records:
-        from_revision = min(record["plan"]["from_revision"] for record in records)
-    need(1 <= from_revision <= plans[-1][0], "--from-revision: the task has no approved plan revision %d" % from_revision)
-    if base is not None:
-        commit = commit_id(root, base)
-        need(commit is not None, "--base: git does not know the commit %s" % base)
-    else:
-        commit = records[-1]["base"] if records else commit_id(root, "HEAD")
-    reviewed, excluded = replay(records)
-    known = {path: item["sha256"] for path, item in reviewed.items()}
-    findings = [item for item in last_status(records).values() if item["status"] == "open"]
-    paths = (set(delivered_paths(root, slug, from_revision, commit)) | set(known)) - set(excluded)
-    folders = sorted(path for path in paths if (root / path).is_dir())
-    current = {path: digest(root, path) for path in sorted(paths.difference(folders))}
-    number = len(rounds) + 1
-    record = {
-        "record_version": RECORD_VERSION, "task_id": slug, "round": number, "created_at": utc_now(),
-        "plan": {"path": plans[-1][1].relative_to(root).as_posix(), "from_revision": from_revision},
-        "base": commit,
-        "reviewer": {"kind": "<FILL: tool, agent or human>", "name": "<FILL: who or what reviewed>"},
-        "compared": "<FILL: what was read, for example the two commits>",
-        "limits": [],
-        "files": [{"path": path, "sha256": sha} for path, sha in current.items() if path not in known or known[path] != sha],
-        "excluded": [{"path": path, "reason": "<FILL: a folder (submodule?) cannot be digested>"} for path in folders],
-        "findings": findings,
-        "acceptance": None,
-    }
-    folder.mkdir(parents=True, exist_ok=True)
-    target = folder / ("review.r%d.json" % number)
-    dump_json(target, record)
-    return target
-
-
 def last_status(records: List[Dict[str, Any]]) -> Dict[str, Dict[str, Any]]:
     """Every finding as the last round that names it left it."""
     findings: Dict[str, Dict[str, Any]] = {}
@@ -248,43 +265,140 @@ def last_status(records: List[Dict[str, Any]]) -> Dict[str, Dict[str, Any]]:
     return findings
 
 
-def check(root: Path, slug: str, folder: Path) -> Dict[str, List[str]]:
+def closing_step(root: Path, slug: str, records: List[Dict[str, Any]]) -> Optional[str]:
+    """The review step, once its latest report against the plan of the review is PASS: the review is then history."""
+    stepped = [record["plan"] for record in records if record["plan"]["step"] is not None]
+    if not stepped:
+        return None
+    step, revision = stepped[-1]["step"], int(load_json(root / stepped[-1]["path"])["revision"])
+    reports = []
+    for path in task_dir(root, slug).glob("report.*.json"):
+        match = REPORT_RE.fullmatch(path.name)
+        report = load_json(path)
+        if match is not None and report["payload"]["step_id"] == step and plan_revision(root, report, path.name) == revision:
+            reports.append((int(match.group(1)), report["payload"]["status"]))
+    return step if reports and max(reports)[1] == "PASS" else None
+
+
+def accepted_by(acceptance: Any) -> Optional[str]:
+    if isinstance(acceptance, dict) and text(acceptance.get("accepted_by")) and text(acceptance.get("statement")):
+        return acceptance["accepted_by"]
+    return None
+
+
+# --------------------------------------------------------------------------- commands
+
+def present_work(root: Path, slug: str, records: List[Dict[str, Any]], problems: List[str], notes: List[str]) -> List[str]:
+    target = last_value(records, lambda record: record["target"])
+    if has_git(root):
+        if target is None:
+            problems.append("the project is in git now: the next round needs `start --base`")
+            return []
+        return work_from_git(root, target)
+    need(target is None, "this review compares with %s and git is not available here" % target)
+    since = min(record["plan"]["from_revision"] for record in records)
+    need(since <= approved_plans(root, slug)[-1][0], "from_revision %d: the task has no such approved plan revision" % since)
+    notes.append("no git: only the paths named by the step reports were required")
+    if since > 1:
+        notes.append("only the work since plan revision %d was required" % since)
+    return work_from_reports(root, slug, since)
+
+
+def start(root: Path, slug: str, folder: Path, from_revision: int, base: Optional[str]) -> Path:
+    records = load_rounds(root, slug, folder)
+    plans = approved_plans(root, slug)
+    plan, step = plans[-1][1].relative_to(root).as_posix(), None
+    marker = read_marker(root, slug)
+    if marker is not None:
+        plan, step = marker["plan_path"], marker["step_id"]
+        earlier = last_value(records, lambda record: record["plan"]["step"])
+        need(earlier in (None, step), "this folder holds the review of step %s; name another one with --dir" % earlier)
+    if records:
+        from_revision = min(record["plan"]["from_revision"] for record in records)
+    need(1 <= from_revision <= plans[-1][0], "--from-revision: the task has no approved plan revision %d" % from_revision)
+
+    target = last_value(records, lambda record: record["target"])
+    common = head = None
+    if has_git(root):
+        need(base is not None or target is not None, "name the branch this work goes into (or the commit it started from) with --base")
+        if base is not None:
+            named = stored_target(root, base)
+            need(target in (None, named), "this review compares with %s; another base needs another folder (--dir)" % target)
+            target = named
+        common, head = merge_base(root, target), commit_id(root, "HEAD")  # type: ignore[arg-type]
+        work = work_from_git(root, target)  # type: ignore[arg-type]
+    else:
+        need(base is None and target is None, "--base and the earlier rounds need git, which is not available here")
+        work = work_from_reports(root, slug, from_revision)
+
+    files, excluded = replay(records)
+    present = {path: digest(root, path) for path in work if path not in excluded}
+    def settled(path: str) -> bool:
+        item = files.get(path)
+        return item is not None and item["sha256"] == present[path] and (
+            item.get("reviewed", True) or accepted_by(item["acceptance"]) is not None)
+
+    listed = [path for path, found in present.items() if found != FOLDER and not settled(path)]
+    number = len(records) + 1
+    record = {
+        "record_version": RECORD_VERSION, "task_id": slug, "round": number, "created_at": utc_now(),
+        "plan": {"path": plan, "step": step, "from_revision": from_revision},
+        "target": target, "base": common, "head": head,
+        "reviewer": {"kind": "<FILL: tool, agent or human>", "name": "<FILL: who or what reviewed>"},
+        "compared": "<FILL: what was read, for example the two commits>",
+        "limits": [],
+        "files": [{"path": path, "sha256": present[path]} for path in listed],
+        "excluded": [
+            {"path": path, "reason": "<FILL: a folder (submodule?) cannot be digested>"} for path, found in present.items() if found == FOLDER],
+        "findings": [item for item in last_status(records).values() if item["status"] == "open"],
+        "acceptance": None,
+    }
+    folder.mkdir(parents=True, exist_ok=True)
+    destination = folder / ("review.r%d.json" % number)
+    dump_json(destination, record)
+    return destination
+
+
+def check(root: Path, slug: str, folder: Path, still_open: bool = False) -> Dict[str, List[str]]:
     result: Dict[str, List[str]] = {"problems": [], "reservations": [], "notes": []}
     problems, reservations, notes = result["problems"], result["reservations"], result["notes"]
-    records = [load_round(root, path, number, slug) for number, path in enumerate(round_files(folder), 1)]
+    records = load_rounds(root, slug, folder)
     if not records:
         problems.append("no review is recorded in %s" % folder.relative_to(root).as_posix())
         return result
     files, excluded = replay(records)
     for record in records:
         notes.extend("limit of round %d: %s" % (record["round"], item) for item in record.get("limits", []))
-    for path, reason in sorted(excluded.items()):
-        notes.append("not reviewed: %s (%s)" % (path, reason))
-    since = min(record["plan"]["from_revision"] for record in records)
-    need(since <= approved_plans(root, slug)[-1][0], "from_revision %d: the task has no such approved plan revision" % since)
-    base = records[-1]["base"]
-    if base is None:
-        notes.append("no base commit: only the paths named by the step reports were required")
-    elif any(record["base"] not in (None, base) for record in records):
-        notes.append("the base commit changed between rounds: the last one, %s, was used" % base)
-    if not files:
-        problems.append("no file was reviewed")
-    if since > 1:
-        notes.append("only the work since plan revision %d was required" % since)
 
-    for path in delivered_paths(root, slug, since, base):
-        if path not in files and path not in excluded:
-            problems.append("%s was changed by the task and not reviewed" % path)
-    for path, item in sorted(files.items()):
-        acceptance = item["acceptance"]
-        if digest(root, path) != item["sha256"]:
+    closed = None if still_open else closing_step(root, slug, records)
+    if closed is not None:
+        notes.append("closed by the report of step %s: later changes are not considered (--open considers them)" % closed)
+        work = sorted(set(files) | set(excluded))
+    else:
+        work = present_work(root, slug, records, problems, notes)
+    if not work and not problems:
+        problems.append("there is no work to review: nothing differs from the base, or no step report names a path")
+    for path in work:
+        item = files.get(path)
+        if item is None:
+            if path in excluded:
+                notes.append("not reviewed: %s (%s)" % (path, excluded[path]))
+            else:
+                problems.append("%s was changed by the task and not reviewed" % path)
+        elif closed is None and digest(root, path) != item["sha256"]:
             problems.append("%s changed after its last review" % path)
-        elif item.get("reviewed", True):
-            continue
-        elif isinstance(acceptance, dict) and text(acceptance.get("accepted_by")) and text(acceptance.get("statement")):
-            reservations.append("%s was not reviewed in its last form, accepted by %s" % (path, acceptance["accepted_by"]))
+        elif item.get("reviewed", True) is False:
+            person = accepted_by(item["acceptance"])
+            if person is None:
+                problems.append("%s was not reviewed in its last form and no named person accepted it" % path)
+            else:
+                reservations.append("%s was not reviewed in its last form, accepted by %s" % (path, person))
+    if work and all(path in excluded for path in work):
+        person = accepted_by(records[-1].get("acceptance"))
+        if person is None:
+            problems.append("every changed path is excluded: nothing was reviewed and no named person accepted it")
         else:
-            problems.append("%s was not reviewed in its last form and no named person accepted it" % path)
+            reservations.append("every changed path is excluded: nothing was reviewed, accepted by %s" % person)
 
     for name, item in last_status(records).items():
         status, title = item["status"], "%s (%s)" % (name, item["summary"])
@@ -319,8 +433,9 @@ def main(argv: Optional[List[str]] = None) -> int:
     parser.add_argument("slug", help="task folder under WORKFLOW_HANDOFFS")
     parser.add_argument("--root", type=Path, help="project root (default: found from the current folder)")
     parser.add_argument("--dir", default="review", help="folder of the rounds inside the task folder (default: review)")
-    parser.add_argument("--from-revision", type=int, default=1, help="start: first plan revision whose work is reviewed (default: 1)")
-    parser.add_argument("--base", help="start: commit or branch the work started from (default: the one of the earlier round, else HEAD)")
+    parser.add_argument("--from-revision", type=int, default=1, help="start, without git: first plan revision whose work is reviewed (default: 1)")
+    parser.add_argument("--base", help="start, with git: the branch this work goes into, or the commit it started from")
+    parser.add_argument("--open", action="store_true", help="check: consider later changes although the review step has a PASS report")
     args = parser.parse_args(argv)
     for stream in (sys.stdout, sys.stderr):
         if hasattr(stream, "reconfigure"):
@@ -332,7 +447,7 @@ def main(argv: Optional[List[str]] = None) -> int:
         if args.command == "start":
             print("Created %s" % start(root, args.slug, folder, args.from_revision, args.base).relative_to(root).as_posix())
             return 0
-        result = check(root, args.slug, folder)
+        result = check(root, args.slug, folder, args.open)
     except (Blocked, WfError) as error:
         print("REVIEW: BLOCKED\n  %s" % error, file=sys.stderr)
         return 2

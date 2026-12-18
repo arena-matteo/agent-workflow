@@ -5,12 +5,14 @@ import contextlib
 import importlib.util
 import io
 import json
+import os
 import shutil
 import subprocess
 import sys
 import tempfile
 import unittest
 from pathlib import Path
+from unittest import mock
 
 SKILL = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(SKILL))
@@ -19,7 +21,7 @@ SPEC = importlib.util.spec_from_file_location("check_review", REVIEW / "check_re
 cr = importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(cr)
 
-from wflib.scf_baseline import capture_baseline, write_marker  # noqa: E402
+from wflib.scf_baseline import capture_baseline, delete_marker, write_marker  # noqa: E402
 
 SLUG = "orders"
 TASK = "WORKFLOW_HANDOFFS/" + SLUG
@@ -30,6 +32,9 @@ class ReviewCase(unittest.TestCase):
         folder = tempfile.TemporaryDirectory()
         self.addCleanup(folder.cleanup)
         self.root = Path(folder.name).resolve()
+        ceiling = mock.patch.dict(os.environ, {"GIT_CEILING_DIRECTORIES": str(self.root.parent)})
+        ceiling.start()  # a temporary folder inside a repository must not count as a git project
+        self.addCleanup(ceiling.stop)
         self.put("src/a.py", "one\n")
         self.put("src/b.py", "two\n")
         self.plan(1)
@@ -46,16 +51,26 @@ class ReviewCase(unittest.TestCase):
     def plan(self, revision):
         self.put("%s/plan.r%d.approved.json" % (TASK, revision), {"revision": revision})
 
-    def report(self, step, revision, changed, status="PASS"):
-        self.put("%s/report.%s.r1.json" % (TASK, step), {
+    def report(self, step, revision, changed, status="PASS", number=1):
+        self.put("%s/report.%s.r%d.json" % (TASK, step, number), {
             "artifacts": [{"id": "PLAN", "path": "%s/plan.r%d.approved.json" % (TASK, revision)}],
-            "payload": {"plan_ref": "PLAN", "status": status, "changed_paths": changed}})
+            "payload": {"plan_ref": "PLAN", "step_id": step, "status": status, "changed_paths": changed}})
 
     def run_tool(self, *args):
         out = io.StringIO()
         with contextlib.redirect_stdout(out), contextlib.redirect_stderr(out):
             code = cr.main([args[0], SLUG, "--root", str(self.root), *args[1:]])
         return code, out.getvalue()
+
+    def activate(self, step, revision=1):
+        write_marker(self.root, {
+            "schema": 1, "task_id": SLUG, "plan_path": "%s/plan.r%d.approved.json" % (TASK, revision), "plan_sha256": "0" * 64,
+            "step_id": step, "allowed_paths": ["src"], "started_at": "2026-01-01T00:00:00Z",
+            "baseline": capture_baseline(self.root, ["src"])})
+
+    def finish(self, step, revision=1, status="PASS", number=1):
+        self.report(step, revision, [], status, number)
+        delete_marker(self.root, SLUG)
 
     def round(self, number=1, folder="review", start=(), **fields):
         """The next round, as ``start`` writes it, completed by the reviewer."""
@@ -68,8 +83,8 @@ class ReviewCase(unittest.TestCase):
         self.put(rel, record)
         return record
 
-    def verdict(self, code, verdict, *texts, folder="review"):
-        found, out = self.run_tool("check", "--dir", folder)
+    def verdict(self, code, verdict, *texts, folder="review", options=()):
+        found, out = self.run_tool("check", "--dir", folder, *options)
         self.assertEqual((found, out.splitlines()[0]), (code, "REVIEW: " + verdict), out)
         for item in texts:
             self.assertIn(item, out)
@@ -109,7 +124,19 @@ class VerdictTests(ReviewCase):
         for path in (self.root / TASK).glob("report.*.json"):
             path.unlink()
         self.round()
-        self.verdict(1, "FAIL", "no file was reviewed")
+        self.verdict(1, "FAIL", "there is no work to review")
+
+    def test_when_everything_is_excluded_a_person_accepts(self):
+        excluded = [{"path": "src/a.py", "reason": "generated"}, {"path": "src/b.py", "reason": "generated"}]
+        record = self.round(files=[], excluded=excluded)
+        self.verdict(1, "FAIL", "every changed path is excluded")
+        self.put(TASK + "/review/review.r1.json", dict(record, acceptance={"accepted_by": "Ann", "statement": "only images"}))
+        self.verdict(0, "PASS_WITH_RESERVATIONS", "accepted by Ann")
+
+    def test_without_git_the_check_says_that_it_is_less_strict(self):
+        self.round()
+        self.verdict(0, "PASS", "NOTE: no git: only the paths named by the step reports were required")
+        self.assertEqual(self.run_tool("start", "--base", "main")[0], 2)
 
     def test_a_path_reviewed_after_its_exclusion_comes_back(self):
         record = self.round()
@@ -149,10 +176,7 @@ class VerdictTests(ReviewCase):
 
     def test_the_paths_changed_by_the_active_step_are_required(self):
         self.round()
-        write_marker(self.root, {
-            "schema": 1, "task_id": SLUG, "plan_path": TASK + "/plan.r1.approved.json", "plan_sha256": "0" * 64,
-            "step_id": "S3", "allowed_paths": ["src"], "started_at": "2026-01-01T00:00:00Z",
-            "baseline": capture_baseline(self.root, ["src"])})
+        self.activate("S3")
         self.verdict(0, "PASS")
         self.put("src/new.py", "new\n")
         self.verdict(1, "FAIL", "src/new.py was changed by the task and not reviewed")
@@ -231,6 +255,72 @@ class FindingTests(ReviewCase):
         self.verdict(0, "PASS_WITH_RESERVATIONS", "accepted by Ann")
 
 
+class ClosingTests(ReviewCase):
+    """After the PASS report of its step a review is history; until then everything that changes counts."""
+
+    def close(self):
+        self.activate("REVIEW")
+        record = self.round()
+        self.assertEqual(record["plan"]["step"], "REVIEW")
+        self.finish("REVIEW")
+
+    def test_a_closed_review_stays_valid(self):
+        self.close()
+        self.put("src/a.py", "another task\n")
+        self.verdict(0, "PASS", "closed by the report of step REVIEW")
+        self.verdict(1, "FAIL", "src/a.py changed after its last review", options=("--open",))
+
+    def test_a_failed_or_missing_report_does_not_close(self):
+        self.activate("REVIEW")
+        self.round()
+        self.put("src/a.py", "changed\n")
+        self.verdict(1, "FAIL", "src/a.py changed")
+        self.finish("REVIEW", status="FAIL")
+        self.verdict(1, "FAIL", "src/a.py changed")
+
+    def test_the_latest_report_decides(self):
+        self.close()
+        self.report("REVIEW", 1, [], "FAIL", number=10)
+        self.report("REVIEW", 1, [], "PASS", number=9)
+        self.put("src/a.py", "changed\n")
+        self.verdict(1, "FAIL", "src/a.py changed")
+
+    def test_a_report_of_another_revision_does_not_close(self):
+        self.plan(2)
+        self.activate("REVIEW", revision=2)
+        self.round()
+        self.finish("REVIEW", revision=1)
+        self.put("src/a.py", "changed\n")
+        self.verdict(1, "FAIL", "src/a.py changed")
+
+    def test_an_open_finding_fails_also_when_closed(self):
+        self.activate("REVIEW")
+        self.round(findings=[finding()])
+        self.finish("REVIEW")
+        self.verdict(1, "FAIL", "important and open")
+
+    def test_reservations_stay_when_closed(self):
+        self.activate("REVIEW")
+        record = self.round(acceptance={"accepted_by": "Ann", "statement": "one word"})
+        record["files"][0]["reviewed"] = False
+        self.put(TASK + "/review/review.r1.json", record)
+        self.finish("REVIEW")
+        self.verdict(0, "PASS_WITH_RESERVATIONS", "accepted by Ann")
+
+    def test_a_round_before_the_integration_after_closing(self):
+        self.close()
+        self.put("src/a.py", "conflict solved\n")
+        self.round(2)
+        self.verdict(0, "PASS", options=("--open",))
+
+    def test_another_review_step_needs_its_own_folder(self):
+        self.close()
+        self.activate("REVIEW2")
+        code, out = self.run_tool("start")
+        self.assertEqual(code, 2)
+        self.assertIn("--dir", out)
+
+
 class RevisionTests(ReviewCase):
     def test_only_the_work_since_a_revision(self):
         self.plan(2)
@@ -239,12 +329,12 @@ class RevisionTests(ReviewCase):
         folder = "change/review-r2"
         record = self.round(folder=folder, start=("--from-revision", "2"))
         self.assertEqual([item["path"] for item in record["files"]], ["src/c.py"])
-        self.assertEqual(record["plan"], {"path": TASK + "/plan.r2.approved.json", "from_revision": 2})
+        self.assertEqual(record["plan"], {"path": TASK + "/plan.r2.approved.json", "step": None, "from_revision": 2})
         self.verdict(0, "PASS", "NOTE: only the work since plan revision 2 was required", folder=folder)
 
     def test_a_revision_that_does_not_exist_is_blocked(self):
         self.assertEqual(self.run_tool("start", "--from-revision", "2")[0], 2)
-        self.round(plan={"path": TASK + "/plan.r1.approved.json", "from_revision": 2})
+        self.round(plan={"path": TASK + "/plan.r1.approved.json", "step": None, "from_revision": 2})
         self.verdict(2, "BLOCKED", "from_revision")
 
     def test_the_newest_plan_is_named_by_number(self):
@@ -272,50 +362,218 @@ class GitTests(ReviewCase):
         self.git("commit", "-qm", "work")
         return self.git("rev-parse", "HEAD")
 
-    def test_a_file_committed_during_the_review_is_required(self):
-        head = self.git("rev-parse", "HEAD")
-        self.assertEqual(self.round()["base"], head)
-        self.put("src/helper \u00e8.py", "new\n")
-        self.commit()
-        self.verdict(1, "FAIL", "was changed by the task and not reviewed")
-        record = self.round(2)
-        self.assertEqual([item["path"] for item in record["files"]], ["src/helper \u00e8.py"])
-        self.assertEqual(record["base"], head)
+    BASE = ("--base", "main")
+
+    def branch(self):
+        """The project as it is becomes ``main``; the work continues on a branch."""
+        self.git("branch", "-M", "main")
+        self.git("checkout", "-qb", "work")
+
+    def work(self, content="work\n"):
+        self.branch()
+        self.put("src/a.py", content)
+        return self.commit()
+
+    def paths(self, record):
+        return [item["path"] for item in record["files"]]
+
+    def test_the_first_round_needs_the_base(self):
+        self.work()
+        code, out = self.run_tool("start")
+        self.assertEqual(code, 2)
+        self.assertIn("--base", out)
+
+    def test_only_what_the_branch_brings_is_required(self):
+        head = self.work()
+        record = self.round(start=self.BASE)
+        self.assertEqual(self.paths(record), ["src/a.py"])
+        self.assertEqual((record["target"], record["base"], record["head"]),
+                         ("refs/heads/main", self.git("rev-parse", "main"), head))
         self.verdict(0, "PASS")
 
-    def test_base_adds_the_work_that_no_report_names(self):
+    def test_uncommitted_untracked_and_committed_changes_are_required(self):
+        self.work()
+        self.put("src/b.py", "not committed\n")
+        self.put("src/helper \u00e8.py", "not added\n")
+        self.assertEqual(self.paths(self.round(start=self.BASE)), ["src/a.py", "src/b.py", "src/helper \u00e8.py"])
+        self.verdict(0, "PASS")
+        self.commit()
+        self.verdict(0, "PASS")  # the same contents, now committed
+        self.put("src/late.py", "late\n")
+        self.verdict(1, "FAIL", "src/late.py was changed by the task and not reviewed")
+        self.commit()
+        self.verdict(1, "FAIL", "src/late.py was changed by the task and not reviewed")
+        self.assertEqual(self.paths(self.round(2)), ["src/late.py"])
+        self.verdict(0, "PASS")
+
+    def test_ignored_files_are_not_part_of_the_work(self):
+        self.put(".gitignore", "*.log\n")
+        self.commit()
+        self.work()
+        self.put("x.log", "noise\n")
+        self.assertEqual(self.paths(self.round(start=self.BASE)), ["src/a.py"])
+
+    def test_the_work_of_others_is_not_required(self):
+        self.work()
+        self.git("checkout", "-q", "main")
+        self.put("src/other.py", "others\n")
+        self.commit()
+        self.git("checkout", "-q", "work")
+        self.assertEqual(self.paths(self.round(start=self.BASE)), ["src/a.py"])
+        self.git("merge", "-q", "--no-edit", "main")
+        self.assertTrue((self.root / "src/other.py").is_file())
+        self.verdict(0, "PASS")
+
+    def test_a_reviewed_file_that_others_changed_too_is_read_again(self):
+        self.work("one\ntwo\n")
+        self.round(start=self.BASE)
+        self.put("src/a.py", "zero\none\ntwo\n")
+        self.commit()
+        self.verdict(1, "FAIL", "src/a.py changed after its last review")
+
+    def test_a_rewritten_branch_with_the_same_contents_stays_reviewed(self):
+        self.work()
+        self.round(start=self.BASE)
+        self.git("commit", "-q", "--amend", "-m", "other words")
+        self.verdict(0, "PASS")
+
+    def test_a_change_that_was_undone_is_not_required(self):
+        self.work()
+        self.put("src/c.py", "c\n")
+        self.round(start=self.BASE)
+        (self.root / "src/c.py").unlink()
+        self.verdict(0, "PASS")
+
+    def test_a_finished_task_stays_valid_after_the_integration(self):
+        self.branch()
+        self.activate("REVIEW")
+        self.put("src/a.py", "work\n")
+        self.round(start=self.BASE)
+        self.verdict(0, "PASS")
+        self.finish("REVIEW")
+        self.commit()
+        self.verdict(0, "PASS", options=("--open",))
+        self.git("checkout", "-q", "main")
+        self.git("merge", "-q", "--squash", "work")
+        self.commit()
+        self.put("src/b.py", "another task\n")
+        self.put("src/a.py", "another task\n")
+        self.commit()
+        self.verdict(0, "PASS", "closed by the report of step REVIEW")
+
+    def test_the_base_cannot_move_between_rounds(self):
+        self.work()
+        record = self.round(start=self.BASE, files=[])
+        self.verdict(1, "FAIL", "src/a.py was changed by the task and not reviewed")
+        self.assertEqual(self.run_tool("start", "--base", "HEAD")[0], 2)
+        head = self.git("rev-parse", "HEAD")
+        self.put(TASK + "/review/review.r2.json", dict(record, round=2, target=head, base=head))
+        self.verdict(2, "BLOCKED", "another target")
+
+    def test_relative_references_are_stored_as_commits(self):
+        self.branch()
         base = self.git("rev-parse", "HEAD")
-        self.put("src/c.py", "three\n")
+        self.put("src/a.py", "work\n")
+        self.commit()
+        self.assertEqual(self.round(start=("--base", "HEAD~1"))["target"], base)
+        self.put("src/b.py", "more\n")
+        self.commit()
+        self.verdict(1, "FAIL", "src/b.py was changed by the task and not reviewed")
+
+    def test_the_present_branch_is_stored_as_a_commit(self):
+        self.branch()
+        head = self.git("rev-parse", "HEAD")
+        for reference in ("HEAD", "work", "@"):
+            self.assertEqual(self.round(start=("--base", reference))["target"], head)
+            (self.root / TASK / "review/review.r1.json").unlink()
+
+    def test_work_that_does_not_differ_is_no_review(self):
+        self.branch()
+        self.round(start=self.BASE)
+        self.verdict(1, "FAIL", "there is no work to review")
+
+    def test_unknown_bases_are_blocked(self):
+        self.work()
+        for reference in ("nothing", "--output=x", "1" * 40):
+            self.assertEqual(self.run_tool("start", "--base=" + reference)[0], 2)
+        self.round(start=self.BASE)
+        self.git("branch", "-D", "main")
+        self.verdict(2, "BLOCKED", "refs/heads/main")
+
+    def test_histories_without_a_common_commit_are_blocked(self):
+        self.work()
+        self.git("checkout", "-q", "--orphan", "alone")
+        self.commit()
+        code, out = self.run_tool("start", *self.BASE)
+        self.assertEqual(code, 2)
+        self.assertIn("no common commit", out)
+
+    def test_other_tasks_are_not_part_of_the_work(self):
+        self.work()
         self.put("WORKFLOW_HANDOFFS/other/note.md", "another task\n")
         self.commit()
-        record = self.round(start=("--base", "HEAD~1"))
-        self.assertEqual(record["base"], base)
-        self.assertEqual([item["path"] for item in record["files"]], ["src/a.py", "src/b.py", "src/c.py"])
-        self.verdict(0, "PASS")
+        self.assertEqual(self.paths(self.round(start=self.BASE)), ["src/a.py"])
 
-    def test_an_unknown_base_is_blocked(self):
-        self.assertEqual(self.run_tool("start", "--base", "nothing")[0], 2)
-        self.round(base="1" * 40)
-        self.verdict(2, "BLOCKED", "base")
+    @unittest.skipIf(os.name == "nt", "not possible in Windows file names")
+    def test_unusual_names(self):
+        self.branch()
+        names = ["a:b.txt", "back\\slash.txt", "new\nline.txt", " space.txt"]
+        for name in names:
+            self.put(name, "x\n")
+        self.commit()
+        self.assertEqual(self.paths(self.round(start=self.BASE)), sorted(names))
+        self.verdict(0, "PASS")
+        self.assertEqual(self.run_tool("start")[0], 0)
+
+    def test_a_symbolic_link_is_compared_by_its_destination(self):
+        self.branch()
+        try:
+            os.symlink("a.py", str(self.root / "src/link.py"))
+        except OSError:
+            self.skipTest("symbolic links are not allowed here")
+        self.round(start=self.BASE)
+        self.verdict(0, "PASS")
+        (self.root / "src/link.py").unlink()
+        os.symlink("../../outside", str(self.root / "src/link.py"))
+        self.verdict(1, "FAIL", "src/link.py changed after its last review")
+
+    def test_git_that_appears_later_needs_the_base(self):
+        hidden = self.root / "hidden"
+        (self.root / ".git").rename(hidden)
+        self.round()
+        self.verdict(0, "PASS", "no git")
+        hidden.rename(self.root / ".git")
+        self.verdict(1, "FAIL", "--base")
+        self.work()
         self.assertEqual(self.run_tool("start")[0], 2)
-        record = self.round(2, start=("--base", "HEAD"))  # the way out that the message names
-        self.verdict(0, "PASS", "the base commit changed between rounds")
-        self.put(TASK + "/review/review.r2.json", dict(record, base="--output=x"))
-        self.verdict(2, "BLOCKED", "base")
+        self.round(2, start=self.BASE)
+        self.verdict(0, "PASS")
+        (self.root / ".git").rename(hidden)
+        self.verdict(2, "BLOCKED", "git")
+
+    def test_a_repository_without_commits_counts_as_no_git(self):
+        shutil.rmtree(str(self.root / ".git"), onerror=_writable)
+        self.git("init", "-q")
+        self.round()
+        self.verdict(0, "PASS", "no git")
 
     def test_a_project_in_a_subfolder_of_the_repository(self):
-        top = self.root
-        self.root = top / "project"
+        self.branch()
+        top, self.root = self.root, self.root / "project"
         self.put("src/a.py", "one\n")
         self.plan(1)
-        self.report("S1", 1, ["src/a.py"])
-        self.commit()
-        self.round()
-        self.put("src/new.py", "new\n")
         (top / "outside.txt").write_text("x", encoding="utf-8")
+        self.assertEqual(self.paths(self.round(start=self.BASE)), ["src/a.py"])
+        self.verdict(0, "PASS")
         self.commit()
-        out = self.verdict(1, "FAIL", "PROBLEM: src/new.py")
+        out = self.verdict(0, "PASS")
         self.assertNotIn("outside", out)
+
+
+def _writable(function, path, _error):
+    """Objects of git are read-only on Windows."""
+    os.chmod(path, 0o700)
+    function(path)
 
 
 class InputTests(ReviewCase):
@@ -331,14 +589,13 @@ class InputTests(ReviewCase):
             ("date", {"created_at": "yesterday"}), ("compared", {"compared": " "}), ("files", {"files": "all"}),
             ("outside", {"files": [{"path": "../x", "sha256": None}]}),
             ("absolute", {"files": [{"path": "/etc/x", "sha256": None}]}),
-            ("drive", {"files": [{"path": "C:/x", "sha256": None}]}),
-            ("backslash", {"files": [{"path": "src\\a.py", "sha256": None}]}),
             ("no digest", {"files": [{"path": "src/a.py"}]}),
             ("twice", {"files": good["files"] + good["files"]}),
             ("no reason", {"excluded": [{"path": "src/z.py"}]}),
             ("severity", {"findings": [finding(severity="big")]}), ("status", {"findings": [finding(status="done")]}),
             ("same id", {"findings": [finding(), finding()]}), ("limits", {"limits": "none"}),
-            ("revision", {"plan": {"path": "x", "from_revision": 0}}),
+            ("revision", {"plan": {"path": "x", "step": None, "from_revision": 0}}), ("no step", {"plan": {"path": "x", "from_revision": 1}}),
+            ("half a range", {"target": "refs/heads/main"}),
         ):
             with self.subTest(name):
                 self.put(TASK + "/review/review.r1.json", dict(good, **fields))
@@ -425,56 +682,43 @@ class MethodTests(unittest.TestCase):
         self.assertEqual(certificate["verdict"], "CERTIFIED", certificate["gates"])
 
     def test_a_later_change_to_reviewed_work_is_certified(self):
-        """The review step of the delivered plan is reopened: one more round in its folder satisfies its own criterion."""
+        """The review step of the delivered plan is reopened; its own criterion still passes because it is closed."""
         ca = self.change_assurance()
         docs = ca.make_documents()
-        folder = ca.BASE + "/review"
+        first, second = ca.BASE + "/review", ca.BASE + "/change/review-r2"
         old, new = docs[ca.OLD_PLAN]["payload"]["steps"], docs[ca.NEW_PLAN]["payload"]["steps"]
-        reviewed = ca.step("R", ["src/orders", folder], ["REV"], ["S1"])
+        reviewed = ca.step("R", ["src/orders", first], ["REV"], ["S1"])
         old.insert(1, reviewed)
         new.insert(1, reviewed)
-        again = ca.step("C2-REVIEW", ["src/orders", "tests/orders", folder], ["CR1"], ["C2-CHANGE"])
+        again = ca.step("C2-REVIEW", ["src/orders", "tests/orders", second], ["CR1"], ["C2-CHANGE"])
         new.insert([item["id"] for item in new].index("C3-VERIFY"), again)
         next(item for item in new if item["id"] == "C3-VERIFY")["acceptance_refs"].append("REV")
         for path in (ca.OLD_PLAN, ca.NEW_PLAN):
             docs[path]["acceptance_criteria"].append({"id": "REV"})
-        docs[ca.BASE + "/report.R.r1.json"] = ca.report(ca.OLD_PLAN, "R", "2026-01-01T09:05:00Z", changed=[folder + "/review.r1.json"])
+        docs[ca.BASE + "/report.R.r1.json"] = ca.report(ca.OLD_PLAN, "R", "2026-01-01T09:05:00Z")
         docs[ca.BASE + "/report.C2-REVIEW.r1.json"] = ca.report(
-            ca.NEW_PLAN, "C2-REVIEW", "2026-01-02T10:15:00Z", changed=["src/orders/service.py", folder + "/review.r2.json"])
+            ca.NEW_PLAN, "C2-REVIEW", "2026-01-02T10:15:00Z", changed=["src/orders/service.py", second + "/review.r1.json"])
         record = docs[ca.RECORD]
-        record["impact"]["expected_collateral"].append(folder)
         record["replan"] += [
             {"step_id": "C2-REVIEW", "disposition": "added", "role": "change", "reason": "Independent review."},
             {"step_id": "R", "disposition": "reopened", "reason": "R reviewed src/orders."}]
         record["reverification"].append({"step_id": "R", "by_step": "C3-VERIFY"})
-        with tempfile.TemporaryDirectory() as tmp:
+        digest = "0" * 64
+        rounds = {"record_version": "1.0", "task_id": ca.TASK, "round": 1, "created_at": "2026-01-01T09:04:00Z",
+                  "plan": {"path": ca.OLD_PLAN, "step": "R", "from_revision": 1}, "target": None, "base": None, "head": None,
+                  "reviewer": {"kind": "human", "name": "Ann"}, "compared": "all",
+                  "files": [{"path": "src/orders/service.py", "sha256": digest}], "findings": []}
+        docs[first + "/review.r1.json"] = rounds
+        docs["src/orders/service.py"] = "changed since\n"
+        with tempfile.TemporaryDirectory() as tmp, mock.patch.dict(os.environ, {"GIT_CEILING_DIRECTORIES": str(Path(tmp).resolve().parent)}):
             root = Path(tmp).resolve()
-
-            def put(rel, document):
+            for rel, document in docs.items():
                 path = root / rel
                 path.parent.mkdir(parents=True, exist_ok=True)
                 path.write_text(document if isinstance(document, str) else json.dumps(document), encoding="utf-8")
-
-            def review(number):
-                with contextlib.redirect_stdout(io.StringIO()):
-                    self.assertEqual(cr.main(["start", ca.TASK, "--root", str(root)]), 0)
-                rel = "%s/review.r%d.json" % (folder, number)
-                done = json.loads((root / rel).read_text(encoding="utf-8"))
-                put(rel, dict(done, reviewer={"kind": "human", "name": "Ann"}, compared="all"))
-
-            def verdict():
-                with contextlib.redirect_stdout(io.StringIO()):
-                    return cr.main(["check", ca.TASK, "--root", str(root)])
-
-            put("src/orders/service.py", "old\n")
-            for rel, document in docs.items():
-                put(rel, document)
-            review(1)
-            self.assertEqual(verdict(), 0)
-            put("src/orders/service.py", "new\n")
-            self.assertEqual(verdict(), 1)
-            review(2)
-            self.assertEqual(verdict(), 0)
+            with contextlib.redirect_stdout(io.StringIO()):
+                self.assertEqual(cr.main(["check", ca.TASK, "--root", str(root)]), 0)
+                self.assertEqual(cr.main(["check", ca.TASK, "--root", str(root), "--open"]), 1)
             certificate = ca.cc.certify(root / ca.RECORD, root, root / ca.BASE)
         self.assertEqual(certificate["verdict"], "CERTIFIED", certificate["gates"])
 
@@ -491,7 +735,7 @@ class ExampleTests(ReviewCase):
     def test_the_example_is_a_valid_round(self):
         example = json.loads((REVIEW / "review-record.example.json").read_text(encoding="utf-8"))
         self.put("r.json", example)
-        record = cr.load_round(self.root, self.root / "r.json", example["round"], example["task_id"])
+        record = cr.load_round(self.root / "r.json", example["round"], example["task_id"])
         self.assertEqual(len(record["findings"]), 2)
 
 

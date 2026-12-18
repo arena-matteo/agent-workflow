@@ -92,7 +92,7 @@ The Planner computes a risk level per step (LOW / MEDIUM / HIGH) following [appr
 
 ### Independent review
 
-The risk level also decides whether the work is reviewed before it is integrated, by a tool, an agent in a fresh session or a person that did not write it: LOW optional, MEDIUM by default, HIGH always. A MEDIUM plan without a review says why, and you read it before approving. Each round is a file in `WORKFLOW_HANDOFFS/<slug>/review/`; `check_review.py check <slug>` passes only when every changed file was reviewed in its present form and no important finding is open. It proves that the review is recorded and current, not that it was good. Details: [independent-review](../skills/independent-review/SKILL.md).
+The risk level also decides whether the work is reviewed before it is integrated, by a tool, an agent in a fresh session or a person that did not write it: LOW optional, MEDIUM by default, HIGH always. A MEDIUM plan without a review says why, and you read it before approving. Each round is a file in `WORKFLOW_HANDOFFS/<slug>/review/`; `check_review.py check <slug>` passes only when every changed file was reviewed in its present form and no important finding is open. With git every file the branch would bring in counts; without git only the files named by the step reports, and the verdict says so. It proves that the review is recorded and current, not that it was good. Details: [independent-review](../skills/independent-review/SKILL.md).
 
 ### Context budget
 
