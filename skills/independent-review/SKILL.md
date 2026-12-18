@@ -63,7 +63,7 @@ The work is what the steps of the task changed: the `changed_paths` of every rep
 
 - Contents are compared, not commits: rewriting or squashing commits changes nothing, changing a file does.
 - `WORKFLOW_HANDOFFS/`, the state of the guard hooks and `__pycache__` folders are never part of it.
-- **Until the closing** every later change to a reviewed file makes `check` fail, whoever made it. **After it** other tasks may change the same files; only what new steps of this task change must be reviewed. Without a closing, a later change of the task asks again for every file that others changed since.
+- **Until the closing** every later change to a reviewed file makes `check` fail, whoever made it. **After it** other tasks may change the same files; only what new steps of this task change must be reviewed, with at least one new round (also when they change no file). Without a closing, a later change of the task asks again for every file that others changed since.
 
 **Limits.** Not noticed: an edit made outside a step, a file committed before the report of its step, and a file outside the project folder. So edit only inside steps, and commit after the report. With the guard hooks enabled, the Executor's file tools may not edit the round that `start` created, as for report skeletons: complete it from the terminal, or let the human do it.
 

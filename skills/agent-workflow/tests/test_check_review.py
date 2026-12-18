@@ -123,6 +123,32 @@ class VerdictTests(ReviewCase):
         self.round()
         self.verdict(1, "FAIL", "there is no work to review")
 
+    def test_missing_reports_cannot_be_accepted(self):
+        for path in (self.root / TASK).glob("report.*.json"):
+            path.unlink()
+        self.round(acceptance={"accepted_by": "Ann", "statement": "nothing changed"})
+        self.verdict(1, "FAIL", "no step report")
+
+    def test_an_acceptance_does_not_cover_work_after_the_closing(self):
+        accepted = {"accepted_by": "Ann", "statement": "I read it"}
+        for excluded in (False, True):
+            with self.subTest(excluded=excluded):
+                self.setUp()
+                for path in (self.root / TASK).glob("report.*.json"):
+                    path.unlink()
+                changed = ["src/a.py"] if excluded else []
+                rows = [{"path": "src/a.py", "reason": "generated"}] if excluded else []
+                self.report("DEPLOY", 1, changed)
+                self.round(acceptance=accepted, files=[], excluded=rows)
+                self.verdict(0, "PASS_WITH_RESERVATIONS", "Created", command="close")
+                self.report("DEPLOY2", 1, changed)
+                self.verdict(1, "FAIL", "no round was recorded for them")
+                self.round(2)
+                self.verdict(1, "FAIL", "no named person accepted it")
+                (self.root / TASK / "review/review.r2.json").unlink()
+                self.round(2, acceptance=accepted)
+                self.verdict(0, "PASS_WITH_RESERVATIONS", "accepted by Ann")
+
     def test_work_without_project_files_is_accepted_by_a_person(self):
         for path in (self.root / TASK).glob("report.*.json"):
             path.unlink()
@@ -348,6 +374,13 @@ class ClosingTests(ReviewCase):
         self.put("src/a.py", "another task\n")
         self.verdict(0, "PASS")
 
+    def test_new_steps_without_files_need_a_round_too(self):
+        self.close()
+        self.report("DEPLOY", 1, [TASK + "/evidence/deploy.txt"])
+        self.verdict(1, "FAIL", "no round was recorded for them")
+        self.round(2)
+        self.verdict(0, "PASS")
+
     def test_a_step_with_the_id_of_the_review_step_does_not_close(self):
         self.activate("S5")
         self.round()
@@ -376,7 +409,8 @@ class ClosingTests(ReviewCase):
 
     def test_malformed_closings_are_blocked(self):
         self.close()
-        for content in ("{", [], {"record_version": "1.0", "task_id": "other", "reports": []}, {"record_version": "1.0", "task_id": SLUG}):
+        for content in ("{", [], {"record_version": "1.0", "task_id": "other", "last_round": 1, "reports": []},
+                        {"record_version": "1.0", "task_id": SLUG, "last_round": 1}, {"record_version": "1.0", "task_id": SLUG, "reports": []}):
             self.put(TASK + "/review/close.r1.json", content)
             self.verdict(2, "BLOCKED")
 
@@ -559,7 +593,7 @@ class MethodTests(unittest.TestCase):
             (root / folder).mkdir(parents=True, exist_ok=True)
             (root / folder / "review.r1.json").write_text(json.dumps(first), encoding="utf-8")
             (root / folder / "close.r1.json").write_text(json.dumps(
-                {"record_version": "1.0", "task_id": ca.TASK, "reports": old_reports}), encoding="utf-8")
+                {"record_version": "1.0", "task_id": ca.TASK, "last_round": 1, "reports": old_reports}), encoding="utf-8")
             with contextlib.redirect_stdout(io.StringIO()) as out:
                 self.assertEqual(cr.main(["check", ca.TASK, "--root", str(root)]), 1, out.getvalue())
                 self.assertEqual(cr.main(["start", ca.TASK, "--root", str(root)]), 0, out.getvalue())

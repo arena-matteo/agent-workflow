@@ -185,21 +185,23 @@ def load_rounds(folder: Path, slug: str) -> List[Dict[str, Any]]:
     return [load_round(path, number, slug) for number, path in enumerate(numbered(folder, "review"), 1)]
 
 
-def closed_reports(folder: Path, slug: str) -> Set[str]:
-    """Names of the reports whose work was finished at the last closing."""
+def closed_work(folder: Path, slug: str) -> Tuple[Set[str], int]:
+    """Names of the reports whose work was finished at the last closing, and the last round of that moment."""
     names: Set[str] = set()
+    last_round = 0
     for path in numbered(folder, "close"):
         record = load_json(path)
         need(isinstance(record, dict) and record.get("record_version") == RECORD_VERSION and record.get("task_id") == slug
-             and isinstance(record.get("reports"), list) and all(text(item) for item in record["reports"]), "%s: malformed" % path.name)
+             and isinstance(record.get("last_round"), int) and isinstance(record.get("reports"), list) and all(text(item) for item in record["reports"]), "%s: malformed" % path.name)
         names.update(record["reports"])
-    return names
+        last_round = record["last_round"]
+    return names, last_round
 
 
 def split_work(root: Path, slug: str, folder: Path, from_revision: int) -> Tuple[List[str], List[str]]:
     """Paths to compare with their present content, and paths whose work is finished."""
     reports, active = steps_work(root, slug, from_revision)
-    closed = closed_reports(folder, slug)
+    closed = closed_work(folder, slug)[0]
     current = set(active).union(*(paths for name, paths in reports.items() if name not in closed))
     finished = set().union(*(paths for name, paths in reports.items() if name in closed)) - current
     return sorted(current), sorted(finished)
@@ -298,9 +300,16 @@ def check(root: Path, slug: str, folder: Path) -> Dict[str, List[str]]:
     current, finished = split_work(root, slug, folder, since)
     if finished:
         notes.append("%d path(s) belong to closed work: later changes to them are not considered" % len(finished))
+    reports = steps_work(root, slug, since)[0]
+    active = read_marker(root, slug) is not None
+    closed, last_round = closed_work(folder, slug)
+    if len(records) <= last_round and (active or set(reports) - closed):
+        problems.append("the task has new steps since its closing and no round was recorded for them")
+    person = accepted_by(records[-1].get("acceptance"))
     if not current and not finished:
-        person = accepted_by(records[-1].get("acceptance"))
-        if person is None:
+        if not reports and not active:
+            problems.append("there is no work to review: no step report was found")
+        elif person is None:
             problems.append("there is no work to review: no step changed a path and no named person accepted it")
         else:
             reservations.append("there is no work to review: no step changed a path, accepted by %s" % person)
@@ -314,14 +323,13 @@ def check(root: Path, slug: str, folder: Path) -> Dict[str, List[str]]:
         elif path in current and digest(root, path) != item["sha256"]:
             problems.append("%s changed after its last review" % path)
         elif item.get("reviewed", True) is False:
-            person = accepted_by(item["acceptance"])
-            if person is None:
+            by = accepted_by(item["acceptance"])
+            if by is None:
                 problems.append("%s was not reviewed in its last form and no named person accepted it" % path)
             else:
-                reservations.append("%s was not reviewed in its last form, accepted by %s" % (path, person))
+                reservations.append("%s was not reviewed in its last form, accepted by %s" % (path, by))
     judged = current or finished
     if judged and all(path in excluded for path in judged):
-        person = accepted_by(records[-1].get("acceptance"))
         if person is None:
             problems.append("every changed path is excluded: nothing was reviewed and no named person accepted it")
         else:
@@ -353,7 +361,7 @@ def close(root: Path, slug: str, folder: Path, result: Dict[str, List[str]]) -> 
     need(read_marker(root, slug) is None, "a step is active: write its report and finish it before closing the review")
     records = load_rounds(folder, slug)
     reports = steps_work(root, slug, first_revision(root, slug, records, 1))[0]
-    if not set(reports) - closed_reports(folder, slug):
+    if not set(reports) - closed_work(folder, slug)[0]:
         return None
     destination = folder / ("close.r%d.json" % (len(numbered(folder, "close")) + 1))
     dump_json(destination, {
