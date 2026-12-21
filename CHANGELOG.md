@@ -1,5 +1,25 @@
 # Changelog — Agent Workflow
 
+## [2.2.0] — Rules of the review rounds
+
+**Compatibility.** Schemas 1.0 and 2.0, the validator, approvals, reports and the certifier are byte-identical to 2.1.0. Plans, review rounds and closings written earlier stay valid: rounds of record version 1.0 keep their meaning, the new rules apply to rounds of 1.1, written by `check_review.py start` from this version on.
+
+### Added
+- **Origin of a finding**: `correction` (with `from`, the finding whose correction caused it) or `pre-existing`; required from round 3.
+- **Rule 1, change the approach**: from round 3, an important finding caused by a correction asks the next round for `approach_change` (a different implementation that removes the cause, approved by the human when it changes what they tried or the scope); without it `check` fails. It replaces "after three rounds stop and let the human decide".
+- **Rule 2, defer to an issue**: from round 6, the human may defer an important pre-existing finding that does not stop the feature from being used: status `deferred` with `issue`, `reason` and `decided_by`. The review passes and lists it as `DEFERRED`; the closing records it.
+- **Promotion gate**: `check_review.py pending` lists the deferred findings that no later round fixed (exit 1); promote only when it prints `PENDING: none`.
+- **Clean restart** for versions older than 1.5.x, in the upgrade and adoption guides.
+- `wf upgrade` recognises an untracked copy of 2.1.0 (`history/legacy-2.1.0.zip`).
+
+### Changed
+- The review step goes before the human's own trial; the reviewer gets the files of the round as explicit targets; a round is opened only when the corrections pass their checks; the work of the review step is committed after its report.
+- The review criterion is `REVIEW: PASS(?![A-Z_])`: the plain regex also matched `REVIEW: PASS_WITH_RESERVATIONS`.
+- `wf adopt --apply` refuses, and changes nothing, when an earlier install exists in other folders (2.1.0 only reported it).
+
+### Fixed
+- The review skill asked to commit the work before the round, and also said that files committed before their report are not seen: it now asks to commit after the report.
+
 ## [2.1.0] — Independent review before integration
 
 **Compatibility.** Schemas 1.0 and 2.0, the validator, approvals, reports and the certifier are byte-identical to 2.0.0. Plans approved earlier stay valid; the new rule applies to plans written from this version on.

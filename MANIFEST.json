@@ -1,6 +1,6 @@
 {
   "manifest_version": 1,
-  "method_version": "2.1.0",
+  "method_version": "2.2.0",
   "files": [
     {
       "path": ".github/workflows/ci.yml",
@@ -20,29 +20,29 @@
       "path": "ADOPTION_GUIDE.md",
       "role": "doc",
       "install": false,
-      "sha256": "ddfb5796bf0ccce16a4f314234bdd3a657cc3298c1ff1d370c38e22471aa8ee9",
-      "bytes": 10295
+      "sha256": "36792bcd2aa319e87fe9b71c1629a28da8ae7ec2b4e97364f9cc32ca0d9fbd32",
+      "bytes": 10471
     },
     {
       "path": "ARCHITECTURE.md",
       "role": "doc",
       "install": false,
-      "sha256": "841367838e59d0d7980ae4f5033f70f6a5dd7dd7a480a0a8d73e0d547c00e392",
-      "bytes": 16357
+      "sha256": "721e4ab8e93c08c7e3f40915b2be8338488c3d0bb51a0f3fdec75fe7fb2dae6d",
+      "bytes": 16547
     },
     {
       "path": "CHANGELOG.md",
       "role": "doc",
       "install": false,
-      "sha256": "fb0fea9d9446604f1a6b4adcd3d1742a57c5634607922852ad69cb2eb92f8aae",
-      "bytes": 14702
+      "sha256": "129cc0fe6d0e48c54fd5f3dfe0ccd50a0c3edc9cda2d3aaa161b4415aba784b7",
+      "bytes": 16843
     },
     {
       "path": "INDEX.md",
       "role": "doc",
       "install": false,
-      "sha256": "91e505cad897bc1520f9042fa592eaba9db39e71a5e7780f03ea886154ae23b3",
-      "bytes": 8571
+      "sha256": "13aa31e2e9bcab4632dfa0fc641b63376a1f0443f6e8ee5293947608cbc09905",
+      "bytes": 8699
     },
     {
       "path": "INTEGRATED_FLOW_EXAMPLE.md",
@@ -69,21 +69,21 @@
       "path": "README.md",
       "role": "doc",
       "install": false,
-      "sha256": "eea81debff228aaaea9c9e7bdbda10e7ebd700ab80e473100986077d0fae0029",
-      "bytes": 17962
+      "sha256": "ccf57885cea1c19ad118ec2e9e781d04070ff8fc2541171c1808ea50ed33df58",
+      "bytes": 18363
     },
     {
       "path": "UPGRADE_GUIDE.md",
       "role": "doc",
       "install": false,
-      "sha256": "7f588457712bfffe2e33d70a8bf2dd59c699ab13ac4b85cb1a805b0da1b0ef4a",
-      "bytes": 6813
+      "sha256": "7b19a1d20b88fbca8149a6701dc944cb72aad6d9efa7f222d19e27ef56abf632",
+      "bytes": 9084
     },
     {
       "path": "VERSION",
       "role": "meta",
       "install": false,
-      "sha256": "c89b87c262e9d5ffd20e73aac74a1772adcc9f5a21682cc33adcf5086e5fef5c",
+      "sha256": "c4a2383a03bdb6739d16a0e24058e4b9c7da4e63d203e0be2f448868cc03c530",
       "bytes": 6
     },
     {
@@ -125,8 +125,8 @@
       "path": "history/known-versions.json",
       "role": "history",
       "install": false,
-      "sha256": "416d484f6bf2ffc4cdc97fa8cca19068bf4ceb6ce6774ddb0e60ef40f6f9c571",
-      "bytes": 21127
+      "sha256": "9c981251463c692d6d56e46718354ee20ddce335ddec60ba8f48a583f96f6246",
+      "bytes": 34508
     },
     {
       "path": "history/legacy-1.5.2.zip",
@@ -142,6 +142,14 @@
       "install": false,
       "sha256": "bceeaa21ccfe674b917e8e74bff2716b8667cfa1cbd970e1e8151ebd84cda4c8",
       "bytes": 459086,
+      "binary": true
+    },
+    {
+      "path": "history/legacy-2.1.0.zip",
+      "role": "history",
+      "install": false,
+      "sha256": "987ca0ab6a9a3f39182c0dfee27b9031a853d4d98641d3112c902d0ac9236d11",
+      "bytes": 481076,
       "binary": true
     },
     {
@@ -183,8 +191,8 @@
       "path": "skills/adoption-upgrade/SKILL.md",
       "role": "skill",
       "install": true,
-      "sha256": "61d9c50ca514294ce856d5acbd8a760d3408931935bb606574458b84e902ac60",
-      "bytes": 6213
+      "sha256": "fbbd7a4a20feedd972836b0c85561676521a9a4706b7ac45f0de7ed23516588a",
+      "bytes": 6829
     },
     {
       "path": "skills/agent-workflow/SKILL.md",
