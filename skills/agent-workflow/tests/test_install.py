@@ -2595,6 +2595,14 @@ class RealTemplateTests(unittest.TestCase):
         self.assertEqual(plan.exit_code, 1)
         self.assertTrue(any("wf upgrade" in item and "skills" in item for item in plan.findings), plan.findings)
 
+    def test_adopting_in_other_folders_is_refused_on_apply_and_changes_nothing(self):
+        self.copy_2_0_0(TEMPLATE)
+        before = snapshot(self.target)
+        code, out, err = run_cli("adopt", "--source", REAL_ROOT, "--target", self.target, "--layout", "github", "--apply")
+        self.assertEqual(code, 1, out + err)
+        self.assertIn("wf upgrade", out + err)
+        self.assertEqual(snapshot(self.target), before)
+
     def test_adopting_next_to_other_agents_is_no_finding(self):
         write_files(self.target, {PLANNER: "# my own agent\n", p(SK, "mine", "SKILL.md"): "# mine\n"}, "\n")
         self.assertEqual(engine.plan_adopt(REAL_ROOT, self.target, {"layout": "github"}).findings, [])

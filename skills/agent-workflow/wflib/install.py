@@ -28,7 +28,7 @@ from wflib.inst_model import (
     artifacts_summary,
     coerce_options,
 )
-from wflib.inst_plan import plan_adopt, plan_uninstall, plan_upgrade
+from wflib.inst_plan import SECOND_COPY, plan_adopt, plan_uninstall, plan_upgrade
 from wflib.inst_scan import scan_artifacts
 from wflib.inst_state import load_source, load_state
 from wflib.inst_task import adopt_task
@@ -237,7 +237,8 @@ def _run_install(args: argparse.Namespace, operation: str) -> int:
     source = load_source(args.source)
     planner = plan_adopt if operation == "adopt" else plan_upgrade
     plan = planner(source, _target(args), _options(args))
-    journal = apply_plan(plan) if args.apply else None
+    refused = operation == "adopt" and any(text.startswith(SECOND_COPY) for text in plan.findings)
+    journal = apply_plan(plan) if args.apply and not refused else None  # the finding says why: exit 1, nothing changed
     return _finish(plan, args, journal)
 
 
