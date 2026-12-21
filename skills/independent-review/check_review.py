@@ -39,6 +39,7 @@ STATUSES = ("open", "fixed", "rejected", "accepted", "deferred")
 ORIGINS = ("correction", "pre-existing")
 APPROACH_FROM = 3  # rule 1: from this round a defect caused by a correction changes the approach
 DEFER_FROM = 6  # rule 2: from this round an important pre-existing finding may be deferred to an issue
+COMPUTED = ("first_round", "status_round", "ever_important", "ever_fixed", "deferral", "rule1", "rule2")  # derived, never written
 PLACEHOLDER = "<FILL"
 FOLDER = "folder"
 HOOK_FILES = (STATE_DIR + "/hook-state.json", STATE_DIR + "/hook.log")  # rewritten whenever a guard hook runs
@@ -152,8 +153,10 @@ def load_round(path: Path, number: int, slug: str) -> Dict[str, Any]:
                  "%s: %s: origin must be %s" % (label, item["id"], " or ".join(ORIGINS)))
     change = record.get("approach_change")
     need(change is None or (isinstance(change, dict) and text(change.get("summary")) and "approved_by" in change
-                            and (change["approved_by"] is None or text(change["approved_by"]))),
-         "%s: approach_change needs a summary and approved_by (a name, or null)" % label)
+                            and (change["approved_by"] is None or text(change["approved_by"]))
+                            and isinstance(change.get("findings"), list) and bool(change["findings"])
+                            and all(text(name) for name in change["findings"])),
+         "%s: approach_change needs a summary, approved_by (a name, or null) and the findings it answers" % label)
     return record
 
 
@@ -237,25 +240,83 @@ def replay(records: List[Dict[str, Any]]) -> Tuple[Dict[str, Dict[str, Any]], Di
     return files, excluded
 
 
+def deferral_problems(item: Dict[str, Any], origin: Optional[str], number: int) -> List[str]:
+    """Why a finding with status ``deferred`` in round ``number`` is not a valid deferral (rule 2); empty when it is.
+
+    The only definition of a valid deferral: the check, the closing and the promotion gate all use it.
+    """
+    found = []
+    if number < DEFER_FROM:
+        found.append("is deferred before round %d (rule 2)" % DEFER_FROM)
+    if item["severity"] != "important":
+        found.append("is deferred: only an important finding is deferred, a minor one stays open as a note")
+    elif origin != "pre-existing":
+        found.append("is deferred: a finding caused by a correction cannot be deferred")
+    for key, missing in (("issue", "is deferred without an issue"), ("reason", "is deferred without a reason"),
+                         ("decided_by", "is deferred without naming who decided")):
+        if not text(item.get(key)):
+            found.append(missing)
+    return found
+
+
 def last_status(records: List[Dict[str, Any]]) -> Dict[str, Dict[str, Any]]:
-    """Every finding as the last round that names it left it (``first_round`` is where it appeared)."""
+    """Every finding as the last round that names it left it, with the facts of its whole history.
+
+    The rules of the rounds are judged here, once, from the history and never from the last status alone:
+    ``first_round`` (where it appeared), ``status_round`` (the last round that names it), ``ever_important``,
+    ``ever_fixed`` (fixed with a check in some round), ``deferral`` (``issue`` and ``decided_by`` of a valid deferral that
+    no fix with a check has closed since), ``rule1`` (it needs an approach change) and ``rule2`` (why its deferral breaks
+    rule 2). The verdict, the closing and the promotion gate only read these facts.
+    """
     findings: Dict[str, Dict[str, Any]] = {}
     for record in records:
         for item in record.get("findings", []):
-            earlier = findings.get(item["id"])
-            need(earlier is None or earlier["summary"] == item["summary"],
-                 "%s already names another finding (%s): use a new id, or keep its summary" % (item["id"], (earlier or {}).get("summary")))
-            if earlier is not None and earlier["severity"] == "important" and item["severity"] != "important":
+            earlier = findings.get(item["id"]) or {}
+            need(not earlier or earlier["summary"] == item["summary"],
+                 "%s already names another finding (%s): use a new id, or keep its summary" % (item["id"], earlier.get("summary")))
+            if earlier and earlier["severity"] == "important" and item["severity"] != "important":
                 need(text(item.get("reason")), "%s: lowered to minor without a reason" % item["id"])
-            origin = item.get("origin") or (earlier or {}).get("origin")
-            need(earlier is None or earlier.get("origin") is None or item.get("origin") in (None, earlier["origin"]),
-                 "%s: the origin cannot change (it was %s)" % (item["id"], (earlier or {}).get("origin")))
-            findings[item["id"]] = dict(item, origin=origin, first_round=(earlier or {}).get("first_round", record["round"]))
+            need(not earlier or earlier.get("origin") is None or item.get("origin") in (None, earlier["origin"]),
+                 "%s: the origin cannot change (it was %s)" % (item["id"], earlier.get("origin")))
+            origin = item.get("origin") or earlier.get("origin")
+            fixed_now = item["status"] == "fixed" and text(item.get("check"))
+            deferral = earlier.get("deferral")
+            if fixed_now:
+                deferral = None
+            elif item["status"] == "deferred" and not deferral_problems(item, origin, record["round"]):
+                deferral = {"issue": item["issue"], "decided_by": item["decided_by"]}
+            findings[item["id"]] = dict(
+                item, origin=origin, first_round=earlier.get("first_round", record["round"]), status_round=record["round"],
+                ever_important=earlier.get("ever_important", False) or item["severity"] == "important",
+                ever_fixed=earlier.get("ever_fixed", False) or fixed_now, deferral=deferral)
     for name, item in findings.items():
         if item["origin"] == "correction":
             need(item.get("from") in findings and item.get("from") != name,
                  "%s: caused by a correction, but from names no finding of this review" % name)
+        # Rule 1: a defect that a correction brought from round 3 is answered by a new approach, unless it was never
+        # corrected at all (rejected as no defect, or accepted by a person) - lowering it or rejecting a patch does not count.
+        untouched = item["status"] in ("rejected", "accepted") and not item["ever_fixed"]
+        item["rule1"] = (item["origin"] == "correction" and item["ever_important"] and item["first_round"] >= APPROACH_FROM
+                         and not untouched)
+        # Rule 2: a deferral is judged on the last status; one that was valid is settled only by a fix with a check.
+        if item["status"] == "deferred":
+            item["rule2"] = deferral_problems(item, item["origin"], item["status_round"])
+        elif item["deferral"] is not None and item["status"] in ("rejected", "accepted"):
+            item["rule2"] = ["was deferred: only a fix settles it (now %s)" % item["status"]]
+        else:
+            item["rule2"] = []
     return findings
+
+
+def outstanding_deferrals(findings: Dict[str, Dict[str, Any]]) -> List[Dict[str, Any]]:
+    """Findings with a valid deferral that no fix with a check has closed: the one list the check, the closing and the gate show."""
+    return [dict(item["deferral"], id=name, summary=item["summary"], status=item["status"], severity=item["severity"])
+            for name, item in findings.items() if item["deferral"] is not None]
+
+
+def rule2_problems(findings: Dict[str, Dict[str, Any]]) -> List[str]:
+    """The deferrals that break rule 2, in words: the verdict fails on them and the promotion gate stops on them."""
+    return ["%s (%s) %s" % (name, item["summary"], reason) for name, item in findings.items() for reason in item["rule2"]]
 
 
 def accepted_by(acceptance: Any) -> Optional[str]:
@@ -297,7 +358,8 @@ def start(root: Path, slug: str, folder: Path, from_revision: int) -> Path:
         "files": [{"path": path, "sha256": present[path]} for path in listed],
         "excluded": [
             {"path": path, "reason": "<FILL: a folder (submodule?) cannot be digested>"} for path, found in present.items() if found == FOLDER],
-        "findings": [item for item in last_status(records).values() if item["status"] == "open"],
+        "findings": [{key: value for key, value in item.items() if key not in COMPUTED}
+                     for item in last_status(records).values() if item["status"] == "open"],
         "acceptance": None,
     }
     folder.mkdir(parents=True, exist_ok=True)
@@ -360,35 +422,19 @@ def check(root: Path, slug: str, folder: Path) -> Dict[str, List[str]]:
 
     findings = last_status(records)
     for name, item in findings.items():
-        if item["severity"] == "important" and item["origin"] == "correction" and item["first_round"] >= APPROACH_FROM:
-            following = item["first_round"] + 1
-            if len(records) < following or records[following - 1].get("approach_change") is None:
-                problems.append("round %d found %s (%s), caused by a correction: round %d must record approach_change, a different "
-                                "implementation that removes the cause (rule 1)" % (item["first_round"], name, item["summary"], following))
+        if item["rule1"]:
+            if not any(name in (record.get("approach_change") or {}).get("findings", []) for record in records[item["first_round"]:]):
+                problems.append("round %d found %s (%s), caused by a correction: a later round must record approach_change, a "
+                                "different implementation that removes the cause (rule 1)" % (item["first_round"], name, item["summary"]))
     for record in records:
         change = record.get("approach_change")
         if change is not None:
             notes.append("approach changed in round %d: %s%s" % (
                 record["round"], change["summary"], ", approved by %s" % change["approved_by"] if change["approved_by"] else ""))
-        for item in record.get("findings", []):
-            if item["status"] == "deferred" and record["round"] < DEFER_FROM:
-                problems.append("%s (%s) is deferred before round %d (rule 2)" % (item["id"], item["summary"], DEFER_FROM))
     for name, item in findings.items():
         status, title = item["status"], "%s (%s)" % (name, item["summary"])
-        if status == "deferred":
-            if item["severity"] != "important":
-                problems.append("%s is deferred: only an important finding is deferred, a minor one stays open as a note" % title)
-            elif item["origin"] != "pre-existing":
-                problems.append("%s is deferred: a finding caused by a correction cannot be deferred" % title)
-            elif not text(item.get("issue")):
-                problems.append("%s is deferred without an issue" % title)
-            elif not text(item.get("reason")):
-                problems.append("%s is deferred without a reason" % title)
-            elif not text(item.get("decided_by")):
-                problems.append("%s is deferred without naming who decided" % title)
-            else:
-                result["deferred"].append("%s: %s, decided by %s" % (title, item["issue"], item["decided_by"]))
-            continue
+        if status == "deferred" or item["rule2"]:
+            continue  # judged by rule 2 below
         if status == "fixed" and not text(item.get("check")):
             problems.append("%s is fixed without naming the check that proves it" % title)
         elif status in ("rejected", "accepted") and not text(item.get("reason")):
@@ -403,6 +449,10 @@ def check(root: Path, slug: str, folder: Path) -> Dict[str, List[str]]:
                 reservations.append("%s is important and accepted by %s" % (title, item["accepted_by"]))
             else:
                 problems.append("%s is important and accepted without naming who accepted it" % title)
+    problems.extend(rule2_problems(findings))
+    for item in outstanding_deferrals(findings):
+        state = "" if item["status"] == "deferred" else " (now %s, %s)" % (item["status"], item["severity"])
+        result["deferred"].append("%s (%s): %s, decided by %s%s" % (item["id"], item["summary"], item["issue"], item["decided_by"], state))
     return result
 
 
@@ -416,8 +466,7 @@ def close(root: Path, slug: str, folder: Path, result: Dict[str, List[str]]) -> 
     if not set(reports) - closed_work(folder, slug)[0]:
         return None
     destination = folder / ("close.r%d.json" % (len(numbered(folder, "close")) + 1))
-    deferred = [{"id": name, "summary": item["summary"], "issue": item["issue"]}
-                for name, item in last_status(records).items() if item["status"] == "deferred"]
+    deferred = [{key: item[key] for key in ("id", "summary", "issue")} for item in outstanding_deferrals(last_status(records))]
     dump_json(destination, {
         "record_version": RECORD_VERSION, "task_id": slug, "closed_at": utc_now(), "last_round": len(records), "reports": sorted(reports),
         "deferred": deferred})
@@ -431,10 +480,11 @@ def pending(root: Path, slug: Optional[str]) -> List[str]:
     found = []
     for task in tasks:
         for folder in sorted({path.parent for path in task.rglob("review.r*.json")}):
-            for name, item in last_status(load_rounds(folder, task.name)).items():
-                if item["status"] == "deferred":
-                    where = task.name if folder.name == "review" and folder.parent == task else folder.relative_to(base).as_posix()
-                    found.append("%s: %s (%s): %s" % (where, name, item["summary"], item.get("issue")))
+            where = task.name if folder.name == "review" and folder.parent == task else folder.relative_to(base).as_posix()
+            findings = last_status(load_rounds(folder, task.name))
+            for item in outstanding_deferrals(findings):
+                found.append("%s: %s (%s): %s" % (where, item["id"], item["summary"], item["issue"]))
+            found.extend("%s: %s" % (where, problem) for problem in rule2_problems(findings))
     return found
 
 

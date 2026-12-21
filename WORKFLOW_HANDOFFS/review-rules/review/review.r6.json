@@ -1,0 +1,66 @@
+{
+  "record_version": "1.1",
+  "task_id": "review-rules",
+  "round": 6,
+  "created_at": "2026-12-21T22:09:41Z",
+  "plan": {
+    "path": "WORKFLOW_HANDOFFS/review-rules/plan.r2.approved.json",
+    "from_revision": 1
+  },
+  "reviewer": {
+    "kind": "tool",
+    "name": "/code-review high (Claude Code) on explicit file targets"
+  },
+  "compared": "the four listed files as in the working tree (git diff HEAD since 5641470), whole files read; review.r1-r6.json read for context",
+  "limits": [],
+  "files": [
+    {
+      "path": "CHANGELOG.md",
+      "sha256": "6ae4ca65d8f0b3273e4f338e9b18b1f14ae98f9fef9587d403d3f0cfe5025bbf"
+    },
+    {
+      "path": "skills/agent-workflow/tests/test_check_review.py",
+      "sha256": "39c45f212e12747021a3a7a5c398fb75389cd0a97fb196283c56833a636abc4e"
+    },
+    {
+      "path": "skills/independent-review/SKILL.md",
+      "sha256": "390849bc076ea1b908cef5892e9a3d232f923920728562fb3c44a717525e7ed8"
+    },
+    {
+      "path": "skills/independent-review/check_review.py",
+      "sha256": "8ac5d4447c3156996728fae7819e76ce99a0084351ef4bc9d970205b30d88d23"
+    }
+  ],
+  "excluded": [],
+  "findings": [
+    {
+      "id": "R21",
+      "severity": "important",
+      "origin": "correction",
+      "from": "R20",
+      "path": "skills/independent-review/check_review.py",
+      "summary": "Rule 1 is avoided by lowering the finding to minor and marking it accepted without naming who accepted it.",
+      "status": "open"
+    },
+    {
+      "id": "R22",
+      "severity": "important",
+      "origin": "correction",
+      "from": "R20",
+      "path": "skills/independent-review/check_review.py",
+      "summary": "Rule 1 is avoided by rejecting a finding that a round marked fixed without a check.",
+      "status": "open"
+    }
+  ],
+  "acceptance": null,
+  "approach_change": {
+    "summary": "Approach 3, after R16-R20 (R16-R18 and R20 caused by corrections; the two changes of rounds 4 and 5 judged findings from their last status). The checker now reads the whole history of each finding once, in last_status, and derives the facts the rules need: important in any round, fixed with a check in any round, a valid deferral closed only by a fix with a check, whether rule 1 applies and why a deferral breaks rule 2. The verdict, the closing and the promotion gate only read these facts; the gate also stops on deferrals that break rule 2, so it cannot pass while the verdict fails on them.",
+    "approved_by": "semola",
+    "findings": [
+      "R16",
+      "R17",
+      "R18",
+      "R20"
+    ]
+  }
+}

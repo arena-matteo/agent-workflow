@@ -1,0 +1,47 @@
+{
+  "record_version": "1.1",
+  "task_id": "review-rules",
+  "round": 4,
+  "created_at": "2026-12-21T21:56:28Z",
+  "plan": {
+    "path": "WORKFLOW_HANDOFFS/review-rules/plan.r2.approved.json",
+    "from_revision": 1
+  },
+  "reviewer": {
+    "kind": "tool",
+    "name": "/code-review high (Claude Code) on explicit file targets"
+  },
+  "compared": "the two listed files as in the working tree (git diff HEAD since 5641470), whole files read; SKILL.md and review.r1-r4.json read for context",
+  "limits": [],
+  "files": [
+    {
+      "path": "skills/agent-workflow/tests/test_check_review.py",
+      "sha256": "dd1c1b961321f470985e42f96ab9a69eb7d068f9dc02c01ae77aafa6b90f9fc6"
+    },
+    {
+      "path": "skills/independent-review/check_review.py",
+      "sha256": "eef0783c4ddd4977e775ec10816c406725008b764759c684b7178ec728305f5a"
+    }
+  ],
+  "excluded": [],
+  "findings": [
+    {
+      "id": "R15",
+      "severity": "important",
+      "origin": "correction",
+      "from": "R9",
+      "path": "skills/independent-review/check_review.py",
+      "summary": "A deferred finding reopened as minor disappears from the verdict of check, while close and pending still list it and block the promotion.",
+      "status": "fixed",
+      "check": "skills/agent-workflow/tests/test_check_review.py::ReviewRulesTests.test_a_reopened_deferral_keeps_its_issue_and_the_closing_agrees_with_pending"
+    }
+  ],
+  "acceptance": null,
+  "approach_change": {
+    "summary": "Rule 1 after R14 (caused by the correction of R6; R4, R6, R8, R9 had the same source): a valid deferral was defined in three places (a per-round loop, the check of the last status, the deferral state of last_status), each correction fixing one. Now one function, deferral_problems, defines a valid deferral and is applied to the last status of each finding; the check, the closing and the promotion gate all derive from it, and the per-round loop is gone.",
+    "approved_by": null,
+    "findings": [
+      "R14"
+    ]
+  }
+}

@@ -2602,6 +2602,15 @@ class RealTemplateTests(unittest.TestCase):
         self.assertEqual(code, 1, out + err)
         self.assertIn("wf upgrade", out + err)
         self.assertEqual(snapshot(self.target), before)
+        self.assertIn("(refused, nothing applied)", out)
+        self.assertNotIn("Add --apply", out)
+        self.assertIn("REFUSED: nothing was written", out)
+        self.assertNotIn("(applied)", out)
+        code, data, _ = cli_json("adopt", "--source", REAL_ROOT, "--target", self.target, "--layout", "github", "--apply")
+        self.assertEqual(code, 1)
+        self.assertEqual((data["dry_run"], data["refused"]), (True, True))
+        self.assertNotIn("applied", data)
+        self.assertEqual(snapshot(self.target), before)
 
     def test_adopting_next_to_other_agents_is_no_finding(self):
         write_files(self.target, {PLANNER: "# my own agent\n", p(SK, "mine", "SKILL.md"): "# mine\n"}, "\n")

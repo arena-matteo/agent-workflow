@@ -1,0 +1,7 @@
+FAIL: test_a_deferral_that_breaks_rule_2_stops_the_gate
+FAIL: test_a_fix_with_its_check_closes_the_deferral_for_good
+FAIL: test_a_fix_without_its_check_does_not_settle_a_deferral
+FAIL: test_rule_1_is_not_avoided_by_lowering_the_finding
+FAIL: test_rule_1_is_not_avoided_by_rejecting_a_patched_finding
+Ran 82 tests in 0.873s
+FAILED

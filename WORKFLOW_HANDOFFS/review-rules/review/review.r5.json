@@ -1,0 +1,86 @@
+{
+  "record_version": "1.1",
+  "task_id": "review-rules",
+  "round": 5,
+  "created_at": "2026-12-21T22:01:14Z",
+  "plan": {
+    "path": "WORKFLOW_HANDOFFS/review-rules/plan.r2.approved.json",
+    "from_revision": 1
+  },
+  "reviewer": {
+    "kind": "tool",
+    "name": "/code-review high (Claude Code) on explicit file targets"
+  },
+  "compared": "the two listed files as in the working tree (git diff HEAD since 5641470), whole files read; SKILL.md and review.r1-r5.json read for context",
+  "limits": [],
+  "files": [
+    {
+      "path": "skills/agent-workflow/tests/test_check_review.py",
+      "sha256": "000643f3e32dc95be60e0222116bd32884262744af544cb18e0971a62694d69c"
+    },
+    {
+      "path": "skills/independent-review/check_review.py",
+      "sha256": "49199b120e034a3fbf6931c50ae79873395510e62aa05e4c0b87d991ccba5015"
+    }
+  ],
+  "excluded": [],
+  "findings": [
+    {
+      "id": "R16",
+      "severity": "important",
+      "origin": "correction",
+      "path": "skills/independent-review/check_review.py",
+      "summary": "A deferred finding marked fixed without a check leaves the gate (pending passes) while the verdict fails.",
+      "status": "fixed",
+      "from": "R15",
+      "check": "skills/agent-workflow/tests/test_check_review.py::ReviewRulesTests.test_a_fix_without_its_check_does_not_settle_a_deferral"
+    },
+    {
+      "id": "R17",
+      "severity": "important",
+      "origin": "correction",
+      "path": "skills/independent-review/check_review.py",
+      "summary": "A deferral that breaks rule 2 fails the verdict but is never listed by the gate.",
+      "status": "fixed",
+      "from": "R6",
+      "check": "skills/agent-workflow/tests/test_check_review.py::ReviewRulesTests.test_a_deferral_that_breaks_rule_2_stops_the_gate"
+    },
+    {
+      "id": "R18",
+      "severity": "important",
+      "origin": "correction",
+      "path": "skills/independent-review/check_review.py",
+      "summary": "A deferral is not cleared by a fix: a finding reopened after its fix is listed again with the old issue.",
+      "status": "fixed",
+      "from": "R4",
+      "check": "skills/agent-workflow/tests/test_check_review.py::ReviewRulesTests.test_a_fix_with_its_check_closes_the_deferral_for_good"
+    },
+    {
+      "id": "R19",
+      "severity": "important",
+      "origin": "pre-existing",
+      "path": "skills/independent-review/check_review.py",
+      "summary": "Rule 1 is avoided by lowering the finding to minor in a later round.",
+      "status": "fixed",
+      "check": "skills/agent-workflow/tests/test_check_review.py::ReviewRulesTests.test_rule_1_is_not_avoided_by_lowering_the_finding"
+    },
+    {
+      "id": "R20",
+      "severity": "important",
+      "origin": "correction",
+      "path": "skills/independent-review/check_review.py",
+      "summary": "Rule 1 is avoided by rejecting, in a later round, a finding that was already patched.",
+      "status": "fixed",
+      "from": "R12",
+      "check": "skills/agent-workflow/tests/test_check_review.py::ReviewRulesTests.test_rule_1_is_not_avoided_by_rejecting_a_patched_finding"
+    }
+  ],
+  "acceptance": null,
+  "approach_change": {
+    "summary": "Rule 1 after R15 (caused by the correction of R9): the set of deferred findings still to fix was computed in three places (the verdict, the closing, the gate). It completes the change of round 4: one function, outstanding_deferrals, gives that set from the last status of each finding, and the verdict (DEFERRED lines), the closing and pending only print it. No rule of deferral is written twice any more.",
+    "approved_by": null,
+    "findings": [
+      "R15"
+    ]
+  }
+}

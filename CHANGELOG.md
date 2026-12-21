@@ -6,16 +6,17 @@
 
 ### Added
 - **Origin of a finding**: `correction` (with `from`, the finding whose correction caused it) or `pre-existing`; required from round 3.
-- **Rule 1, change the approach**: from round 3, an important finding caused by a correction asks the next round for `approach_change` (a different implementation that removes the cause, approved by the human when it changes what they tried or the scope); without it `check` fails. It replaces "after three rounds stop and let the human decide".
+- **Rule 1, change the approach**: from round 3, an important finding caused by a correction asks a later round (normally the next) for `approach_change` naming it (a different implementation that removes the cause, approved by the human when it changes what they tried or the scope); without it `check` fails. It replaces "after three rounds stop and let the human decide".
 - **Rule 2, defer to an issue**: from round 6, the human may defer an important pre-existing finding that does not stop the feature from being used: status `deferred` with `issue`, `reason` and `decided_by`. The review passes and lists it as `DEFERRED`; the closing records it.
-- **Promotion gate**: `check_review.py pending` lists the deferred findings that no later round fixed (exit 1); promote only when it prints `PENDING: none`.
+- **Promotion gate**: `check_review.py pending` lists the deferred findings that no later round fixed with a check, and the deferrals that break rule 2 (exit 1); promote only when it prints `PENDING: none`. Only a fix with its check settles a deferred finding.
+- The rules are judged from the whole history of each finding (important in any round, ever fixed, deferral closed by a fix), so the verdict, the closing and the gate cannot disagree.
 - **Clean restart** for versions older than 1.5.x, in the upgrade and adoption guides.
 - `wf upgrade` recognises an untracked copy of 2.1.0 (`history/legacy-2.1.0.zip`).
 
 ### Changed
 - The review step goes before the human's own trial; the reviewer gets the files of the round as explicit targets; a round is opened only when the corrections pass their checks; the work of the review step is committed after its report.
 - The review criterion is `REVIEW: PASS(?![A-Z_])`: the plain regex also matched `REVIEW: PASS_WITH_RESERVATIONS`.
-- `wf adopt --apply` refuses, and changes nothing, when an earlier install exists in other folders (2.1.0 only reported it).
+- `wf adopt --apply` refuses, and changes nothing, when an earlier install exists in other folders (2.1.0 only reported it); the output says `refused` and the exit code is 1.
 
 ### Fixed
 - The review skill asked to commit the work before the round, and also said that files committed before their report are not seen: it now asks to commit after the report.
