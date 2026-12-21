@@ -17,14 +17,14 @@ The risk level comes from `skills/approval-gate/SKILL.md`.
 | MEDIUM | By default. The Planner may leave it out only when the plan changes documentation alone, or for another reason written in `payload.summary`: the approver reads it before approving |
 | HIGH | Always |
 
-The project context file may ask for more (for example a review of every change), never for less on HIGH. The rule applies to plans written since method 2.1.0: a plan approved earlier stays valid as it is.
+The project context file may ask for more (for example a review of every change), never for less on HIGH. The rule applies to plans written since method 2.1.0: a plan approved earlier stays valid as it is. The rounds rules below (origin, approach change, deferral) apply to rounds of record version 1.1, written by `start` since method 2.2.0; rounds of 1.0 keep their meaning.
 
 ## Where in the plan
 
-After the steps that do the work and after the human's own trial, if the plan has one; before the last full check and the integration (merge, release, hand-over).
+After the steps that do the work and **before** the human's own trial, if the plan has one, so that the human tries the reviewed version once; before the last full check and the integration (merge, release, hand-over). Corrections asked for by the human's trial get a further round before the closing.
 
 - The step's `paths` are the paths of the work (corrections happen here) plus the review folder, `WORKFLOW_HANDOFFS/<slug>/review`.
-- Its criterion is the command below, with `match` `{"exit_code": 0, "regex": "REVIEW: PASS"}`:
+- Its criterion is the command below, with `match` `{"exit_code": 0, "regex": "REVIEW: PASS(?![A-Z_])"}`: the regex is searched, so a plain `REVIEW: PASS` would also match `REVIEW: PASS_WITH_RESERVATIONS`. Use the plain form only when the plan accepts reservations, and say so in `payload.summary`:
 
 ```text
 python skills/independent-review/check_review.py check <slug>
@@ -46,16 +46,50 @@ The Executor does not invoke another agent: when the reviewer is one, the human 
 
 ## Procedure
 
-1. `python skills/independent-review/check_review.py start <slug>` writes `review.r1.json` with the files to review and their digests. The digests are those of the files as they are in the project folder: if the reviewer reads commits, commit the work first.
+1. `python skills/independent-review/check_review.py start <slug>` writes `review.r1.json` with the files to review and their digests. The digests are those of the files as they are in the project folder: do not commit the work of the step before its report (see Limits). Give the reviewer the listed files as explicit targets (their paths, or their difference from the last reviewed version); never let a review tool choose its own default comparison, such as the branch against the main branch, which may read other work.
 2. Review every listed file. Move to `excluded`, with a reason, only what cannot be read usefully (generated or binary files). Say in `compared` what was read and in `limits` what was not verified.
-3. Write every finding with its own id (`start` prints the ids already in use; the same id always keeps the same summary) and a severity: `important` (wrong result, lost data, security, broken behavior or an unmet criterion) or `minor`. Leave its status `open`.
+3. Write every finding with its own id (`start` prints the ids already in use; the same id always keeps the same summary), a severity: `important` (wrong result, lost data, security, broken behavior or an unmet criterion) or `minor`, and an `origin`: `correction` when the correction of another finding caused it (`from` names that finding), else `pre-existing`. The origin is required from round 3 and never changes. Leave its status `open`.
 4. Reproduce each important finding before correcting it, when possible with a check that fails. Tell the human about the confirmed ones.
-5. Correct, then run `start` again: the next round lists only the files whose content was not reviewed yet and the findings still open. Review the corrections and set each finding to `fixed` (with the `check` that proves it), `rejected` (with the `reason`) or `accepted`.
-6. Repeat while a round brings important findings. After three rounds stop and let the human decide: corrections that keep bringing defects usually mean that the approach is wrong.
+5. Correct, run the checks of the corrections, and only when they pass run `start` again: a round opened while a correction is still changing records a content that is about to change. The next round lists only the files whose content was not reviewed yet and the findings still open. Review the corrections and set each finding to a status (below).
+6. Repeat while a round brings important findings, following the rules of the rounds below.
 7. `check` gives the verdict; run it through `wf check` and write the report of the step.
 8. After the last report of the task, with no step active, run `check_review.py close <slug>`: it repeats the check and, if it passes, writes `close.r<N>.json`. Commit it with the task. If a file changed in the meantime (a conflict solved during the integration, for example), it fails: add a round for what it lists.
 
 Rounds and closings are never edited once the next one exists, nor removed. The example is in [review-record.example.json](./review-record.example.json).
+
+### Statuses of a finding
+
+| Status | When | Needs |
+| --- | --- | --- |
+| `open` | Not settled | |
+| `fixed` | Corrected | `check`: the check that proves it |
+| `rejected` | Not a defect | `reason`. Never for a real defect left for later: that is `deferred` |
+| `accepted` | A named human takes the risk; a reservation. A project may forbid it | `reason`, `accepted_by` |
+| `deferred` | Rule 2 below | `issue`, `reason`, `decided_by` |
+
+## Rules of the rounds
+
+Corrections that keep bringing defects usually mean that the approach is wrong; edge cases that keep appearing in a sound approach should not hold the work back for ever. Rounds are counted per review folder.
+
+| Rounds | Important finding caused by a correction | Important pre-existing finding |
+| --- | --- | --- |
+| 1-2 | Correct it | Correct it |
+| From 3 | **Rule 1: change the approach** | Correct it |
+| From 6 | Rule 1 | Correct it, or **rule 2: defer it** |
+
+**Rule 1, change the approach.** From round 3, an important finding caused by a correction stops the patching. Before correcting, design a different implementation that removes the cause of the defects (not only this one) and write it in the next round as `approach_change` `{summary, approved_by}`. `approved_by` names the human when the new approach changes what the human has already tried or the scope of the plan (then ask first); otherwise it is `null`. Without it `check` fails. If the new approach does not fit the approved plan, the step is BLOCKED and the plan is revised.
+
+**Rule 2, defer to an issue.** From round 6, an important pre-existing finding that does not stop the feature from being used may be deferred, only when the human decides it: open an issue in the project's tracker, linked to the branch of the work, and set the status `deferred` with `issue` (for example `owner/repo#12`), `reason` and `decided_by`. A finding caused by a correction, a minor finding (it stays `open`, as a note) or a finding before round 6 cannot be deferred. The review passes and lists it as `DEFERRED`; the closing records it.
+
+**Promotion gate.** Before promoting the work to the next environment (for example from `env/dev` to `main`), run:
+
+```text
+python skills/independent-review/check_review.py pending
+```
+
+It lists, for every task, the deferred findings that no later round marked `fixed` (exit 1), or prints `PENDING: none` (exit 0). Do not promote while it lists any. The fix is a later change of the same task, in the same review folder: further rounds follow the same rules, so new findings are corrected or, from round 6, deferred again.
+
+**Rounds and correction cycles.** The report of the review step counts in `--cycles` only the reruns of its criterion (0-5); the rounds are counted by the records, whatever their number.
 
 ## What has to be reviewed
 
@@ -71,9 +105,9 @@ The work is what the steps of the task changed: the `changed_paths` of every rep
 
 | Verdict | Exit | Meaning |
 | --- | --- | --- |
-| `PASS` | 0 | Every file of the work reviewed with its present content; no important finding open |
+| `PASS` | 0 | Every file of the work reviewed with its present content; no important finding open; deferred findings are listed as `DEFERRED` |
 | `PASS_WITH_RESERVATIONS` | 0 | As above, but a named human accepted an important finding (`accepted`, with `reason` and `accepted_by`), files not reviewed in their last form (`"reviewed": false`), a work made only of excluded files, or one that changed no project file, such as a deployment whose runbook was reviewed (all with `acceptance` `{accepted_by, statement}` in the round) |
-| `FAIL` | 1 | No review, no work to review and nobody accepted it, a changed file missing from it, a file changed since, or an important finding not settled |
+| `FAIL` | 1 | No review, no work to review and nobody accepted it, a changed file missing from it, a file changed since, an important finding not settled, a missing approach change (rule 1) or a deferral outside rule 2 |
 | `BLOCKED` | 2 | An incomplete or malformed record, or `close` while a step is active |
 
 Only a human accepts: an agent never writes an acceptance that the human did not state. Report every reservation and note with the verdict.
@@ -82,4 +116,4 @@ The check proves that a review is recorded, complete and current. It does not pr
 
 ## Done when
 
-`check` passes on the files that will be integrated, the human knows the important findings, and the round files are committed with the task.
+`check` passes on the files that will be integrated, the human knows the important and the deferred findings, each deferred finding has its issue, and the round files are committed with the task.
