@@ -76,8 +76,8 @@
       "path": "UPGRADE_GUIDE.md",
       "role": "doc",
       "install": false,
-      "sha256": "7b19a1d20b88fbca8149a6701dc944cb72aad6d9efa7f222d19e27ef56abf632",
-      "bytes": 9084
+      "sha256": "14bed22f92fc9dace406852cb6881300ea4d7bbc474de2168440cb819bd51979",
+      "bytes": 9276
     },
     {
       "path": "VERSION",

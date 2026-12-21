@@ -73,7 +73,7 @@ For versions older than 1.5.x the upgrade cannot tell your customized files from
 
 1. **Prompt of the planning so far.** Ask the Prompter (`skills/prompter`, formerly promptizer) for one self-contained prompt with the state of the project: goals, decisions taken, tasks done and open, and the project rules that lived in the old method files. Save it in the project (for example `WORKFLOW_HANDOFFS/restart/prompt.md`).
 2. **Commit** the project. This commit is the way back: the deletion below is undone with git, not with `wf rollback`.
-3. **Delete the old method only**: the folders and files that `wf detect --target <project>` lists as the method (agents, instructions and skills of the method). Keep `WORKFLOW_HANDOFFS/` (read-only history), the project context file and every file of yours. Run `wf detect` again: it must find no earlier install.
+3. **Delete the old method only**: the three folders of the method that `wf detect --target <project> --json` names in `legacy.categories` (agents, instructions, skills; they may be in different places, for example `.github/agents` and `skills`). Move out first any file of yours that lives in them. Keep `WORKFLOW_HANDOFFS/` (read-only history), the project context file and every other file. Run `wf detect` again: it must report no earlier install; if it still finds one, a folder of the method is left.
 4. **Adopt** the latest version: `wf adopt --target <project>`, review the dry-run, then `--apply`. (With the old copy still present, `wf adopt --apply` refuses.)
 5. **Continue**: complete `project-context.md` from the old one, then start the Planner from the prompt of point 1.
 

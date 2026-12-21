@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "task_id": "review-rules",
+  "plan_path": "WORKFLOW_HANDOFFS/review-rules/plan.r2.approved.json",
+  "plan_sha256": "15445da0d001aa425ef8334180dd673b907f11a5dd8f32f1ff93844a8102e230",
+  "step_id": "S5",
+  "criterion_ref": "AC6",
+  "command": "python skills/agent-workflow/wf.py selftest",
+  "cwd": ".",
+  "started_at": "2026-12-21T21:38:00Z",
+  "duration_seconds": 14.659,
+  "exit_code": 0,
+  "timed_out": false,
+  "output_tail": ".......................................s................................................................................................................................................................................................................................................sss...................................................................................................................................s...s..............................................ssss.......................s.............................................sssssssssssssssssssssssss...ssssssssssss..........ssssssssssssssss....sssssssssssssssssssssssssssssssssssssssss......sssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssss.ssssssss....s..s...........................................\n----------------------------------------------------------------------\nRan 786 tests in 14.329s\n\nOK (skipped=186)\nunit tests: 786 run, 0 problem(s)\nconsistency checks: 0 problem(s)\nselftest: OK\n",
+  "output_sha256": "8448e129d3a23c7648d316471961653b0c61abb01edc8a70d0e88fb6f435ecb6",
+  "match": {
+    "exit_code": 0,
+    "regex": "selftest: OK"
+  },
+  "match_result": true
+}
