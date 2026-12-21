@@ -614,6 +614,129 @@ class MethodTests(unittest.TestCase):
             self.assertIn("independent-review/SKILL.md", (base / rel).read_text(encoding="utf-8"), rel)
 
 
+FIXED_F1 = finding(origin="pre-existing", status="fixed", check="test_total")
+
+
+class ReviewRulesTests(ReviewCase):
+    """Method 2.2.0: the origin of a finding, the approach change from round 3, deferral from round 6, the promotion gate."""
+
+    def rounds(self, last, **fields):
+        for number in range(1, last + 1):
+            record = self.round(number, **(fields if number == last else {}))
+        return record
+
+    def test_start_writes_version_1_1_and_rounds_of_1_0_stay_valid(self):
+        self.assertEqual(self.round()["record_version"], "1.1")
+        old = dict(json.loads((self.root / TASK / "review/review.r1.json").read_text(encoding="utf-8")), record_version="1.0")
+        self.put(TASK + "/review/review.r1.json", old)
+        self.round(2)
+        self.verdict(0, "PASS")
+
+    def test_from_round_3_a_finding_needs_its_origin(self):
+        self.rounds(3, findings=[finding(status="fixed", check="t")])
+        self.verdict(2, "BLOCKED", "F1: origin must be correction or pre-existing")
+
+    def test_rounds_of_1_0_need_no_origin(self):
+        record = self.rounds(3, findings=[finding(status="fixed", check="t")])
+        self.put(TASK + "/review/review.r3.json", dict(record, record_version="1.0"))
+        self.verdict(0, "PASS")
+
+    def test_a_finding_caused_by_a_correction_names_it(self):
+        for fields, message in (({}, "names no finding"), ({"from": "F9"}, "names no finding")):
+            with self.subTest(**fields):
+                self.setUp()
+                self.round(findings=[finding(id="F2", origin="correction", status="fixed", check="t", **fields)])
+                self.verdict(2, "BLOCKED", message)
+
+    def test_the_origin_of_a_finding_does_not_change(self):
+        self.round(findings=[finding(origin="correction", **{"from": "F0"}), finding(id="F0", origin="pre-existing")])
+        self.round(2, findings=[finding(origin="pre-existing", status="fixed", check="t"), finding(id="F0", origin="pre-existing", status="fixed", check="t")])
+        self.verdict(2, "BLOCKED", "F1: the origin cannot change")
+
+    def test_rule_1_a_correction_that_brings_a_defect_from_round_3_changes_the_approach(self):
+        fixed = finding(id="F2", origin="correction", status="fixed", check="t", **{"from": "F1"})
+        self.rounds(3, findings=[FIXED_F1, fixed])
+        self.verdict(1, "FAIL", "round 3 found F2 (wrong total), caused by a correction: round 4 must record approach_change")
+        record = self.round(4)
+        self.verdict(1, "FAIL", "round 4 must record approach_change")
+        self.put(TASK + "/review/review.r4.json", dict(record, approach_change={"summary": "compute the total in one place", "approved_by": None}))
+        self.verdict(0, "PASS", "NOTE: approach changed in round 4: compute the total in one place")
+
+    def test_rule_1_does_not_apply_before_round_3_nor_to_minor_or_pre_existing_findings(self):
+        cases = ((2, {"origin": "correction", "from": "F1"}),
+                 (3, {"origin": "correction", "from": "F1", "severity": "minor"}),
+                 (3, {"origin": "pre-existing"}))
+        for last, fields in cases:
+            with self.subTest(last=last, **fields):
+                self.setUp()
+                self.rounds(last, findings=[FIXED_F1, finding(id="F2", status="fixed", check="t", **fields)])
+                self.verdict(0, "PASS")
+
+    def test_an_approach_change_is_described(self):
+        for value in ({"summary": " ", "approved_by": None}, {"summary": "x"}, {"summary": "x", "approved_by": ""}, "x"):
+            with self.subTest(value=value):
+                self.setUp()
+                self.round(approach_change=value)
+                self.verdict(2, "BLOCKED", "approach_change")
+
+    def deferred(self, **fields):
+        return finding(**dict({"origin": "pre-existing", "status": "deferred", "issue": "owner/repo#12",
+                               "reason": "rare edge case, the feature works", "decided_by": "Ann"}, **fields))
+
+    def test_rule_2_from_round_6_a_pre_existing_finding_is_deferred_to_an_issue(self):
+        self.rounds(6, findings=[self.deferred()])
+        self.verdict(0, "PASS", "DEFERRED: F1 (wrong total): owner/repo#12, decided by Ann")
+        self.verdict(0, "PASS", "Created", command="close")
+        closing = json.loads((self.root / TASK / "review/close.r1.json").read_text(encoding="utf-8"))
+        self.assertEqual(closing["deferred"], [{"id": "F1", "summary": "wrong total", "issue": "owner/repo#12"}])
+
+    def test_rule_2_limits(self):
+        for last, fields, message in (
+                (5, {}, "deferred before round 6"),
+                (6, {"origin": "correction", "from": "F1", "id": "F2"}, "caused by a correction cannot be deferred"),
+                (6, {"severity": "minor"}, "only an important finding is deferred"),
+                (6, {"issue": " "}, "deferred without an issue"),
+                (6, {"reason": None}, "deferred without a reason"),
+                (6, {"decided_by": None}, "deferred without naming who decided"),
+        ):
+            with self.subTest(message):
+                self.setUp()
+                self.rounds(last, findings=[FIXED_F1, self.deferred(**fields)] if fields.get("id") else [self.deferred(**fields)])
+                self.verdict(1, "FAIL", message)
+
+    def test_a_round_of_1_0_cannot_defer(self):
+        record = self.rounds(6, findings=[self.deferred()])
+        self.put(TASK + "/review/review.r6.json", dict(record, record_version="1.0"))
+        self.verdict(2, "BLOCKED", "deferred needs record version 1.1")
+
+    def pending(self, *args):
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out), contextlib.redirect_stderr(out):
+            code = cr.main(["pending", *args, "--root", str(self.root)])
+        return code, out.getvalue()
+
+    def test_pending_lists_deferred_findings_until_a_later_round_fixes_them(self):
+        self.assertEqual(self.pending(), (0, "PENDING: none\n"))
+        self.rounds(6, findings=[self.deferred()])
+        for args in ((), (SLUG,)):
+            code, out = self.pending(*args)
+            self.assertEqual(code, 1, out)
+            self.assertIn("PENDING: 1 deferred finding(s)", out)
+            self.assertIn("orders: F1 (wrong total): owner/repo#12", out)
+        self.put("src/a.py", "fixed\n")
+        self.round(7, findings=[finding(origin="pre-existing", status="fixed", check="test_total")])
+        self.assertEqual(self.pending(), (0, "PENDING: none\n"))
+        self.verdict(0, "PASS")
+
+    def test_pending_reads_every_review_folder_of_every_task(self):
+        for number in range(1, 7):
+            self.round(number, folder="review-2", **({"findings": [self.deferred()]} if number == 6 else {}))
+        self.put("WORKFLOW_HANDOFFS/other/notes.md", "no review here\n")
+        code, out = self.pending()
+        self.assertEqual(code, 1, out)
+        self.assertIn("orders/review-2: F1", out)
+
+
 class ExampleTests(ReviewCase):
     def test_the_example_is_a_valid_round(self):
         example = json.loads((REVIEW / "review-record.example.json").read_text(encoding="utf-8"))
