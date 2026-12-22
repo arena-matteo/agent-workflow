@@ -34,6 +34,7 @@ from wflib.inst_state import (
     BaseStore,
     LegacyIndex,
     Source,
+    _marker_hits,
     check_target,
     detect_legacy,
     dumps_json,
@@ -213,11 +214,13 @@ class _Planner:
 
     def _warn_about_another_copy(self) -> None:
         """Adopting in other folders than an earlier install leaves two copies of the method: say so before ``--apply``."""
-        probe = detect_legacy(self.target, self.source)
-        skills = probe["categories"]["skills"]["dir"]
-        if skills is not None and skills != self.layout.dir_of("skills"):
-            self.findings.append(SECOND_COPY + " in %s (%s); this adoption would add a second copy in %s: use `wf upgrade` instead" % (
-                skills, probe["label"], self.layout.dir_of("skills")))
+        left = [(place, category) for category in CATEGORIES for place in _marker_hits(self.target, category)
+                if place != self.layout.dir_of(category)]
+        if left:
+            self.findings.append(
+                SECOND_COPY + " in %s (%s); this adoption would add a second copy in %s: use `wf upgrade` instead, or remove what is left of it" % (
+                    ", ".join(place for place, _ in left), detect_legacy(self.target, self.source)["label"],
+                    ", ".join(self.layout.dir_of(category) for _, category in left)))
 
     def _effective_options(self) -> Dict[str, Any]:
         return {

@@ -2612,6 +2612,40 @@ class RealTemplateTests(unittest.TestCase):
         self.assertNotIn("applied", data)
         self.assertEqual(snapshot(self.target), before)
 
+    def leave_only(self, *categories):
+        for category in ("agents", "instructions", "skills"):
+            if category not in categories:
+                shutil.rmtree(str(self.target / category), False, _force_remove)
+
+    def refused(self, *folders):
+        before = snapshot(self.target)
+        code, data, _ = cli_json("adopt", "--source", REAL_ROOT, "--target", self.target, "--layout", "github", "--apply")
+        self.assertEqual((code, data.get("refused")), (1, True), data)
+        self.assertEqual(snapshot(self.target), before)
+        found = [item for item in data["findings"] if item.startswith(engine.SECOND_COPY)]
+        self.assertEqual(len(found), 1, data["findings"])
+        self.assertIn(" in %s (" % ", ".join(folders), found[0])
+
+    def test_adopting_next_to_any_leftover_folder_of_the_method_is_refused(self):
+        for categories in (("agents",), ("instructions",), ("skills",), ("agents", "instructions"), ("agents", "instructions", "skills")):
+            with self.subTest(categories=categories):
+                shutil.rmtree(str(self.target), False, _force_remove)
+                self.target.mkdir()
+                self.copy_2_0_0(TEMPLATE)
+                self.leave_only(*categories)
+                self.refused(*categories)
+
+    def test_a_leftover_folder_is_seen_also_when_the_adopted_place_has_the_method(self):
+        self.copy_2_0_0(TEMPLATE)
+        self.leave_only("agents")
+        self.copy_2_0_0(GITHUB)
+        self.refused("agents")
+
+    def test_adopting_where_the_method_is_and_nowhere_else_is_not_refused(self):
+        self.copy_2_0_0(GITHUB)
+        plan = engine.plan_adopt(REAL_ROOT, self.target, {"layout": "github"})
+        self.assertFalse([item for item in plan.findings if item.startswith(engine.SECOND_COPY)], plan.findings)
+
     def test_adopting_next_to_other_agents_is_no_finding(self):
         write_files(self.target, {PLANNER: "# my own agent\n", p(SK, "mine", "SKILL.md"): "# mine\n"}, "\n")
         self.assertEqual(engine.plan_adopt(REAL_ROOT, self.target, {"layout": "github"}).findings, [])
