@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "task_id": "review-rules",
+  "plan_path": "WORKFLOW_HANDOFFS/review-rules/plan.r8.approved.json",
+  "plan_sha256": "33bf7c1e8028a87a31d8e80c8a3a72944b4dec661bab21a4554a01326a71ceca",
+  "step_id": "E4-VERIFY",
+  "criterion_ref": "CR9",
+  "command": "gh run list --branch fix/review-gate --workflow ci --event push --limit 1 --json conclusion --jq .[0].conclusion",
+  "cwd": ".",
+  "started_at": "2026-12-22T21:05:32Z",
+  "duration_seconds": 1.192,
+  "exit_code": 0,
+  "timed_out": false,
+  "output_tail": "success\n",
+  "output_sha256": "81b2bd4ea98c8db66554fbc8d7637a1a69a130f331feb732b75caab4c4868fd5",
+  "match": {
+    "exit_code": 0,
+    "regex": "^success"
+  },
+  "match_result": true
+}
