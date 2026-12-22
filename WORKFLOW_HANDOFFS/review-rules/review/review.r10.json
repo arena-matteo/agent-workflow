@@ -1,0 +1,148 @@
+{
+  "record_version": "1.1",
+  "task_id": "review-rules",
+  "round": 10,
+  "created_at": "2026-12-22T13:05:09Z",
+  "plan": {
+    "path": "WORKFLOW_HANDOFFS/review-rules/plan.r3.approved.json",
+    "from_revision": 1
+  },
+  "reviewer": {
+    "kind": "tool",
+    "name": "/code-review high (Claude Code) on explicit file targets"
+  },
+  "compared": "the seven listed files as in the working tree (round 10), given to the reviewer as explicit targets",
+  "limits": [
+    "The reviewer reported again R23, R24, R29, R30 and R34, already deferred: they are not repeated here."
+  ],
+  "files": [
+    {
+      "path": "CHANGELOG.md",
+      "sha256": "1815a1aac3ad6c4a93a2ece032034f3f8383f2cdf0c2f97687865c6731f5e86f"
+    },
+    {
+      "path": "UPGRADE_GUIDE.md",
+      "sha256": "7331f4ecaaa445cfdd0b4e7f9d94e02c34d794fba41f819d37dda95854a6b504"
+    },
+    {
+      "path": "agents/planner.agent.md",
+      "sha256": "4b12cab2670d00302de6b1482ff6e254d607767d12e94d18090717aaa973d204"
+    },
+    {
+      "path": "skills/agent-workflow/tests/test_check_review.py",
+      "sha256": "dd8438dd7f9a776ef4093208b27f0aa0e47361466e2b0ce2a8786a69e59d2f36"
+    },
+    {
+      "path": "skills/create-plan/SKILL.md",
+      "sha256": "45fb9350d7ed6e73974bcbc38492aeef9b453dea7e962703eb2725798590e048"
+    },
+    {
+      "path": "skills/independent-review/SKILL.md",
+      "sha256": "549631ea0b4b466ee7f04e98693365c3ae0bf760265b340322b23762b9943d6c"
+    },
+    {
+      "path": "skills/independent-review/check_review.py",
+      "sha256": "949579ea575f3ef796fc608911284e439f779beb064890c7236454b1cb48b5f7"
+    }
+  ],
+  "excluded": [],
+  "findings": [
+    {
+      "id": "R35",
+      "severity": "important",
+      "origin": "correction",
+      "from": "R32",
+      "path": "skills/agent-workflow/tests/test_check_review.py",
+      "summary": "The test of the criterion reads the wording of the installed review skill, so wf selftest fails in a project that customized it.",
+      "status": "fixed",
+      "check": "test_check_review.py run on a copy of skills/ whose independent-review/SKILL.md was replaced by another text"
+    },
+    {
+      "id": "R36",
+      "severity": "important",
+      "origin": "pre-existing",
+      "path": "skills/independent-review/SKILL.md",
+      "summary": "After a closing with a reservation the review criterion fails for every later change of the same task, also when the new work is clean.",
+      "status": "fixed",
+      "check": "skills/agent-workflow/tests/test_check_review.py::ReviewRulesTests::test_the_exit_code_accepts_only_what_a_named_person_accepted"
+    },
+    {
+      "id": "R37",
+      "severity": "important",
+      "origin": "pre-existing",
+      "path": "skills/independent-review/SKILL.md",
+      "summary": "A plan that changes no project file can never pass the review criterion, because its best verdict is PASS_WITH_RESERVATIONS.",
+      "status": "fixed",
+      "check": "skills/agent-workflow/tests/test_check_review.py::VerdictTests::test_work_without_project_files_is_accepted_by_a_person (exit code 0, the whole criterion)"
+    },
+    {
+      "id": "R38",
+      "severity": "important",
+      "origin": "pre-existing",
+      "path": "skills/independent-review/check_review.py",
+      "summary": "close accepts a review with reservations also when the criterion of the plan refuses them.",
+      "status": "fixed",
+      "check": "skills/agent-workflow/tests/test_check_review.py::ReviewRulesTests::test_the_exit_code_accepts_only_what_a_named_person_accepted (close and check agree)"
+    },
+    {
+      "id": "R39",
+      "severity": "important",
+      "origin": "pre-existing",
+      "path": "UPGRADE_GUIDE.md",
+      "summary": "The guide and the changelog say that wf adopt refuses a second copy in other folders, but it notices only a leftover skills folder.",
+      "status": "deferred",
+      "issue": "arena-matteo/agent-workflow#11",
+      "decided_by": "semola",
+      "reason": "The guide and the changelog now state the limit and send to wf detect; the complete check changes the install engine."
+    },
+    {
+      "id": "R40",
+      "severity": "important",
+      "origin": "pre-existing",
+      "path": "skills/independent-review/check_review.py",
+      "summary": "pending prints PENDING: none when a review folder cannot be entered or is a symbolic link: the search skips it in silence.",
+      "status": "open"
+    },
+    {
+      "id": "R41",
+      "severity": "important",
+      "origin": "correction",
+      "from": "R35",
+      "path": "skills/independent-review/SKILL.md",
+      "summary": "The skill says that the check fails where the project forbids reservations, but the command does not know that rule and passes.",
+      "status": "open"
+    },
+    {
+      "id": "R42",
+      "severity": "important",
+      "origin": "pre-existing",
+      "path": "skills/independent-review/check_review.py",
+      "summary": "After an upgrade rule 1 is applied to a finding that appeared in a round of record version 1.0, against the promise that the new rules hold for rounds of 1.1.",
+      "status": "open"
+    },
+    {
+      "id": "R43",
+      "severity": "important",
+      "origin": "pre-existing",
+      "path": "skills/independent-review/check_review.py",
+      "summary": "A file named review.r<N>.json kept elsewhere in the task, for example in evidence/, is read as a review and blocks pending.",
+      "status": "open"
+    },
+    {
+      "id": "R44",
+      "severity": "important",
+      "origin": "pre-existing",
+      "path": "skills/independent-review/check_review.py",
+      "summary": "A round of 1.0 with an extra field named origin or approach_change, ignored by 2.1.0, is now blocked.",
+      "status": "open"
+    }
+  ],
+  "acceptance": null,
+  "approach_change": {
+    "summary": "Approach 6 (THINK.r3, decision 17, plan revision 3), after R35: the criterion of a review step is the exit code of check, which accepts the reservations a named human accepted. The attempt to refuse every reservation (decision 8: a regex, an anchored regex, check --strict) was the cause of R28, R31, R32 and R35-R38; it is removed, with the option and the test that read the texts.",
+    "approved_by": "semola",
+    "findings": [
+      "R35"
+    ]
+  }
+}

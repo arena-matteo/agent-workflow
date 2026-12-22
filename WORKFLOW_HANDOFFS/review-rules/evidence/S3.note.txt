@@ -1,0 +1,4 @@
+S3: report.S3.r1.json is invalid on purpose and kept as history. Its first fix also edited
+skills/agent-workflow/wflib/inst_apply.py and inst_model.py, outside the step paths. Both were
+restored to their env/dev content (no difference left) and the refusal was moved into the approved
+files (inst_plan.py, install.py). report.S3.r2.json is the valid report of the step.

@@ -1,0 +1,196 @@
+F.FFF..FFFFF................................................................................................
+======================================================================
+FAIL: test_a_finding_of_1_0_still_open_in_a_round_of_1_1_asks_there (test_check_review.ApproachRequestTests.test_a_finding_of_1_0_still_open_in_a_round_of_1_1_asks_there)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "skills/agent-workflow/tests/test_check_review.py", line 973, in test_a_finding_of_1_0_still_open_in_a_round_of_1_1_asks_there
+    self.verdict(1, "FAIL", self.ASKS % 4)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "skills/agent-workflow/tests/test_check_review.py", line 87, in verdict
+    self.assertIn(item, out)
+    ~~~~~~~~~~~~~^^^^^^^^^^^
+AssertionError: 'round 4 found F2 (wrong total), caused by a correction: a later round must record approach_change' not found in 'REVIEW: FAIL\n  PROBLEM: round 3 found F2 (wrong total), caused by a correction: a later round must record approach_change, a different implementation that removes the cause (rule 1)\n'
+
+======================================================================
+FAIL: test_a_finding_of_round_2_still_open_in_round_3_asks_for_a_new_approach (test_check_review.ApproachRequestTests.test_a_finding_of_round_2_still_open_in_round_3_asks_for_a_new_approach)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "skills/agent-workflow/tests/test_check_review.py", line 951, in test_a_finding_of_round_2_still_open_in_round_3_asks_for_a_new_approach
+    self.verdict(1, "FAIL", self.ASKS % 3)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "skills/agent-workflow/tests/test_check_review.py", line 85, in verdict
+    self.assertEqual((found, out.splitlines()[0]), (code, "REVIEW: " + verdict), out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Tuples differ: (0, 'REVIEW: PASS') != (1, 'REVIEW: FAIL')
+
+First differing element 0:
+0
+1
+
+- (0, 'REVIEW: PASS')
+?  ^           ^ ^^
+
++ (1, 'REVIEW: FAIL')
+?  ^           ^ ^^
+ : REVIEW: PASS
+
+
+======================================================================
+FAIL: test_a_finding_raised_to_important_from_round_3_asks_for_a_new_approach (test_check_review.ApproachRequestTests.test_a_finding_raised_to_important_from_round_3_asks_for_a_new_approach)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "skills/agent-workflow/tests/test_check_review.py", line 938, in test_a_finding_raised_to_important_from_round_3_asks_for_a_new_approach
+    self.verdict(1, "FAIL", self.ASKS % 4)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "skills/agent-workflow/tests/test_check_review.py", line 85, in verdict
+    self.assertEqual((found, out.splitlines()[0]), (code, "REVIEW: " + verdict), out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Tuples differ: (0, 'REVIEW: PASS') != (1, 'REVIEW: FAIL')
+
+First differing element 0:
+0
+1
+
+- (0, 'REVIEW: PASS')
+?  ^           ^ ^^
+
++ (1, 'REVIEW: FAIL')
+?  ^           ^ ^^
+ : REVIEW: PASS
+
+
+======================================================================
+FAIL: test_a_finding_reopened_after_its_approach_change_asks_for_another (test_check_review.ApproachRequestTests.test_a_finding_reopened_after_its_approach_change_asks_for_another)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "skills/agent-workflow/tests/test_check_review.py", line 944, in test_a_finding_reopened_after_its_approach_change_asks_for_another
+    self.verdict(1, "FAIL", self.ASKS % 5)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "skills/agent-workflow/tests/test_check_review.py", line 85, in verdict
+    self.assertEqual((found, out.splitlines()[0]), (code, "REVIEW: " + verdict), out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Tuples differ: (0, 'REVIEW: PASS') != (1, 'REVIEW: FAIL')
+
+First differing element 0:
+0
+1
+
+- (0, 'REVIEW: PASS')
+?  ^           ^ ^^
+
++ (1, 'REVIEW: FAIL')
+?  ^           ^ ^^
+ : REVIEW: PASS
+  NOTE: approach changed in round 4: one place for totals
+
+
+======================================================================
+FAIL: test_an_entry_of_1_0_copied_with_its_origin_asks_nothing (test_check_review.ApproachRequestTests.test_an_entry_of_1_0_copied_with_its_origin_asks_nothing)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "skills/agent-workflow/tests/test_check_review.py", line 978, in test_an_entry_of_1_0_copied_with_its_origin_asks_nothing
+    self.verdict(0, "PASS")
+    ~~~~~~~~~~~~^^^^^^^^^^^
+  File "skills/agent-workflow/tests/test_check_review.py", line 85, in verdict
+    self.assertEqual((found, out.splitlines()[0]), (code, "REVIEW: " + verdict), out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Tuples differ: (1, 'REVIEW: FAIL') != (0, 'REVIEW: PASS')
+
+First differing element 0:
+1
+0
+
+- (1, 'REVIEW: FAIL')
+?  ^           ^ ^^
+
++ (0, 'REVIEW: PASS')
+?  ^           ^ ^^
+ : REVIEW: FAIL
+  PROBLEM: round 4 found F2 (wrong total), caused by a correction: a later round must record approach_change, a different implementation that removes the cause (rule 1)
+
+
+======================================================================
+FAIL: test_fields_of_1_1_are_ignored_in_rounds_of_1_0 (test_check_review.ApproachRequestTests.test_fields_of_1_1_are_ignored_in_rounds_of_1_0) (fields={'origin': 'correction'}, extra={})
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "skills/agent-workflow/tests/test_check_review.py", line 986, in test_fields_of_1_1_are_ignored_in_rounds_of_1_0
+    self.verdict(0, "PASS")
+    ~~~~~~~~~~~~^^^^^^^^^^^
+  File "skills/agent-workflow/tests/test_check_review.py", line 85, in verdict
+    self.assertEqual((found, out.splitlines()[0]), (code, "REVIEW: " + verdict), out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Tuples differ: (2, 'REVIEW: BLOCKED') != (0, 'REVIEW: PASS')
+
+First differing element 0:
+2
+0
+
+- (2, 'REVIEW: BLOCKED')
++ (0, 'REVIEW: PASS') : REVIEW: BLOCKED
+  F1: caused by a correction, but from names no finding of this review
+
+
+======================================================================
+FAIL: test_fields_of_1_1_are_ignored_in_rounds_of_1_0 (test_check_review.ApproachRequestTests.test_fields_of_1_1_are_ignored_in_rounds_of_1_0) (fields={}, extra={'approach_change': 'we changed it'})
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "skills/agent-workflow/tests/test_check_review.py", line 986, in test_fields_of_1_1_are_ignored_in_rounds_of_1_0
+    self.verdict(0, "PASS")
+    ~~~~~~~~~~~~^^^^^^^^^^^
+  File "skills/agent-workflow/tests/test_check_review.py", line 85, in verdict
+    self.assertEqual((found, out.splitlines()[0]), (code, "REVIEW: " + verdict), out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Tuples differ: (2, 'REVIEW: BLOCKED') != (0, 'REVIEW: PASS')
+
+First differing element 0:
+2
+0
+
+- (2, 'REVIEW: BLOCKED')
++ (0, 'REVIEW: PASS') : REVIEW: BLOCKED
+  review.r1.json: approach_change needs a summary, approved_by (a name, or null) and the findings it answers
+
+
+======================================================================
+FAIL: test_rounds_of_1_0_never_ask (test_check_review.ApproachRequestTests.test_rounds_of_1_0_never_ask)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "skills/agent-workflow/tests/test_check_review.py", line 968, in test_rounds_of_1_0_never_ask
+    self.verdict(0, "PASS")
+    ~~~~~~~~~~~~^^^^^^^^^^^
+  File "skills/agent-workflow/tests/test_check_review.py", line 85, in verdict
+    self.assertEqual((found, out.splitlines()[0]), (code, "REVIEW: " + verdict), out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Tuples differ: (1, 'REVIEW: FAIL') != (0, 'REVIEW: PASS')
+
+First differing element 0:
+1
+0
+
+- (1, 'REVIEW: FAIL')
+?  ^           ^ ^^
+
++ (0, 'REVIEW: PASS')
+?  ^           ^ ^^
+ : REVIEW: FAIL
+  PROBLEM: round 3 found F2 (wrong total), caused by a correction: a later round must record approach_change, a different implementation that removes the cause (rule 1)
+
+
+======================================================================
+FAIL: test_the_origin_given_after_1_0_may_differ_from_the_one_ignored (test_check_review.ApproachRequestTests.test_the_origin_given_after_1_0_may_differ_from_the_one_ignored)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "skills/agent-workflow/tests/test_check_review.py", line 994, in test_the_origin_given_after_1_0_may_differ_from_the_one_ignored
+    self.round(2, findings=[finding(origin="pre-existing", status="fixed", check="t")])
+    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "skills/agent-workflow/tests/test_check_review.py", line 75, in round
+    self.assertEqual(code, 0, out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+AssertionError: 2 != 0 : REVIEW: BLOCKED
+  F1: caused by a correction, but from names no finding of this review
+
+
+----------------------------------------------------------------------
+Ran 107 tests in 2.637s
+
+FAILED (failures=9)

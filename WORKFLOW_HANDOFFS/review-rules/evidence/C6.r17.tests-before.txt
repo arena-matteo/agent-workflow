@@ -1,0 +1,359 @@
+......................................................FF.....F..FF......F..F...............................................................
+======================================================================
+FAIL: test_a_copy_of_a_round_is_renamed (test_check_review.PromotionGateTests.test_a_copy_of_a_round_is_renamed) (folder='/evidence')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "skills/agent-workflow/tests/test_check_review.py", line 1182, in test_a_copy_of_a_round_is_renamed
+    self.gate(2, "orders%s: " % (folder or "/."), "if it is a copy, rename the file")
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "skills/agent-workflow/tests/test_check_review.py", line 1031, in gate
+    self.assertIn(item, out)
+    ~~~~~~~~~~~~~^^^^^^^^^^^
+AssertionError: 'if it is a copy, rename the file' not found in 'REVIEW: BLOCKED\n  orders/evidence: the files review.r<N>.json are not numbered 1..N without gaps (if it is not a review, a human says so in review-folders.json)\n'
+
+======================================================================
+FAIL: test_a_copy_of_a_round_is_renamed (test_check_review.PromotionGateTests.test_a_copy_of_a_round_is_renamed) (folder='')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "skills/agent-workflow/tests/test_check_review.py", line 1182, in test_a_copy_of_a_round_is_renamed
+    self.gate(2, "orders%s: " % (folder or "/."), "if it is a copy, rename the file")
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "skills/agent-workflow/tests/test_check_review.py", line 1031, in gate
+    self.assertIn(item, out)
+    ~~~~~~~~~~~~~^^^^^^^^^^^
+AssertionError: 'orders/.: ' not found in 'REVIEW: BLOCKED\n  orders: the files review.r<N>.json are not numbered 1..N without gaps (if it is not a review, a human says so in review-folders.json)\n'
+
+======================================================================
+FAIL: test_a_link_to_its_own_task_ends (test_check_review.PromotionGateTests.test_a_link_to_its_own_task_ends)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "skills/agent-workflow/tests/test_check_review.py", line 1242, in test_a_link_to_its_own_task_ends
+    self.gate(0, "PENDING: none", "NOTE: orders/loop is a link: not searched for reviews")
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "skills/agent-workflow/tests/test_check_review.py", line 1031, in gate
+    self.assertIn(item, out)
+    ~~~~~~~~~~~~~^^^^^^^^^^^
+AssertionError: 'NOTE: orders/loop is a link: not searched for reviews' not found in 'PENDING: none\n'
+
+======================================================================
+FAIL: test_a_review_folder_cannot_be_a_link (test_check_review.PromotionGateTests.test_a_review_folder_cannot_be_a_link) (place='kept')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "skills/agent-workflow/tests/test_check_review.py", line 1206, in test_a_review_folder_cannot_be_a_link
+    self.gate(2, message, absent=("PENDING",))
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "skills/agent-workflow/tests/test_check_review.py", line 1029, in gate
+    self.assertEqual(found, code, out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 2 : PENDING: 1 deferred finding(s)
+  orders: F1 (wrong total): owner/repo#12, decided by Ann
+
+
+======================================================================
+FAIL: test_a_review_folder_cannot_be_a_link (test_check_review.PromotionGateTests.test_a_review_folder_cannot_be_a_link) (place='kept')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "skills/agent-workflow/tests/test_check_review.py", line 1206, in test_a_review_folder_cannot_be_a_link
+    self.gate(2, message, absent=("PENDING",))
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "skills/agent-workflow/tests/test_check_review.py", line 1031, in gate
+    self.assertIn(item, out)
+    ~~~~~~~~~~~~~^^^^^^^^^^^
+AssertionError: 'orders/review: a review folder cannot be a link' not found in 'PENDING: 1 deferred finding(s)\n  orders: F1 (wrong total): owner/repo#12, decided by Ann\nREVIEW: BLOCKED\n  zeta/kept: review.r1.json: belongs to another task (if it is not a review, a human says so in review-folders.json)\n'
+
+======================================================================
+FAIL: test_a_wrong_declaration_blocks_and_replaces_nothing (test_check_review.PromotionGateTests.test_a_wrong_declaration_blocks_and_replaces_nothing) (message='review is replaced twice', items=({}, {}))
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "skills/agent-workflow/tests/test_check_review.py", line 1155, in test_a_wrong_declaration_blocks_and_replaces_nothing
+    self.gate(2, "orders: review-folders.json: ", message, "orders: F1 (wrong total) is important and open", absent=("NOTE",))
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "skills/agent-workflow/tests/test_check_review.py", line 1031, in gate
+    self.assertIn(item, out)
+    ~~~~~~~~~~~~~^^^^^^^^^^^
+AssertionError: 'review is replaced twice' not found in 'PENDING: 1 problem(s)\n  orders: F1 (wrong total) is important and open\nREVIEW: BLOCKED\n  orders: review-folders.json: review is declared twice\n'
+
+======================================================================
+FAIL: test_other_links_are_named_and_not_followed (test_check_review.PromotionGateTests.test_other_links_are_named_and_not_followed)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "skills/agent-workflow/tests/test_check_review.py", line 1225, in test_other_links_are_named_and_not_followed
+    out = self.gate(1, "PENDING: 1 problem(s)\n", *("NOTE: zeta/%s is a link: not searched for reviews" % name for name in ("previous", "project", "sources")))
+  File "skills/agent-workflow/tests/test_check_review.py", line 1029, in gate
+    self.assertEqual(found, code, out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+AssertionError: 2 != 1 : PENDING: 1 problem(s)
+  orders: F1 (wrong total) is important and open
+REVIEW: BLOCKED
+  zeta/sources/tool: broken link: what it held cannot be judged
+
+
+----------------------------------------------------------------------
+Ran 137 tests in 4.020s
+
+FAILED (failures=7)
+.FFFFFFFF......FFFFF....F.F
+======================================================================
+FAIL: test_a_copy_of_this_version_made_by_hand_is_recognised (test_install.RealTemplateTests.test_a_copy_of_this_version_made_by_hand_is_recognised)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "skills/agent-workflow/tests/test_install.py", line 2671, in test_a_copy_of_this_version_made_by_hand_is_recognised
+    self.refused("agents", "instructions")
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "skills/agent-workflow/tests/test_install.py", line 2628, in refused
+    self.assertRegex(found[0], r"(in|and) %s[ ;.]" % folder.replace(".", "[.]"))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Regex didn't match: '(in|and) agents[ ;.]' not found in 'an earlier install of the method was found in agents, instructions (unknown); this adoption would add a second copy in .github/agents, .github/instructions: use `wf upgrade` instead, or remove what is left of it'
+
+======================================================================
+FAIL: test_a_file_of_the_project_with_the_name_of_a_marker_is_not_an_install (test_install.RealTemplateTests.test_a_file_of_the_project_with_the_name_of_a_marker_is_not_an_install) (place='.github', options={})
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "skills/agent-workflow/tests/test_install.py", line 2666, in test_a_file_of_the_project_with_the_name_of_a_marker_is_not_an_install
+    self.assertEqual(self.second_copy(engine.plan_adopt(REAL_ROOT, self.target, options)), [])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: ['an earlier install of the method was fou[111 chars]ut`'] != []
+
+First list contains 1 additional elements.
+First extra element 0:
+'an earlier install of the method was found only in part (no instructions, skills): remove what is left of it, or name the folders to adopt with `--layout`'
+
++ []
+- ['an earlier install of the method was found only in part (no instructions, '
+-  'skills): remove what is left of it, or name the folders to adopt with '
+-  '`--layout`']
+
+======================================================================
+FAIL: test_a_file_of_the_project_with_the_name_of_a_marker_is_not_an_install (test_install.RealTemplateTests.test_a_file_of_the_project_with_the_name_of_a_marker_is_not_an_install) (place='.github', options={'layout': 'template'})
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "skills/agent-workflow/tests/test_install.py", line 2666, in test_a_file_of_the_project_with_the_name_of_a_marker_is_not_an_install
+    self.assertEqual(self.second_copy(engine.plan_adopt(REAL_ROOT, self.target, options)), [])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: ['an earlier install of the method was fou[132 chars] it'] != []
+
+First list contains 1 additional elements.
+First extra element 0:
+'an earlier install of the method was found in .github/agents (unknown); this adoption would add a second copy in agents: use `wf upgrade` instead, or remove what is left of it'
+
++ []
+- ['an earlier install of the method was found in .github/agents (unknown); this '
+-  'adoption would add a second copy in agents: use `wf upgrade` instead, or '
+-  'remove what is left of it']
+
+======================================================================
+FAIL: test_a_file_of_the_project_with_the_name_of_a_marker_is_not_an_install (test_install.RealTemplateTests.test_a_file_of_the_project_with_the_name_of_a_marker_is_not_an_install) (place='.claude', options={})
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "skills/agent-workflow/tests/test_install.py", line 2666, in test_a_file_of_the_project_with_the_name_of_a_marker_is_not_an_install
+    self.assertEqual(self.second_copy(engine.plan_adopt(REAL_ROOT, self.target, options)), [])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: ['an earlier install of the method was fou[111 chars]ut`'] != []
+
+First list contains 1 additional elements.
+First extra element 0:
+'an earlier install of the method was found only in part (no instructions, skills): remove what is left of it, or name the folders to adopt with `--layout`'
+
++ []
+- ['an earlier install of the method was found only in part (no instructions, '
+-  'skills): remove what is left of it, or name the folders to adopt with '
+-  '`--layout`']
+
+======================================================================
+FAIL: test_a_file_of_the_project_with_the_name_of_a_marker_is_not_an_install (test_install.RealTemplateTests.test_a_file_of_the_project_with_the_name_of_a_marker_is_not_an_install) (place='.claude', options={'layout': 'github'})
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "skills/agent-workflow/tests/test_install.py", line 2666, in test_a_file_of_the_project_with_the_name_of_a_marker_is_not_an_install
+    self.assertEqual(self.second_copy(engine.plan_adopt(REAL_ROOT, self.target, options)), [])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: ['an earlier install of the method was fou[140 chars] it'] != []
+
+First list contains 1 additional elements.
+First extra element 0:
+'an earlier install of the method was found in .claude/agents (unknown); this adoption would add a second copy in .github/agents: use `wf upgrade` instead, or remove what is left of it'
+
++ []
+- ['an earlier install of the method was found in .claude/agents (unknown); this '
+-  'adoption would add a second copy in .github/agents: use `wf upgrade` '
+-  'instead, or remove what is left of it']
+
+======================================================================
+FAIL: test_a_file_of_the_project_with_the_name_of_a_marker_is_not_an_install (test_install.RealTemplateTests.test_a_file_of_the_project_with_the_name_of_a_marker_is_not_an_install) (place='.claude', options={'layout': 'template'})
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "skills/agent-workflow/tests/test_install.py", line 2666, in test_a_file_of_the_project_with_the_name_of_a_marker_is_not_an_install
+    self.assertEqual(self.second_copy(engine.plan_adopt(REAL_ROOT, self.target, options)), [])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: ['an earlier install of the method was fou[132 chars] it'] != []
+
+First list contains 1 additional elements.
+First extra element 0:
+'an earlier install of the method was found in .claude/agents (unknown); this adoption would add a second copy in agents: use `wf upgrade` instead, or remove what is left of it'
+
++ []
+- ['an earlier install of the method was found in .claude/agents (unknown); this '
+-  'adoption would add a second copy in agents: use `wf upgrade` instead, or '
+-  'remove what is left of it']
+
+======================================================================
+FAIL: test_a_leftover_folder_is_seen_also_when_the_adopted_place_has_the_method (test_install.RealTemplateTests.test_a_leftover_folder_is_seen_also_when_the_adopted_place_has_the_method) (args=('--layout', 'github'))
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "skills/agent-workflow/tests/test_install.py", line 2647, in test_a_leftover_folder_is_seen_also_when_the_adopted_place_has_the_method
+    self.assertIn("agents in agents and .github/agents", self.refused("agents", ".github/agents", args=args))
+                                                         ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "skills/agent-workflow/tests/test_install.py", line 2628, in refused
+    self.assertRegex(found[0], r"(in|and) %s[ ;.]" % folder.replace(".", "[.]"))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Regex didn't match: '(in|and) [.]github/agents[ ;.]' not found in 'an earlier install of the method was found in agents (2.0.0); this adoption would add a second copy in .github/agents: the method is there too: remove the copy you do not use, then run `wf upgrade`'
+
+======================================================================
+FAIL: test_a_leftover_folder_is_seen_also_when_the_adopted_place_has_the_method (test_install.RealTemplateTests.test_a_leftover_folder_is_seen_also_when_the_adopted_place_has_the_method) (args=())
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "skills/agent-workflow/tests/test_install.py", line 2647, in test_a_leftover_folder_is_seen_also_when_the_adopted_place_has_the_method
+    self.assertIn("agents in agents and .github/agents", self.refused("agents", ".github/agents", args=args))
+                                                         ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "skills/agent-workflow/tests/test_install.py", line 2628, in refused
+    self.assertRegex(found[0], r"(in|and) %s[ ;.]" % folder.replace(".", "[.]"))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Regex didn't match: '(in|and) agents[ ;.]' not found in 'an earlier install of the method was found in .github/agents (2.0.0); this adoption would add a second copy in agents: the method is there too: remove the copy you do not use, then run `wf upgrade`'
+
+======================================================================
+FAIL: test_adopting_next_to_any_leftover_folder_of_the_method_is_refused (test_install.RealTemplateTests.test_adopting_next_to_any_leftover_folder_of_the_method_is_refused) (categories=('agents',))
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "skills/agent-workflow/tests/test_install.py", line 2639, in test_adopting_next_to_any_leftover_folder_of_the_method_is_refused
+    self.refused(*categories)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "skills/agent-workflow/tests/test_install.py", line 2629, in refused
+    self.assertNotIn("remove", found[0])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'remove' unexpectedly found in 'an earlier install of the method was found in agents (unknown); this adoption would add a second copy in .github/agents: use `wf upgrade` instead, or remove what is left of it'
+
+======================================================================
+FAIL: test_adopting_next_to_any_leftover_folder_of_the_method_is_refused (test_install.RealTemplateTests.test_adopting_next_to_any_leftover_folder_of_the_method_is_refused) (categories=('instructions',))
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "skills/agent-workflow/tests/test_install.py", line 2639, in test_adopting_next_to_any_leftover_folder_of_the_method_is_refused
+    self.refused(*categories)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "skills/agent-workflow/tests/test_install.py", line 2629, in refused
+    self.assertNotIn("remove", found[0])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'remove' unexpectedly found in 'an earlier install of the method was found in instructions (unknown); this adoption would add a second copy in .github/instructions: use `wf upgrade` instead, or remove what is left of it'
+
+======================================================================
+FAIL: test_adopting_next_to_any_leftover_folder_of_the_method_is_refused (test_install.RealTemplateTests.test_adopting_next_to_any_leftover_folder_of_the_method_is_refused) (categories=('skills',))
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "skills/agent-workflow/tests/test_install.py", line 2639, in test_adopting_next_to_any_leftover_folder_of_the_method_is_refused
+    self.refused(*categories)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "skills/agent-workflow/tests/test_install.py", line 2629, in refused
+    self.assertNotIn("remove", found[0])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'remove' unexpectedly found in 'an earlier install of the method was found in skills (2.0.0); this adoption would add a second copy in .github/skills: use `wf upgrade` instead, or remove what is left of it'
+
+======================================================================
+FAIL: test_adopting_next_to_any_leftover_folder_of_the_method_is_refused (test_install.RealTemplateTests.test_adopting_next_to_any_leftover_folder_of_the_method_is_refused) (categories=('agents', 'instructions'))
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "skills/agent-workflow/tests/test_install.py", line 2639, in test_adopting_next_to_any_leftover_folder_of_the_method_is_refused
+    self.refused(*categories)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "skills/agent-workflow/tests/test_install.py", line 2628, in refused
+    self.assertRegex(found[0], r"(in|and) %s[ ;.]" % folder.replace(".", "[.]"))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Regex didn't match: '(in|and) agents[ ;.]' not found in 'an earlier install of the method was found in agents, instructions (unknown); this adoption would add a second copy in .github/agents, .github/instructions: use `wf upgrade` instead, or remove what is left of it'
+
+======================================================================
+FAIL: test_adopting_next_to_any_leftover_folder_of_the_method_is_refused (test_install.RealTemplateTests.test_adopting_next_to_any_leftover_folder_of_the_method_is_refused) (categories=('agents', 'instructions', 'skills'))
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "skills/agent-workflow/tests/test_install.py", line 2639, in test_adopting_next_to_any_leftover_folder_of_the_method_is_refused
+    self.refused(*categories)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "skills/agent-workflow/tests/test_install.py", line 2628, in refused
+    self.assertRegex(found[0], r"(in|and) %s[ ;.]" % folder.replace(".", "[.]"))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Regex didn't match: '(in|and) agents[ ;.]' not found in 'an earlier install of the method was found in agents, instructions, skills (2.0.0); this adoption would add a second copy in .github/agents, .github/instructions, .github/skills: use `wf upgrade` instead, or remove what is left of it'
+
+======================================================================
+FAIL: test_one_install_in_two_places_is_not_called_two_copies (test_install.RealTemplateTests.test_one_install_in_two_places_is_not_called_two_copies)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "skills/agent-workflow/tests/test_install.py", line 2656, in test_one_install_in_two_places_is_not_called_two_copies
+    self.assertIn("agents in .github/agents; instructions in instructions; skills in skills", self.refused("skills"))
+                                                                                              ~~~~~~~~~~~~^^^^^^^^^^
+  File "skills/agent-workflow/tests/test_install.py", line 2628, in refused
+    self.assertRegex(found[0], r"(in|and) %s[ ;.]" % folder.replace(".", "[.]"))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Regex didn't match: '(in|and) skills[ ;.]' not found in 'an earlier install of the method was found in instructions, skills (2.0.0); this adoption would add a second copy in .github/instructions, .github/skills: the method is there too: remove the copy you do not use, then run `wf upgrade`'
+
+======================================================================
+FAIL: test_upgrade_asks_which_copy_when_there_are_two (test_install.RealTemplateTests.test_upgrade_asks_which_copy_when_there_are_two)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "skills/agent-workflow/tests/test_install.py", line 2679, in test_upgrade_asks_which_copy_when_there_are_two
+    self.assertEqual(code, 2, out + err)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+AssertionError: 0 != 2 : agent-workflow upgrade (applied)
+  target:   .tmp/wf-real-9p_s1tbu/project
+  template: 2.2.0 (agent-workflow)
+  current:  earlier install without state file: 2.0.0, 97 pristine / 0 modified / 0 missing of 97 known files
+  layout:   custom (agents agents, instructions .github/instructions, skills .github/skills, context project-context.md)
+  harness:  local
+  replace           agents/executor.agent.md  [agent] pristine legacy 2.0.0; the template changed
+  replace           agents/mcp-agent.agent.md  [agent] pristine legacy 2.1.0; the template changed
+  replace           agents/planner.agent.md  [agent] pristine legacy 2.0.0; the template changed
+  replace           agents/prompter.agent.md  [agent] pristine legacy 2.1.0; the template changed
+  replace           agents/promptizer.agent.md  [agent] pristine legacy 2.1.0; the template changed
+  replace           .github/instructions/create-prompt.instructions.md  [instruction] pristine legacy 2.1.0; the template changed
+  replace           .github/skills/acceptance-criteria-checks/SKILL.md  [skill] pristine legacy 2.1.0; the template changed
+  replace           .github/skills/adoption-upgrade/SKILL.md  [skill] pristine legacy 2.0.0; the template changed
+  replace           .github/skills/agent-workflow/SKILL.md  [skill] pristine legacy 2.0.0; the template changed
+  replace           .github/skills/agent-workflow/handoff.example.json  [skill] pristine legacy 2.1.0; the template changed
+  replace           .github/skills/agent-workflow/handoff.example.v2.json  [skill] pristine legacy 2.1.0; the template changed
+  replace           .github/skills/agent-workflow/hooks/hooks.example.json  [skill] pristine legacy 2.1.0; the template changed
+  replace           .github/skills/agent-workflow/references/envelope.md  [skill] pristine legacy 2.1.0; the template changed
+  replace           .github/skills/agent-workflow/references/hooks.md  [skill] pristine legacy 2.1.0; the template changed
+  replace           .github/skills/agent-workflow/references/tooling.md  [skill] pristine legacy 2.1.0; the template changed
+  replace           .github/skills/agent-workflow/references/validation.md  [skill] pristine legacy 2.0.0; the template changed
+  replace           .github/skills/agent-workflow/templates/plan.template.json  [skill] pristine legacy 2.1.0; the template changed
+  add               .github/skills/agent-workflow/tests/test_check_review.py  [skill] new file
+  replace           .github/skills/agent-workflow/tests/test_guard.py  [skill] pristine legacy 2.1.0; the template changed
+  replace           .github/skills/agent-workflow/tests/test_install.py  [skill] pristine legacy 2.0.0; the template changed
+  replace           .github/skills/agent-workflow/tests/test_legacy_parity.py  [skill] pristine legacy 2.1.0; the template changed
+  replace           .github/skills/agent-workflow/wflib/inst_plan.py  [skill] pristine legacy 2.0.0; the template changed
+  replace           .github/skills/agent-workflow/wflib/install.py  [skill] pristine legacy 2.1.0; the template changed
+  replace           .github/skills/agent-workflow/wflib/scaffold.py  [skill] pristine legacy 2.1.0; the template changed
+  replace           .github/skills/agent-workflow/wflib/scf_next.py  [skill] pristine legacy 2.1.0; the template changed
+  replace           .github/skills/agent-workflow/wflib/selftest.py  [skill] pristine legacy 2.1.0; the template changed
+  replace           .github/skills/approval-gate/SKILL.md  [skill] pristine legacy 2.0.0; the template changed
+  replace           .github/skills/audit-logging/SKILL.md  [skill] pristine legacy 2.1.0; the template changed
+  replace           .github/skills/change-assurance/SKILL.md  [skill] pristine legacy 2.0.0; the template changed
+  replace           .github/skills/change-assurance/test_certify_change.py  [skill] pristine legacy 2.1.0; the template changed
+  replace           .github/skills/context-budget-tracking/SKILL.md  [skill] pristine legacy 2.1.0; the template changed
+  replace           .github/skills/create-plan/SKILL.md  [skill] pristine legacy 2.0.0; the template changed
+  replace           .github/skills/feedback-loop/SKILL.md  [skill] pristine legacy 2.1.0; the template changed
+  add               .github/skills/independent-review/SKILL.md  [skill] new file
+  add               .github/skills/independent-review/check_review.py  [skill] new file
+  add               .github/skills/independent-review/review-record.example.json  [skill] new file
+  replace           .github/skills/multi-agent-scalability/SKILL.md  [skill] pristine legacy 2.1.0; the template changed
+  replace           .github/skills/orchestration-guide/SKILL.md  [skill] pristine legacy 2.1.0; the template changed
+  replace           .github/skills/prompter/SKILL.md  [skill] pristine legacy 2.1.0; the template changed
+  replace           .github/skills/validate-output/SKILL.md  [skill] pristine legacy 2.1.0; the template changed
+  add               .agent-workflow/upgrade-report.md  [report] upgrade report
+  state-write       .agent-workflow/install.json  [state] record the install (install.json) and its base archive (base.zip)
+  (61 item(s) already up to date)
+summary: add 5, noop 61, replace 36, state-write 1
+in-flight artifacts untouched: 0 files (0 valid, 0 legacy/invalid)
+backup: .agent-workflow/backup/20261222T162611Z (undo with `wf rollback --apply`)
+report: .agent-workflow/upgrade-report.md
+
+
+----------------------------------------------------------------------
+Ran 18 tests in 13.401s
+
+FAILED (failures=15)

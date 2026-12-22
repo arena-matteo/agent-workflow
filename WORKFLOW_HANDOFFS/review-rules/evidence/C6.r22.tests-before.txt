@@ -1,0 +1,320 @@
+.FF.F.......FFFFF..FF...F..
+======================================================================
+FAIL: test_a_copy_of_this_version_made_by_hand_is_recognised (test_install.RealTemplateTests.test_a_copy_of_this_version_made_by_hand_is_recognised)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "skills/agent-workflow/tests/test_install.py", line 2692, in test_a_copy_of_this_version_made_by_hand_is_recognised
+    self.warned("agents in agents", "instructions in instructions")
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "skills/agent-workflow/tests/test_install.py", line 2633, in warned
+    self.assertEqual(self.second_copy(plan), [])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: ['an earlier install of the method was fou[364 chars]< >'] != []
+
+First list contains 1 additional elements.
+First extra element 0:
+'an earlier install of the method was found: agents in agents; instructions in instructions (unknown). This adoption writes to .github/agents, .github/instructions, .github/skills and would leave files of the method in more than one place. To update the install use `wf upgrade --agents-dir agents --instructions-dir instructions --skills-dir <folder of the skills>`, with one folder in the place of each < >'
+
++ []
+- ['an earlier install of the method was found: agents in agents; instructions '
+-  'in instructions (unknown). This adoption writes to .github/agents, '
+-  '.github/instructions, .github/skills and would leave files of the method in '
+-  'more than one place. To update the install use `wf upgrade --agents-dir '
+-  'agents --instructions-dir instructions --skills-dir <folder of the skills>`, '
+-  'with one folder in the place of each < >']
+
+======================================================================
+FAIL: test_a_customized_or_older_copy_is_recognised_by_its_names (test_install.RealTemplateTests.test_a_customized_or_older_copy_is_recognised_by_its_names)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "skills/agent-workflow/tests/test_install.py", line 2703, in test_a_customized_or_older_copy_is_recognised_by_its_names
+    self.warned("agents in agents", "instructions in instructions")
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "skills/agent-workflow/tests/test_install.py", line 2633, in warned
+    self.assertEqual(self.second_copy(plan), [])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: ['an earlier install of the method was fou[364 chars]< >'] != []
+
+First list contains 1 additional elements.
+First extra element 0:
+'an earlier install of the method was found: agents in agents; instructions in instructions (unknown). This adoption writes to .github/agents, .github/instructions, .github/skills and would leave files of the method in more than one place. To update the install use `wf upgrade --agents-dir agents --instructions-dir instructions --skills-dir <folder of the skills>`, with one folder in the place of each < >'
+
++ []
+- ['an earlier install of the method was found: agents in agents; instructions '
+-  'in instructions (unknown). This adoption writes to .github/agents, '
+-  '.github/instructions, .github/skills and would leave files of the method in '
+-  'more than one place. To update the install use `wf upgrade --agents-dir '
+-  'agents --instructions-dir instructions --skills-dir <folder of the skills>`, '
+-  'with one folder in the place of each < >']
+
+======================================================================
+FAIL: test_a_leftover_folder_is_seen_also_when_the_adopted_place_has_the_method (test_install.RealTemplateTests.test_a_leftover_folder_is_seen_also_when_the_adopted_place_has_the_method)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "skills/agent-workflow/tests/test_install.py", line 2656, in test_a_leftover_folder_is_seen_also_when_the_adopted_place_has_the_method
+    self.refused("agents in agents", "instructions in instructions", "skills in skills")
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "skills/agent-workflow/tests/test_install.py", line 2627, in refused
+    self.assertIn(": %s (" % "; ".join(places), found[0])
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ': agents in agents; instructions in instructions; skills in skills (' not found in 'an earlier install of the method was found: agents in agents and .github/agents; instructions in instructions and .github/instructions; skills in skills and .github/skills (2.0.0). This adoption writes to .github/agents, .github/instructions, .github/skills and would leave files of the method in more than one place. To update the install use `wf upgrade --agents-dir <agents or .github/agents> --instructions-dir <instructions or .github/instructions> --skills-dir <skills or .github/skills>`, with one folder in the place of each < >'
+
+======================================================================
+FAIL: test_adopting_next_to_any_leftover_folder_of_the_method_is_noticed (test_install.RealTemplateTests.test_adopting_next_to_any_leftover_folder_of_the_method_is_noticed) (categories=('agents',))
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "skills/agent-workflow/tests/test_install.py", line 2651, in test_adopting_next_to_any_leftover_folder_of_the_method_is_noticed
+    self.warned(*places)
+    ~~~~~~~~~~~^^^^^^^^^
+  File "skills/agent-workflow/tests/test_install.py", line 2633, in warned
+    self.assertEqual(self.second_copy(plan), [])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: ['an earlier install of the method was fou[350 chars]< >'] != []
+
+First list contains 1 additional elements.
+First extra element 0:
+'an earlier install of the method was found: agents in agents (unknown). This adoption writes to .github/agents, .github/instructions, .github/skills and would leave files of the method in more than one place. To update the install use `wf upgrade --agents-dir agents --instructions-dir <folder of the instructions> --skills-dir <folder of the skills>`, with one folder in the place of each < >'
+
++ []
+- ['an earlier install of the method was found: agents in agents (unknown). This '
+-  'adoption writes to .github/agents, .github/instructions, .github/skills and '
+-  'would leave files of the method in more than one place. To update the '
+-  'install use `wf upgrade --agents-dir agents --instructions-dir <folder of '
+-  'the instructions> --skills-dir <folder of the skills>`, with one folder in '
+-  'the place of each < >']
+
+======================================================================
+FAIL: test_adopting_next_to_any_leftover_folder_of_the_method_is_noticed (test_install.RealTemplateTests.test_adopting_next_to_any_leftover_folder_of_the_method_is_noticed) (categories=('instructions',))
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "skills/agent-workflow/tests/test_install.py", line 2651, in test_adopting_next_to_any_leftover_folder_of_the_method_is_noticed
+    self.warned(*places)
+    ~~~~~~~~~~~^^^^^^^^^
+  File "skills/agent-workflow/tests/test_install.py", line 2633, in warned
+    self.assertEqual(self.second_copy(plan), [])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: ['an earlier install of the method was fou[362 chars]< >'] != []
+
+First list contains 1 additional elements.
+First extra element 0:
+'an earlier install of the method was found: instructions in instructions (unknown). This adoption writes to .github/agents, .github/instructions, .github/skills and would leave files of the method in more than one place. To update the install use `wf upgrade --agents-dir <folder of the agents> --instructions-dir instructions --skills-dir <folder of the skills>`, with one folder in the place of each < >'
+
++ []
+- ['an earlier install of the method was found: instructions in instructions '
+-  '(unknown). This adoption writes to .github/agents, .github/instructions, '
+-  '.github/skills and would leave files of the method in more than one place. '
+-  'To update the install use `wf upgrade --agents-dir <folder of the agents> '
+-  '--instructions-dir instructions --skills-dir <folder of the skills>`, with '
+-  'one folder in the place of each < >']
+
+======================================================================
+FAIL: test_adopting_next_to_any_leftover_folder_of_the_method_is_noticed (test_install.RealTemplateTests.test_adopting_next_to_any_leftover_folder_of_the_method_is_noticed) (categories=('skills',))
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "skills/agent-workflow/tests/test_install.py", line 2649, in test_adopting_next_to_any_leftover_folder_of_the_method_is_noticed
+    self.refused(*places)
+    ~~~~~~~~~~~~^^^^^^^^^
+  File "skills/agent-workflow/tests/test_install.py", line 2628, in refused
+    self.assertIn("ADOPTION_GUIDE.md", found[0])
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'ADOPTION_GUIDE.md' not found in 'an earlier install of the method was found: skills in skills (2.0.0). This adoption writes to .github/agents, .github/instructions, .github/skills and would leave files of the method in more than one place. To update the install use `wf upgrade --agents-dir <folder of the agents> --instructions-dir <folder of the instructions> --skills-dir skills`, with one folder in the place of each < >'
+
+======================================================================
+FAIL: test_adopting_next_to_any_leftover_folder_of_the_method_is_noticed (test_install.RealTemplateTests.test_adopting_next_to_any_leftover_folder_of_the_method_is_noticed) (categories=('agents', 'instructions'))
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "skills/agent-workflow/tests/test_install.py", line 2651, in test_adopting_next_to_any_leftover_folder_of_the_method_is_noticed
+    self.warned(*places)
+    ~~~~~~~~~~~^^^^^^^^^
+  File "skills/agent-workflow/tests/test_install.py", line 2633, in warned
+    self.assertEqual(self.second_copy(plan), [])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: ['an earlier install of the method was fou[364 chars]< >'] != []
+
+First list contains 1 additional elements.
+First extra element 0:
+'an earlier install of the method was found: agents in agents; instructions in instructions (unknown). This adoption writes to .github/agents, .github/instructions, .github/skills and would leave files of the method in more than one place. To update the install use `wf upgrade --agents-dir agents --instructions-dir instructions --skills-dir <folder of the skills>`, with one folder in the place of each < >'
+
++ []
+- ['an earlier install of the method was found: agents in agents; instructions '
+-  'in instructions (unknown). This adoption writes to .github/agents, '
+-  '.github/instructions, .github/skills and would leave files of the method in '
+-  'more than one place. To update the install use `wf upgrade --agents-dir '
+-  'agents --instructions-dir instructions --skills-dir <folder of the skills>`, '
+-  'with one folder in the place of each < >']
+
+======================================================================
+FAIL: test_adopting_next_to_any_leftover_folder_of_the_method_is_noticed (test_install.RealTemplateTests.test_adopting_next_to_any_leftover_folder_of_the_method_is_noticed) (categories=('agents', 'instructions', 'skills'))
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "skills/agent-workflow/tests/test_install.py", line 2649, in test_adopting_next_to_any_leftover_folder_of_the_method_is_noticed
+    self.refused(*places)
+    ~~~~~~~~~~~~^^^^^^^^^
+  File "skills/agent-workflow/tests/test_install.py", line 2628, in refused
+    self.assertIn("ADOPTION_GUIDE.md", found[0])
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'ADOPTION_GUIDE.md' not found in 'an earlier install of the method was found: agents in agents; instructions in instructions; skills in skills (2.0.0). This adoption writes to .github/agents, .github/instructions, .github/skills and would leave files of the method in more than one place. To update the install use `wf upgrade --agents-dir agents --instructions-dir instructions --skills-dir skills`'
+
+======================================================================
+FAIL: test_agents_of_another_harness_are_recognised (test_install.RealTemplateTests.test_agents_of_another_harness_are_recognised)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "skills/agent-workflow/tests/test_install.py", line 2710, in test_agents_of_another_harness_are_recognised
+    self.warned("agents in .github/agents", options={"layout": "template"})
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "skills/agent-workflow/tests/test_install.py", line 2633, in warned
+    self.assertEqual(self.second_copy(plan), [])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: ['an earlier install of the method was fou[342 chars]< >'] != []
+
+First list contains 1 additional elements.
+First extra element 0:
+'an earlier install of the method was found: agents in .github/agents (unknown). This adoption writes to agents, instructions, skills and would leave files of the method in more than one place. To update the install use `wf upgrade --agents-dir .github/agents --instructions-dir <folder of the instructions> --skills-dir <folder of the skills>`, with one folder in the place of each < >'
+
++ []
+- ['an earlier install of the method was found: agents in .github/agents '
+-  '(unknown). This adoption writes to agents, instructions, skills and would '
+-  'leave files of the method in more than one place. To update the install use '
+-  '`wf upgrade --agents-dir .github/agents --instructions-dir <folder of the '
+-  'instructions> --skills-dir <folder of the skills>`, with one folder in the '
+-  'place of each < >']
+
+======================================================================
+FAIL: test_agents_of_the_project_do_not_stop_an_adoption_and_are_kept (test_install.RealTemplateTests.test_agents_of_the_project_do_not_stop_an_adoption_and_are_kept)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "skills/agent-workflow/tests/test_install.py", line 2665, in test_agents_of_the_project_do_not_stop_an_adoption_and_are_kept
+    self.assertEqual(code, 0, out + err)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 0 : agent-workflow adopt (refused, nothing applied)
+  target:   .tmp/wf-real-cpboe15z/project
+  template: 2.2.0 (agent-workflow)
+  layout:   github (agents .github/agents, instructions .github/instructions, skills .github/skills, context .github/project-context.md)
+  harness:  local
+  add               .github/agents/executor.agent.md  [agent] new file
+  add               .github/agents/mcp-agent.agent.md  [agent] new file
+  add               .github/agents/planner.agent.md  [agent] new file
+  add               .github/agents/prompter.agent.md  [agent] new file
+  add               .github/agents/promptizer.agent.md  [agent] new file
+  add               .github/instructions/create-prompt.instructions.md  [instruction] new file
+  add               .github/instructions/mcp-integration.instructions.md  [instruction] new file
+  add               .github/skills/acceptance-criteria-checks/SKILL.md  [skill] new file
+  add               .github/skills/adoption-upgrade/SKILL.md  [skill] new file
+  add               .github/skills/agent-workflow/SKILL.md  [skill] new file
+  add               .github/skills/agent-workflow/handoff.example.json  [skill] new file
+  add               .github/skills/agent-workflow/handoff.example.v2.json  [skill] new file
+  add               .github/skills/agent-workflow/handoff.schema.json  [skill] new file
+  add               .github/skills/agent-workflow/handoff.schema.v2.json  [skill] new file
+  add               .github/skills/agent-workflow/harness/profiles.json  [skill] new file
+  add               .github/skills/agent-workflow/hooks/hooks.example.json  [skill] new file
+  add               .github/skills/agent-workflow/hooks/workflow_guard.py  [skill] new file
+  add               .github/skills/agent-workflow/references/envelope.md  [skill] new file
+  add               .github/skills/agent-workflow/references/hooks.md  [skill] new file
+  add               .github/skills/agent-workflow/references/tooling.md  [skill] new file
+  add               .github/skills/agent-workflow/references/validation.md  [skill] new file
+  add               .github/skills/agent-workflow/templates/brief.template.json  [skill] new file
+  add               .github/skills/agent-workflow/templates/plan.template.json  [skill] new file
+  add               .github/skills/agent-workflow/templates/prompt.template.json  [skill] new file
+  add               .github/skills/agent-workflow/templates/report.template.json  [skill] new file
+  add               .github/skills/agent-workflow/tests/test_audit_log.py  [skill] new file
+  add               .github/skills/agent-workflow/tests/test_check_review.py  [skill] new file
+  add               .github/skills/agent-workflow/tests/test_common.py  [skill] new file
+  add               .github/skills/agent-workflow/tests/test_discovery.py  [skill] new file
+  add               .github/skills/agent-workflow/tests/test_guard.py  [skill] new file
+  add               .github/skills/agent-workflow/tests/test_install.py  [skill] new file
+  add               .github/skills/agent-workflow/tests/test_layout.py  [skill] new file
+  add               .github/skills/agent-workflow/tests/test_legacy_parity.py  [skill] new file
+  add               .github/skills/agent-workflow/tests/test_render_agents.py  [skill] new file
+  add               .github/skills/agent-workflow/tests/test_runner.py  [skill] new file
+  add               .github/skills/agent-workflow/tests/test_scaffold.py  [skill] new file
+  add               .github/skills/agent-workflow/tests/test_status.py  [skill] new file
+  add               .github/skills/agent-workflow/tests/test_validate_handoff.py  [skill] new file
+  add               .github/skills/agent-workflow/tests/test_wf_cli.py  [skill] new file
+  add               .github/skills/agent-workflow/tests/test_workflow_state.py  [skill] new file
+  add               .github/skills/agent-workflow/validate_handoff.py  [skill] new file
+  add               .github/skills/agent-workflow/wf.py  [skill] new file
+  add               .github/skills/agent-workflow/wflib/__init__.py  [skill] new file
+  add               .github/skills/agent-workflow/wflib/cmd_core.py  [skill] new file
+  add               .github/skills/agent-workflow/wflib/common.py  [skill] new file
+  add               .github/skills/agent-workflow/wflib/digest.py  [skill] new file
+  add               .github/skills/agent-workflow/wflib/discovery.py  [skill] new file
+  add               .github/skills/agent-workflow/wflib/frontmatter.py  [skill] new file
+  add               .github/skills/agent-workflow/wflib/hooks_cmd.py  [skill] new file
+  add               .github/skills/agent-workflow/wflib/inst_apply.py  [skill] new file
+  add               .github/skills/agent-workflow/wflib/inst_blocks.py  [skill] new file
+  add               .github/skills/agent-workflow/wflib/inst_detect.py  [skill] new file
+  add               .github/skills/agent-workflow/wflib/inst_doctor.py  [skill] new file
+  add               .github/skills/agent-workflow/wflib/inst_fs.py  [skill] new file
+  add               .github/skills/agent-workflow/wflib/inst_match.py  [skill] new file
+  add               .github/skills/agent-workflow/wflib/inst_model.py  [skill] new file
+  add               .github/skills/agent-workflow/wflib/inst_plan.py  [skill] new file
+  add               .github/skills/agent-workflow/wflib/inst_registry.py  [skill] new file
+  add               .github/skills/agent-workflow/wflib/inst_report.py  [skill] new file
+  add               .github/skills/agent-workflow/wflib/inst_scan.py  [skill] new file
+  add               .github/skills/agent-workflow/wflib/inst_state.py  [skill] new file
+  add               .github/skills/agent-workflow/wflib/inst_task.py  [skill] new file
+  add               .github/skills/agent-workflow/wflib/install.py  [skill] new file
+  add               .github/skills/agent-workflow/wflib/layout.py  [skill] new file
+  add               .github/skills/agent-workflow/wflib/manifest.py  [skill] new file
+  add               .github/skills/agent-workflow/wflib/render_agents.py  [skill] new file
+  add               .github/skills/agent-workflow/wflib/runner.py  [skill] new file
+  add               .github/skills/agent-workflow/wflib/scaffold.py  [skill] new file
+  add               .github/skills/agent-workflow/wflib/scf_baseline.py  [skill] new file
+  add               .github/skills/agent-workflow/wflib/scf_build.py  [skill] new file
+  add               .github/skills/agent-workflow/wflib/scf_check.py  [skill] new file
+  add               .github/skills/agent-workflow/wflib/scf_common.py  [skill] new file
+  add               .github/skills/agent-workflow/wflib/scf_next.py  [skill] new file
+  add               .github/skills/agent-workflow/wflib/scf_steps.py  [skill] new file
+  add               .github/skills/agent-workflow/wflib/scf_suite.py  [skill] new file
+  add               .github/skills/agent-workflow/wflib/scf_task.py  [skill] new file
+  add               .github/skills/agent-workflow/wflib/selftest.py  [skill] new file
+  add               .github/skills/agent-workflow/wflib/status.py  [skill] new file
+  add               .github/skills/agent-workflow/workflow_state.py  [skill] new file
+  add               .github/skills/approval-gate/SKILL.md  [skill] new file
+  add               .github/skills/ask-questions/SKILL.md  [skill] new file
+  add               .github/skills/audit-logging/SKILL.md  [skill] new file
+  add               .github/skills/audit-logging/audit_log.py  [skill] new file
+  add               .github/skills/change-assurance/SKILL.md  [skill] new file
+  add               .github/skills/change-assurance/certify_change.py  [skill] new file
+  add               .github/skills/change-assurance/change-record.example.json  [skill] new file
+  add               .github/skills/change-assurance/test_certify_change.py  [skill] new file
+  add               .github/skills/context-budget-tracking/SKILL.md  [skill] new file
+  add               .github/skills/context-efficiency/SKILL.md  [skill] new file
+  add               .github/skills/create-plan/SKILL.md  [skill] new file
+  add               .github/skills/feedback-loop/SKILL.md  [skill] new file
+  add               .github/skills/independent-review/SKILL.md  [skill] new file
+  add               .github/skills/independent-review/check_review.py  [skill] new file
+  add               .github/skills/independent-review/review-record.example.json  [skill] new file
+  add               .github/skills/model-selection/SKILL.md  [skill] new file
+  add               .github/skills/multi-agent-scalability/SKILL.md  [skill] new file
+  add               .github/skills/orchestration-guide/SKILL.md  [skill] new file
+  add               .github/skills/prompter/SKILL.md  [skill] new file
+  add               .github/skills/task-patterns/SKILL.md  [skill] new file
+  add               .github/skills/usage-analysis/SKILL.md  [skill] new file
+  add               .github/skills/validate-output/SKILL.md  [skill] new file
+  context-create    .github/project-context.md  [context] draft written once from the discovery
+  add               .agent-workflow/discovery.json  [report] discovery facts of the first adoption
+  add               .agent-workflow/adoption-report.md  [report] adoption report
+  state-write       .agent-workflow/install.json  [state] record the install (install.json) and its base archive (base.zip)
+summary: add 103, context-create 1, state-write 1
+in-flight artifacts untouched: 0 files (0 valid, 0 legacy/invalid)
+FINDING: an earlier install of the method was found: agents in .claude/agents (unknown). This adoption writes to .github/agents, .github/instructions, .github/skills and would leave files of the method in more than one place. To update the install use `wf upgrade --agents-dir .claude/agents --instructions-dir <folder of the instructions> --skills-dir <folder of the skills>`, with one folder in the place of each < >
+REFUSED: nothing was written; use `wf upgrade` for a project that already has the method.
+
+
+======================================================================
+FAIL: test_one_install_in_two_places_is_not_called_two_copies (test_install.RealTemplateTests.test_one_install_in_two_places_is_not_called_two_copies)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "skills/agent-workflow/tests/test_install.py", line 2677, in test_one_install_in_two_places_is_not_called_two_copies
+    self.refused("instructions in instructions", "skills in skills")
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "skills/agent-workflow/tests/test_install.py", line 2627, in refused
+    self.assertIn(": %s (" % "; ".join(places), found[0])
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ': instructions in instructions; skills in skills (' not found in 'an earlier install of the method was found: agents in .github/agents; instructions in instructions; skills in skills (2.0.0). This adoption writes to .github/agents, .github/instructions, .github/skills and would leave files of the method in more than one place. To update the install use `wf upgrade --agents-dir .github/agents --instructions-dir instructions --skills-dir skills`'
+
+----------------------------------------------------------------------
+Ran 23 tests in 15.250s
+
+FAILED (failures=11)

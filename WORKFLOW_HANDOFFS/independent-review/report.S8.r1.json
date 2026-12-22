@@ -1,0 +1,192 @@
+{
+  "schema_version": "2.0",
+  "task_id": "independent-review",
+  "handoff_id": "independent-review.report.S8.r1",
+  "revision": 1,
+  "created_at": "2026-12-18T10:28:00Z",
+  "stage": "report",
+  "producer": "Executor",
+  "consumer": "User",
+  "predecessor": {
+    "path": "WORKFLOW_HANDOFFS/independent-review/plan.r3.approved.json",
+    "handoff_id": "independent-review.plan.r3.approved",
+    "revision": 3,
+    "sha256": "1550eb061fb1e83b6495b8166b43baa4c7fa0e2caf07c9a0144d8333425fef30"
+  },
+  "intent": {
+    "objective": "Method 2.1.0: plans of MEDIUM and HIGH risk include an independent review by default, checked by a command, and projects at any earlier version or without the method can move to it.",
+    "task_class": "substantial"
+  },
+  "scope": {
+    "allowed_paths": [
+      "skills/independent-review",
+      "skills/agent-workflow/tests/test_check_review.py",
+      "MANIFEST.json",
+      "agents/planner.agent.md",
+      "agents/executor.agent.md",
+      "skills/create-plan/SKILL.md",
+      "skills/approval-gate/SKILL.md",
+      "skills/change-assurance/SKILL.md",
+      "skills/agent-workflow/SKILL.md",
+      "skills/agent-workflow/references/validation.md",
+      "project-context.example.md",
+      "skills/agent-workflow/wflib/inst_plan.py",
+      "skills/agent-workflow/tests/test_install.py",
+      "history",
+      "README.md",
+      "INDEX.md",
+      "CHANGELOG.md",
+      "VERSION",
+      "UPGRADE_GUIDE.md",
+      "ADOPTION_GUIDE.md",
+      "QUICKSTART.md",
+      "ARCHITECTURE.md",
+      "docs",
+      "skills/adoption-upgrade/SKILL.md",
+      "WORKFLOW_HANDOFFS/independent-review"
+    ],
+    "exclusions": [
+      "Schemas, validator, certifier, approvals and digests",
+      "agent-loop and project copies",
+      "Reviews of code that existed before"
+    ],
+    "constraints": [
+      "The frozen files stay byte-identical and existing tests pass unchanged",
+      "Standard library only, Python 3.9+",
+      "Plans approved earlier stay valid",
+      "Merge into env/dev only with green CI; promotion to main and tag only when the owner says"
+    ]
+  },
+  "context": {
+    "facts": [],
+    "assumptions": [],
+    "blocking_unknowns": []
+  },
+  "artifacts": [
+    {
+      "id": "PLAN",
+      "path": "WORKFLOW_HANDOFFS/independent-review/plan.r3.approved.json",
+      "purpose": "Approved plan executed by this report",
+      "sha256": "1550eb061fb1e83b6495b8166b43baa4c7fa0e2caf07c9a0144d8333425fef30"
+    }
+  ],
+  "acceptance_criteria": [
+    {
+      "id": "AC1",
+      "condition": "THINK 1, 4-7: skill, record example and checker, with a test for every way to fail, for reservations and for changed line endings.",
+      "verification": {
+        "kind": "command",
+        "instruction": "python skills/agent-workflow/wf.py selftest",
+        "expected_result": "exit 0, \"selftest: OK\"",
+        "match": {
+          "exit_code": 0,
+          "regex": "selftest: OK"
+        }
+      }
+    },
+    {
+      "id": "AC2",
+      "condition": "THINK 2, 3: the planning rule is in the Planner, create-plan, approval-gate, change-assurance and core texts; a test shows that a plan with a review step validates and that a change with a review step is certified by the unchanged certifier.",
+      "verification": {
+        "kind": "command",
+        "instruction": "python skills/agent-workflow/wf.py selftest",
+        "expected_result": "exit 0, \"selftest: OK\"",
+        "match": {
+          "exit_code": 0,
+          "regex": "selftest: OK"
+        }
+      }
+    },
+    {
+      "id": "AC3",
+      "condition": "THINK 8: 2.0.0 is recognised, a customized file of it becomes a conflict, and adopt names upgrade when an earlier install is in other folders; each with a test that fails before the change.",
+      "verification": {
+        "kind": "command",
+        "instruction": "python skills/agent-workflow/wf.py selftest",
+        "expected_result": "exit 0, \"selftest: OK\"",
+        "match": {
+          "exit_code": 0,
+          "regex": "selftest: OK"
+        }
+      }
+    },
+    {
+      "id": "AC4",
+      "condition": "THINK 9, 10: guides, changelog, VERSION 2.1.0 and manifest agree.",
+      "verification": {
+        "kind": "command",
+        "instruction": "python skills/agent-workflow/wf.py selftest",
+        "expected_result": "exit 0, \"selftest: OK\"",
+        "match": {
+          "exit_code": 0,
+          "regex": "selftest: OK"
+        }
+      }
+    },
+    {
+      "id": "AC5",
+      "condition": "The schemas, the validator and the certifier are byte-identical to env/dev.",
+      "verification": {
+        "kind": "command",
+        "instruction": "git diff --exit-code origin/env/dev -- skills/agent-workflow/handoff.schema.json skills/agent-workflow/handoff.schema.v2.json skills/agent-workflow/validate_handoff.py skills/change-assurance/certify_change.py",
+        "expected_result": "exit 0, no difference",
+        "match": {
+          "exit_code": 0
+        }
+      }
+    },
+    {
+      "id": "AC6",
+      "condition": "THINK r3 25 and \"When the last review is enough\": the review of this work passes its own check in its final form; the trials are repeated in evidence/S8.trials.txt; CI green on the last commit; squash-merge into env/dev.",
+      "verification": {
+        "kind": "command",
+        "instruction": "python skills/independent-review/check_review.py check independent-review --dir review-r3",
+        "expected_result": "exit 0",
+        "match": {
+          "exit_code": 0,
+          "regex": "REVIEW: PASS"
+        }
+      }
+    },
+    {
+      "id": "AC8",
+      "condition": "THINK r3 19-24: tests for J1, J2, J7, for the explicit closing and for a later change certified in the same folder; the tests of F1-F6 hold; skill, example and guides agree and state the limits.",
+      "verification": {
+        "kind": "command",
+        "instruction": "python skills/agent-workflow/wf.py selftest",
+        "expected_result": "exit 0, \"selftest: OK\"",
+        "match": {
+          "exit_code": 0,
+          "regex": "selftest: OK"
+        }
+      }
+    }
+  ],
+  "approval": {
+    "status": "pending",
+    "evidence": null
+  },
+  "payload": {
+    "plan_ref": "PLAN",
+    "step_id": "S8",
+    "status": "PASS",
+    "correction_cycles": 2,
+    "changed_paths": [
+      "WORKFLOW_HANDOFFS/independent-review/evidence/S8.AC6.r1.json",
+      "WORKFLOW_HANDOFFS/independent-review/review-r3/review.r3.json"
+    ],
+    "results": [
+      {
+        "criterion_ref": "AC6",
+        "status": "PASS",
+        "evidence": "exit_code=0; output_sha256=b717da50a0bdf9a0d2d9c1f92a34c8d01ce600b929d4f955501f4fd099b5ec4d",
+        "evidence_ref": {
+          "path": "WORKFLOW_HANDOFFS/independent-review/evidence/S8.AC6.r1.json",
+          "sha256": "1d5911d052e974398f8da676c4a02c794c2ea6b8df3ebfb4a5890292d329bee0"
+        }
+      }
+    ],
+    "next_step": null
+  },
+  "next_action": "Human reviews the report; the next step starts only on an explicit go-ahead."
+}

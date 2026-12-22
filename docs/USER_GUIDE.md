@@ -90,6 +90,10 @@ Revisions (`r1`, `r2`, …) are never overwritten: a change produces a new revis
 
 The Planner computes a risk level per step (LOW / MEDIUM / HIGH) following [approval-gate](../skills/approval-gate/SKILL.md). HIGH triggers (production data, security, irreversible operations…) need explicit approval evidence. Contiguous LOW-risk steps may be approved as a batch (2–5 steps in one Executor run).
 
+### Independent review
+
+The risk level also decides whether the work is reviewed before it is integrated, by a tool, an agent in a fresh session or a person that did not write it: LOW optional, MEDIUM by default, HIGH always. A MEDIUM plan without a review says why, and you read it before approving. Each round is a file in `WORKFLOW_HANDOFFS/<slug>/review/`; `check_review.py check <slug>` passes only when every changed file was reviewed in its present form and no important finding is open. The files are those the steps changed, taken from their reports; an edit made outside a step is not noticed. `check_review.py close <slug>`, after the last report, records that the work is finished: later tasks may then change the same files. It proves that the review is recorded and current, not that it was good. Each finding says whether a correction caused it: from round 3 such a defect asks for a different approach instead of another patch; from round 6 you may defer a pre-existing defect to an issue, and `check_review.py pending` keeps the work from being promoted until a later round fixes it. Details: [independent-review](../skills/independent-review/SKILL.md).
+
 ### Context budget
 
 Every prompt declares a context budget: hand over near **50%** of the window, stop at **60%** ([context-budget-tracking](../skills/context-budget-tracking/SKILL.md)). Each role reads only its own core skill plus one reference, not the whole method.
@@ -112,7 +116,7 @@ Every prompt declares a context budget: hand over near **50%** of the window, st
 ```sh
 git clone https://github.com/arena-matteo/agent-workflow.git
 cd agent-workflow
-python skills/agent-workflow/wf.py version     # prints 2.0.0
+python skills/agent-workflow/wf.py version     # prints 2.2.0
 python skills/agent-workflow/wf.py selftest    # unit tests + documentation consistency checks
 ```
 
@@ -132,6 +136,12 @@ There are three situations. `wf detect` tells you which one you are in.
 cd /path/to/your-project
 wf detect                      # read-only: what is installed, what to do next
 ```
+
+| Your project | Command |
+| --- | --- |
+| Never had the method | `wf adopt` ([ADOPTION_GUIDE.md](../ADOPTION_GUIDE.md)) |
+| Has any earlier version, also one before 1.5.0 or copied by hand | `wf upgrade` ([UPGRADE_GUIDE.md](../UPGRADE_GUIDE.md)) |
+| You do not know | `wf detect`: it only reads, and recommends one of the two |
 
 ### 5.1 New or existing project without the method → `wf adopt`
 
@@ -295,6 +305,7 @@ Run `wf <command> -h` for every option. Exit codes: `0` ok, `1` findings / verif
 | Approval (human only) | `wf approve` |
 | Step flow (Executor) | `wf step start`, `wf check`, `wf report`, `wf step finish`, `wf step status` |
 | Orientation | `wf status`, `wf next` |
+| Independent review | `check_review.py start`, `check_review.py check`, `check_review.py close`, `check_review.py pending` |
 | Change assurance | `wf replan`, `wf run-suite`, `certify_change.py` |
 | Install engine | `wf detect`, `wf adopt`, `wf upgrade`, `wf adopt-task`, `wf rollback`, `wf uninstall`, `wf doctor` |
 | Harness | `wf hooks`, `wf render-agents` |
@@ -341,5 +352,5 @@ Yes, but treat changes to the method as their own task with an explicit scope. U
 
 - Understand every design choice: [ARCHITECTURE.md](../ARCHITECTURE.md)
 - Decide in doubtful cases: [OPERATIONS_GUIDE.md](../OPERATIONS_GUIDE.md)
-- What changed in 2.0: [CHANGELOG.md](../CHANGELOG.md)
+- What changed between versions: [CHANGELOG.md](../CHANGELOG.md)
 - Contribute to this repository: [CONTRIBUTING.md](../CONTRIBUTING.md)

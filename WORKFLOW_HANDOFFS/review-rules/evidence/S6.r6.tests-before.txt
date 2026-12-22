@@ -1,0 +1,111 @@
+................................................FF.F.F..............................
+======================================================================
+FAIL: test_rule_1_applies_to_a_finding_accepted_by_a_person (test_check_review.ReviewRulesTests.test_rule_1_applies_to_a_finding_accepted_by_a_person)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "skills/agent-workflow/tests/test_check_review.py", line 703, in test_rule_1_applies_to_a_finding_accepted_by_a_person
+    self.answered(4, "PASS_WITH_RESERVATIONS")
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "skills/agent-workflow/tests/test_check_review.py", line 677, in answered
+    self.verdict(1, "FAIL", "round 3 found F2 (wrong total), caused by a correction: a later round must record approach_change")
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "skills/agent-workflow/tests/test_check_review.py", line 85, in verdict
+    self.assertEqual((found, out.splitlines()[0]), (code, "REVIEW: " + verdict), out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Tuples differ: (0, 'REVIEW: PASS_WITH_RESERVATIONS') != (1, 'REVIEW: FAIL')
+
+First differing element 0:
+0
+1
+
+- (0, 'REVIEW: PASS_WITH_RESERVATIONS')
++ (1, 'REVIEW: FAIL') : REVIEW: PASS_WITH_RESERVATIONS
+  RESERVATION: F2 (wrong total) is important and accepted by Ann
+
+
+======================================================================
+FAIL: test_rule_1_applies_to_a_finding_rejected_without_a_correction (test_check_review.ReviewRulesTests.test_rule_1_applies_to_a_finding_rejected_without_a_correction)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "skills/agent-workflow/tests/test_check_review.py", line 684, in test_rule_1_applies_to_a_finding_rejected_without_a_correction
+    self.answered(4)
+    ~~~~~~~~~~~~~^^^
+  File "skills/agent-workflow/tests/test_check_review.py", line 677, in answered
+    self.verdict(1, "FAIL", "round 3 found F2 (wrong total), caused by a correction: a later round must record approach_change")
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "skills/agent-workflow/tests/test_check_review.py", line 85, in verdict
+    self.assertEqual((found, out.splitlines()[0]), (code, "REVIEW: " + verdict), out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Tuples differ: (0, 'REVIEW: PASS') != (1, 'REVIEW: FAIL')
+
+First differing element 0:
+0
+1
+
+- (0, 'REVIEW: PASS')
+?  ^           ^ ^^
+
++ (1, 'REVIEW: FAIL')
+?  ^           ^ ^^
+ : REVIEW: PASS
+
+
+======================================================================
+FAIL: test_rule_1_is_not_avoided_by_lowering_and_accepting_without_a_name (test_check_review.ReviewRulesTests.test_rule_1_is_not_avoided_by_lowering_and_accepting_without_a_name)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "skills/agent-workflow/tests/test_check_review.py", line 847, in test_rule_1_is_not_avoided_by_lowering_and_accepting_without_a_name
+    self.answered(5)
+    ~~~~~~~~~~~~~^^^
+  File "skills/agent-workflow/tests/test_check_review.py", line 677, in answered
+    self.verdict(1, "FAIL", "round 3 found F2 (wrong total), caused by a correction: a later round must record approach_change")
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "skills/agent-workflow/tests/test_check_review.py", line 85, in verdict
+    self.assertEqual((found, out.splitlines()[0]), (code, "REVIEW: " + verdict), out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Tuples differ: (0, 'REVIEW: PASS') != (1, 'REVIEW: FAIL')
+
+First differing element 0:
+0
+1
+
+- (0, 'REVIEW: PASS')
+?  ^           ^ ^^
+
++ (1, 'REVIEW: FAIL')
+?  ^           ^ ^^
+ : REVIEW: PASS
+  NOTE: minor, accepted: F2 (wrong total)
+
+
+======================================================================
+FAIL: test_rule_1_is_not_avoided_by_rejecting_a_finding_fixed_without_a_check (test_check_review.ReviewRulesTests.test_rule_1_is_not_avoided_by_rejecting_a_finding_fixed_without_a_check)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "skills/agent-workflow/tests/test_check_review.py", line 853, in test_rule_1_is_not_avoided_by_rejecting_a_finding_fixed_without_a_check
+    self.answered(5)
+    ~~~~~~~~~~~~~^^^
+  File "skills/agent-workflow/tests/test_check_review.py", line 677, in answered
+    self.verdict(1, "FAIL", "round 3 found F2 (wrong total), caused by a correction: a later round must record approach_change")
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "skills/agent-workflow/tests/test_check_review.py", line 85, in verdict
+    self.assertEqual((found, out.splitlines()[0]), (code, "REVIEW: " + verdict), out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Tuples differ: (0, 'REVIEW: PASS') != (1, 'REVIEW: FAIL')
+
+First differing element 0:
+0
+1
+
+- (0, 'REVIEW: PASS')
+?  ^           ^ ^^
+
++ (1, 'REVIEW: FAIL')
+?  ^           ^ ^^
+ : REVIEW: PASS
+
+
+----------------------------------------------------------------------
+Ran 84 tests in 2.287s
+
+FAILED (failures=4)

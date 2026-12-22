@@ -1,0 +1,75 @@
+{
+  "record_version": "1.1",
+  "task_id": "review-rules",
+  "round": 25,
+  "created_at": "2026-12-22T19:37:21Z",
+  "plan": {
+    "path": "WORKFLOW_HANDOFFS/review-rules/plan.r6.approved.json",
+    "from_revision": 1
+  },
+  "reviewer": {
+    "kind": "tool",
+    "name": "/code-review high (Claude Code) on explicit file targets"
+  },
+  "compared": "the three listed files as in the working tree (round 25), given to the reviewer as explicit targets",
+  "limits": [
+    "The reviewer reported again R72 (the last line of a refusal), already accepted: it is not repeated here.",
+    "The reviewer gave R117 as important: semola decided that it is minor."
+  ],
+  "files": [
+    {
+      "path": "ADOPTION_GUIDE.md",
+      "sha256": "354b18b8967abf6189e94284e4ed0d104b92af74069fab97c64b3ed3aa0f75a3"
+    },
+    {
+      "path": "skills/agent-workflow/tests/test_install.py",
+      "sha256": "7b005ccc76203f11409004a18ce92eb677a1db349de475d1d690e821cd33ca33"
+    },
+    {
+      "path": "skills/agent-workflow/wflib/inst_plan.py",
+      "sha256": "442d3ef6d3d358cbb9a7eeee52d7900a218d3d10a7d0f1e9a19e349392d07339"
+    }
+  ],
+  "excluded": [],
+  "findings": [
+    {
+      "id": "R115",
+      "severity": "important",
+      "origin": "correction",
+      "from": "R114",
+      "path": "ADOPTION_GUIDE.md",
+      "summary": "The guide calls a leftover an install in use where one category is missing, and says to delete it with its changes.",
+      "status": "fixed",
+      "check": "skills/agent-workflow/tests/test_install.py test_a_partial_install_in_use_is_upgraded_where_it_is; reading of ADOPTION_GUIDE.md"
+    },
+    {
+      "id": "R116",
+      "severity": "important",
+      "origin": "correction",
+      "from": "R86",
+      "path": "skills/agent-workflow/wflib/inst_plan.py",
+      "summary": "Old skills are not noticed when only their main skill is a link to the adopted one; env/dev refused.",
+      "status": "fixed",
+      "check": "skills/agent-workflow/tests/test_install.py test_a_folder_with_one_link_and_old_files_is_another_copy"
+    },
+    {
+      "id": "R117",
+      "severity": "minor",
+      "origin": "correction",
+      "from": "R116",
+      "path": "skills/agent-workflow/wflib/inst_plan.py",
+      "status": "open",
+      "summary": "With two copies the refusal of adopt can show the version of one next to the folder of the other.",
+      "reason": "Decided by semola: the refusal and the folder it names are right, only the version in the text can be wrong. To be corrected with R72 in the next work."
+    }
+  ],
+  "acceptance": null,
+  "approach_change": {
+    "summary": "Approach 20, after R115 and R116. A folder is the same copy only when every file of the method in it leads to the adopted folder, not when its main file does. In the guide a leftover is what is no longer in use; an install in use, also a partial one, is upgraded. wf adopt was compared with env/dev on generated projects.",
+    "approved_by": "semola",
+    "findings": [
+      "R115",
+      "R116"
+    ]
+  }
+}

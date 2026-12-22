@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "task_id": "review-rules",
+  "plan_path": "WORKFLOW_HANDOFFS/review-rules/plan.r6.approved.json",
+  "plan_sha256": "823ac0ea28d5d43d88f54b11b6d5addb04eccc2e5845645e700aaee5a73d3237",
+  "step_id": "C7-VERIFY",
+  "criterion_ref": "REG2",
+  "command": "git diff --exit-code origin/env/dev -- skills/agent-workflow/handoff.schema.json skills/agent-workflow/handoff.schema.v2.json skills/agent-workflow/validate_handoff.py skills/change-assurance/certify_change.py",
+  "cwd": ".",
+  "started_at": "2026-12-22T19:52:10Z",
+  "duration_seconds": 0.038,
+  "exit_code": 0,
+  "timed_out": false,
+  "output_tail": "",
+  "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "match": {
+    "exit_code": 0
+  },
+  "match_result": true
+}

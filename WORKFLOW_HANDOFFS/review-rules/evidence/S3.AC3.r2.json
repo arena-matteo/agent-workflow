@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "task_id": "review-rules",
+  "plan_path": "WORKFLOW_HANDOFFS/review-rules/plan.r1.approved.json",
+  "plan_sha256": "2bd08475744ec2d8239b467e0998b035328028125238f98c04da6509cc26c43f",
+  "step_id": "S3",
+  "criterion_ref": "AC3",
+  "command": "python skills/agent-workflow/wf.py selftest",
+  "cwd": ".",
+  "started_at": "2026-12-21T21:20:51Z",
+  "duration_seconds": 14.466,
+  "exit_code": 0,
+  "timed_out": false,
+  "output_tail": ".......................................s................................................................................................................................................................................................................................................sss...................................................................................................................................s...s..............................................ssss.......................s.............................................sssssssssssssssssssssssss...ssssssssssss..........ssssssssssssssss....sssssssssssssssssssssssssssssssssssssssss......sssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssss.ssssssss....s..s...........................................\n----------------------------------------------------------------------\nRan 786 tests in 14.124s\n\nOK (skipped=186)\nunit tests: 786 run, 0 problem(s)\nconsistency checks: 0 problem(s)\nselftest: OK\n",
+  "output_sha256": "b7fbd099450e1c79c137601b43a4b4af4023b1018efa2470437d060b1a40556d",
+  "match": {
+    "exit_code": 0,
+    "regex": "selftest: OK"
+  },
+  "match_result": true
+}

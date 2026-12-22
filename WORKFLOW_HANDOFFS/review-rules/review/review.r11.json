@@ -1,0 +1,123 @@
+{
+  "record_version": "1.1",
+  "task_id": "review-rules",
+  "round": 11,
+  "created_at": "2026-12-22T13:19:37Z",
+  "plan": {
+    "path": "WORKFLOW_HANDOFFS/review-rules/plan.r4.approved.json",
+    "from_revision": 1
+  },
+  "reviewer": {
+    "kind": "tool",
+    "name": "/code-review high (Claude Code) on explicit file targets"
+  },
+  "compared": "the five listed files as in the working tree (round 11), given to the reviewer as explicit targets",
+  "limits": [
+    "The reviewer reported again R23, R24, R29, R30, R40, R42 and R43, already deferred: they are not repeated here."
+  ],
+  "files": [
+    {
+      "path": "CHANGELOG.md",
+      "sha256": "0ca089ee9f74192411fa23aa8e0fada296449693f295f9e854d01a3926f805ec"
+    },
+    {
+      "path": "project-context.example.md",
+      "sha256": "1564f42f50f1010d93a7141f239a4b48c3b1148fad6a0b4e022ae6803e2e9437"
+    },
+    {
+      "path": "skills/agent-workflow/tests/test_check_review.py",
+      "sha256": "5fd3f016c68679616ffd1b29292aefb347a5fda74d8a249fc5b1b9028ef8126a"
+    },
+    {
+      "path": "skills/independent-review/SKILL.md",
+      "sha256": "509a3cefed8eb87432ed48c17a14ab2aa77e9a7593ff0072bae9bf76f4a299a8"
+    },
+    {
+      "path": "skills/independent-review/check_review.py",
+      "sha256": "9a50d05c3121ed9dbd9fb0c6850e9b2ecea4299b257525e69172675fe2a27cac"
+    }
+  ],
+  "excluded": [],
+  "findings": [
+    {
+      "id": "R40",
+      "severity": "important",
+      "origin": "pre-existing",
+      "path": "skills/independent-review/check_review.py",
+      "summary": "pending prints PENDING: none when a review folder cannot be entered or is a symbolic link: the search skips it in silence.",
+      "status": "deferred",
+      "issue": "arena-matteo/agent-workflow#12",
+      "reason": "It concerns which folders the promotion gate reads; the review can be used. To be solved with the other findings on the gate.",
+      "decided_by": "semola"
+    },
+    {
+      "id": "R41",
+      "severity": "important",
+      "origin": "correction",
+      "from": "R35",
+      "path": "skills/independent-review/SKILL.md",
+      "summary": "The skill says that the check fails where the project forbids reservations, but the command does not know that rule and passes.",
+      "status": "fixed",
+      "check": "skills/agent-workflow/tests/test_check_review.py::ForbiddenReservationsTests::test_an_accepted_finding_fails_the_check_and_the_closing"
+    },
+    {
+      "id": "R42",
+      "severity": "important",
+      "origin": "pre-existing",
+      "path": "skills/independent-review/check_review.py",
+      "summary": "After an upgrade rule 1 is applied to a finding that appeared in a round of record version 1.0, against the promise that the new rules hold for rounds of 1.1.",
+      "status": "deferred",
+      "issue": "arena-matteo/agent-workflow#13",
+      "reason": "It concerns only reviews begun with rounds of record version 1.0; new reviews are not touched.",
+      "decided_by": "semola"
+    },
+    {
+      "id": "R43",
+      "severity": "important",
+      "origin": "pre-existing",
+      "path": "skills/independent-review/check_review.py",
+      "summary": "A file named review.r<N>.json kept elsewhere in the task, for example in evidence/, is read as a review and blocks pending.",
+      "status": "deferred",
+      "issue": "arena-matteo/agent-workflow#12",
+      "reason": "It concerns which folders the promotion gate reads; the review can be used. To be solved with the other findings on the gate.",
+      "decided_by": "semola"
+    },
+    {
+      "id": "R44",
+      "severity": "important",
+      "origin": "pre-existing",
+      "path": "skills/independent-review/check_review.py",
+      "summary": "A round of 1.0 with an extra field named origin or approach_change, ignored by 2.1.0, is now blocked.",
+      "status": "deferred",
+      "issue": "arena-matteo/agent-workflow#13",
+      "reason": "It concerns only reviews begun with rounds of record version 1.0; new reviews are not touched.",
+      "decided_by": "semola"
+    },
+    {
+      "id": "R45",
+      "severity": "important",
+      "origin": "correction",
+      "from": "R41",
+      "path": "skills/independent-review/check_review.py",
+      "summary": "Where reservations are forbidden, an accepted important finding passes unsigned when a later round lowers it to minor.",
+      "status": "open"
+    },
+    {
+      "id": "R46",
+      "severity": "important",
+      "origin": "correction",
+      "from": "R41",
+      "path": "skills/independent-review/check_review.py",
+      "summary": "Where reservations are forbidden, a file accepted without a review passes unsigned when a later round moves it to excluded.",
+      "status": "open"
+    }
+  ],
+  "acceptance": null,
+  "approach_change": {
+    "summary": "Approach 7 (THINK.r4, decision 19, plan revision 4), after R41: the prohibition of reservations is no longer a sentence of the skill but a setting of the project, .agent-workflow/review.json, that check and close read through one function. It forbids only what a review could avoid and does not judge closed work again; a malformed setting is blocked.",
+    "approved_by": "semola",
+    "findings": [
+      "R41"
+    ]
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "replaced": [
+    {
+      "folder": "review",
+      "by": "review-r2",
+      "reason": "Decision 25 of the task (THINK.r3.md): the rounds stay as history and the review starts over in review-r2, then in review-r3",
+      "decided_by": "semola"
+    },
+    {
+      "folder": "review-r2",
+      "by": "review-r3",
+      "reason": "Decision 25 of the task (THINK.r3.md): the rounds stay as history and the review starts over in review-r3",
+      "decided_by": "semola"
+    }
+  ]
+}

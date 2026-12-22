@@ -1,0 +1,63 @@
+{
+  "record_version": "1.0",
+  "task_id": "independent-review",
+  "round": 2,
+  "created_at": "2026-12-18T10:23:26Z",
+  "plan": {
+    "path": "WORKFLOW_HANDOFFS/independent-review/plan.r3.approved.json",
+    "from_revision": 1
+  },
+  "reviewer": {
+    "kind": "tool",
+    "name": "code-review (medium) in a separate context"
+  },
+  "compared": "commit ceea83d, the correction of K1",
+  "limits": [],
+  "files": [
+    {
+      "path": "MANIFEST.json",
+      "sha256": "18cc0e3dcccd4fe33ee9ec3fc8104bfc5d23ed818c5de569e905ca5f12f66d57"
+    },
+    {
+      "path": "skills/agent-workflow/tests/test_check_review.py",
+      "sha256": "12faa798f44e3617779963a357c5d39131d7e8518617ec7feb667c298cd680ef"
+    },
+    {
+      "path": "skills/independent-review/SKILL.md",
+      "sha256": "352060e6f8a3d8b6f1db5e47c3ebfff5f62be6226a90a5f78403d7194117a787"
+    },
+    {
+      "path": "skills/independent-review/check_review.py",
+      "sha256": "f88893b3a52097d0f8a417f2f01a3e92b171fbbb95f2e16e1962224999b78aac"
+    }
+  ],
+  "excluded": [],
+  "findings": [
+    {
+      "id": "K1",
+      "severity": "important",
+      "path": "skills/independent-review/check_review.py",
+      "line": 302,
+      "summary": "A HIGH plan whose steps change no project file can never pass its mandatory review step.",
+      "status": "fixed",
+      "check": "test_work_without_project_files_is_accepted_by_a_person"
+    },
+    {
+      "id": "K2",
+      "severity": "important",
+      "path": "skills/independent-review/check_review.py",
+      "line": 302,
+      "summary": "The acceptance of closed work without files also passes later work without files.",
+      "status": "open"
+    },
+    {
+      "id": "K3",
+      "severity": "important",
+      "path": "skills/independent-review/check_review.py",
+      "line": 301,
+      "summary": "A task without any step report can pass as work that changed no path.",
+      "status": "open"
+    }
+  ],
+  "acceptance": null
+}

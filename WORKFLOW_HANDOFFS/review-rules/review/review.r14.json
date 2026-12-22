@@ -1,0 +1,116 @@
+{
+  "record_version": "1.1",
+  "task_id": "review-rules",
+  "round": 14,
+  "created_at": "2026-12-22T13:55:35Z",
+  "plan": {
+    "path": "WORKFLOW_HANDOFFS/review-rules/plan.r4.approved.json",
+    "from_revision": 1
+  },
+  "reviewer": {
+    "kind": "tool",
+    "name": "/code-review high (Claude Code) on explicit file targets"
+  },
+  "compared": "the five listed files as in the working tree (round 14), given to the reviewer as explicit targets",
+  "limits": [
+    "The reviewer reported again R34, already deferred: it is not repeated here.",
+    "R51-R53 are corrections of texts: the check named is a reading or a trial on a temporary project."
+  ],
+  "files": [
+    {
+      "path": "CHANGELOG.md",
+      "sha256": "fd78f6856806eda4486507ad5f529a531d67370c8047c1d5760d7615185b8290"
+    },
+    {
+      "path": "agents/executor.agent.md",
+      "sha256": "bd133ee13d58511d956104cdebe1c57dc6f2c7394074349f0d38237e13811a42"
+    },
+    {
+      "path": "skills/agent-workflow/SKILL.md",
+      "sha256": "9da9579f599d4a27cad4af949246c153d9e04906de784d0aa9dc5a52d68c6542"
+    },
+    {
+      "path": "skills/approval-gate/SKILL.md",
+      "sha256": "af5d87e9d1c551570c6ea71da47a38a5c1ccd6b61428bff4d9d628eabd2db8ef"
+    },
+    {
+      "path": "skills/independent-review/SKILL.md",
+      "sha256": "afcd9f4d60d48f5bebd7fdd2c2a89cd0090997d4c3d097294587702264605c29"
+    }
+  ],
+  "excluded": [],
+  "findings": [
+    {
+      "id": "R51",
+      "severity": "important",
+      "origin": "correction",
+      "from": "R50",
+      "path": "skills/approval-gate/SKILL.md",
+      "summary": "The promotion rule names the text printed by pending: a criterion that searches it passes when the summary of a deferred finding holds the same words.",
+      "status": "fixed",
+      "check": "no guide names the printed text of pending as a condition (search of PENDING: none in the *.md files outside WORKFLOW_HANDOFFS)"
+    },
+    {
+      "id": "R52",
+      "severity": "important",
+      "origin": "correction",
+      "from": "R47",
+      "path": "skills/independent-review/SKILL.md",
+      "summary": "The instruction to write an accepted finding by hand in the next round omits the fields the command needs (severity, origin, from), so it ends in BLOCKED.",
+      "status": "fixed",
+      "check": "trial: an accepted finding caused by a correction, first found in round 3, and an accepted file, copied whole into round 4, give REVIEW: PASS"
+    },
+    {
+      "id": "R53",
+      "severity": "important",
+      "origin": "pre-existing",
+      "path": "skills/independent-review/SKILL.md",
+      "summary": "A round just created by start, in any task, blocks pending for the whole project until it is completed, and the skill does not say so.",
+      "status": "fixed",
+      "check": "skills/independent-review/SKILL.md, Promotion gate: a round just opened by start blocks the gate until it is completed"
+    },
+    {
+      "id": "R54",
+      "severity": "important",
+      "origin": "correction",
+      "from": "R53",
+      "path": "skills/independent-review/SKILL.md",
+      "summary": "The skill says that a review in progress stops every promotion, but a completed round with an important finding open does not stop pending.",
+      "status": "open"
+    },
+    {
+      "id": "R55",
+      "severity": "important",
+      "origin": "correction",
+      "from": "R52",
+      "path": "skills/independent-review/SKILL.md",
+      "summary": "An accepted entry copied whole from a round without origin (1.0, or rounds 1-2) is blocked from round 3, and the skill does not say to add the origin.",
+      "status": "open"
+    },
+    {
+      "id": "R56",
+      "severity": "important",
+      "origin": "pre-existing",
+      "path": "skills/independent-review/SKILL.md",
+      "summary": "The skill does not say on which checkout to run pending: on a branch that is not the one promoted it can miss a deferral.",
+      "status": "open"
+    },
+    {
+      "id": "R57",
+      "severity": "important",
+      "origin": "pre-existing",
+      "path": "skills/independent-review/SKILL.md",
+      "summary": "The skill does not say that a deferred finding, once corrected, must be copied by hand into the next round as fixed: until then pending keeps listing it.",
+      "status": "open"
+    }
+  ],
+  "acceptance": null,
+  "approach_change": {
+    "summary": "Approach 10, within decisions 17 and 19, after R51 and R52: every rule names the exit code of the command and never its printed text, for the promotion gate as for the check; an entry carried to another round is copied whole instead of listing its fields in the text.",
+    "approved_by": "semola",
+    "findings": [
+      "R51",
+      "R52"
+    ]
+  }
+}

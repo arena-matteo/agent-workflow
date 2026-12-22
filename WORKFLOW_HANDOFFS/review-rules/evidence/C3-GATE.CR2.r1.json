@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "task_id": "review-rules",
+  "plan_path": "WORKFLOW_HANDOFFS/review-rules/plan.r6.approved.json",
+  "plan_sha256": "823ac0ea28d5d43d88f54b11b6d5addb04eccc2e5845645e700aaee5a73d3237",
+  "step_id": "C3-GATE",
+  "criterion_ref": "CR2",
+  "command": "python -m unittest discover -s skills/agent-workflow/tests -p test_check_review.py",
+  "cwd": ".",
+  "started_at": "2026-12-22T15:41:40Z",
+  "duration_seconds": 3.467,
+  "exit_code": 0,
+  "timed_out": false,
+  "output_tail": "................................................................................................................................\n----------------------------------------------------------------------\nRan 128 tests in 3.313s\n\nOK\n",
+  "output_sha256": "0ac54828687c3d1fd37dce0732ccbee0ce1de5a233c021676af9bc66422f4b71",
+  "match": {
+    "exit_code": 0
+  },
+  "match_result": true
+}

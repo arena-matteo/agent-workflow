@@ -1,0 +1,6 @@
+FAIL: test_adopting_next_to_any_leftover_folder_of_the_method_is_noticed (test_install.RealTemplateTests.test_adopting_next_to_any_leftover_folder_of_the_method_is_notice
+AssertionError: 'where it is' unexpectedly found in 'an earlier install of the method was found: skills in skills (2.0.0). This adoption writes to .github/agents, .github
+FAIL: test_adopting_next_to_any_leftover_folder_of_the_method_is_noticed (test_install.RealTemplateTests.test_adopting_next_to_any_leftover_folder_of_the_method_is_notice
+AssertionError: 'where it is' unexpectedly found in 'an earlier install of the method was found: agents in agents; instructions in instructions; skills in skills (2.0.0).
+Ran 6 tests in 3.592s
+FAILED (failures=2)

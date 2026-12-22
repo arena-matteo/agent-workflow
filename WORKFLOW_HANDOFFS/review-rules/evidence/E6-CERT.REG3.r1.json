@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "task_id": "review-rules",
+  "plan_path": "WORKFLOW_HANDOFFS/review-rules/plan.r8.approved.json",
+  "plan_sha256": "33bf7c1e8028a87a31d8e80c8a3a72944b4dec661bab21a4554a01326a71ceca",
+  "step_id": "E6-CERT",
+  "criterion_ref": "REG3",
+  "command": "python skills/change-assurance/certify_change.py WORKFLOW_HANDOFFS/review-rules/change/change-record.r8.json",
+  "cwd": ".",
+  "started_at": "2026-12-22T21:06:22Z",
+  "duration_seconds": 0.091,
+  "exit_code": 0,
+  "timed_out": false,
+  "output_tail": "# Quality certificate: CR-001 (review-rules)\nVerdict: **CERTIFIED**\n\n- G1 Change record integrity: PASS\n- G2 Plan lineage and approval: PASS\n- G3 Replan integrity and insertion point: PASS\n- G4 Execution completeness and ordering: PASS\n- G5 Re-verification of impacted completed work: PASS\n- G6 Non-regression against the frozen baseline: PASS\n- G7 Coverage of the impacted scope: PASS\n- G8 Blast-radius conformance: PASS\n",
+  "output_sha256": "bab2df8e64f3471d7cdd1697ec8f991f7cdc6e14b72d0bb140c2aef49fe5f9d7",
+  "match": {
+    "exit_code": 0,
+    "regex": "\\bCERTIFIED\\b(?!_)"
+  },
+  "match_result": true
+}

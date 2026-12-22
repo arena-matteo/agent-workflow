@@ -1,0 +1,53 @@
+........................................F...F.F.................F........................
+======================================================================
+FAIL: test_a_round_of_1_0_does_not_follow_one_of_1_1 (test_check_review.ReviewRulesTests.test_a_round_of_1_0_does_not_follow_one_of_1_1)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "skills/agent-workflow/tests/test_check_review.py", line 654, in test_a_round_of_1_0_does_not_follow_one_of_1_1
+    self.verdict(2, "BLOCKED", "review.r4.json: record version 1.0 after a round of 1.1")
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "skills/agent-workflow/tests/test_check_review.py", line 86, in verdict
+    self.assertEqual((found, out.splitlines()[0]), (code, "REVIEW: " + verdict), out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Tuples differ: (0, 'REVIEW: PASS') != (2, 'REVIEW: BLOCKED')
+
+First differing element 0:
+0
+2
+
+- (0, 'REVIEW: PASS')
++ (2, 'REVIEW: BLOCKED') : REVIEW: PASS
+
+
+======================================================================
+FAIL: test_pending_is_blocked_when_there_is_no_folder_of_tasks (test_check_review.ReviewRulesTests.test_pending_is_blocked_when_there_is_no_folder_of_tasks)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "skills/agent-workflow/tests/test_check_review.py", line 871, in test_pending_is_blocked_when_there_is_no_folder_of_tasks
+    self.assertEqual(code, 2, out.getvalue())
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 0 != 2 : PENDING: none
+
+
+======================================================================
+FAIL: test_pending_names_an_unreadable_review_and_still_lists_the_others (test_check_review.ReviewRulesTests.test_pending_names_an_unreadable_review_and_still_lists_the_others)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "skills/agent-workflow/tests/test_check_review.py", line 882, in test_pending_names_an_unreadable_review_and_still_lists_the_others
+    self.assertIn(item, out)
+    ~~~~~~~~~~~~~^^^^^^^^^^^
+AssertionError: 'PENDING: 1 deferred finding(s)' not found in 'REVIEW: BLOCKED\n  review.r1.json: unsupported record_version\n'
+
+======================================================================
+FAIL: test_the_criterion_reads_only_the_verdict (test_check_review.ReviewRulesTests.test_the_criterion_reads_only_the_verdict)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "skills/agent-workflow/tests/test_check_review.py", line 894, in test_the_criterion_reads_only_the_verdict
+    self.assertIsNone(re.search(pattern, self.verdict(0, "PASS_WITH_RESERVATIONS")))
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: <re.Match object; span=(133, 145), match='REVIEW: PASS'> is not None
+
+----------------------------------------------------------------------
+Ran 89 tests in 2.354s
+
+FAILED (failures=4)

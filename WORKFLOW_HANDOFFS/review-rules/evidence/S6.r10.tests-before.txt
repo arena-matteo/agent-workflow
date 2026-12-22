@@ -1,0 +1,269 @@
+.....................FFFFFFFFFFFFF......................................................................
+======================================================================
+FAIL: test_a_file_accepted_without_a_review_fails (test_check_review.ForbiddenReservationsTests.test_a_file_accepted_without_a_review_fails)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "skills/agent-workflow/tests/test_check_review.py", line 938, in test_a_file_accepted_without_a_review_fails
+    self.verdict(1, "FAIL", "src/a.py was not reviewed in its last form, accepted by Ann", "forbids reservations")
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "skills/agent-workflow/tests/test_check_review.py", line 85, in verdict
+    self.assertEqual((found, out.splitlines()[0]), (code, "REVIEW: " + verdict), out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Tuples differ: (0, 'REVIEW: PASS_WITH_RESERVATIONS') != (1, 'REVIEW: FAIL')
+
+First differing element 0:
+0
+1
+
+- (0, 'REVIEW: PASS_WITH_RESERVATIONS')
++ (1, 'REVIEW: FAIL') : REVIEW: PASS_WITH_RESERVATIONS
+  RESERVATION: src/a.py was not reviewed in its last form, accepted by Ann
+
+
+======================================================================
+FAIL: test_a_malformed_setting_is_blocked_and_never_ignored (test_check_review.ForbiddenReservationsTests.test_a_malformed_setting_is_blocked_and_never_ignored) (content='')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "skills/agent-workflow/tests/test_check_review.py", line 986, in test_a_malformed_setting_is_blocked_and_never_ignored
+    self.verdict(2, "BLOCKED", self.SETTING, command=command)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "skills/agent-workflow/tests/test_check_review.py", line 85, in verdict
+    self.assertEqual((found, out.splitlines()[0]), (code, "REVIEW: " + verdict), out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Tuples differ: (0, 'REVIEW: PASS') != (2, 'REVIEW: BLOCKED')
+
+First differing element 0:
+0
+2
+
+- (0, 'REVIEW: PASS')
++ (2, 'REVIEW: BLOCKED') : REVIEW: PASS
+
+
+======================================================================
+FAIL: test_a_malformed_setting_is_blocked_and_never_ignored (test_check_review.ForbiddenReservationsTests.test_a_malformed_setting_is_blocked_and_never_ignored) (content='not json')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "skills/agent-workflow/tests/test_check_review.py", line 986, in test_a_malformed_setting_is_blocked_and_never_ignored
+    self.verdict(2, "BLOCKED", self.SETTING, command=command)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "skills/agent-workflow/tests/test_check_review.py", line 85, in verdict
+    self.assertEqual((found, out.splitlines()[0]), (code, "REVIEW: " + verdict), out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Tuples differ: (0, 'REVIEW: PASS') != (2, 'REVIEW: BLOCKED')
+
+First differing element 0:
+0
+2
+
+- (0, 'REVIEW: PASS')
++ (2, 'REVIEW: BLOCKED') : REVIEW: PASS
+
+
+======================================================================
+FAIL: test_a_malformed_setting_is_blocked_and_never_ignored (test_check_review.ForbiddenReservationsTests.test_a_malformed_setting_is_blocked_and_never_ignored) (content='[]')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "skills/agent-workflow/tests/test_check_review.py", line 986, in test_a_malformed_setting_is_blocked_and_never_ignored
+    self.verdict(2, "BLOCKED", self.SETTING, command=command)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "skills/agent-workflow/tests/test_check_review.py", line 85, in verdict
+    self.assertEqual((found, out.splitlines()[0]), (code, "REVIEW: " + verdict), out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Tuples differ: (0, 'REVIEW: PASS') != (2, 'REVIEW: BLOCKED')
+
+First differing element 0:
+0
+2
+
+- (0, 'REVIEW: PASS')
++ (2, 'REVIEW: BLOCKED') : REVIEW: PASS
+
+
+======================================================================
+FAIL: test_a_malformed_setting_is_blocked_and_never_ignored (test_check_review.ForbiddenReservationsTests.test_a_malformed_setting_is_blocked_and_never_ignored) (content='{}')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "skills/agent-workflow/tests/test_check_review.py", line 986, in test_a_malformed_setting_is_blocked_and_never_ignored
+    self.verdict(2, "BLOCKED", self.SETTING, command=command)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "skills/agent-workflow/tests/test_check_review.py", line 85, in verdict
+    self.assertEqual((found, out.splitlines()[0]), (code, "REVIEW: " + verdict), out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Tuples differ: (0, 'REVIEW: PASS') != (2, 'REVIEW: BLOCKED')
+
+First differing element 0:
+0
+2
+
+- (0, 'REVIEW: PASS')
++ (2, 'REVIEW: BLOCKED') : REVIEW: PASS
+
+
+======================================================================
+FAIL: test_a_malformed_setting_is_blocked_and_never_ignored (test_check_review.ForbiddenReservationsTests.test_a_malformed_setting_is_blocked_and_never_ignored) (content='null')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "skills/agent-workflow/tests/test_check_review.py", line 986, in test_a_malformed_setting_is_blocked_and_never_ignored
+    self.verdict(2, "BLOCKED", self.SETTING, command=command)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "skills/agent-workflow/tests/test_check_review.py", line 85, in verdict
+    self.assertEqual((found, out.splitlines()[0]), (code, "REVIEW: " + verdict), out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Tuples differ: (0, 'REVIEW: PASS') != (2, 'REVIEW: BLOCKED')
+
+First differing element 0:
+0
+2
+
+- (0, 'REVIEW: PASS')
++ (2, 'REVIEW: BLOCKED') : REVIEW: PASS
+
+
+======================================================================
+FAIL: test_a_malformed_setting_is_blocked_and_never_ignored (test_check_review.ForbiddenReservationsTests.test_a_malformed_setting_is_blocked_and_never_ignored) (content='{"forbid_reservations": "yes"}')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "skills/agent-workflow/tests/test_check_review.py", line 986, in test_a_malformed_setting_is_blocked_and_never_ignored
+    self.verdict(2, "BLOCKED", self.SETTING, command=command)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "skills/agent-workflow/tests/test_check_review.py", line 85, in verdict
+    self.assertEqual((found, out.splitlines()[0]), (code, "REVIEW: " + verdict), out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Tuples differ: (0, 'REVIEW: PASS') != (2, 'REVIEW: BLOCKED')
+
+First differing element 0:
+0
+2
+
+- (0, 'REVIEW: PASS')
++ (2, 'REVIEW: BLOCKED') : REVIEW: PASS
+
+
+======================================================================
+FAIL: test_a_malformed_setting_is_blocked_and_never_ignored (test_check_review.ForbiddenReservationsTests.test_a_malformed_setting_is_blocked_and_never_ignored) (content='{"forbid_reservations": 1}')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "skills/agent-workflow/tests/test_check_review.py", line 986, in test_a_malformed_setting_is_blocked_and_never_ignored
+    self.verdict(2, "BLOCKED", self.SETTING, command=command)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "skills/agent-workflow/tests/test_check_review.py", line 85, in verdict
+    self.assertEqual((found, out.splitlines()[0]), (code, "REVIEW: " + verdict), out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Tuples differ: (0, 'REVIEW: PASS') != (2, 'REVIEW: BLOCKED')
+
+First differing element 0:
+0
+2
+
+- (0, 'REVIEW: PASS')
++ (2, 'REVIEW: BLOCKED') : REVIEW: PASS
+
+
+======================================================================
+FAIL: test_a_malformed_setting_is_blocked_and_never_ignored (test_check_review.ForbiddenReservationsTests.test_a_malformed_setting_is_blocked_and_never_ignored) (content='{"forbid_reservation": true}')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "skills/agent-workflow/tests/test_check_review.py", line 986, in test_a_malformed_setting_is_blocked_and_never_ignored
+    self.verdict(2, "BLOCKED", self.SETTING, command=command)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "skills/agent-workflow/tests/test_check_review.py", line 85, in verdict
+    self.assertEqual((found, out.splitlines()[0]), (code, "REVIEW: " + verdict), out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Tuples differ: (0, 'REVIEW: PASS') != (2, 'REVIEW: BLOCKED')
+
+First differing element 0:
+0
+2
+
+- (0, 'REVIEW: PASS')
++ (2, 'REVIEW: BLOCKED') : REVIEW: PASS
+
+
+======================================================================
+FAIL: test_a_malformed_setting_is_blocked_and_never_ignored (test_check_review.ForbiddenReservationsTests.test_a_malformed_setting_is_blocked_and_never_ignored) (content='{"forbid_reservations": true, "other": 1}')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "skills/agent-workflow/tests/test_check_review.py", line 986, in test_a_malformed_setting_is_blocked_and_never_ignored
+    self.verdict(2, "BLOCKED", self.SETTING, command=command)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "skills/agent-workflow/tests/test_check_review.py", line 85, in verdict
+    self.assertEqual((found, out.splitlines()[0]), (code, "REVIEW: " + verdict), out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Tuples differ: (0, 'REVIEW: PASS') != (2, 'REVIEW: BLOCKED')
+
+First differing element 0:
+0
+2
+
+- (0, 'REVIEW: PASS')
++ (2, 'REVIEW: BLOCKED') : REVIEW: PASS
+
+
+======================================================================
+FAIL: test_a_setting_that_leads_nowhere_is_blocked (test_check_review.ForbiddenReservationsTests.test_a_setting_that_leads_nowhere_is_blocked)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "skills/agent-workflow/tests/test_check_review.py", line 994, in test_a_setting_that_leads_nowhere_is_blocked
+    self.verdict(2, "BLOCKED", self.SETTING)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "skills/agent-workflow/tests/test_check_review.py", line 85, in verdict
+    self.assertEqual((found, out.splitlines()[0]), (code, "REVIEW: " + verdict), out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Tuples differ: (0, 'REVIEW: PASS') != (2, 'REVIEW: BLOCKED')
+
+First differing element 0:
+0
+2
+
+- (0, 'REVIEW: PASS')
++ (2, 'REVIEW: BLOCKED') : REVIEW: PASS
+
+
+======================================================================
+FAIL: test_an_accepted_finding_fails_the_check_and_the_closing (test_check_review.ForbiddenReservationsTests.test_an_accepted_finding_fails_the_check_and_the_closing)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "skills/agent-workflow/tests/test_check_review.py", line 926, in test_an_accepted_finding_fails_the_check_and_the_closing
+    out = self.verdict(1, "FAIL", "F1 (wrong total) is important and accepted by Ann", "forbids reservations", command=command)
+  File "skills/agent-workflow/tests/test_check_review.py", line 85, in verdict
+    self.assertEqual((found, out.splitlines()[0]), (code, "REVIEW: " + verdict), out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Tuples differ: (0, 'REVIEW: PASS_WITH_RESERVATIONS') != (1, 'REVIEW: FAIL')
+
+First differing element 0:
+0
+1
+
+- (0, 'REVIEW: PASS_WITH_RESERVATIONS')
++ (1, 'REVIEW: FAIL') : REVIEW: PASS_WITH_RESERVATIONS
+  RESERVATION: F1 (wrong total) is important and accepted by Ann
+
+
+======================================================================
+FAIL: test_closed_work_is_not_judged_again (test_check_review.ForbiddenReservationsTests.test_closed_work_is_not_judged_again)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "skills/agent-workflow/tests/test_check_review.py", line 976, in test_closed_work_is_not_judged_again
+    out = self.verdict(1, "FAIL", "F2 (new defect) is important and accepted by Ann")
+  File "skills/agent-workflow/tests/test_check_review.py", line 85, in verdict
+    self.assertEqual((found, out.splitlines()[0]), (code, "REVIEW: " + verdict), out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Tuples differ: (0, 'REVIEW: PASS_WITH_RESERVATIONS') != (1, 'REVIEW: FAIL')
+
+First differing element 0:
+0
+1
+
+- (0, 'REVIEW: PASS_WITH_RESERVATIONS')
++ (1, 'REVIEW: FAIL') : REVIEW: PASS_WITH_RESERVATIONS
+  RESERVATION: src/a.py was not reviewed in its last form, accepted by Ann
+  RESERVATION: F1 (wrong total) is important and accepted by Ann
+  RESERVATION: F2 (new defect) is important and accepted by Ann
+  NOTE: 2 path(s) belong to closed work: later changes to them are not considered
+
+
+----------------------------------------------------------------------
+Ran 96 tests in 2.556s
+
+FAILED (failures=13)

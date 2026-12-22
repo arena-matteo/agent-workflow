@@ -1,0 +1,4 @@
+FAIL: test_a_folder_with_one_link_and_old_files_is_another_copy (test_install.RealTemplateTests.test_a_folder_with_one_link_and_old_files_is_another_copy)
+AssertionError: Tuples differ: (0, None) != (1, True)
+Ran 26 tests in 13.657s
+FAILED (failures=1)

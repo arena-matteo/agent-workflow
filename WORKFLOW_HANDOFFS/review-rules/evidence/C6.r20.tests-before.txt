@@ -1,0 +1,242 @@
+.................................................................F.............F................................................................
+======================================================================
+FAIL: test_a_replaced_folder_left_without_rounds_leaves_the_declaration (test_check_review.PromotionGateTests.test_a_replaced_folder_left_without_rounds_leaves_the_declaration)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "skills/agent-workflow/tests/test_check_review.py", line 1154, in test_a_replaced_folder_left_without_rounds_leaves_the_declaration
+    self.gate(2, "if it was the only one, remove its item from review-folders.json too")
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "skills/agent-workflow/tests/test_check_review.py", line 1031, in gate
+    self.assertIn(item, out)
+    ~~~~~~~~~~~~~^^^^^^^^^^^
+AssertionError: 'if it was the only one, remove its item from review-folders.json too' not found in 'REVIEW: BLOCKED\n  orders/review: review.r1.json: reviewer needs a kind (tool, agent, human) and a name (it is replaced, but what it left must be readable: restore the file, or delete the last round if it was never completed)\n'
+
+======================================================================
+FAIL: test_evidence_of_a_step_called_review_is_not_a_round (test_check_review.PromotionGateTests.test_evidence_of_a_step_called_review_is_not_a_round)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "skills/agent-workflow/tests/test_check_review.py", line 1225, in test_evidence_of_a_step_called_review_is_not_a_round
+    self.gate(0, "PENDING: none")
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+  File "skills/agent-workflow/tests/test_check_review.py", line 1029, in gate
+    self.assertEqual(found, code, out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+AssertionError: 2 != 0 : REVIEW: BLOCKED
+  orders/evidence: review.result.r1.json: the name must be review.r<N>.json (if it is a copy, rename the file)
+
+
+----------------------------------------------------------------------
+Ran 144 tests in 4.485s
+
+FAILED (failures=2)
+.FF.FF.......FFFFF..F...FFFF..
+======================================================================
+FAIL: test_a_copy_of_this_version_made_by_hand_is_recognised (test_install.RealTemplateTests.test_a_copy_of_this_version_made_by_hand_is_recognised)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "skills/agent-workflow/tests/test_install.py", line 2687, in test_a_copy_of_this_version_made_by_hand_is_recognised
+    self.refused("agents", "instructions")
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "skills/agent-workflow/tests/test_install.py", line 2632, in refused
+    self.named_upgrades(found[0])
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^
+  File "skills/agent-workflow/tests/test_install.py", line 2638, in named_upgrades
+    self.assertIsNotNone(command, finding)
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+AssertionError: unexpectedly None : an earlier install of the method was found: agents in agents; instructions in instructions (unknown). This adoption writes to .github/agents, .github/instructions, .github/skills and would leave files of the method in more than one place. To update the install use `wf upgrade` without naming folders: it takes the first place listed for each category. Name the folders only when another copy is the one to update
+
+======================================================================
+FAIL: test_a_customized_or_older_copy_is_recognised_by_its_names (test_install.RealTemplateTests.test_a_customized_or_older_copy_is_recognised_by_its_names)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "skills/agent-workflow/tests/test_install.py", line 2698, in test_a_customized_or_older_copy_is_recognised_by_its_names
+    self.refused("agents", "instructions")
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "skills/agent-workflow/tests/test_install.py", line 2632, in refused
+    self.named_upgrades(found[0])
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^
+  File "skills/agent-workflow/tests/test_install.py", line 2638, in named_upgrades
+    self.assertIsNotNone(command, finding)
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+AssertionError: unexpectedly None : an earlier install of the method was found: agents in agents; instructions in instructions (unknown). This adoption writes to .github/agents, .github/instructions, .github/skills and would leave files of the method in more than one place. To update the install use `wf upgrade` without naming folders: it takes the first place listed for each category. Name the folders only when another copy is the one to update
+
+======================================================================
+FAIL: test_a_leftover_folder_is_seen_also_when_the_adopted_place_has_the_method (test_install.RealTemplateTests.test_a_leftover_folder_is_seen_also_when_the_adopted_place_has_the_method) (args=('--layout', 'github'))
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "skills/agent-workflow/tests/test_install.py", line 2663, in test_a_leftover_folder_is_seen_also_when_the_adopted_place_has_the_method
+    self.assertIn("agents in agents and .github/agents", self.refused("agents", ".github/agents", args=args))
+                                                         ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "skills/agent-workflow/tests/test_install.py", line 2632, in refused
+    self.named_upgrades(found[0])
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^
+  File "skills/agent-workflow/tests/test_install.py", line 2638, in named_upgrades
+    self.assertIsNotNone(command, finding)
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+AssertionError: unexpectedly None : an earlier install of the method was found: agents in agents and .github/agents; instructions in .github/instructions; skills in .github/skills (2.0.0). This adoption writes to .github/agents, .github/instructions, .github/skills and would leave files of the method in more than one place. To update the install use `wf upgrade` without naming folders: it takes the first place listed for each category. Name the folders only when another copy is the one to update
+
+======================================================================
+FAIL: test_a_leftover_folder_is_seen_also_when_the_adopted_place_has_the_method (test_install.RealTemplateTests.test_a_leftover_folder_is_seen_also_when_the_adopted_place_has_the_method) (args=())
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "skills/agent-workflow/tests/test_install.py", line 2663, in test_a_leftover_folder_is_seen_also_when_the_adopted_place_has_the_method
+    self.assertIn("agents in agents and .github/agents", self.refused("agents", ".github/agents", args=args))
+                                                         ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "skills/agent-workflow/tests/test_install.py", line 2632, in refused
+    self.named_upgrades(found[0])
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^
+  File "skills/agent-workflow/tests/test_install.py", line 2638, in named_upgrades
+    self.assertIsNotNone(command, finding)
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+AssertionError: unexpectedly None : an earlier install of the method was found: agents in agents and .github/agents; instructions in .github/instructions; skills in .github/skills (2.0.0). This adoption writes to agents, .github/instructions, .github/skills and would leave files of the method in more than one place. To update the install use `wf upgrade` without naming folders: it takes the first place listed for each category. Name the folders only when another copy is the one to update
+
+======================================================================
+FAIL: test_adopting_next_to_any_leftover_folder_of_the_method_is_refused (test_install.RealTemplateTests.test_adopting_next_to_any_leftover_folder_of_the_method_is_refused) (categories=('agents',))
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "skills/agent-workflow/tests/test_install.py", line 2655, in test_adopting_next_to_any_leftover_folder_of_the_method_is_refused
+    self.refused(*categories)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "skills/agent-workflow/tests/test_install.py", line 2632, in refused
+    self.named_upgrades(found[0])
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^
+  File "skills/agent-workflow/tests/test_install.py", line 2638, in named_upgrades
+    self.assertIsNotNone(command, finding)
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+AssertionError: unexpectedly None : an earlier install of the method was found: agents in agents (unknown). This adoption writes to .github/agents, .github/instructions, .github/skills and would leave files of the method in more than one place. To update the install use `wf upgrade` without naming folders: it takes the first place listed for each category. Name the folders only when another copy is the one to update
+
+======================================================================
+FAIL: test_adopting_next_to_any_leftover_folder_of_the_method_is_refused (test_install.RealTemplateTests.test_adopting_next_to_any_leftover_folder_of_the_method_is_refused) (categories=('instructions',))
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "skills/agent-workflow/tests/test_install.py", line 2655, in test_adopting_next_to_any_leftover_folder_of_the_method_is_refused
+    self.refused(*categories)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "skills/agent-workflow/tests/test_install.py", line 2632, in refused
+    self.named_upgrades(found[0])
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^
+  File "skills/agent-workflow/tests/test_install.py", line 2638, in named_upgrades
+    self.assertIsNotNone(command, finding)
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+AssertionError: unexpectedly None : an earlier install of the method was found: instructions in instructions (unknown). This adoption writes to .github/agents, .github/instructions, .github/skills and would leave files of the method in more than one place. To update the install use `wf upgrade` without naming folders: it takes the first place listed for each category. Name the folders only when another copy is the one to update
+
+======================================================================
+FAIL: test_adopting_next_to_any_leftover_folder_of_the_method_is_refused (test_install.RealTemplateTests.test_adopting_next_to_any_leftover_folder_of_the_method_is_refused) (categories=('skills',))
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "skills/agent-workflow/tests/test_install.py", line 2655, in test_adopting_next_to_any_leftover_folder_of_the_method_is_refused
+    self.refused(*categories)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "skills/agent-workflow/tests/test_install.py", line 2632, in refused
+    self.named_upgrades(found[0])
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^
+  File "skills/agent-workflow/tests/test_install.py", line 2638, in named_upgrades
+    self.assertIsNotNone(command, finding)
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+AssertionError: unexpectedly None : an earlier install of the method was found: skills in skills (2.0.0). This adoption writes to .github/agents, .github/instructions, .github/skills and would leave files of the method in more than one place. To update the install use `wf upgrade` without naming folders: it takes the first place listed for each category. Name the folders only when another copy is the one to update
+
+======================================================================
+FAIL: test_adopting_next_to_any_leftover_folder_of_the_method_is_refused (test_install.RealTemplateTests.test_adopting_next_to_any_leftover_folder_of_the_method_is_refused) (categories=('agents', 'instructions'))
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "skills/agent-workflow/tests/test_install.py", line 2655, in test_adopting_next_to_any_leftover_folder_of_the_method_is_refused
+    self.refused(*categories)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "skills/agent-workflow/tests/test_install.py", line 2632, in refused
+    self.named_upgrades(found[0])
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^
+  File "skills/agent-workflow/tests/test_install.py", line 2638, in named_upgrades
+    self.assertIsNotNone(command, finding)
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+AssertionError: unexpectedly None : an earlier install of the method was found: agents in agents; instructions in instructions (unknown). This adoption writes to .github/agents, .github/instructions, .github/skills and would leave files of the method in more than one place. To update the install use `wf upgrade` without naming folders: it takes the first place listed for each category. Name the folders only when another copy is the one to update
+
+======================================================================
+FAIL: test_adopting_next_to_any_leftover_folder_of_the_method_is_refused (test_install.RealTemplateTests.test_adopting_next_to_any_leftover_folder_of_the_method_is_refused) (categories=('agents', 'instructions', 'skills'))
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "skills/agent-workflow/tests/test_install.py", line 2655, in test_adopting_next_to_any_leftover_folder_of_the_method_is_refused
+    self.refused(*categories)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "skills/agent-workflow/tests/test_install.py", line 2632, in refused
+    self.named_upgrades(found[0])
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^
+  File "skills/agent-workflow/tests/test_install.py", line 2638, in named_upgrades
+    self.assertIsNotNone(command, finding)
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+AssertionError: unexpectedly None : an earlier install of the method was found: agents in agents; instructions in instructions; skills in skills (2.0.0). This adoption writes to .github/agents, .github/instructions, .github/skills and would leave files of the method in more than one place. To update the install use `wf upgrade` without naming folders: it takes the first place listed for each category. Name the folders only when another copy is the one to update
+
+======================================================================
+FAIL: test_agents_of_another_harness_are_recognised (test_install.RealTemplateTests.test_agents_of_another_harness_are_recognised)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "skills/agent-workflow/tests/test_install.py", line 2705, in test_agents_of_another_harness_are_recognised
+    self.refused(".github/agents", args=("--layout", "template"))
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "skills/agent-workflow/tests/test_install.py", line 2632, in refused
+    self.named_upgrades(found[0])
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^
+  File "skills/agent-workflow/tests/test_install.py", line 2638, in named_upgrades
+    self.assertIsNotNone(command, finding)
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+AssertionError: unexpectedly None : an earlier install of the method was found: agents in .github/agents (unknown). This adoption writes to agents, instructions, skills and would leave files of the method in more than one place. To update the install use `wf upgrade` without naming folders: it takes the first place listed for each category. Name the folders only when another copy is the one to update
+
+======================================================================
+FAIL: test_one_install_in_two_places_is_not_called_two_copies (test_install.RealTemplateTests.test_one_install_in_two_places_is_not_called_two_copies)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "skills/agent-workflow/tests/test_install.py", line 2672, in test_one_install_in_two_places_is_not_called_two_copies
+    self.assertIn("agents in .github/agents; instructions in instructions; skills in skills", self.refused("skills"))
+                                                                                              ~~~~~~~~~~~~^^^^^^^^^^
+  File "skills/agent-workflow/tests/test_install.py", line 2632, in refused
+    self.named_upgrades(found[0])
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^
+  File "skills/agent-workflow/tests/test_install.py", line 2638, in named_upgrades
+    self.assertIsNotNone(command, finding)
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+AssertionError: unexpectedly None : an earlier install of the method was found: agents in .github/agents; instructions in instructions; skills in skills (2.0.0). This adoption writes to .github/agents, .github/instructions, .github/skills and would leave files of the method in more than one place. To update the install use `wf upgrade` without naming folders: it takes the first place listed for each category. Name the folders only when another copy is the one to update
+
+======================================================================
+FAIL: test_the_refusal_lets_choose_where_a_category_is_twice (test_install.RealTemplateTests.test_the_refusal_lets_choose_where_a_category_is_twice)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "skills/agent-workflow/tests/test_install.py", line 2734, in test_the_refusal_lets_choose_where_a_category_is_twice
+    self.assertEqual(self.named_upgrades(self.refused("agents", ".github/agents")),
+                                         ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "skills/agent-workflow/tests/test_install.py", line 2632, in refused
+    self.named_upgrades(found[0])
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^
+  File "skills/agent-workflow/tests/test_install.py", line 2638, in named_upgrades
+    self.assertIsNotNone(command, finding)
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+AssertionError: unexpectedly None : an earlier install of the method was found: agents in agents and .github/agents; instructions in instructions; skills in skills (2.0.0). This adoption writes to .github/agents, .github/instructions, .github/skills and would leave files of the method in more than one place. To update the install use `wf upgrade` without naming folders: it takes the first place listed for each category. Name the folders only when another copy is the one to update
+
+======================================================================
+FAIL: test_the_refusal_names_the_folder_and_not_a_link_to_it (test_install.RealTemplateTests.test_the_refusal_names_the_folder_and_not_a_link_to_it)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "skills/agent-workflow/tests/test_install.py", line 2743, in test_the_refusal_names_the_folder_and_not_a_link_to_it
+    found = self.refused(".github/agents", args=("--agents-dir", ".claude/agents"))
+  File "skills/agent-workflow/tests/test_install.py", line 2629, in refused
+    self.assertRegex(found[0], r"(in|and) %s[ ;.]" % folder.replace(".", "[.]"))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Regex didn't match: '(in|and) [.]github/agents[ ;.]' not found in 'an earlier install of the method was found: agents in agents; instructions in .github/instructions; skills in .github/skills (2.0.0). This adoption writes to .claude/agents, .github/instructions, .github/skills and would leave files of the method in more than one place. To update the install use `wf upgrade` without naming folders: it takes the first place listed for each category. Name the folders only when another copy is the one to update'
+
+======================================================================
+FAIL: test_the_refusal_names_the_folders_of_the_method_and_not_those_of_the_project (test_install.RealTemplateTests.test_the_refusal_names_the_folders_of_the_method_and_not_those_of_the_project)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "skills/agent-workflow/tests/test_install.py", line 2725, in test_the_refusal_names_the_folders_of_the_method_and_not_those_of_the_project
+    self.assertEqual(self.named_upgrades(self.refused(args=("--layout", "template"))), [github])
+                                         ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "skills/agent-workflow/tests/test_install.py", line 2632, in refused
+    self.named_upgrades(found[0])
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^
+  File "skills/agent-workflow/tests/test_install.py", line 2638, in named_upgrades
+    self.assertIsNotNone(command, finding)
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+AssertionError: unexpectedly None : an earlier install of the method was found: agents in .github/agents; instructions in .github/instructions; skills in .github/skills (2.0.0). This adoption writes to agents, instructions, skills and would leave files of the method in more than one place. To update the install use `wf upgrade` without naming folders: it takes the first place listed for each category. Name the folders only when another copy is the one to update
+
+----------------------------------------------------------------------
+Ran 25 tests in 17.584s
+
+FAILED (failures=14)
