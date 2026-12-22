@@ -1,6 +1,6 @@
-"""REG1 of plan revision 7: the baseline taken before the change is there, green, and no check of it is lost or worse.
+"""REG1 of plan revisions 7 and later: the baseline taken before the change is there, green, and no check of it is lost or worse.
 
-Usage, from the project root: python WORKFLOW_HANDOFFS/review-rules/change/check_baseline.py
+Usage, from the project root: python WORKFLOW_HANDOFFS/review-rules/change/check_baseline.py [r8]
 """
 import json
 import sys
@@ -15,9 +15,11 @@ def statuses(name):
 
 
 base = statuses("baseline.r6.json")
-last = "post.r7.json" if (HERE / "runs" / "post.r7.json").is_file() else "post.r6.json"
+rev = sys.argv[1] if len(sys.argv) > 1 else "r7"
+earlier = "r%d" % (int(rev[1:]) - 1)
+last = "post.%s.json" % (rev if (HERE / "runs" / ("post.%s.json" % rev)).is_file() else earlier)
 now = statuses(last)
-record = json.loads((HERE / "change-record.r7.json").read_text(encoding="utf-8"))
+record = json.loads((HERE / ("change-record.%s.json" % rev)).read_text(encoding="utf-8"))
 named = [check for entry in record["regression"]["coverage_map"] for check in entry["checks"]]
 problems = ["%s: %s -> %s" % (check, status, now.get(check, "missing")) for check, status in base.items() if status == "PASS" and now.get(check) != "PASS"]
 problems += ["%s: %s" % (check, status) for run in (base, now) for check, status in run.items() if status == "FAIL"]
