@@ -237,18 +237,40 @@ class _Planner:
                 found.append(place)
         return found
 
+    def _surely_of_the_method(self, place: str) -> bool:
+        """Whether a folder of ``_other_places("skills")`` holds a copy, and not only skills of the project with the same names.
+
+        Its main skill says so. When that one only leads to the adopted skill, another file must have the content of a release,
+        or be unreadable.
+        """
+        adopted = self.layout.dir_of("skills")
+        others = [name for name in self._method_files("skills", place)
+                  if os.path.realpath(str(self.target / place / name)) != os.path.realpath(str(self.target / adopted / name))]
+        if "agent-workflow/SKILL.md" in others:
+            return True
+        releases = [self.source.known_files(version) for version in self.source.known_versions()]
+        releases.append({path: entry["sha256"] for path, entry in self.source.entries.items()})
+        for name in others:
+            try:
+                digest = normalized_sha((self.target / place / name).read_bytes())
+            except OSError:
+                return True
+            if digest in [files.get("skills/" + name) for files in releases]:
+                return True
+        return False
+
     def _warn_about_another_copy(self) -> None:
         """Adopting in other folders than an earlier install leaves two copies of the method: say so before ``--apply``.
 
-        The skills are certainly of the method: ``--apply`` refuses. Agents and instructions are recognised by common
-        names, and may be of the project: a warning.
+        ``--apply`` refuses for skills that are certainly of the method. Agents and instructions are recognised by common
+        names, and may be of the project, like single skills next to a linked main skill: a warning.
         """
         elsewhere = {category: self._other_places(category) for category in CATEGORIES}
         places = "; ".join("%s in %s" % (category, " and ".join(found)) for category, found in elsewhere.items() if found)
         if not places:
             return
         writes = "This adoption writes to " + ", ".join(self.layout.dir_of(category) for category in CATEGORIES)
-        if elsewhere.get("skills"):
+        if any(self._surely_of_the_method(place) for place in elsewhere["skills"]):
             self.findings.append("%s: %s. %s and would leave two copies. Before a `wf upgrade`, read what to name in it: "
                                  "\"An earlier copy in other folders\" in ADOPTION_GUIDE.md" % (
                                      SECOND_COPY, places, writes))

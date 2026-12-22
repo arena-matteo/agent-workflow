@@ -345,8 +345,8 @@
       "path": "skills/agent-workflow/tests/test_install.py",
       "role": "skill",
       "install": true,
-      "sha256": "fe72d07e1d542f41962d2e8a56102c8de75b691dd72c1a347f769b934f79fda3",
-      "bytes": 160408
+      "sha256": "9ac6920a1ebed8eb10949b458c62cda92791da5878d017446ef3d4a63d1e9f7c",
+      "bytes": 163236
     },
     {
       "path": "skills/agent-workflow/tests/test_layout.py",
@@ -527,8 +527,8 @@
       "path": "skills/agent-workflow/wflib/inst_plan.py",
       "role": "skill",
       "install": true,
-      "sha256": "6809692784bb41b0b7e935901341d653560bd541e803e6e0bb1331a60dc784df",
-      "bytes": 40949
+      "sha256": "76c6f356228eee82d9683496a60bbdb18083a8664411d5c91203d5d2ad6f8e7d",
+      "bytes": 42225
     },
     {
       "path": "skills/agent-workflow/wflib/inst_registry.py",

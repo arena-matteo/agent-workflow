@@ -2775,6 +2775,51 @@ class RealTemplateTests(unittest.TestCase):
         shutil.rmtree(str(self.target / "skills"), False, _force_remove)
         self.warned("agents in agents", "instructions in instructions")
 
+    def test_next_to_a_linked_main_skill_the_content_tells_an_old_skill_from_one_of_the_project(self):
+        self.copy_2_0_0(GITHUB)
+        skills = self.target / ".claude" / "skills"
+        skills.mkdir(parents=True)
+        try:
+            os.symlink(str(self.target / ".github" / "skills" / "agent-workflow"), str(skills / "agent-workflow"), target_is_directory=True)
+        except (OSError, NotImplementedError) as error:
+            self.skipTest("symbolic links not available: %s" % error)
+        own = ".claude/skills/create-plan/SKILL.md"
+        write_files(self.target, {own: "# my own skill\n"}, "\n")
+        self.warned("skills in .claude/skills")
+        read = Path.read_bytes
+
+        def refuse(path):
+            if path.parent == self.target / ".claude" / "skills" / "create-plan":
+                raise PermissionError(13, "Permission denied")
+            return read(path)
+
+        with mock.patch.object(Path, "read_bytes", refuse):  # it cannot be judged: refused, as before
+            self.assertEqual(len(self.second_copy(engine.plan_adopt(REAL_ROOT, self.target, {"layout": "github"}))), 1)
+        code, out, err = run_cli("adopt", "--source", REAL_ROOT, "--target", self.target, "--layout", "github", "--apply")
+        self.assertEqual(code, 0, out + err)
+        self.assertIn("WARNING: files that look like the method are also in other folders (skills in .claude/skills)", out)
+        self.assertEqual((self.target / own).read_bytes(), b"# my own skill\n")
+
+    def test_an_old_skill_next_to_a_linked_main_skill_is_another_copy(self):
+        name = "create-plan/SKILL.md"
+        for label, content in (("released", None), ("current", (REAL_ROOT / "skills" / name).read_bytes())):
+            with self.subTest(content=label):
+                shutil.rmtree(str(self.target), False, _force_remove)
+                self.target.mkdir()
+                self.copy_2_0_0(GITHUB)
+                skills = self.target / ".claude" / "skills"
+                skills.mkdir(parents=True)
+                try:
+                    os.symlink(str(self.target / ".github" / "skills" / "agent-workflow"), str(skills / "agent-workflow"), target_is_directory=True)
+                except (OSError, NotImplementedError) as error:
+                    self.skipTest("symbolic links not available: %s" % error)
+                old = (self.target / ".github" / "skills" / name).read_bytes() if content is None else content
+                (skills / "create-plan").mkdir()
+                (skills / name).write_bytes(old.replace(b"\n", b"\r\n"))  # line endings do not count
+                self.refused("skills in .claude/skills")
+                (skills / name).write_bytes(old + b"\nmy rule\n")
+                self.warned("skills in .claude/skills")  # edited: it cannot be told from a skill of the project
+
     def test_a_partial_install_in_use_is_upgraded_where_it_is(self):
         self.copy_2_0_0(TEMPLATE, modify={PLANNER: b"\nmy rule\n"})
         self.leave_only("agents", "skills")
