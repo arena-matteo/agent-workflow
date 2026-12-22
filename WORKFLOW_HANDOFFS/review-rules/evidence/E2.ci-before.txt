@@ -1,0 +1,17 @@
+FAIL: test_a_link_to_a_file_is_ignored (test_check_review.PromotionGateTests.test_a_link_to_a_file_is_ignored)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\a\agent-workflow\agent-workflow\skills\agent-workflow\tests\test_check_review.py", line 1298, in test_a_link_to_a_file_is_ignored
+    self.gate(0, "PENDING: none")
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+  File "D:\a\agent-workflow\agent-workflow\skills\agent-workflow\tests\test_check_review.py", line 1029, in gate
+    self.assertEqual(found, code, out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+AssertionError: 2 != 0 : REVIEW: BLOCKED
+  orders/notes.md: broken link: what it held cannot be judged
+
+
+----------------------------------------------------------------------
+Ran 883 tests in 140.212s
+
+FAILED (failures=1, skipped=6)

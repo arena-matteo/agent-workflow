@@ -1020,7 +1020,7 @@ class PromotionGateTests(ReviewRulesBase):
 
     def link(self, rel, target):
         try:
-            os.symlink(str(target), str(self.root / rel), target_is_directory=True)
+            os.symlink(str(target), str(self.root / rel), target_is_directory=not Path(target).is_file())
         except (OSError, NotImplementedError) as error:
             self.skipTest("symbolic links not available: %s" % error)
 

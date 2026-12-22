@@ -317,8 +317,8 @@
       "path": "skills/agent-workflow/tests/test_check_review.py",
       "role": "skill",
       "install": true,
-      "sha256": "c2abdc55dddc683f9026c1b2eb4e9d676717d6f50a65b309872d320d71fdf4e5",
-      "bytes": 75954
+      "sha256": "960bf7026425eeaafc8d6709fd10e2e86749a54328431875c441dc083864dc94",
+      "bytes": 75976
     },
     {
       "path": "skills/agent-workflow/tests/test_common.py",
