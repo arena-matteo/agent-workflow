@@ -1,0 +1,3541 @@
+{
+  "phase": "post",
+  "suite_id": "method",
+  "command": "python WORKFLOW_HANDOFFS/review-rules/change/run_suite.py",
+  "executed_at": "2026-12-22T20:19:17Z",
+  "workspace_ref": "git:bffca516e8cc1b6a04f8176bb9da198ccbc02d1d",
+  "tests": [
+    {
+      "id": "test_audit_log.AuditLog::test_checkpoint_event_documented_in_the_skill_now_exists",
+      "status": "PASS"
+    },
+    {
+      "id": "test_audit_log.AuditLog::test_export",
+      "status": "PASS"
+    },
+    {
+      "id": "test_audit_log.AuditLog::test_jsonl_format_is_unchanged",
+      "status": "PASS"
+    },
+    {
+      "id": "test_audit_log.AuditLog::test_logging_is_best_effort",
+      "status": "PASS"
+    },
+    {
+      "id": "test_audit_log.AuditLog::test_query_filters_limits_and_tolerates_a_truncated_line",
+      "status": "PASS"
+    },
+    {
+      "id": "test_audit_log.Encoding::test_no_deprecation_warnings",
+      "status": "PASS"
+    },
+    {
+      "id": "test_audit_log.Encoding::test_timeline_works_when_stdout_cannot_encode_emoji",
+      "status": "PASS"
+    },
+    {
+      "id": "test_audit_log.Safety::test_cli_usage_and_missing_arguments",
+      "status": "PASS"
+    },
+    {
+      "id": "test_audit_log.Safety::test_slug_traversal_is_rejected",
+      "status": "PASS"
+    },
+    {
+      "id": "test_check_review.ApproachRequestTests::test_a_finding_left_out_of_a_round_stays_open_there",
+      "status": "PASS"
+    },
+    {
+      "id": "test_check_review.ApproachRequestTests::test_a_finding_of_1_0_still_open_in_a_round_of_1_1_asks_there",
+      "status": "PASS"
+    },
+    {
+      "id": "test_check_review.ApproachRequestTests::test_a_finding_of_round_2_fixed_in_round_3_asks_nothing",
+      "status": "PASS"
+    },
+    {
+      "id": "test_check_review.ApproachRequestTests::test_a_finding_of_round_2_still_open_in_round_3_asks_for_a_new_approach",
+      "status": "PASS"
+    },
+    {
+      "id": "test_check_review.ApproachRequestTests::test_a_finding_raised_to_important_from_round_3_asks_for_a_new_approach",
+      "status": "PASS"
+    },
+    {
+      "id": "test_check_review.ApproachRequestTests::test_a_finding_reopened_after_its_approach_change_asks_for_another",
+      "status": "PASS"
+    },
+    {
+      "id": "test_check_review.ApproachRequestTests::test_a_finding_reopened_as_minor_asks_nothing_more",
+      "status": "PASS"
+    },
+    {
+      "id": "test_check_review.ApproachRequestTests::test_a_request_runs_while_the_finding_stays_open",
+      "status": "PASS"
+    },
+    {
+      "id": "test_check_review.ApproachRequestTests::test_a_settled_finding_left_out_of_a_round_asks_nothing",
+      "status": "PASS"
+    },
+    {
+      "id": "test_check_review.ApproachRequestTests::test_an_entry_of_1_0_copied_with_its_origin_asks_nothing",
+      "status": "PASS"
+    },
+    {
+      "id": "test_check_review.ApproachRequestTests::test_fields_of_1_1_are_ignored_in_rounds_of_1_0",
+      "status": "PASS"
+    },
+    {
+      "id": "test_check_review.ApproachRequestTests::test_rounds_of_1_0_never_ask",
+      "status": "PASS"
+    },
+    {
+      "id": "test_check_review.ApproachRequestTests::test_the_origin_given_after_1_0_may_differ_from_the_one_ignored",
+      "status": "PASS"
+    },
+    {
+      "id": "test_check_review.ClosingTests::test_a_conflict_solved_in_a_later_step_needs_a_round",
+      "status": "PASS"
+    },
+    {
+      "id": "test_check_review.ClosingTests::test_a_report_alone_does_not_close",
+      "status": "PASS"
+    },
+    {
+      "id": "test_check_review.ClosingTests::test_a_step_with_the_id_of_the_review_step_does_not_close",
+      "status": "PASS"
+    },
+    {
+      "id": "test_check_review.ClosingTests::test_after_the_closing_other_tasks_may_change_the_files",
+      "status": "PASS"
+    },
+    {
+      "id": "test_check_review.ClosingTests::test_an_active_step_prevents_the_closing",
+      "status": "PASS"
+    },
+    {
+      "id": "test_check_review.ClosingTests::test_closing_twice_changes_nothing",
+      "status": "PASS"
+    },
+    {
+      "id": "test_check_review.ClosingTests::test_findings_and_reservations_stay_when_closed",
+      "status": "PASS"
+    },
+    {
+      "id": "test_check_review.ClosingTests::test_malformed_closings_are_blocked",
+      "status": "PASS"
+    },
+    {
+      "id": "test_check_review.ClosingTests::test_new_steps_without_files_need_a_round_too",
+      "status": "PASS"
+    },
+    {
+      "id": "test_check_review.ClosingTests::test_new_work_after_the_closing_is_required_and_nothing_else",
+      "status": "PASS"
+    },
+    {
+      "id": "test_check_review.ClosingTests::test_only_a_passing_review_is_closed",
+      "status": "PASS"
+    },
+    {
+      "id": "test_check_review.ExampleTests::test_the_example_is_a_valid_round",
+      "status": "PASS"
+    },
+    {
+      "id": "test_check_review.FindingTests::test_a_finding_is_not_lowered_without_a_reason",
+      "status": "PASS"
+    },
+    {
+      "id": "test_check_review.FindingTests::test_a_finding_left_out_of_the_next_round_stays_open",
+      "status": "PASS"
+    },
+    {
+      "id": "test_check_review.FindingTests::test_an_important_finding_accepted_by_a_person_is_a_reservation",
+      "status": "PASS"
+    },
+    {
+      "id": "test_check_review.FindingTests::test_files_not_reviewed_in_their_last_form_need_a_person",
+      "status": "PASS"
+    },
+    {
+      "id": "test_check_review.FindingTests::test_open_findings_go_to_the_next_round",
+      "status": "PASS"
+    },
+    {
+      "id": "test_check_review.FindingTests::test_open_important_finding_fails_and_minor_is_a_note",
+      "status": "PASS"
+    },
+    {
+      "id": "test_check_review.FindingTests::test_open_minor_finding_is_a_note",
+      "status": "PASS"
+    },
+    {
+      "id": "test_check_review.FindingTests::test_rejected_with_a_reason_passes",
+      "status": "PASS"
+    },
+    {
+      "id": "test_check_review.FindingTests::test_settled_findings_need_their_proof",
+      "status": "PASS"
+    },
+    {
+      "id": "test_check_review.ForbiddenReservationsTests::test_a_file_accepted_without_a_review_fails",
+      "status": "PASS"
+    },
+    {
+      "id": "test_check_review.ForbiddenReservationsTests::test_a_malformed_setting_is_blocked_and_never_ignored",
+      "status": "PASS"
+    },
+    {
+      "id": "test_check_review.ForbiddenReservationsTests::test_a_setting_that_leads_nowhere_is_blocked",
+      "status": "PASS"
+    },
+    {
+      "id": "test_check_review.ForbiddenReservationsTests::test_an_accepted_finding_fails_the_check_and_the_closing",
+      "status": "PASS"
+    },
+    {
+      "id": "test_check_review.ForbiddenReservationsTests::test_closed_work_is_not_judged_again",
+      "status": "PASS"
+    },
+    {
+      "id": "test_check_review.ForbiddenReservationsTests::test_minor_findings_and_deferrals_are_not_reservations",
+      "status": "PASS"
+    },
+    {
+      "id": "test_check_review.ForbiddenReservationsTests::test_work_that_cannot_do_better_still_passes_with_a_signature",
+      "status": "PASS"
+    },
+    {
+      "id": "test_check_review.IdentifierTests::test_an_id_stands_for_one_finding",
+      "status": "PASS"
+    },
+    {
+      "id": "test_check_review.IdentifierTests::test_start_names_the_ids_in_use",
+      "status": "PASS"
+    },
+    {
+      "id": "test_check_review.InputTests::test_a_changed_folder_must_be_explained",
+      "status": "PASS"
+    },
+    {
+      "id": "test_check_review.InputTests::test_a_missing_round_is_blocked",
+      "status": "PASS"
+    },
+    {
+      "id": "test_check_review.InputTests::test_an_unfinished_round_is_blocked",
+      "status": "PASS"
+    },
+    {
+      "id": "test_check_review.InputTests::test_malformed_rounds_are_blocked",
+      "status": "PASS"
+    },
+    {
+      "id": "test_check_review.InputTests::test_unknown_task_and_folders_outside_the_task_are_blocked",
+      "status": "PASS"
+    },
+    {
+      "id": "test_check_review.MethodTests::test_a_change_with_a_review_step_is_certified",
+      "status": "PASS"
+    },
+    {
+      "id": "test_check_review.MethodTests::test_a_later_change_to_reviewed_work_is_certified",
+      "status": "PASS"
+    },
+    {
+      "id": "test_check_review.MethodTests::test_a_plan_with_a_review_step_validates",
+      "status": "PASS"
+    },
+    {
+      "id": "test_check_review.MethodTests::test_the_rule_is_where_each_role_reads_it",
+      "status": "PASS"
+    },
+    {
+      "id": "test_check_review.PromotionGateTests::test_a_broken_link_is_named",
+      "status": "PASS"
+    },
+    {
+      "id": "test_check_review.PromotionGateTests::test_a_closing_without_any_round_blocks_the_gate",
+      "status": "PASS"
+    },
+    {
+      "id": "test_check_review.PromotionGateTests::test_a_copy_of_a_round_is_renamed",
+      "status": "PASS"
+    },
+    {
+      "id": "test_check_review.PromotionGateTests::test_a_deferred_finding_reopened_after_its_fix_is_listed_as_open",
+      "status": "PASS"
+    },
+    {
+      "id": "test_check_review.PromotionGateTests::test_a_deferred_finding_reopened_before_its_fix_keeps_its_issue",
+      "status": "PASS"
+    },
+    {
+      "id": "test_check_review.PromotionGateTests::test_a_folder_is_not_replaced_by_an_unfinished_review",
+      "status": "PASS"
+    },
+    {
+      "id": "test_check_review.PromotionGateTests::test_a_folder_that_cannot_be_read_is_named_and_hides_nothing",
+      "status": "PASS"
+    },
+    {
+      "id": "test_check_review.PromotionGateTests::test_a_link_that_cannot_be_followed_hides_nothing",
+      "status": "PASS"
+    },
+    {
+      "id": "test_check_review.PromotionGateTests::test_a_link_to_a_file_is_ignored",
+      "status": "PASS"
+    },
+    {
+      "id": "test_check_review.PromotionGateTests::test_a_link_to_a_folder_inside_a_task_blocks",
+      "status": "PASS"
+    },
+    {
+      "id": "test_check_review.PromotionGateTests::test_a_link_to_its_own_task_ends",
+      "status": "PASS"
+    },
+    {
+      "id": "test_check_review.PromotionGateTests::test_a_malformed_declaration_blocks",
+      "status": "PASS"
+    },
+    {
+      "id": "test_check_review.PromotionGateTests::test_a_replaced_folder_is_not_judged_and_is_named",
+      "status": "PASS"
+    },
+    {
+      "id": "test_check_review.PromotionGateTests::test_a_replaced_folder_left_without_rounds_leaves_the_declaration",
+      "status": "PASS"
+    },
+    {
+      "id": "test_check_review.PromotionGateTests::test_a_replaced_folder_that_cannot_be_read_whole_blocks",
+      "status": "PASS"
+    },
+    {
+      "id": "test_check_review.PromotionGateTests::test_a_review_folder_cannot_be_a_link",
+      "status": "PASS"
+    },
+    {
+      "id": "test_check_review.PromotionGateTests::test_a_review_in_any_other_folder_is_read",
+      "status": "PASS"
+    },
+    {
+      "id": "test_check_review.PromotionGateTests::test_a_review_kept_in_evidence_is_judged",
+      "status": "PASS"
+    },
+    {
+      "id": "test_check_review.PromotionGateTests::test_a_round_lost_after_its_closing_blocks_every_command",
+      "status": "PASS"
+    },
+    {
+      "id": "test_check_review.PromotionGateTests::test_a_round_with_a_wrong_name_blocks_as_check_does",
+      "status": "PASS"
+    },
+    {
+      "id": "test_check_review.PromotionGateTests::test_a_setting_that_cannot_be_read_hides_no_finding",
+      "status": "PASS"
+    },
+    {
+      "id": "test_check_review.PromotionGateTests::test_a_task_folder_may_be_a_link",
+      "status": "PASS"
+    },
+    {
+      "id": "test_check_review.PromotionGateTests::test_a_task_that_cannot_be_entered_is_named_on_every_python",
+      "status": "PASS"
+    },
+    {
+      "id": "test_check_review.PromotionGateTests::test_a_task_that_is_a_broken_link_is_named",
+      "status": "PASS"
+    },
+    {
+      "id": "test_check_review.PromotionGateTests::test_a_wrong_declaration_blocks_and_replaces_nothing",
+      "status": "PASS"
+    },
+    {
+      "id": "test_check_review.PromotionGateTests::test_an_unfinished_round_of_a_replaced_folder_is_deleted",
+      "status": "PASS"
+    },
+    {
+      "id": "test_check_review.PromotionGateTests::test_check_does_not_read_the_declaration",
+      "status": "PASS"
+    },
+    {
+      "id": "test_check_review.PromotionGateTests::test_deferred_and_open_findings_are_counted_apart",
+      "status": "PASS"
+    },
+    {
+      "id": "test_check_review.PromotionGateTests::test_evidence_of_a_step_called_review_is_not_a_round",
+      "status": "PASS"
+    },
+    {
+      "id": "test_check_review.PromotionGateTests::test_replaced_folders_may_form_a_chain",
+      "status": "PASS"
+    },
+    {
+      "id": "test_check_review.PromotionGateTests::test_the_folder_that_replaces_is_judged",
+      "status": "PASS"
+    },
+    {
+      "id": "test_check_review.PromotionGateTests::test_the_gate_judges_the_findings_as_check_does",
+      "status": "PASS"
+    },
+    {
+      "id": "test_check_review.PromotionGateTests::test_the_gate_knows_the_reservations_that_the_project_forbids",
+      "status": "PASS"
+    },
+    {
+      "id": "test_check_review.PromotionGateTests::test_the_gate_lists_important_findings_still_open",
+      "status": "PASS"
+    },
+    {
+      "id": "test_check_review.PromotionGateTests::test_the_handoffs_folder_may_be_a_link_out_of_the_project",
+      "status": "PASS"
+    },
+    {
+      "id": "test_check_review.PromotionGateTests::test_the_note_names_the_reservations_that_the_project_forbids",
+      "status": "PASS"
+    },
+    {
+      "id": "test_check_review.PromotionGateTests::test_the_note_names_what_a_replaced_folder_left_unsettled",
+      "status": "PASS"
+    },
+    {
+      "id": "test_check_review.ReviewRulesTests::test_a_deferral_before_round_6_is_judged_on_the_last_status",
+      "status": "PASS"
+    },
+    {
+      "id": "test_check_review.ReviewRulesTests::test_a_deferral_that_breaks_rule_2_stops_the_gate",
+      "status": "PASS"
+    },
+    {
+      "id": "test_check_review.ReviewRulesTests::test_a_deferred_finding_leaves_the_gate_only_when_fixed",
+      "status": "PASS"
+    },
+    {
+      "id": "test_check_review.ReviewRulesTests::test_a_finding_caused_by_a_correction_names_it",
+      "status": "PASS"
+    },
+    {
+      "id": "test_check_review.ReviewRulesTests::test_a_fix_with_its_check_closes_the_deferral_for_good",
+      "status": "PASS"
+    },
+    {
+      "id": "test_check_review.ReviewRulesTests::test_a_fix_without_its_check_does_not_settle_a_deferral",
+      "status": "PASS"
+    },
+    {
+      "id": "test_check_review.ReviewRulesTests::test_a_reopened_deferral_keeps_its_issue_and_the_closing_agrees_with_pending",
+      "status": "PASS"
+    },
+    {
+      "id": "test_check_review.ReviewRulesTests::test_a_round_of_1_0_cannot_defer",
+      "status": "PASS"
+    },
+    {
+      "id": "test_check_review.ReviewRulesTests::test_a_round_of_1_0_does_not_follow_one_of_1_1",
+      "status": "PASS"
+    },
+    {
+      "id": "test_check_review.ReviewRulesTests::test_a_wrong_deferral_can_be_corrected_by_a_later_round",
+      "status": "PASS"
+    },
+    {
+      "id": "test_check_review.ReviewRulesTests::test_an_approach_change_is_described",
+      "status": "PASS"
+    },
+    {
+      "id": "test_check_review.ReviewRulesTests::test_from_round_3_a_finding_needs_its_origin",
+      "status": "PASS"
+    },
+    {
+      "id": "test_check_review.ReviewRulesTests::test_pending_is_blocked_when_there_is_no_folder_of_tasks",
+      "status": "PASS"
+    },
+    {
+      "id": "test_check_review.ReviewRulesTests::test_pending_lists_deferred_findings_until_a_later_round_fixes_them",
+      "status": "PASS"
+    },
+    {
+      "id": "test_check_review.ReviewRulesTests::test_pending_names_an_unreadable_review_and_still_lists_the_others",
+      "status": "PASS"
+    },
+    {
+      "id": "test_check_review.ReviewRulesTests::test_pending_never_says_none_when_a_review_is_unreadable",
+      "status": "PASS"
+    },
+    {
+      "id": "test_check_review.ReviewRulesTests::test_pending_reads_every_review_folder_of_every_task",
+      "status": "PASS"
+    },
+    {
+      "id": "test_check_review.ReviewRulesTests::test_rounds_of_1_0_need_no_origin",
+      "status": "PASS"
+    },
+    {
+      "id": "test_check_review.ReviewRulesTests::test_rule_1_a_correction_that_brings_a_defect_from_round_3_changes_the_approach",
+      "status": "PASS"
+    },
+    {
+      "id": "test_check_review.ReviewRulesTests::test_rule_1_accepts_the_approach_change_in_a_later_round",
+      "status": "PASS"
+    },
+    {
+      "id": "test_check_review.ReviewRulesTests::test_rule_1_applies_to_a_finding_accepted_by_a_person",
+      "status": "PASS"
+    },
+    {
+      "id": "test_check_review.ReviewRulesTests::test_rule_1_applies_to_a_finding_rejected_without_a_correction",
+      "status": "PASS"
+    },
+    {
+      "id": "test_check_review.ReviewRulesTests::test_rule_1_does_not_apply_before_round_3_nor_to_minor_or_pre_existing_findings",
+      "status": "PASS"
+    },
+    {
+      "id": "test_check_review.ReviewRulesTests::test_rule_1_is_not_avoided_by_lowering_and_accepting_without_a_name",
+      "status": "PASS"
+    },
+    {
+      "id": "test_check_review.ReviewRulesTests::test_rule_1_is_not_avoided_by_lowering_the_finding",
+      "status": "PASS"
+    },
+    {
+      "id": "test_check_review.ReviewRulesTests::test_rule_1_is_not_avoided_by_rejecting_a_finding_fixed_without_a_check",
+      "status": "PASS"
+    },
+    {
+      "id": "test_check_review.ReviewRulesTests::test_rule_1_is_not_avoided_by_rejecting_a_patched_finding",
+      "status": "PASS"
+    },
+    {
+      "id": "test_check_review.ReviewRulesTests::test_rule_1_needs_an_approach_change_that_names_the_finding",
+      "status": "PASS"
+    },
+    {
+      "id": "test_check_review.ReviewRulesTests::test_rule_2_from_round_6_a_pre_existing_finding_is_deferred_to_an_issue",
+      "status": "PASS"
+    },
+    {
+      "id": "test_check_review.ReviewRulesTests::test_rule_2_limits",
+      "status": "PASS"
+    },
+    {
+      "id": "test_check_review.ReviewRulesTests::test_start_writes_only_the_fields_of_a_finding",
+      "status": "PASS"
+    },
+    {
+      "id": "test_check_review.ReviewRulesTests::test_start_writes_version_1_1_and_rounds_of_1_0_stay_valid",
+      "status": "PASS"
+    },
+    {
+      "id": "test_check_review.ReviewRulesTests::test_the_exit_code_accepts_only_what_a_named_person_accepted",
+      "status": "PASS"
+    },
+    {
+      "id": "test_check_review.ReviewRulesTests::test_the_origin_of_a_finding_does_not_change",
+      "status": "PASS"
+    },
+    {
+      "id": "test_check_review.RevisionTests::test_a_revision_that_does_not_exist_is_blocked",
+      "status": "PASS"
+    },
+    {
+      "id": "test_check_review.RevisionTests::test_only_the_work_since_a_revision",
+      "status": "PASS"
+    },
+    {
+      "id": "test_check_review.RevisionTests::test_the_newest_plan_is_named_by_number",
+      "status": "PASS"
+    },
+    {
+      "id": "test_check_review.VerdictTests::test_a_change_after_the_review_fails_until_a_new_round",
+      "status": "PASS"
+    },
+    {
+      "id": "test_check_review.VerdictTests::test_a_changed_path_missing_from_the_review_fails",
+      "status": "PASS"
+    },
+    {
+      "id": "test_check_review.VerdictTests::test_a_complete_review_passes",
+      "status": "PASS"
+    },
+    {
+      "id": "test_check_review.VerdictTests::test_a_file_deleted_after_the_review_fails_until_a_new_round",
+      "status": "PASS"
+    },
+    {
+      "id": "test_check_review.VerdictTests::test_a_path_reviewed_after_its_exclusion_comes_back",
+      "status": "PASS"
+    },
+    {
+      "id": "test_check_review.VerdictTests::test_a_review_of_nothing_fails",
+      "status": "PASS"
+    },
+    {
+      "id": "test_check_review.VerdictTests::test_a_symbolic_link_is_compared_by_its_destination",
+      "status": "PASS"
+    },
+    {
+      "id": "test_check_review.VerdictTests::test_an_acceptance_does_not_cover_work_after_the_closing",
+      "status": "PASS"
+    },
+    {
+      "id": "test_check_review.VerdictTests::test_excluded_paths_are_named",
+      "status": "PASS"
+    },
+    {
+      "id": "test_check_review.VerdictTests::test_files_of_the_method_itself_are_not_work",
+      "status": "PASS"
+    },
+    {
+      "id": "test_check_review.VerdictTests::test_limits_are_named",
+      "status": "PASS"
+    },
+    {
+      "id": "test_check_review.VerdictTests::test_line_endings_do_not_matter_in_text_and_do_in_binary_files",
+      "status": "PASS"
+    },
+    {
+      "id": "test_check_review.VerdictTests::test_missing_reports_cannot_be_accepted",
+      "status": "PASS"
+    },
+    {
+      "id": "test_check_review.VerdictTests::test_no_review_fails",
+      "status": "PASS"
+    },
+    {
+      "id": "test_check_review.VerdictTests::test_paths_are_compared_in_one_form",
+      "status": "PASS"
+    },
+    {
+      "id": "test_check_review.VerdictTests::test_the_paths_changed_by_the_active_step_are_required",
+      "status": "PASS"
+    },
+    {
+      "id": "test_check_review.VerdictTests::test_the_work_of_steps_that_did_not_pass_is_required_too",
+      "status": "PASS"
+    },
+    {
+      "id": "test_check_review.VerdictTests::test_unusual_names",
+      "status": "PASS"
+    },
+    {
+      "id": "test_check_review.VerdictTests::test_when_everything_is_excluded_a_person_accepts",
+      "status": "PASS"
+    },
+    {
+      "id": "test_check_review.VerdictTests::test_work_without_project_files_is_accepted_by_a_person",
+      "status": "PASS"
+    },
+    {
+      "id": "test_common.Files::test_atomic_write_keeps_permissions",
+      "status": "PASS"
+    },
+    {
+      "id": "test_common.Files::test_atomic_write_newline_handling",
+      "status": "PASS"
+    },
+    {
+      "id": "test_common.Files::test_json_round_trip_is_utf8_and_lf",
+      "status": "PASS"
+    },
+    {
+      "id": "test_common.Frontmatter::test_handoffs_parser",
+      "status": "PASS"
+    },
+    {
+      "id": "test_common.Frontmatter::test_newline_helpers_and_no_frontmatter",
+      "status": "PASS"
+    },
+    {
+      "id": "test_common.Frontmatter::test_real_agent_files_round_trip",
+      "status": "PASS"
+    },
+    {
+      "id": "test_common.Frontmatter::test_set_block_replace_remove_append",
+      "status": "PASS"
+    },
+    {
+      "id": "test_common.Frontmatter::test_split_and_blocks",
+      "status": "PASS"
+    },
+    {
+      "id": "test_common.Hashing::test_file_hashes",
+      "status": "PASS"
+    },
+    {
+      "id": "test_common.Hashing::test_normalized_hash_ignores_line_endings_only",
+      "status": "PASS"
+    },
+    {
+      "id": "test_common.Hashing::test_plan_digest_ignores_volatile_fields_and_key_order",
+      "status": "PASS"
+    },
+    {
+      "id": "test_common.ParseTs::test_fractions_of_any_length_and_offsets",
+      "status": "PASS"
+    },
+    {
+      "id": "test_common.ParseTs::test_garbage_and_non_strings_raise_value_error",
+      "status": "PASS"
+    },
+    {
+      "id": "test_common.ParseTs::test_lenient_accepts_everything_the_legacy_parser_accepted",
+      "status": "PASS"
+    },
+    {
+      "id": "test_common.ParseTs::test_strict_mode_is_rfc3339_shaped",
+      "status": "PASS"
+    },
+    {
+      "id": "test_common.Paths::test_find_project_root",
+      "status": "PASS"
+    },
+    {
+      "id": "test_common.Paths::test_resolve_within_and_scope",
+      "status": "PASS"
+    },
+    {
+      "id": "test_common.Paths::test_slug_rules",
+      "status": "PASS"
+    },
+    {
+      "id": "test_common.Paths::test_task_dir_stays_inside_workflow_handoffs",
+      "status": "PASS"
+    },
+    {
+      "id": "test_common.SharingViolations::test_a_lock_that_does_not_go_away_is_reported_and_leaves_nothing_behind",
+      "status": "PASS"
+    },
+    {
+      "id": "test_common.SharingViolations::test_a_read_only_destination_is_not_retried",
+      "status": "PASS"
+    },
+    {
+      "id": "test_common.SharingViolations::test_a_short_sharing_violation_is_retried",
+      "status": "PASS"
+    },
+    {
+      "id": "test_common.SharingViolations::test_other_platforms_are_not_retried",
+      "status": "PASS"
+    },
+    {
+      "id": "test_common.SharingViolations::test_remove_file_is_retried_too",
+      "status": "PASS"
+    },
+    {
+      "id": "test_discovery.CustomDetectorTests::test_a_custom_domain_is_recognised_without_code",
+      "status": "PASS"
+    },
+    {
+      "id": "test_discovery.CustomDetectorTests::test_a_custom_entry_can_replace_a_built_in_one",
+      "status": "PASS"
+    },
+    {
+      "id": "test_discovery.CustomDetectorTests::test_a_failing_custom_entry_never_stops_the_discovery",
+      "status": "PASS"
+    },
+    {
+      "id": "test_discovery.CustomDetectorTests::test_a_folder_in_place_of_the_file_is_a_warning",
+      "status": "PASS"
+    },
+    {
+      "id": "test_discovery.CustomDetectorTests::test_a_linked_file_is_not_followed",
+      "status": "PASS"
+    },
+    {
+      "id": "test_discovery.CustomDetectorTests::test_a_malformed_file_is_a_warning_and_the_discovery_goes_on",
+      "status": "PASS"
+    },
+    {
+      "id": "test_discovery.CustomDetectorTests::test_bad_entries_are_dropped_one_by_one_and_good_ones_survive",
+      "status": "PASS"
+    },
+    {
+      "id": "test_discovery.CustomDetectorTests::test_bad_parts_of_an_entry_are_dropped_and_the_rest_is_kept",
+      "status": "PASS"
+    },
+    {
+      "id": "test_discovery.CustomDetectorTests::test_braces_in_custom_text_are_not_treated_as_placeholders",
+      "status": "PASS"
+    },
+    {
+      "id": "test_discovery.CustomDetectorTests::test_custom_checks_are_never_executed",
+      "status": "PASS"
+    },
+    {
+      "id": "test_discovery.CustomDetectorTests::test_custom_detectors_reach_the_context_and_the_report",
+      "status": "PASS"
+    },
+    {
+      "id": "test_discovery.CustomDetectorTests::test_files_with_the_wrong_shape_are_ignored_with_a_warning",
+      "status": "PASS"
+    },
+    {
+      "id": "test_discovery.CustomDetectorTests::test_markers_are_relative_case_insensitive_and_may_name_folders",
+      "status": "PASS"
+    },
+    {
+      "id": "test_discovery.CustomDetectorTests::test_min_matches_counts_marker_globs_not_files",
+      "status": "PASS"
+    },
+    {
+      "id": "test_discovery.CustomDetectorTests::test_the_detectors_file_does_not_count_as_project_content",
+      "status": "PASS"
+    },
+    {
+      "id": "test_discovery.CustomDetectorTests::test_the_file_and_the_list_are_size_capped",
+      "status": "PASS"
+    },
+    {
+      "id": "test_discovery.EcosystemTests::test_a_mixed_project_reports_every_type",
+      "status": "PASS"
+    },
+    {
+      "id": "test_discovery.EcosystemTests::test_each_ecosystem_is_recognised_with_its_checks",
+      "status": "PASS"
+    },
+    {
+      "id": "test_discovery.EcosystemTests::test_generated_folders_of_each_ecosystem_are_protected",
+      "status": "PASS"
+    },
+    {
+      "id": "test_discovery.EcosystemTests::test_markers_that_are_not_enough_do_not_match",
+      "status": "PASS"
+    },
+    {
+      "id": "test_discovery.EvaluatorTests::test_a_self_referencing_variable_does_not_loop",
+      "status": "PASS"
+    },
+    {
+      "id": "test_discovery.EvaluatorTests::test_labels_find_and_count",
+      "status": "PASS"
+    },
+    {
+      "id": "test_discovery.EvaluatorTests::test_min_matches_and_the_entry_condition",
+      "status": "PASS"
+    },
+    {
+      "id": "test_discovery.EvaluatorTests::test_placeholders_use_variables_and_conditions_can_test_them",
+      "status": "PASS"
+    },
+    {
+      "id": "test_discovery.EvaluatorTests::test_protected_double_star_names_are_pruned_at_any_depth",
+      "status": "PASS"
+    },
+    {
+      "id": "test_discovery.EvaluatorTests::test_text_conditions_never_use_binary_content",
+      "status": "PASS"
+    },
+    {
+      "id": "test_discovery.EvaluatorTests::test_the_first_applicable_check_per_id_wins",
+      "status": "PASS"
+    },
+    {
+      "id": "test_discovery.FactsTests::test_case_insensitive_ai_file_names",
+      "status": "PASS"
+    },
+    {
+      "id": "test_discovery.FactsTests::test_discovery_never_modifies_the_folder",
+      "status": "PASS"
+    },
+    {
+      "id": "test_discovery.FactsTests::test_empty_folder",
+      "status": "PASS"
+    },
+    {
+      "id": "test_discovery.FactsTests::test_existing_ai_files_are_listed",
+      "status": "PASS"
+    },
+    {
+      "id": "test_discovery.FactsTests::test_generated_folders_do_not_count_as_sources_and_gitignore_adds_more",
+      "status": "PASS"
+    },
+    {
+      "id": "test_discovery.FactsTests::test_gitignore_entries",
+      "status": "PASS"
+    },
+    {
+      "id": "test_discovery.FactsTests::test_installed_method_files_are_not_reported_as_foreign_ai_files",
+      "status": "PASS"
+    },
+    {
+      "id": "test_discovery.FactsTests::test_languages_are_ranked_by_file_count",
+      "status": "PASS"
+    },
+    {
+      "id": "test_discovery.FactsTests::test_method_directories_are_never_scanned_or_protected",
+      "status": "PASS"
+    },
+    {
+      "id": "test_discovery.FactsTests::test_missing_folder_is_blocked",
+      "status": "PASS"
+    },
+    {
+      "id": "test_discovery.FactsTests::test_missing_gitignore_directories_are_not_listed",
+      "status": "PASS"
+    },
+    {
+      "id": "test_discovery.FactsTests::test_result_is_deterministic_and_json_serialisable",
+      "status": "PASS"
+    },
+    {
+      "id": "test_discovery.FactsTests::test_scan_cap_reports_truncation",
+      "status": "PASS"
+    },
+    {
+      "id": "test_discovery.FactsTests::test_symbolic_links_are_not_followed",
+      "status": "PASS"
+    },
+    {
+      "id": "test_discovery.FactsTests::test_the_scan_sees_shallow_files_first",
+      "status": "PASS"
+    },
+    {
+      "id": "test_discovery.FallbackTests::test_a_folder_of_documents_still_yields_useful_facts",
+      "status": "PASS"
+    },
+    {
+      "id": "test_discovery.FallbackTests::test_binary_files_are_never_read",
+      "status": "PASS"
+    },
+    {
+      "id": "test_discovery.FallbackTests::test_file_kinds_come_from_the_name_only",
+      "status": "PASS"
+    },
+    {
+      "id": "test_discovery.FallbackTests::test_generated_folders_are_flagged_in_the_layout_and_not_scanned",
+      "status": "PASS"
+    },
+    {
+      "id": "test_discovery.FallbackTests::test_layout_test_folders_ci_build_files_and_docs",
+      "status": "PASS"
+    },
+    {
+      "id": "test_discovery.FallbackTests::test_nothing_in_the_method_folders_is_listed_or_counted",
+      "status": "PASS"
+    },
+    {
+      "id": "test_discovery.FallbackTests::test_test_looking_folders_are_found_by_name",
+      "status": "PASS"
+    },
+    {
+      "id": "test_discovery.FallbackTests::test_the_context_for_an_unknown_project_says_there_are_no_automated_checks",
+      "status": "PASS"
+    },
+    {
+      "id": "test_discovery.FallbackTests::test_the_layout_list_is_capped",
+      "status": "PASS"
+    },
+    {
+      "id": "test_discovery.FallbackTests::test_the_scan_is_capped_and_says_so",
+      "status": "PASS"
+    },
+    {
+      "id": "test_discovery.GenericStackTests::test_cmake_testing_in_a_tests_folder_is_found",
+      "status": "PASS"
+    },
+    {
+      "id": "test_discovery.GenericStackTests::test_cmake_without_enable_testing_has_no_test_check",
+      "status": "PASS"
+    },
+    {
+      "id": "test_discovery.GenericStackTests::test_dotnet_nested_build_folders_are_protected_and_not_counted",
+      "status": "PASS"
+    },
+    {
+      "id": "test_discovery.GenericStackTests::test_dotnet_nested_projects_only_name_the_target",
+      "status": "PASS"
+    },
+    {
+      "id": "test_discovery.GenericStackTests::test_dotnet_solution_and_test_project",
+      "status": "PASS"
+    },
+    {
+      "id": "test_discovery.GenericStackTests::test_dotnet_test_sdk_reference_marks_a_test_project",
+      "status": "PASS"
+    },
+    {
+      "id": "test_discovery.GenericStackTests::test_gradle_alone_is_the_test_command",
+      "status": "PASS"
+    },
+    {
+      "id": "test_discovery.GenericStackTests::test_node_package_manager_follows_lockfile_and_placeholder_script_is_low",
+      "status": "PASS"
+    },
+    {
+      "id": "test_discovery.GenericStackTests::test_node_with_broken_package_json_does_not_crash",
+      "status": "PASS"
+    },
+    {
+      "id": "test_discovery.GenericStackTests::test_node_with_scripts_and_lockfile",
+      "status": "PASS"
+    },
+    {
+      "id": "test_discovery.GenericStackTests::test_node_yarn_runs_scripts_without_the_run_word",
+      "status": "PASS"
+    },
+    {
+      "id": "test_discovery.GenericStackTests::test_python_unittest_fallback_and_declared_pytest",
+      "status": "PASS"
+    },
+    {
+      "id": "test_discovery.GenericStackTests::test_python_with_pytest_configuration",
+      "status": "PASS"
+    },
+    {
+      "id": "test_discovery.GenericStackTests::test_python_without_tests_has_no_check",
+      "status": "PASS"
+    },
+    {
+      "id": "test_discovery.GenericStackTests::test_rust_go_java_cmake",
+      "status": "PASS"
+    },
+    {
+      "id": "test_discovery.GenericStackTests::test_stack_order_follows_the_table",
+      "status": "PASS"
+    },
+    {
+      "id": "test_discovery.GenericStackTests::test_typescript_without_scripts_suggests_a_type_check",
+      "status": "PASS"
+    },
+    {
+      "id": "test_discovery.GitFactsTests::test_repository_facts",
+      "status": "PASS"
+    },
+    {
+      "id": "test_discovery.GitFactsTests::test_repository_without_commits",
+      "status": "PASS"
+    },
+    {
+      "id": "test_discovery.GitFactsTests::test_subfolder_of_a_repository_counts_only_its_own_changes",
+      "status": "PASS"
+    },
+    {
+      "id": "test_discovery.GitFactsTests::test_workflow_rule_needs_eol_lf",
+      "status": "PASS"
+    },
+    {
+      "id": "test_discovery.GlobTests::test_a_trailing_slash_means_folders_only",
+      "status": "PASS"
+    },
+    {
+      "id": "test_discovery.GlobTests::test_leading_dot_slash_and_backslashes_are_normalised",
+      "status": "PASS"
+    },
+    {
+      "id": "test_discovery.GlobTests::test_matching_is_case_insensitive_and_keeps_the_actual_spelling",
+      "status": "PASS"
+    },
+    {
+      "id": "test_discovery.GlobTests::test_question_mark_and_classes",
+      "status": "PASS"
+    },
+    {
+      "id": "test_discovery.GlobTests::test_star_stays_inside_one_segment_and_double_star_spans_segments",
+      "status": "PASS"
+    },
+    {
+      "id": "test_discovery.GlobTests::test_the_index_is_breadth_first_capped_and_skips_links_and_vendor_folders",
+      "status": "PASS"
+    },
+    {
+      "id": "test_discovery.GlobTests::test_unusable_globs_are_rejected_or_match_nothing",
+      "status": "PASS"
+    },
+    {
+      "id": "test_discovery.RegistryTests::test_every_entry_carries_checks_with_valid_confidence_only",
+      "status": "PASS"
+    },
+    {
+      "id": "test_discovery.RegistryTests::test_mainstream_ecosystems_are_covered",
+      "status": "PASS"
+    },
+    {
+      "id": "test_discovery.RegistryTests::test_the_built_in_table_is_sound",
+      "status": "PASS"
+    },
+    {
+      "id": "test_discovery.RegistryTests::test_the_validator_catches_mistakes_in_a_table_row",
+      "status": "PASS"
+    },
+    {
+      "id": "test_discovery.RenderTests::test_context_for_an_empty_project_flags_unknowns",
+      "status": "PASS"
+    },
+    {
+      "id": "test_discovery.RenderTests::test_context_sections_and_flags",
+      "status": "PASS"
+    },
+    {
+      "id": "test_discovery.RenderTests::test_context_uses_the_layout_paths",
+      "status": "PASS"
+    },
+    {
+      "id": "test_discovery.RenderTests::test_high_confidence_checks_are_not_flagged",
+      "status": "PASS"
+    },
+    {
+      "id": "test_discovery.RenderTests::test_report_lists_every_group_and_the_discovery",
+      "status": "PASS"
+    },
+    {
+      "id": "test_discovery.RenderTests::test_report_tolerates_a_bare_plan",
+      "status": "PASS"
+    },
+    {
+      "id": "test_discovery.RenderTests::test_template_commands_are_flagged_as_unconfirmed",
+      "status": "PASS"
+    },
+    {
+      "id": "test_discovery.RenderTests::test_upgrade_report_names_added_replaced_kept_removed_and_conflicts",
+      "status": "PASS"
+    },
+    {
+      "id": "test_guard.AuthoringRule::test_apply_patch_headers",
+      "status": "PASS"
+    },
+    {
+      "id": "test_guard.AuthoringRule::test_existing_artifacts_outside_files_and_state_are_denied",
+      "status": "PASS"
+    },
+    {
+      "id": "test_guard.AuthoringRule::test_file_content_is_never_mistaken_for_a_path",
+      "status": "PASS"
+    },
+    {
+      "id": "test_guard.AuthoringRule::test_handoff_summary_may_be_overwritten_but_not_deleted",
+      "status": "PASS"
+    },
+    {
+      "id": "test_guard.AuthoringRule::test_mutating_tool_without_a_path_is_not_a_file_mutation",
+      "status": "PASS"
+    },
+    {
+      "id": "test_guard.AuthoringRule::test_new_files_under_a_task_directory_are_allowed",
+      "status": "PASS"
+    },
+    {
+      "id": "test_guard.AuthoringRule::test_path_argument_variants_and_nested_structures",
+      "status": "PASS"
+    },
+    {
+      "id": "test_guard.AuthoringRule::test_path_forms",
+      "status": "PASS"
+    },
+    {
+      "id": "test_guard.AuthoringRule::test_read_only_tools_are_never_blocked",
+      "status": "PASS"
+    },
+    {
+      "id": "test_guard.AuthoringRule::test_roles_other_than_restricted_ones_have_no_file_rules",
+      "status": "PASS"
+    },
+    {
+      "id": "test_guard.AuthoringRule::test_symlink_escape_is_denied",
+      "status": "PASS"
+    },
+    {
+      "id": "test_guard.AuthoringRule::test_unified_diff_headers",
+      "status": "PASS"
+    },
+    {
+      "id": "test_guard.CommandLine::test_allow_is_an_empty_object",
+      "status": "PASS"
+    },
+    {
+      "id": "test_guard.CommandLine::test_bad_command_lines_fail_open",
+      "status": "PASS"
+    },
+    {
+      "id": "test_guard.CommandLine::test_deny_through_the_command_line_in_both_styles",
+      "status": "PASS"
+    },
+    {
+      "id": "test_guard.CommandLine::test_each_rule_through_the_command_line",
+      "status": "PASS"
+    },
+    {
+      "id": "test_guard.CommandLine::test_garbage_input_fails_open",
+      "status": "PASS"
+    },
+    {
+      "id": "test_guard.CommandLine::test_help_prints_usage",
+      "status": "PASS"
+    },
+    {
+      "id": "test_guard.CommandLine::test_inert_without_role_flags_and_markers",
+      "status": "PASS"
+    },
+    {
+      "id": "test_guard.CommandLine::test_non_ascii_text_is_escaped_in_the_output",
+      "status": "PASS"
+    },
+    {
+      "id": "test_guard.CommandLine::test_option_syntax_variants",
+      "status": "PASS"
+    },
+    {
+      "id": "test_guard.CommandLine::test_root_comes_from_the_flag_then_from_the_payload_cwd",
+      "status": "PASS"
+    },
+    {
+      "id": "test_guard.CommandLine::test_utf16_and_bom_payloads_are_accepted",
+      "status": "PASS"
+    },
+    {
+      "id": "test_guard.ExecutorRule::test_apply_patch_is_checked_per_file",
+      "status": "PASS"
+    },
+    {
+      "id": "test_guard.ExecutorRule::test_existing_artifacts_are_immutable_even_inside_allowed_paths",
+      "status": "PASS"
+    },
+    {
+      "id": "test_guard.ExecutorRule::test_handoff_summary_can_be_overwritten_without_a_marker",
+      "status": "PASS"
+    },
+    {
+      "id": "test_guard.ExecutorRule::test_marker_file_with_utf8_bom_is_read",
+      "status": "PASS"
+    },
+    {
+      "id": "test_guard.ExecutorRule::test_marker_scope_files_directories_and_union",
+      "status": "PASS"
+    },
+    {
+      "id": "test_guard.ExecutorRule::test_marker_without_allowed_paths_grants_nothing_but_counts_as_active",
+      "status": "PASS"
+    },
+    {
+      "id": "test_guard.ExecutorRule::test_new_files_under_the_task_directory_and_overwrite_exceptions",
+      "status": "PASS"
+    },
+    {
+      "id": "test_guard.ExecutorRule::test_other_roles_ignore_markers",
+      "status": "PASS"
+    },
+    {
+      "id": "test_guard.ExecutorRule::test_scope_entries_are_normalised",
+      "status": "PASS"
+    },
+    {
+      "id": "test_guard.ExecutorRule::test_shell_tools_are_not_file_mutations",
+      "status": "PASS"
+    },
+    {
+      "id": "test_guard.ExecutorRule::test_unreadable_markers_are_ignored_with_a_hint",
+      "status": "PASS"
+    },
+    {
+      "id": "test_guard.ExecutorRule::test_without_a_marker_only_new_task_files_can_be_created",
+      "status": "PASS"
+    },
+    {
+      "id": "test_guard.ExecutorRule::test_workflow_state_directory_is_never_editable",
+      "status": "PASS"
+    },
+    {
+      "id": "test_guard.FailOpenInProcess::test_an_internal_error_prints_an_empty_object_and_is_logged",
+      "status": "PASS"
+    },
+    {
+      "id": "test_guard.FailOpenInProcess::test_even_a_broken_logger_cannot_break_the_hook",
+      "status": "PASS"
+    },
+    {
+      "id": "test_guard.FailOpenInProcess::test_garbage_payloads_give_an_empty_object_for_every_event",
+      "status": "PASS"
+    },
+    {
+      "id": "test_guard.FailOpenInProcess::test_interactive_terminal_input_is_not_read",
+      "status": "PASS"
+    },
+    {
+      "id": "test_guard.FailOpenInProcess::test_main_prints_the_decision",
+      "status": "PASS"
+    },
+    {
+      "id": "test_guard.FailOpenInProcess::test_oversized_input_is_ignored",
+      "status": "PASS"
+    },
+    {
+      "id": "test_guard.Isolation::test_log_lines_do_not_carry_the_command_text",
+      "status": "PASS"
+    },
+    {
+      "id": "test_guard.Isolation::test_nothing_is_created_when_there_is_nothing_to_report",
+      "status": "PASS"
+    },
+    {
+      "id": "test_guard.Isolation::test_nothing_outside_the_state_directory_is_ever_written",
+      "status": "PASS"
+    },
+    {
+      "id": "test_guard.Isolation::test_the_log_stays_small_and_rotates_by_truncation",
+      "status": "PASS"
+    },
+    {
+      "id": "test_guard.Modes::test_mode_through_the_environment",
+      "status": "PASS"
+    },
+    {
+      "id": "test_guard.Modes::test_off_allows_everything",
+      "status": "PASS"
+    },
+    {
+      "id": "test_guard.Modes::test_unknown_mode_falls_back_to_enforce",
+      "status": "PASS"
+    },
+    {
+      "id": "test_guard.Modes::test_warn_does_not_touch_the_stop_counter",
+      "status": "PASS"
+    },
+    {
+      "id": "test_guard.Modes::test_warn_keeps_the_rule_but_allows",
+      "status": "PASS"
+    },
+    {
+      "id": "test_guard.OutputFormats::test_agent_stop_block_shapes",
+      "status": "PASS"
+    },
+    {
+      "id": "test_guard.OutputFormats::test_camel_case_pre_tool_use_deny_is_the_cli_shape",
+      "status": "PASS"
+    },
+    {
+      "id": "test_guard.OutputFormats::test_no_opinion_is_an_empty_object_and_never_an_approval",
+      "status": "PASS"
+    },
+    {
+      "id": "test_guard.OutputFormats::test_pascal_case_pre_tool_use_deny_adds_the_hook_specific_wrapper",
+      "status": "PASS"
+    },
+    {
+      "id": "test_guard.OutputFormats::test_snake_case_payload_selects_the_vscode_style_even_for_a_camel_case_event",
+      "status": "PASS"
+    },
+    {
+      "id": "test_guard.OutputFormats::test_subagent_stop_uses_the_top_level_fields_only",
+      "status": "PASS"
+    },
+    {
+      "id": "test_guard.PayloadFormats::test_both_documented_payload_styles_reach_the_same_decision",
+      "status": "PASS"
+    },
+    {
+      "id": "test_guard.PayloadFormats::test_claude_style_tool_names_are_covered",
+      "status": "PASS"
+    },
+    {
+      "id": "test_guard.PayloadFormats::test_tool_args_given_as_json_text_or_alternative_keys",
+      "status": "PASS"
+    },
+    {
+      "id": "test_guard.PayloadFormats::test_unknown_events_and_non_dict_payloads_are_ignored",
+      "status": "PASS"
+    },
+    {
+      "id": "test_guard.PosixPaths::test_paths_are_case_sensitive",
+      "status": "PASS"
+    },
+    {
+      "id": "test_guard.R1HumanOnly::test_command_text_is_found_under_any_argument_shape",
+      "status": "PASS"
+    },
+    {
+      "id": "test_guard.R1HumanOnly::test_description_text_alone_is_not_a_command_when_a_command_key_exists",
+      "status": "PASS"
+    },
+    {
+      "id": "test_guard.R1HumanOnly::test_everything_else_is_not_an_opinion",
+      "status": "PASS"
+    },
+    {
+      "id": "test_guard.R1HumanOnly::test_human_only_commands_are_denied_for_every_role_and_shell_tool",
+      "status": "PASS"
+    },
+    {
+      "id": "test_guard.R1HumanOnly::test_json_string_arguments_are_parsed",
+      "status": "PASS"
+    },
+    {
+      "id": "test_guard.R1HumanOnly::test_matching_helper_directly",
+      "status": "PASS"
+    },
+    {
+      "id": "test_guard.R1HumanOnly::test_only_shell_tools_are_scanned",
+      "status": "PASS"
+    },
+    {
+      "id": "test_guard.R1HumanOnly::test_r1_has_no_effect_without_a_tool_name_or_with_garbage_arguments",
+      "status": "PASS"
+    },
+    {
+      "id": "test_guard.RootDetection::test_a_git_directory_alone_marks_the_root",
+      "status": "PASS"
+    },
+    {
+      "id": "test_guard.RootDetection::test_explicit_root_is_taken_as_is",
+      "status": "PASS"
+    },
+    {
+      "id": "test_guard.RootDetection::test_missing_payload_directory_falls_back_to_the_process_directory",
+      "status": "PASS"
+    },
+    {
+      "id": "test_guard.RootDetection::test_walks_up_to_the_nearest_marker",
+      "status": "PASS"
+    },
+    {
+      "id": "test_guard.RootDetection::test_workflow_markers_win_over_a_nested_git_directory",
+      "status": "PASS"
+    },
+    {
+      "id": "test_guard.StopRule::test_a_new_marker_instance_gets_a_fresh_counter",
+      "status": "PASS"
+    },
+    {
+      "id": "test_guard.StopRule::test_a_report_for_the_step_ends_the_guard",
+      "status": "PASS"
+    },
+    {
+      "id": "test_guard.StopRule::test_active_step_without_report_blocks_at_most_twice",
+      "status": "PASS"
+    },
+    {
+      "id": "test_guard.StopRule::test_an_unwritable_counter_never_blocks",
+      "status": "PASS"
+    },
+    {
+      "id": "test_guard.StopRule::test_counters_live_per_process_run",
+      "status": "PASS"
+    },
+    {
+      "id": "test_guard.StopRule::test_event_aliases_and_output_shapes",
+      "status": "PASS"
+    },
+    {
+      "id": "test_guard.StopRule::test_marker_without_a_step_id_is_ignored",
+      "status": "PASS"
+    },
+    {
+      "id": "test_guard.StopRule::test_no_marker_means_no_opinion",
+      "status": "PASS"
+    },
+    {
+      "id": "test_guard.StopRule::test_only_the_executor_role_is_blocked",
+      "status": "PASS"
+    },
+    {
+      "id": "test_guard.StopRule::test_several_pending_steps_are_reported_together",
+      "status": "PASS"
+    },
+    {
+      "id": "test_guard.StopRule::test_step_ids_are_matched_literally",
+      "status": "PASS"
+    },
+    {
+      "id": "test_guard.StopRule::test_unreadable_state_counts_as_empty_and_unreadable_marker_as_no_marker",
+      "status": "PASS"
+    },
+    {
+      "id": "test_guard.WindowsPaths::test_drive_letter_unc_uri_and_msys_forms",
+      "status": "SKIP"
+    },
+    {
+      "id": "test_guard.WindowsPaths::test_paths_are_case_insensitive",
+      "status": "SKIP"
+    },
+    {
+      "id": "test_guard.WindowsPaths::test_reports_and_markers_match_case_insensitively",
+      "status": "SKIP"
+    },
+    {
+      "id": "test_install.AdoptTaskTests::test_a_clean_repository_falls_back_to_the_project_manifests",
+      "status": "PASS"
+    },
+    {
+      "id": "test_install.AdoptTaskTests::test_a_folder_of_documents_gets_the_neutral_facts",
+      "status": "PASS"
+    },
+    {
+      "id": "test_install.AdoptTaskTests::test_explicit_paths_big_files_and_an_ignored_base",
+      "status": "PASS"
+    },
+    {
+      "id": "test_install.AdoptTaskTests::test_files_installed_by_the_method_are_not_part_of_the_tasks_evidence",
+      "status": "PASS"
+    },
+    {
+      "id": "test_install.AdoptTaskTests::test_linked_files_are_not_part_of_the_snapshot",
+      "status": "PASS"
+    },
+    {
+      "id": "test_install.AdoptTaskTests::test_the_cli_reports_the_missing_history",
+      "status": "PASS"
+    },
+    {
+      "id": "test_install.AdoptTaskTests::test_the_snapshot_and_the_key_files_are_capped",
+      "status": "PASS"
+    },
+    {
+      "id": "test_install.AdoptTaskTests::test_with_git_the_installed_method_files_are_not_key_files_either",
+      "status": "PASS"
+    },
+    {
+      "id": "test_install.AdoptTaskTests::test_with_git_the_pack_records_branch_commits_and_changed_files",
+      "status": "PASS"
+    },
+    {
+      "id": "test_install.AdoptTaskTests::test_without_git_a_filesystem_snapshot_replaces_the_history",
+      "status": "PASS"
+    },
+    {
+      "id": "test_install.AdoptTests::test_adopt_into_an_empty_folder_then_again_is_all_noop",
+      "status": "PASS"
+    },
+    {
+      "id": "test_install.AdoptTests::test_adopt_keeps_customized_legacy_files_as_conflicts",
+      "status": "PASS"
+    },
+    {
+      "id": "test_install.AdoptTests::test_adopt_on_a_legacy_install_uses_its_layout_and_recognises_pristine_files",
+      "status": "PASS"
+    },
+    {
+      "id": "test_install.AdoptTests::test_context_is_written_once_and_never_overwritten",
+      "status": "PASS"
+    },
+    {
+      "id": "test_install.AdoptTests::test_discovery_files_are_written_once",
+      "status": "PASS"
+    },
+    {
+      "id": "test_install.AdoptTests::test_docs_install_under_the_state_folder_and_persist",
+      "status": "PASS"
+    },
+    {
+      "id": "test_install.AdoptTests::test_dry_run_writes_nothing",
+      "status": "PASS"
+    },
+    {
+      "id": "test_install.AdoptTests::test_example_and_meta_files_are_not_installed",
+      "status": "PASS"
+    },
+    {
+      "id": "test_install.AdoptTests::test_existing_empty_context_is_respected",
+      "status": "PASS"
+    },
+    {
+      "id": "test_install.AdoptTests::test_foreign_file_at_a_managed_path_is_never_overwritten",
+      "status": "PASS"
+    },
+    {
+      "id": "test_install.AdoptTests::test_installed_files_are_rendered_for_the_layout_and_keep_crlf",
+      "status": "PASS"
+    },
+    {
+      "id": "test_install.AdoptTests::test_invalid_option_values_are_blocked",
+      "status": "PASS"
+    },
+    {
+      "id": "test_install.AdoptTests::test_missing_target_or_source_is_blocked",
+      "status": "PASS"
+    },
+    {
+      "id": "test_install.AdoptTests::test_on_conflict_replace_overwrites_foreign_files_with_a_backup",
+      "status": "PASS"
+    },
+    {
+      "id": "test_install.AdoptTests::test_options_are_persisted_and_inherited",
+      "status": "PASS"
+    },
+    {
+      "id": "test_install.AdoptTests::test_project_files_are_never_touched",
+      "status": "PASS"
+    },
+    {
+      "id": "test_install.AdoptTests::test_refuses_target_equal_to_or_inside_the_source",
+      "status": "PASS"
+    },
+    {
+      "id": "test_install.AdoptTests::test_stale_manifest_is_blocked",
+      "status": "PASS"
+    },
+    {
+      "id": "test_install.AdoptTests::test_state_records_hashes_and_base_archive_round_trip",
+      "status": "PASS"
+    },
+    {
+      "id": "test_install.AdoptTests::test_template_layout_installs_identical_content",
+      "status": "PASS"
+    },
+    {
+      "id": "test_install.AgentRenderingTests::test_a_failing_renderer_blocks_before_anything_is_written",
+      "status": "PASS"
+    },
+    {
+      "id": "test_install.AgentRenderingTests::test_agents_pass_through_the_renderer_and_the_recorded_hash_is_that_of_the_final_content",
+      "status": "PASS"
+    },
+    {
+      "id": "test_install.AgentRenderingTests::test_hooks_file_comes_from_hooks_config_text",
+      "status": "PASS"
+    },
+    {
+      "id": "test_install.AgentRenderingTests::test_hooks_without_the_module_is_reported",
+      "status": "PASS"
+    },
+    {
+      "id": "test_install.AgentRenderingTests::test_missing_renderer_installs_agents_unchanged_and_warns_when_it_matters",
+      "status": "PASS"
+    },
+    {
+      "id": "test_install.CliShapeTests::test_adopt_dry_run_and_apply_shapes",
+      "status": "PASS"
+    },
+    {
+      "id": "test_install.CliShapeTests::test_blocked_conditions_exit_with_two_and_a_json_reason",
+      "status": "PASS"
+    },
+    {
+      "id": "test_install.CliShapeTests::test_conflicts_exit_with_one_and_say_why",
+      "status": "PASS"
+    },
+    {
+      "id": "test_install.CliShapeTests::test_detect_shape",
+      "status": "PASS"
+    },
+    {
+      "id": "test_install.CliShapeTests::test_detect_warns_about_a_bad_detectors_file_without_changing_the_recommendation",
+      "status": "PASS"
+    },
+    {
+      "id": "test_install.CliShapeTests::test_manifest_write_check_and_stale_detection",
+      "status": "PASS"
+    },
+    {
+      "id": "test_install.CliShapeTests::test_rollback_and_uninstall_shapes",
+      "status": "PASS"
+    },
+    {
+      "id": "test_install.CliShapeTests::test_upgrade_shape_and_the_state_free_legacy_path",
+      "status": "PASS"
+    },
+    {
+      "id": "test_install.CustomDetectorsEngineTests::test_a_malformed_detectors_file_is_only_a_warning",
+      "status": "PASS"
+    },
+    {
+      "id": "test_install.CustomDetectorsEngineTests::test_project_defined_detectors_reach_the_context_the_discovery_and_the_report",
+      "status": "PASS"
+    },
+    {
+      "id": "test_install.CustomLayoutTests::test_a_file_where_a_folder_is_needed_is_reported_clearly",
+      "status": "PASS"
+    },
+    {
+      "id": "test_install.CustomLayoutTests::test_a_second_adopt_and_an_upgrade_without_options_keep_the_persisted_layout",
+      "status": "PASS"
+    },
+    {
+      "id": "test_install.CustomLayoutTests::test_adopt_installs_into_the_named_locations_and_renders_for_them",
+      "status": "PASS"
+    },
+    {
+      "id": "test_install.CustomLayoutTests::test_adopt_on_a_legacy_install_in_custom_folders_replaces_pristine_files",
+      "status": "PASS"
+    },
+    {
+      "id": "test_install.CustomLayoutTests::test_doctor_checks_the_custom_folders",
+      "status": "PASS"
+    },
+    {
+      "id": "test_install.CustomLayoutTests::test_invalid_locations_are_blocked_before_anything_is_written",
+      "status": "PASS"
+    },
+    {
+      "id": "test_install.CustomLayoutTests::test_legacy_installs_in_custom_folders_are_found_when_the_locations_are_named",
+      "status": "PASS"
+    },
+    {
+      "id": "test_install.CustomLayoutTests::test_the_cli_takes_the_four_options",
+      "status": "PASS"
+    },
+    {
+      "id": "test_install.CustomLayoutTests::test_unnamed_locations_come_from_the_preset_or_the_default",
+      "status": "PASS"
+    },
+    {
+      "id": "test_install.CustomLayoutTests::test_upgrade_rollback_and_uninstall_honour_the_custom_layout",
+      "status": "PASS"
+    },
+    {
+      "id": "test_install.DoctorTests::test_a_clean_install_has_no_problems",
+      "status": "PASS"
+    },
+    {
+      "id": "test_install.DoctorTests::test_a_project_without_the_method_and_a_broken_state_file",
+      "status": "PASS"
+    },
+    {
+      "id": "test_install.DoctorTests::test_a_tampered_file_and_a_leftover_new_file_are_found",
+      "status": "PASS"
+    },
+    {
+      "id": "test_install.DoctorTests::test_custom_detectors_are_checked_when_present",
+      "status": "PASS"
+    },
+    {
+      "id": "test_install.DoctorTests::test_missing_files_dangling_references_and_a_missing_base_archive",
+      "status": "PASS"
+    },
+    {
+      "id": "test_install.DoctorTests::test_python_and_jsonschema_requirements",
+      "status": "PASS"
+    },
+    {
+      "id": "test_install.DoctorTests::test_selftest_runs_the_installed_copy",
+      "status": "PASS"
+    },
+    {
+      "id": "test_install.DoctorTests::test_the_git_attributes_hint",
+      "status": "PASS"
+    },
+    {
+      "id": "test_install.DoctorTests::test_the_hooks_file_is_checked_only_when_it_matters",
+      "status": "PASS"
+    },
+    {
+      "id": "test_install.DoctorTests::test_the_json_shape",
+      "status": "PASS"
+    },
+    {
+      "id": "test_install.LegacyUpgradeTests::test_a_current_template_file_is_never_treated_as_obsolete",
+      "status": "PASS"
+    },
+    {
+      "id": "test_install.LegacyUpgradeTests::test_a_mix_of_raw_and_rendered_legacy_copies_is_recognised",
+      "status": "PASS"
+    },
+    {
+      "id": "test_install.LegacyUpgradeTests::test_customized_legacy_files_are_kept_or_flagged_using_the_known_base",
+      "status": "PASS"
+    },
+    {
+      "id": "test_install.LegacyUpgradeTests::test_detect_reports_the_legacy_install_and_recommends_upgrade",
+      "status": "PASS"
+    },
+    {
+      "id": "test_install.LegacyUpgradeTests::test_obsolete_files_modified_by_the_user_are_kept_and_reported",
+      "status": "PASS"
+    },
+    {
+      "id": "test_install.LegacyUpgradeTests::test_obsolete_paths_are_ignored_when_there_is_no_earlier_install",
+      "status": "PASS"
+    },
+    {
+      "id": "test_install.LegacyUpgradeTests::test_pristine_legacy_install_in_github_layout_with_unrendered_or_rendered_copies",
+      "status": "PASS"
+    },
+    {
+      "id": "test_install.LegacyUpgradeTests::test_pristine_legacy_install_in_template_layout_crlf_and_lf",
+      "status": "PASS"
+    },
+    {
+      "id": "test_install.LegacyUpgradeTests::test_unknown_legacy_tree_is_replaced_with_backups_and_rolls_back_byte_identically",
+      "status": "PASS"
+    },
+    {
+      "id": "test_install.LegacyUpgradeTests::test_unknown_legacy_with_on_conflict_keep_writes_sidecars_instead",
+      "status": "PASS"
+    },
+    {
+      "id": "test_install.LegacyUpgradeTests::test_upgrade_needs_an_existing_install",
+      "status": "PASS"
+    },
+    {
+      "id": "test_install.ManagedBlockTests::test_a_block_cannot_target_a_managed_or_protected_file",
+      "status": "PASS"
+    },
+    {
+      "id": "test_install.ManagedBlockTests::test_block_helpers_round_trip",
+      "status": "PASS"
+    },
+    {
+      "id": "test_install.ManagedBlockTests::test_blocks_keep_the_newline_style_of_the_file",
+      "status": "PASS"
+    },
+    {
+      "id": "test_install.ManagedBlockTests::test_gitignore_block_only_when_a_gitignore_exists",
+      "status": "PASS"
+    },
+    {
+      "id": "test_install.ManagedBlockTests::test_gitignore_that_already_ignores_the_backups_is_left_alone",
+      "status": "PASS"
+    },
+    {
+      "id": "test_install.ManagedBlockTests::test_link_instructions_only_touches_existing_files_and_is_idempotent",
+      "status": "PASS"
+    },
+    {
+      "id": "test_install.ManifestTests::test_a_template_without_version_or_a_missing_folder_is_blocked",
+      "status": "PASS"
+    },
+    {
+      "id": "test_install.ManifestTests::test_check_reports_stale_missing_and_extra_files",
+      "status": "PASS"
+    },
+    {
+      "id": "test_install.ManifestTests::test_newline_style_does_not_change_the_hashes",
+      "status": "PASS"
+    },
+    {
+      "id": "test_install.ManifestTests::test_roles_install_flags_and_hashes",
+      "status": "PASS"
+    },
+    {
+      "id": "test_install.ManifestTests::test_skipped_and_generated_files_never_enter_the_manifest",
+      "status": "PASS"
+    },
+    {
+      "id": "test_install.ManifestTests::test_the_manifest_is_deterministic_sorted_and_carries_the_obsolete_list",
+      "status": "PASS"
+    },
+    {
+      "id": "test_install.MergeStrategyTests::test_clean_merge_is_applied_and_keeps_the_file_newline_style",
+      "status": "PASS"
+    },
+    {
+      "id": "test_install.MergeStrategyTests::test_merge_of_a_legacy_file_uses_the_known_version_as_base",
+      "status": "PASS"
+    },
+    {
+      "id": "test_install.MergeStrategyTests::test_merge_without_a_known_base_keeps_the_local_file",
+      "status": "PASS"
+    },
+    {
+      "id": "test_install.MergeStrategyTests::test_overlapping_edits_fall_back_to_a_sidecar",
+      "status": "PASS"
+    },
+    {
+      "id": "test_install.ProbeTests::test_probes_run_only_with_apply_and_are_recorded",
+      "status": "PASS"
+    },
+    {
+      "id": "test_install.RealTemplateTests::test_a_2_0_0_copied_by_hand_is_recognised_and_upgraded",
+      "status": "PASS"
+    },
+    {
+      "id": "test_install.RealTemplateTests::test_a_copy_of_this_version_made_by_hand_is_recognised",
+      "status": "PASS"
+    },
+    {
+      "id": "test_install.RealTemplateTests::test_a_customized_or_older_copy_is_recognised_by_its_names",
+      "status": "PASS"
+    },
+    {
+      "id": "test_install.RealTemplateTests::test_a_file_of_the_project_with_the_name_of_a_marker_is_not_an_install",
+      "status": "PASS"
+    },
+    {
+      "id": "test_install.RealTemplateTests::test_a_folder_with_one_link_and_old_files_is_another_copy",
+      "status": "PASS"
+    },
+    {
+      "id": "test_install.RealTemplateTests::test_a_leftover_folder_is_seen_also_when_the_adopted_place_has_the_method",
+      "status": "PASS"
+    },
+    {
+      "id": "test_install.RealTemplateTests::test_a_leftover_without_its_main_file_is_not_noticed",
+      "status": "PASS"
+    },
+    {
+      "id": "test_install.RealTemplateTests::test_a_link_to_the_adopted_folder_is_no_second_copy",
+      "status": "PASS"
+    },
+    {
+      "id": "test_install.RealTemplateTests::test_a_partial_install_in_use_is_upgraded_where_it_is",
+      "status": "PASS"
+    },
+    {
+      "id": "test_install.RealTemplateTests::test_a_pristine_1_5_2_install_is_recognised_and_upgraded_without_touching_the_handoffs",
+      "status": "PASS"
+    },
+    {
+      "id": "test_install.RealTemplateTests::test_a_refusal_names_no_version_and_ends_with_the_finding",
+      "status": "PASS"
+    },
+    {
+      "id": "test_install.RealTemplateTests::test_a_whole_install_is_adopted_in_place_without_a_layout",
+      "status": "PASS"
+    },
+    {
+      "id": "test_install.RealTemplateTests::test_adopt_in_both_layouts_is_complete_and_idempotent",
+      "status": "PASS"
+    },
+    {
+      "id": "test_install.RealTemplateTests::test_adopting_in_other_folders_is_refused_on_apply_and_changes_nothing",
+      "status": "PASS"
+    },
+    {
+      "id": "test_install.RealTemplateTests::test_adopting_in_other_folders_names_the_earlier_install",
+      "status": "PASS"
+    },
+    {
+      "id": "test_install.RealTemplateTests::test_adopting_in_place_records_the_harness_of_an_earlier_copy",
+      "status": "PASS"
+    },
+    {
+      "id": "test_install.RealTemplateTests::test_adopting_next_to_any_leftover_folder_of_the_method_is_noticed",
+      "status": "PASS"
+    },
+    {
+      "id": "test_install.RealTemplateTests::test_adopting_next_to_other_agents_is_no_finding",
+      "status": "PASS"
+    },
+    {
+      "id": "test_install.RealTemplateTests::test_adopting_where_the_method_is_and_nowhere_else_is_not_refused",
+      "status": "PASS"
+    },
+    {
+      "id": "test_install.RealTemplateTests::test_agents_of_another_harness_are_recognised",
+      "status": "PASS"
+    },
+    {
+      "id": "test_install.RealTemplateTests::test_agents_of_the_project_do_not_stop_an_adoption_and_are_kept",
+      "status": "PASS"
+    },
+    {
+      "id": "test_install.RealTemplateTests::test_an_upgrade_that_names_everything_touches_only_that_copy",
+      "status": "PASS"
+    },
+    {
+      "id": "test_install.RealTemplateTests::test_customized_files_of_a_2_0_0_copied_by_hand_are_kept",
+      "status": "PASS"
+    },
+    {
+      "id": "test_install.RealTemplateTests::test_dry_run_rollback_and_uninstall",
+      "status": "PASS"
+    },
+    {
+      "id": "test_install.RealTemplateTests::test_links_to_single_files_or_skills_are_no_second_copy",
+      "status": "PASS"
+    },
+    {
+      "id": "test_install.RealTemplateTests::test_one_install_in_two_places_is_not_called_two_copies",
+      "status": "PASS"
+    },
+    {
+      "id": "test_install.RealTemplateTests::test_the_template_layout_installs_the_files_unchanged",
+      "status": "PASS"
+    },
+    {
+      "id": "test_install.RealTemplateTests::test_upgrade_takes_the_first_copy_unless_a_layout_is_named",
+      "status": "PASS"
+    },
+    {
+      "id": "test_install.ReportTests::test_a_dry_run_writes_no_report",
+      "status": "PASS"
+    },
+    {
+      "id": "test_install.ReportTests::test_a_later_adopt_that_changes_something_rewrites_the_report_and_rollback_restores_the_old_one",
+      "status": "PASS"
+    },
+    {
+      "id": "test_install.ReportTests::test_adopt_writes_the_adoption_report",
+      "status": "PASS"
+    },
+    {
+      "id": "test_install.ReportTests::test_conflicts_of_an_adoption_are_listed_with_their_sidecars",
+      "status": "PASS"
+    },
+    {
+      "id": "test_install.ReportTests::test_every_upgrade_rewrites_the_report_and_keeps_the_previous_one_in_the_backup",
+      "status": "PASS"
+    },
+    {
+      "id": "test_install.ReportTests::test_nothing_changed_means_no_report_is_written",
+      "status": "PASS"
+    },
+    {
+      "id": "test_install.ReportTests::test_the_cli_names_the_report",
+      "status": "PASS"
+    },
+    {
+      "id": "test_install.ReportTests::test_upgrade_writes_the_report_of_what_was_added_replaced_kept_removed_and_conflicting",
+      "status": "PASS"
+    },
+    {
+      "id": "test_install.RollbackTests::test_a_damaged_backup_blocks_the_rollback",
+      "status": "PASS"
+    },
+    {
+      "id": "test_install.RollbackTests::test_a_failure_during_a_first_adoption_removes_what_was_created",
+      "status": "PASS"
+    },
+    {
+      "id": "test_install.RollbackTests::test_a_failure_while_applying_restores_the_previous_state",
+      "status": "PASS"
+    },
+    {
+      "id": "test_install.RollbackTests::test_load_journal_validates_its_input",
+      "status": "PASS"
+    },
+    {
+      "id": "test_install.RollbackTests::test_rollback_after_adopt_restores_the_tree_byte_identically",
+      "status": "PASS"
+    },
+    {
+      "id": "test_install.RollbackTests::test_rollback_after_upgrade_restores_legacy_files_and_removed_obsolete_files",
+      "status": "PASS"
+    },
+    {
+      "id": "test_install.RollbackTests::test_rollback_chain_defaults_to_the_latest_and_accepts_an_id",
+      "status": "PASS"
+    },
+    {
+      "id": "test_install.RollbackTests::test_rollback_refuses_a_replaced_file_that_the_user_edited_again",
+      "status": "PASS"
+    },
+    {
+      "id": "test_install.RollbackTests::test_rollback_refuses_when_files_changed_since_unless_forced",
+      "status": "PASS"
+    },
+    {
+      "id": "test_install.SafetyTests::test_a_directory_replaced_by_a_link_after_planning_is_refused_at_apply_time",
+      "status": "PASS"
+    },
+    {
+      "id": "test_install.SafetyTests::test_a_linked_directory_destination_is_refused",
+      "status": "PASS"
+    },
+    {
+      "id": "test_install.SafetyTests::test_a_stale_plan_is_refused_before_anything_is_written",
+      "status": "PASS"
+    },
+    {
+      "id": "test_install.SafetyTests::test_a_symlinked_file_destination_is_refused",
+      "status": "PASS"
+    },
+    {
+      "id": "test_install.SafetyTests::test_dry_runs_write_nothing_anywhere",
+      "status": "PASS"
+    },
+    {
+      "id": "test_install.SafetyTests::test_every_operation_leaves_workflow_handoffs_byte_identical",
+      "status": "PASS"
+    },
+    {
+      "id": "test_install.SafetyTests::test_manifest_obsolete_paths_are_validated",
+      "status": "PASS"
+    },
+    {
+      "id": "test_install.SafetyTests::test_manifest_paths_are_validated",
+      "status": "PASS"
+    },
+    {
+      "id": "test_install.SafetyTests::test_manifest_with_the_wrong_version_or_schema_is_blocked",
+      "status": "PASS"
+    },
+    {
+      "id": "test_install.SafetyTests::test_protected_destinations_are_refused",
+      "status": "PASS"
+    },
+    {
+      "id": "test_install.SafetyTests::test_state_paths_outside_the_managed_folders_are_refused",
+      "status": "PASS"
+    },
+    {
+      "id": "test_install.SafetyTests::test_task_slugs_cannot_escape_workflow_handoffs",
+      "status": "PASS"
+    },
+    {
+      "id": "test_install.ScanArtifactsTests::test_a_legacy_example_is_valid_a_malformed_envelope_is_invalid_and_nothing_is_modified",
+      "status": "PASS"
+    },
+    {
+      "id": "test_install.ScanArtifactsTests::test_a_validator_that_cannot_be_loaded_is_reported_per_file",
+      "status": "PASS"
+    },
+    {
+      "id": "test_install.ScanArtifactsTests::test_folders_without_artifacts_and_unreadable_files_are_fine",
+      "status": "PASS"
+    },
+    {
+      "id": "test_install.ScanArtifactsTests::test_linked_files_are_ignored",
+      "status": "PASS"
+    },
+    {
+      "id": "test_install.ScanArtifactsTests::test_plans_state_how_many_artifacts_stay_untouched_and_invalid_ones_are_findings",
+      "status": "PASS"
+    },
+    {
+      "id": "test_install.ScanArtifactsTests::test_without_jsonschema_the_verdict_is_unchecked_and_not_a_finding",
+      "status": "PASS"
+    },
+    {
+      "id": "test_install.StateUpgradeTests::test_a_directory_in_the_way_blocks_the_plan",
+      "status": "PASS"
+    },
+    {
+      "id": "test_install.StateUpgradeTests::test_backup_ids_are_unique_and_sortable_even_within_one_second",
+      "status": "PASS"
+    },
+    {
+      "id": "test_install.StateUpgradeTests::test_files_dropped_from_the_template_stay_managed",
+      "status": "PASS"
+    },
+    {
+      "id": "test_install.StateUpgradeTests::test_layout_change_is_refused",
+      "status": "PASS"
+    },
+    {
+      "id": "test_install.StateUpgradeTests::test_missing_base_archive_is_restored_without_guessing",
+      "status": "PASS"
+    },
+    {
+      "id": "test_install.StateUpgradeTests::test_modified_file_and_changed_template_gives_a_sidecar_then_replace_on_request",
+      "status": "PASS"
+    },
+    {
+      "id": "test_install.StateUpgradeTests::test_pristine_files_are_replaced_and_new_files_added",
+      "status": "PASS"
+    },
+    {
+      "id": "test_install.StateUpgradeTests::test_resolving_a_conflict_by_hand_ends_it",
+      "status": "PASS"
+    },
+    {
+      "id": "test_install.StateUpgradeTests::test_second_upgrade_uses_the_base_archive_not_the_legacy_guess",
+      "status": "PASS"
+    },
+    {
+      "id": "test_install.UninstallTests::test_uninstall_can_be_rolled_back",
+      "status": "PASS"
+    },
+    {
+      "id": "test_install.UninstallTests::test_uninstall_keeps_modified_files_and_all_project_data",
+      "status": "PASS"
+    },
+    {
+      "id": "test_install.UninstallTests::test_uninstall_of_a_clean_adoption_leaves_no_method_files_behind",
+      "status": "PASS"
+    },
+    {
+      "id": "test_install.UninstallTests::test_uninstall_refuses_a_tampered_state_file",
+      "status": "PASS"
+    },
+    {
+      "id": "test_install.UninstallTests::test_uninstall_without_an_install_is_blocked",
+      "status": "PASS"
+    },
+    {
+      "id": "test_layout.EngineSourcesAreLayoutNeutralTests::test_rendering_does_not_alter_engine_files",
+      "status": "PASS"
+    },
+    {
+      "id": "test_layout.LayoutValidationTests::test_custom_layout_replaces_only_the_named_locations",
+      "status": "PASS"
+    },
+    {
+      "id": "test_layout.LayoutValidationTests::test_each_custom_location_is_rendered_independently",
+      "status": "PASS"
+    },
+    {
+      "id": "test_layout.LayoutValidationTests::test_invalid_layouts_are_rejected",
+      "status": "PASS"
+    },
+    {
+      "id": "test_layout.LayoutValidationTests::test_layout_is_hashable_and_frozen",
+      "status": "PASS"
+    },
+    {
+      "id": "test_layout.LayoutValidationTests::test_presets",
+      "status": "PASS"
+    },
+    {
+      "id": "test_layout.LayoutValidationTests::test_round_trip_and_custom_name",
+      "status": "PASS"
+    },
+    {
+      "id": "test_layout.PathMappingTests::test_clean_rel",
+      "status": "PASS"
+    },
+    {
+      "id": "test_layout.PathMappingTests::test_installed_path",
+      "status": "PASS"
+    },
+    {
+      "id": "test_layout.PathMappingTests::test_paths_outside_the_layout_are_not_moved",
+      "status": "PASS"
+    },
+    {
+      "id": "test_layout.PathMappingTests::test_template_path_is_none_for_foreign_paths",
+      "status": "PASS"
+    },
+    {
+      "id": "test_layout.PathMappingTests::test_template_path_round_trip",
+      "status": "PASS"
+    },
+    {
+      "id": "test_layout.RealTemplateRenderingTests::test_only_path_tokens_change",
+      "status": "PASS"
+    },
+    {
+      "id": "test_layout.RealTemplateRenderingTests::test_rendering_is_idempotent_and_template_layout_is_identity",
+      "status": "PASS"
+    },
+    {
+      "id": "test_layout.RealTemplateRenderingTests::test_skill_paths_are_rewritten_where_they_are_mentioned",
+      "status": "PASS"
+    },
+    {
+      "id": "test_layout.RenderTests::test_all_categories_and_context_are_rewritten",
+      "status": "PASS"
+    },
+    {
+      "id": "test_layout.RenderTests::test_context_token_rules",
+      "status": "PASS"
+    },
+    {
+      "id": "test_layout.RenderTests::test_follow_character_rules",
+      "status": "PASS"
+    },
+    {
+      "id": "test_layout.RenderTests::test_github_rewrites_validator_path",
+      "status": "PASS"
+    },
+    {
+      "id": "test_layout.RenderTests::test_idempotent",
+      "status": "PASS"
+    },
+    {
+      "id": "test_layout.RenderTests::test_newline_style_is_preserved_exactly",
+      "status": "PASS"
+    },
+    {
+      "id": "test_layout.RenderTests::test_render_bytes_keeps_bom_and_ignores_undecodable_data",
+      "status": "PASS"
+    },
+    {
+      "id": "test_layout.RenderTests::test_render_bytes_only_touches_text_extensions",
+      "status": "PASS"
+    },
+    {
+      "id": "test_layout.RenderTests::test_render_variants",
+      "status": "PASS"
+    },
+    {
+      "id": "test_layout.RenderTests::test_template_layout_is_identity",
+      "status": "PASS"
+    },
+    {
+      "id": "test_layout.RenderTests::test_urls_prefixed_and_relative_paths_are_left_alone",
+      "status": "PASS"
+    },
+    {
+      "id": "test_legacy_parity.CertifierParity::test_third_revision_scenarios_are_identical",
+      "status": "PASS"
+    },
+    {
+      "id": "test_legacy_parity.CertifierParity::test_verdicts_and_gate_details_are_identical",
+      "status": "PASS"
+    },
+    {
+      "id": "test_legacy_parity.StateAndAuditParity::test_audit_cli_flow",
+      "status": "PASS"
+    },
+    {
+      "id": "test_legacy_parity.StateAndAuditParity::test_dashboard_of_a_timeline_only_task",
+      "status": "PASS"
+    },
+    {
+      "id": "test_legacy_parity.StateAndAuditParity::test_state_cli_flow",
+      "status": "PASS"
+    },
+    {
+      "id": "test_legacy_parity.ValidatorParity::test_cli_output_and_exit_codes_are_identical",
+      "status": "PASS"
+    },
+    {
+      "id": "test_legacy_parity.ValidatorParity::test_file_checks_are_identical",
+      "status": "PASS"
+    },
+    {
+      "id": "test_legacy_parity.ValidatorParity::test_frozen_schema_is_byte_identical",
+      "status": "PASS"
+    },
+    {
+      "id": "test_legacy_parity.ValidatorParity::test_schema_1_0_documents_get_identical_errors",
+      "status": "PASS"
+    },
+    {
+      "id": "test_render_agents.CopilotRendering::test_a_tools_block_is_added_when_the_agent_has_none",
+      "status": "PASS"
+    },
+    {
+      "id": "test_render_agents.CopilotRendering::test_agent_names_match_case_insensitively",
+      "status": "PASS"
+    },
+    {
+      "id": "test_render_agents.CopilotRendering::test_custom_profiles_can_be_passed",
+      "status": "PASS"
+    },
+    {
+      "id": "test_render_agents.CopilotRendering::test_edge_formats_are_preserved",
+      "status": "PASS"
+    },
+    {
+      "id": "test_render_agents.CopilotRendering::test_errors",
+      "status": "PASS"
+    },
+    {
+      "id": "test_render_agents.CopilotRendering::test_every_rendering_parses_with_the_front_matter_helpers",
+      "status": "PASS"
+    },
+    {
+      "id": "test_render_agents.CopilotRendering::test_everything_else_is_kept",
+      "status": "PASS"
+    },
+    {
+      "id": "test_render_agents.CopilotRendering::test_idempotent_and_deterministic",
+      "status": "PASS"
+    },
+    {
+      "id": "test_render_agents.CopilotRendering::test_options_are_not_modified",
+      "status": "PASS"
+    },
+    {
+      "id": "test_render_agents.CopilotRendering::test_synthetic_agent",
+      "status": "PASS"
+    },
+    {
+      "id": "test_render_agents.CopilotRendering::test_the_body_stays_byte_identical_and_newlines_are_kept",
+      "status": "PASS"
+    },
+    {
+      "id": "test_render_agents.CopilotRendering::test_tools_become_aliases_and_unsupported_keys_are_dropped",
+      "status": "PASS"
+    },
+    {
+      "id": "test_render_agents.HooksBlock::test_exact_block_for_the_executor_and_the_authoring_roles",
+      "status": "PASS"
+    },
+    {
+      "id": "test_render_agents.HooksBlock::test_hooks_for_unknown_event_in_a_profile_are_rejected",
+      "status": "PASS"
+    },
+    {
+      "id": "test_render_agents.HooksBlock::test_re_rendering_replaces_our_block_and_refuses_a_foreign_one",
+      "status": "PASS"
+    },
+    {
+      "id": "test_render_agents.HooksBlock::test_shape_per_real_agent",
+      "status": "PASS"
+    },
+    {
+      "id": "test_render_agents.HooksBlock::test_skills_dir_variants",
+      "status": "PASS"
+    },
+    {
+      "id": "test_render_agents.HooksBlock::test_the_events_and_roles_are_understood_by_the_guard",
+      "status": "PASS"
+    },
+    {
+      "id": "test_render_agents.HooksBlock::test_the_guard_script_named_in_the_commands_exists",
+      "status": "PASS"
+    },
+    {
+      "id": "test_render_agents.HooksConfig::test_a_skills_dir_with_spaces_is_quoted_in_both_commands",
+      "status": "PASS"
+    },
+    {
+      "id": "test_render_agents.HooksConfig::test_shape_follows_the_documented_hooks_format",
+      "status": "PASS"
+    },
+    {
+      "id": "test_render_agents.HooksConfig::test_the_bash_command_runs_the_guard_and_fails_open",
+      "status": "PASS"
+    },
+    {
+      "id": "test_render_agents.HooksConfig::test_the_example_file_is_what_the_generator_produces_for_its_own_layout",
+      "status": "PASS"
+    },
+    {
+      "id": "test_render_agents.HooksConfig::test_the_powershell_command_runs_the_guard_and_fails_open",
+      "status": "SKIP"
+    },
+    {
+      "id": "test_render_agents.HooksInstall::test_a_different_existing_file_is_never_overwritten",
+      "status": "PASS"
+    },
+    {
+      "id": "test_render_agents.HooksInstall::test_apply_writes_the_file_once_and_is_idempotent",
+      "status": "PASS"
+    },
+    {
+      "id": "test_render_agents.HooksInstall::test_dry_run_is_the_default_and_writes_nothing",
+      "status": "PASS"
+    },
+    {
+      "id": "test_render_agents.HooksInstall::test_skills_dir_detection",
+      "status": "PASS"
+    },
+    {
+      "id": "test_render_agents.HooksInstall::test_skills_dir_option_and_validation",
+      "status": "PASS"
+    },
+    {
+      "id": "test_render_agents.HooksInstall::test_target_errors_and_symlinks",
+      "status": "PASS"
+    },
+    {
+      "id": "test_render_agents.HooksInstall::test_the_default_target_is_the_project_of_the_working_directory",
+      "status": "PASS"
+    },
+    {
+      "id": "test_render_agents.HooksStatus::test_agents_markers_state_and_log_are_reported",
+      "status": "PASS"
+    },
+    {
+      "id": "test_render_agents.HooksStatus::test_installed_customized_and_broken_configs",
+      "status": "PASS"
+    },
+    {
+      "id": "test_render_agents.HooksStatus::test_not_installed_is_informational",
+      "status": "PASS"
+    },
+    {
+      "id": "test_render_agents.LocalIdentity::test_hooks_are_ignored_for_local",
+      "status": "PASS"
+    },
+    {
+      "id": "test_render_agents.LocalIdentity::test_identity_does_not_need_a_known_agent_name_or_even_front_matter",
+      "status": "PASS"
+    },
+    {
+      "id": "test_render_agents.LocalIdentity::test_lf_copies_are_identical_too",
+      "status": "PASS"
+    },
+    {
+      "id": "test_render_agents.LocalIdentity::test_the_five_real_files_are_byte_identical",
+      "status": "PASS"
+    },
+    {
+      "id": "test_render_agents.LocalIdentity::test_the_shipped_files_keep_their_newline_style",
+      "status": "PASS"
+    },
+    {
+      "id": "test_render_agents.ModelOptions::test_copilot_combines_everything",
+      "status": "PASS"
+    },
+    {
+      "id": "test_render_agents.ModelOptions::test_existing_blocks_are_replaced_in_place",
+      "status": "PASS"
+    },
+    {
+      "id": "test_render_agents.ModelOptions::test_invalid_options_are_value_errors",
+      "status": "PASS"
+    },
+    {
+      "id": "test_render_agents.ModelOptions::test_local_only_touches_the_model_blocks_of_the_named_agent",
+      "status": "PASS"
+    },
+    {
+      "id": "test_render_agents.ModelOptions::test_policy_needs_a_model_and_effort_stands_alone",
+      "status": "PASS"
+    },
+    {
+      "id": "test_render_agents.ModelOptions::test_single_model_is_a_scalar_and_one_item_lists_too",
+      "status": "PASS"
+    },
+    {
+      "id": "test_render_agents.ModelOptions::test_summary_lists_the_changed_keys",
+      "status": "PASS"
+    },
+    {
+      "id": "test_render_agents.ModelOptions::test_values_are_quoted_when_yaml_would_misread_them",
+      "status": "PASS"
+    },
+    {
+      "id": "test_render_agents.ModelOptions::test_wildcard_case_insensitive_names_and_precedence",
+      "status": "PASS"
+    },
+    {
+      "id": "test_render_agents.ProfilesShape::test_copilot_profile_matches_the_design",
+      "status": "PASS"
+    },
+    {
+      "id": "test_render_agents.ProfilesShape::test_every_shipped_agent_has_a_profile_and_a_known_name",
+      "status": "PASS"
+    },
+    {
+      "id": "test_render_agents.ProfilesShape::test_file_is_valid_json_without_bom_and_documented",
+      "status": "PASS"
+    },
+    {
+      "id": "test_render_agents.ProfilesShape::test_harnesses_and_agents",
+      "status": "PASS"
+    },
+    {
+      "id": "test_render_agents.ProfilesShape::test_loader_errors_are_value_errors",
+      "status": "PASS"
+    },
+    {
+      "id": "test_render_agents.ProfilesShape::test_local_profile_is_the_identity",
+      "status": "PASS"
+    },
+    {
+      "id": "test_render_agents.RenderAgentsCommand::test_an_unknown_agent_blocks_copilot_rendering_without_writing",
+      "status": "PASS"
+    },
+    {
+      "id": "test_render_agents.RenderAgentsCommand::test_an_unwritable_out_directory_is_a_clean_error",
+      "status": "PASS"
+    },
+    {
+      "id": "test_render_agents.RenderAgentsCommand::test_default_source_is_the_agents_directory_of_the_project",
+      "status": "PASS"
+    },
+    {
+      "id": "test_render_agents.RenderAgentsCommand::test_dry_run_copilot_prints_a_diff_summary_and_writes_nothing",
+      "status": "PASS"
+    },
+    {
+      "id": "test_render_agents.RenderAgentsCommand::test_dry_run_local_is_all_unchanged",
+      "status": "PASS"
+    },
+    {
+      "id": "test_render_agents.RenderAgentsCommand::test_hooks_command_without_an_action_prints_help",
+      "status": "PASS"
+    },
+    {
+      "id": "test_render_agents.RenderAgentsCommand::test_local_out_copies_the_files_unchanged",
+      "status": "PASS"
+    },
+    {
+      "id": "test_render_agents.RenderAgentsCommand::test_model_options_reach_the_rendered_files",
+      "status": "PASS"
+    },
+    {
+      "id": "test_render_agents.RenderAgentsCommand::test_model_policy_without_any_model_is_flagged",
+      "status": "PASS"
+    },
+    {
+      "id": "test_render_agents.RenderAgentsCommand::test_out_must_differ_from_the_source",
+      "status": "PASS"
+    },
+    {
+      "id": "test_render_agents.RenderAgentsCommand::test_out_writes_the_rendered_files_and_never_touches_the_source",
+      "status": "PASS"
+    },
+    {
+      "id": "test_render_agents.RenderAgentsCommand::test_skills_dir_is_detected_from_the_project_layout",
+      "status": "PASS"
+    },
+    {
+      "id": "test_render_agents.RenderAgentsCommand::test_through_the_wf_command_line",
+      "status": "PASS"
+    },
+    {
+      "id": "test_render_agents.RenderAgentsCommand::test_usage_errors",
+      "status": "PASS"
+    },
+    {
+      "id": "test_render_agents.RenderAgentsCommand::test_with_hooks_is_ignored_with_a_warning_for_the_local_harness",
+      "status": "PASS"
+    },
+    {
+      "id": "test_runner.ChangedPaths::test_a_file_changed_and_restored_is_not_a_change",
+      "status": "PASS"
+    },
+    {
+      "id": "test_runner.ChangedPaths::test_a_file_the_step_is_meant_to_create_shows_up_when_it_appears",
+      "status": "PASS"
+    },
+    {
+      "id": "test_runner.ChangedPaths::test_a_project_without_git_compares_the_files_below_the_step_paths",
+      "status": "PASS"
+    },
+    {
+      "id": "test_runner.ChangedPaths::test_bookkeeping_files_of_the_task_are_excluded_unless_a_step_path_covers_them",
+      "status": "PASS"
+    },
+    {
+      "id": "test_runner.ChangedPaths::test_keep_leaves_the_marker_in_place",
+      "status": "PASS"
+    },
+    {
+      "id": "test_runner.ChangedPaths::test_the_marker_itself_is_never_a_change",
+      "status": "PASS"
+    },
+    {
+      "id": "test_runner.ChangedPaths::test_too_many_files_advise_git",
+      "status": "PASS"
+    },
+    {
+      "id": "test_runner.ChangedPathsWithGit::test_a_project_below_the_repository_root_and_a_repository_without_commits",
+      "status": "PASS"
+    },
+    {
+      "id": "test_runner.ChangedPathsWithGit::test_modified_new_deleted_staged_and_renamed_files_are_reported",
+      "status": "PASS"
+    },
+    {
+      "id": "test_runner.ChangedPathsWithGit::test_task_bookkeeping_is_excluded_and_a_covered_change_folder_is_not",
+      "status": "PASS"
+    },
+    {
+      "id": "test_runner.Check::test_a_criterion_without_a_match_rule_needs_judgement",
+      "status": "PASS"
+    },
+    {
+      "id": "test_runner.Check::test_a_single_criterion_can_be_checked",
+      "status": "PASS"
+    },
+    {
+      "id": "test_runner.Check::test_a_timeout_is_a_failure_with_its_own_evidence",
+      "status": "PASS"
+    },
+    {
+      "id": "test_runner.Check::test_an_invalid_regex_is_refused_before_running",
+      "status": "PASS"
+    },
+    {
+      "id": "test_runner.Check::test_angle_words_in_an_approved_command_are_refused_before_anything_runs",
+      "status": "PASS"
+    },
+    {
+      "id": "test_runner.Check::test_cli_check_exit_codes",
+      "status": "PASS"
+    },
+    {
+      "id": "test_runner.Check::test_commands_run_in_the_project_root_after_being_printed",
+      "status": "PASS"
+    },
+    {
+      "id": "test_runner.Check::test_commands_with_placeholders_or_angle_words_are_refused_before_anything_runs",
+      "status": "PASS"
+    },
+    {
+      "id": "test_runner.Check::test_evidence_files_have_the_documented_shape",
+      "status": "PASS"
+    },
+    {
+      "id": "test_runner.Check::test_evidence_revisions_count_up",
+      "status": "PASS"
+    },
+    {
+      "id": "test_runner.Check::test_exit_code_and_regex_matches_decide_the_outcome",
+      "status": "PASS"
+    },
+    {
+      "id": "test_runner.Check::test_observation_criteria_and_unknown_criteria",
+      "status": "PASS"
+    },
+    {
+      "id": "test_runner.Check::test_the_preflight_applies",
+      "status": "PASS"
+    },
+    {
+      "id": "test_runner.Check::test_the_real_shell_runs_the_command_and_captures_the_output",
+      "status": "PASS"
+    },
+    {
+      "id": "test_runner.Check::test_the_real_shell_stops_a_command_that_runs_too_long",
+      "status": "PASS"
+    },
+    {
+      "id": "test_runner.CheckHelpers::test_a_result_can_be_given_as_a_tuple",
+      "status": "PASS"
+    },
+    {
+      "id": "test_runner.CheckHelpers::test_match_rules",
+      "status": "PASS"
+    },
+    {
+      "id": "test_runner.CheckHelpers::test_output_decoding_never_raises",
+      "status": "PASS"
+    },
+    {
+      "id": "test_runner.LegacyPlanExecution::test_a_schema_1_plan_is_executed_and_reported_with_schema_2_artifacts",
+      "status": "PASS"
+    },
+    {
+      "id": "test_runner.Report::test_changed_paths_come_from_the_active_step",
+      "status": "PASS"
+    },
+    {
+      "id": "test_runner.Report::test_cli_report",
+      "status": "PASS"
+    },
+    {
+      "id": "test_runner.Report::test_evidence_files_become_evidence_text_and_references",
+      "status": "PASS"
+    },
+    {
+      "id": "test_runner.Report::test_evidence_must_belong_to_the_same_task_step_criterion_and_plan",
+      "status": "PASS"
+    },
+    {
+      "id": "test_runner.Report::test_inputs_are_checked",
+      "status": "PASS"
+    },
+    {
+      "id": "test_runner.Report::test_pass_is_refused_when_the_evidence_shows_a_failure_or_a_timeout",
+      "status": "PASS"
+    },
+    {
+      "id": "test_runner.Report::test_pass_must_be_asked_for_explicitly_and_for_every_criterion",
+      "status": "PASS"
+    },
+    {
+      "id": "test_runner.Report::test_pass_without_evidence_files_keeps_the_text_to_write_by_hand",
+      "status": "PASS"
+    },
+    {
+      "id": "test_runner.Report::test_the_default_report_is_blocked_with_placeholders_and_never_pass",
+      "status": "PASS"
+    },
+    {
+      "id": "test_runner.Report::test_wf_report_and_wf_new_report_build_the_same_skeleton",
+      "status": "PASS"
+    },
+    {
+      "id": "test_runner.Report::test_without_a_marker_the_list_is_empty_with_a_note_and_a_foreign_marker_is_ignored",
+      "status": "PASS"
+    },
+    {
+      "id": "test_runner.RunFilesAreAcceptedByTheCertifier::test_a_clean_change_is_certified_with_run_files_from_run_suite",
+      "status": "PASS"
+    },
+    {
+      "id": "test_runner.RunFilesAreAcceptedByTheCertifier::test_a_regression_in_the_post_run_is_detected",
+      "status": "PASS"
+    },
+    {
+      "id": "test_runner.RunSuite::test_cli_run_suite",
+      "status": "PASS"
+    },
+    {
+      "id": "test_runner.RunSuite::test_duplicates_fail_unless_deduplicated",
+      "status": "PASS"
+    },
+    {
+      "id": "test_runner.RunSuite::test_inputs_are_checked",
+      "status": "PASS"
+    },
+    {
+      "id": "test_runner.RunSuite::test_the_output_is_inside_the_root_and_never_overwritten",
+      "status": "PASS"
+    },
+    {
+      "id": "test_runner.RunSuite::test_the_run_file_has_the_format_the_certifier_reads",
+      "status": "PASS"
+    },
+    {
+      "id": "test_runner.RunSuite::test_the_workspace_reference_of_a_git_work_tree",
+      "status": "PASS"
+    },
+    {
+      "id": "test_runner.RunSuite::test_the_workspace_reference_of_a_project_without_git",
+      "status": "PASS"
+    },
+    {
+      "id": "test_runner.RunSuite::test_trx_and_several_files",
+      "status": "PASS"
+    },
+    {
+      "id": "test_runner.StepStart::test_a_corrupt_marker_blocks_with_an_explanation_and_force_replaces_it",
+      "status": "PASS"
+    },
+    {
+      "id": "test_runner.StepStart::test_a_dependency_without_a_pass_report_blocks_the_step",
+      "status": "PASS"
+    },
+    {
+      "id": "test_runner.StepStart::test_a_failed_step_can_be_started_again",
+      "status": "PASS"
+    },
+    {
+      "id": "test_runner.StepStart::test_a_report_against_another_plan_file_does_not_count",
+      "status": "PASS"
+    },
+    {
+      "id": "test_runner.StepStart::test_a_report_that_does_not_validate_does_not_count",
+      "status": "PASS"
+    },
+    {
+      "id": "test_runner.StepStart::test_a_superseded_plan_revision_gets_a_warning",
+      "status": "PASS"
+    },
+    {
+      "id": "test_runner.StepStart::test_a_valid_pass_report_of_the_dependency_unblocks_the_step",
+      "status": "PASS"
+    },
+    {
+      "id": "test_runner.StepStart::test_an_already_completed_step_is_not_started_again",
+      "status": "PASS"
+    },
+    {
+      "id": "test_runner.StepStart::test_an_earlier_incomplete_step_is_a_warning_and_a_batch_is_informational",
+      "status": "PASS"
+    },
+    {
+      "id": "test_runner.StepStart::test_another_active_step_blocks_unless_forced",
+      "status": "PASS"
+    },
+    {
+      "id": "test_runner.StepStart::test_cli_step_start_finish_and_status",
+      "status": "PASS"
+    },
+    {
+      "id": "test_runner.StepStart::test_only_the_latest_report_revision_counts",
+      "status": "PASS"
+    },
+    {
+      "id": "test_runner.StepStart::test_preflight_passes_and_writes_the_marker",
+      "status": "PASS"
+    },
+    {
+      "id": "test_runner.StepStart::test_starting_the_active_step_again_keeps_its_baseline",
+      "status": "PASS"
+    },
+    {
+      "id": "test_runner.StepStart::test_unchanged_completed_steps_survive_a_replan_and_changed_ones_do_not",
+      "status": "PASS"
+    },
+    {
+      "id": "test_runner.StepStart::test_unknown_steps_and_plans_that_are_not_executable_are_refused",
+      "status": "PASS"
+    },
+    {
+      "id": "test_runner.SuiteParsing::test_duplicate_ids_are_listed_unless_deduped",
+      "status": "PASS"
+    },
+    {
+      "id": "test_runner.SuiteParsing::test_junit_ids_and_statuses",
+      "status": "PASS"
+    },
+    {
+      "id": "test_runner.SuiteParsing::test_trx_ids_join_results_and_definitions",
+      "status": "PASS"
+    },
+    {
+      "id": "test_runner.SuiteParsing::test_wrong_or_hostile_files_are_refused",
+      "status": "PASS"
+    },
+    {
+      "id": "test_scaffold.Approve::test_a_wrong_confirmation_is_rejected_and_nothing_is_written",
+      "status": "PASS"
+    },
+    {
+      "id": "test_scaffold.Approve::test_an_approved_snapshot_cannot_be_approved_again",
+      "status": "PASS"
+    },
+    {
+      "id": "test_scaffold.Approve::test_an_existing_snapshot_is_never_overwritten",
+      "status": "PASS"
+    },
+    {
+      "id": "test_scaffold.Approve::test_batch_execution_is_shown_in_the_review",
+      "status": "PASS"
+    },
+    {
+      "id": "test_scaffold.Approve::test_cli_approve_exit_codes",
+      "status": "PASS"
+    },
+    {
+      "id": "test_scaffold.Approve::test_cli_new_plan_and_report_after_the_approval",
+      "status": "PASS"
+    },
+    {
+      "id": "test_scaffold.Approve::test_default_statement_and_source_are_filled_in",
+      "status": "PASS"
+    },
+    {
+      "id": "test_scaffold.Approve::test_editing_a_step_after_approval_fails_validation",
+      "status": "PASS"
+    },
+    {
+      "id": "test_scaffold.Approve::test_editing_the_reviewed_draft_after_approval_fails_the_sibling_check",
+      "status": "PASS"
+    },
+    {
+      "id": "test_scaffold.Approve::test_high_risk_triggers_are_acknowledged_in_the_statement",
+      "status": "PASS"
+    },
+    {
+      "id": "test_scaffold.Approve::test_interactive_confirmation_needs_the_typed_digest",
+      "status": "PASS"
+    },
+    {
+      "id": "test_scaffold.Approve::test_only_complete_pending_plan_drafts_can_be_approved",
+      "status": "PASS"
+    },
+    {
+      "id": "test_scaffold.Approve::test_snapshot_validates_for_execution_and_is_bound_to_the_content",
+      "status": "PASS"
+    },
+    {
+      "id": "test_scaffold.Approve::test_the_approver_defaults_to_the_environment_then_git_then_the_os_user",
+      "status": "PASS"
+    },
+    {
+      "id": "test_scaffold.Approve::test_the_approver_name_comes_from_the_command_line_or_the_environment",
+      "status": "PASS"
+    },
+    {
+      "id": "test_scaffold.Approve::test_the_review_shows_what_is_being_approved",
+      "status": "PASS"
+    },
+    {
+      "id": "test_scaffold.Approve::test_without_a_terminal_and_without_confirm_nothing_is_approved",
+      "status": "PASS"
+    },
+    {
+      "id": "test_scaffold.LegacyApproval::test_a_schema_1_plan_gets_a_legacy_snapshot_with_three_evidence_fields",
+      "status": "PASS"
+    },
+    {
+      "id": "test_scaffold.LegacyApproval::test_legacy_approval_still_checks_confirmation_and_the_draft",
+      "status": "PASS"
+    },
+    {
+      "id": "test_scaffold.LegacyApproval::test_legacy_chain_to_a_content_bound_approval_through_migrate",
+      "status": "PASS"
+    },
+    {
+      "id": "test_scaffold.Migrate::test_a_plan_gets_a_medium_risk_placeholder_that_still_needs_a_human",
+      "status": "PASS"
+    },
+    {
+      "id": "test_scaffold.Migrate::test_an_invalid_1_0_draft_is_not_migrated",
+      "status": "PASS"
+    },
+    {
+      "id": "test_scaffold.Migrate::test_approved_documents_reports_and_schema_2_are_refused",
+      "status": "PASS"
+    },
+    {
+      "id": "test_scaffold.Migrate::test_brief_and_prompt_drafts_become_the_next_2_0_revision",
+      "status": "PASS"
+    },
+    {
+      "id": "test_scaffold.Migrate::test_cli_migrate",
+      "status": "PASS"
+    },
+    {
+      "id": "test_scaffold.Migrate::test_revisions_keep_counting_up",
+      "status": "PASS"
+    },
+    {
+      "id": "test_scaffold.NewArtifacts::test_a_brief_of_another_task_is_refused_as_predecessor",
+      "status": "PASS"
+    },
+    {
+      "id": "test_scaffold.NewArtifacts::test_allowed_paths_are_workspace_relative_and_never_globs",
+      "status": "PASS"
+    },
+    {
+      "id": "test_scaffold.NewArtifacts::test_an_approved_plan_revision_is_never_overwritten",
+      "status": "PASS"
+    },
+    {
+      "id": "test_scaffold.NewArtifacts::test_chain_from_brief_to_report_validates_at_every_stage",
+      "status": "PASS"
+    },
+    {
+      "id": "test_scaffold.NewArtifacts::test_cli_new_reports_the_file_and_the_placeholders",
+      "status": "PASS"
+    },
+    {
+      "id": "test_scaffold.NewArtifacts::test_missing_validator_still_refuses_an_unfinished_predecessor",
+      "status": "PASS"
+    },
+    {
+      "id": "test_scaffold.NewArtifacts::test_non_ascii_text_survives_the_round_trip_as_utf_8",
+      "status": "PASS"
+    },
+    {
+      "id": "test_scaffold.NewArtifacts::test_plan_skeleton_has_one_step_with_the_first_criterion_check",
+      "status": "PASS"
+    },
+    {
+      "id": "test_scaffold.NewArtifacts::test_predecessor_links_carry_the_real_sha256_of_the_file_bytes",
+      "status": "PASS"
+    },
+    {
+      "id": "test_scaffold.NewArtifacts::test_prompt_and_plan_copy_their_content_from_the_previous_stage",
+      "status": "PASS"
+    },
+    {
+      "id": "test_scaffold.NewArtifacts::test_report_needs_an_approved_plan_of_the_same_task_and_a_real_step",
+      "status": "PASS"
+    },
+    {
+      "id": "test_scaffold.NewArtifacts::test_reports_are_numbered_per_step",
+      "status": "PASS"
+    },
+    {
+      "id": "test_scaffold.NewArtifacts::test_revision_numbering_and_no_overwrite",
+      "status": "PASS"
+    },
+    {
+      "id": "test_scaffold.NewArtifacts::test_stage_options_and_inputs_are_checked",
+      "status": "PASS"
+    },
+    {
+      "id": "test_scaffold.NewArtifacts::test_the_next_prompt_follows_the_latest_brief",
+      "status": "PASS"
+    },
+    {
+      "id": "test_scaffold.Replan::test_a_missing_certifier_is_an_error_not_a_guess",
+      "status": "PASS"
+    },
+    {
+      "id": "test_scaffold.Replan::test_cli_replan_prints_json_and_a_reminder",
+      "status": "PASS"
+    },
+    {
+      "id": "test_scaffold.Replan::test_inputs_are_checked",
+      "status": "PASS"
+    },
+    {
+      "id": "test_scaffold.Replan::test_modified_removed_added_and_reordered_steps",
+      "status": "PASS"
+    },
+    {
+      "id": "test_scaffold.Replan::test_the_certifier_accepts_a_skeleton_completed_by_hand",
+      "status": "PASS"
+    },
+    {
+      "id": "test_scaffold.Replan::test_the_skeleton_equals_the_certifier_diff_on_its_own_fixtures",
+      "status": "PASS"
+    },
+    {
+      "id": "test_scaffold.Templates::test_a_single_leftover_placeholder_is_enough_to_fail",
+      "status": "PASS"
+    },
+    {
+      "id": "test_scaffold.Templates::test_each_template_is_a_schema_2_envelope_of_the_fixed_chain",
+      "status": "PASS"
+    },
+    {
+      "id": "test_scaffold.Templates::test_path_placeholders_survive_the_path_pattern",
+      "status": "PASS"
+    },
+    {
+      "id": "test_scaffold.Templates::test_placeholders_left_in_place_fail_with_unresolved_placeholder",
+      "status": "PASS"
+    },
+    {
+      "id": "test_scaffold.Templates::test_templates_with_placeholders_replaced_by_valid_values_validate",
+      "status": "PASS"
+    },
+    {
+      "id": "test_status.Commands::test_cli_next_prints_who_what_and_the_text_to_paste",
+      "status": "PASS"
+    },
+    {
+      "id": "test_status.Commands::test_cli_status_of_a_task",
+      "status": "PASS"
+    },
+    {
+      "id": "test_status.Commands::test_cli_status_of_an_unknown_task_is_blocked",
+      "status": "PASS"
+    },
+    {
+      "id": "test_status.Commands::test_cli_status_without_a_slug_lists_the_tasks",
+      "status": "PASS"
+    },
+    {
+      "id": "test_status.Commands::test_the_list_has_one_line_per_task",
+      "status": "PASS"
+    },
+    {
+      "id": "test_status.DecisionTable::test_a_batch_plan_gets_a_hint",
+      "status": "PASS"
+    },
+    {
+      "id": "test_status.DecisionTable::test_a_complete_unapproved_plan_waits_for_the_human_to_approve_it",
+      "status": "PASS"
+    },
+    {
+      "id": "test_status.DecisionTable::test_a_corrupt_marker_needs_the_human",
+      "status": "PASS"
+    },
+    {
+      "id": "test_status.DecisionTable::test_a_failed_attempt_of_an_earlier_revision_is_not_carried_over_a_replan",
+      "status": "PASS"
+    },
+    {
+      "id": "test_status.DecisionTable::test_a_failed_or_blocked_step_waits_for_the_human_outcome",
+      "status": "PASS"
+    },
+    {
+      "id": "test_status.DecisionTable::test_a_finished_brief_goes_to_the_prompter_with_the_handoff_text",
+      "status": "PASS"
+    },
+    {
+      "id": "test_status.DecisionTable::test_a_legacy_schema_1_chain_follows_the_same_table",
+      "status": "PASS"
+    },
+    {
+      "id": "test_status.DecisionTable::test_a_newer_unfinished_revision_is_the_planners_again",
+      "status": "PASS"
+    },
+    {
+      "id": "test_status.DecisionTable::test_a_rejected_plan_goes_back_to_the_planner",
+      "status": "PASS"
+    },
+    {
+      "id": "test_status.DecisionTable::test_a_replan_keeps_completed_steps_and_waits_for_its_own_approval",
+      "status": "PASS"
+    },
+    {
+      "id": "test_status.DecisionTable::test_a_report_that_is_still_a_skeleton_goes_back_to_the_executor",
+      "status": "PASS"
+    },
+    {
+      "id": "test_status.DecisionTable::test_a_tampered_approved_plan_is_not_executable",
+      "status": "PASS"
+    },
+    {
+      "id": "test_status.DecisionTable::test_a_task_that_starts_with_a_prompt_is_handled",
+      "status": "PASS"
+    },
+    {
+      "id": "test_status.DecisionTable::test_all_steps_passed_is_done_and_nobody_is_waited_for",
+      "status": "PASS"
+    },
+    {
+      "id": "test_status.DecisionTable::test_an_approved_plan_sends_the_executor_to_the_first_step",
+      "status": "PASS"
+    },
+    {
+      "id": "test_status.DecisionTable::test_an_unfinished_brief_goes_back_to_the_promptizer",
+      "status": "PASS"
+    },
+    {
+      "id": "test_status.DecisionTable::test_an_unfinished_plan_goes_back_to_the_planner",
+      "status": "PASS"
+    },
+    {
+      "id": "test_status.DecisionTable::test_an_unfinished_prompt_goes_back_to_the_prompter_and_a_finished_one_to_the_planner",
+      "status": "PASS"
+    },
+    {
+      "id": "test_status.DecisionTable::test_an_unreadable_report_makes_the_step_invalid",
+      "status": "PASS"
+    },
+    {
+      "id": "test_status.DecisionTable::test_blocking_unknowns_stop_the_approval",
+      "status": "PASS"
+    },
+    {
+      "id": "test_status.DecisionTable::test_certification_of_a_change_follows_the_certificate_verdict",
+      "status": "PASS"
+    },
+    {
+      "id": "test_status.DecisionTable::test_nothing_yet_the_promptizer_starts_from_the_user_request",
+      "status": "PASS"
+    },
+    {
+      "id": "test_status.DecisionTable::test_the_active_step_is_continued_not_restarted",
+      "status": "PASS"
+    },
+    {
+      "id": "test_status.DecisionTable::test_the_next_step_waits_for_the_go_ahead_after_a_passed_one",
+      "status": "PASS"
+    },
+    {
+      "id": "test_status.DecisionTable::test_the_slug_is_validated_for_new_tasks_only",
+      "status": "PASS"
+    },
+    {
+      "id": "test_status.HandoffTexts::test_a_missing_or_button_less_agent_file_falls_back_to_the_built_in_text",
+      "status": "PASS"
+    },
+    {
+      "id": "test_status.HandoffTexts::test_agent_files_are_found_by_their_name_too",
+      "status": "PASS"
+    },
+    {
+      "id": "test_status.HandoffTexts::test_the_artifact_line_names_the_exact_handoff",
+      "status": "PASS"
+    },
+    {
+      "id": "test_status.HandoffTexts::test_the_built_in_texts_mirror_the_shipped_agent_buttons",
+      "status": "PASS"
+    },
+    {
+      "id": "test_status.HandoffTexts::test_the_search_order_is_project_agents_then_github_then_the_installed_layout_then_the_template",
+      "status": "PASS"
+    },
+    {
+      "id": "test_status.HandoffTexts::test_the_text_comes_from_the_handoffs_of_the_agent_files_of_the_project",
+      "status": "PASS"
+    },
+    {
+      "id": "test_status.TaskStatus::test_a_marker_whose_step_already_has_a_report_is_a_note",
+      "status": "PASS"
+    },
+    {
+      "id": "test_status.TaskStatus::test_a_newer_upstream_artifact_is_a_note",
+      "status": "PASS"
+    },
+    {
+      "id": "test_status.TaskStatus::test_an_unknown_task_has_no_folder",
+      "status": "PASS"
+    },
+    {
+      "id": "test_status.TaskStatus::test_blockers_name_the_failed_steps_and_the_unfinished_artifacts",
+      "status": "PASS"
+    },
+    {
+      "id": "test_status.TaskStatus::test_every_stage_lists_its_artifacts_with_schema_revision_approval_and_verdict",
+      "status": "PASS"
+    },
+    {
+      "id": "test_status.TaskStatus::test_format_duration",
+      "status": "PASS"
+    },
+    {
+      "id": "test_status.TaskStatus::test_malformed_plans_do_not_crash_the_report",
+      "status": "PASS"
+    },
+    {
+      "id": "test_status.TaskStatus::test_metrics_come_from_created_at_and_the_reports",
+      "status": "PASS"
+    },
+    {
+      "id": "test_status.TaskStatus::test_metrics_count_every_correction_cycle_and_revision",
+      "status": "PASS"
+    },
+    {
+      "id": "test_status.TaskStatus::test_phases",
+      "status": "PASS"
+    },
+    {
+      "id": "test_status.TaskStatus::test_the_active_step_is_reported",
+      "status": "PASS"
+    },
+    {
+      "id": "test_status.TaskStatus::test_the_latest_plan_has_a_state_per_step",
+      "status": "PASS"
+    },
+    {
+      "id": "test_status.TaskStatus::test_the_status_is_json_serialisable_and_stable",
+      "status": "PASS"
+    },
+    {
+      "id": "test_status.TaskStatus::test_the_status_never_writes",
+      "status": "PASS"
+    },
+    {
+      "id": "test_status.TaskStatus::test_unparseable_timestamps_are_skipped_without_a_crash",
+      "status": "PASS"
+    },
+    {
+      "id": "test_status.TaskStatus::test_without_the_validator_artifacts_are_unchecked_but_placeholders_are_still_found",
+      "status": "PASS"
+    },
+    {
+      "id": "test_validate_handoff.CheckFiles::test_evidence_ref_files_are_verified_in_2_0_reports",
+      "status": "PASS"
+    },
+    {
+      "id": "test_validate_handoff.CheckFiles::test_legacy_plan_chain_still_works",
+      "status": "PASS"
+    },
+    {
+      "id": "test_validate_handoff.CheckFiles::test_paths_escaping_the_workspace_are_blocked",
+      "status": "PASS"
+    },
+    {
+      "id": "test_validate_handoff.CheckFiles::test_report_is_checked_against_its_plan",
+      "status": "PASS"
+    },
+    {
+      "id": "test_validate_handoff.CheckFiles::test_snapshot_must_match_the_reviewed_draft",
+      "status": "PASS"
+    },
+    {
+      "id": "test_validate_handoff.CheckFiles::test_stale_artifact_and_predecessor_digest_are_detected",
+      "status": "PASS"
+    },
+    {
+      "id": "test_validate_handoff.CheckFiles::test_whole_mixed_version_chain_passes",
+      "status": "PASS"
+    },
+    {
+      "id": "test_validate_handoff.Legacy10::test_cli_output_for_a_valid_document",
+      "status": "PASS"
+    },
+    {
+      "id": "test_validate_handoff.Legacy10::test_exit_codes",
+      "status": "PASS"
+    },
+    {
+      "id": "test_validate_handoff.Legacy10::test_legacy_approval_gets_a_note_only_when_execution_is_gated",
+      "status": "PASS"
+    },
+    {
+      "id": "test_validate_handoff.Legacy10::test_mutation_matrix",
+      "status": "PASS"
+    },
+    {
+      "id": "test_validate_handoff.Legacy10::test_require_approved_plan_rejects_pending_and_blocked_plans",
+      "status": "PASS"
+    },
+    {
+      "id": "test_validate_handoff.Legacy10::test_sloppy_timestamps_are_warnings_not_errors",
+      "status": "PASS"
+    },
+    {
+      "id": "test_validate_handoff.Legacy10::test_valid_envelopes",
+      "status": "PASS"
+    },
+    {
+      "id": "test_validate_handoff.NoJsonschema::test_import_never_exits_and_cli_reports_blocked",
+      "status": "PASS"
+    },
+    {
+      "id": "test_validate_handoff.Schema20::test_approval_is_bound_to_the_plan_content",
+      "status": "PASS"
+    },
+    {
+      "id": "test_validate_handoff.Schema20::test_batch_rules",
+      "status": "PASS"
+    },
+    {
+      "id": "test_validate_handoff.Schema20::test_check_match_and_change_payload",
+      "status": "PASS"
+    },
+    {
+      "id": "test_validate_handoff.Schema20::test_report_requires_correction_cycles_in_2_0",
+      "status": "PASS"
+    },
+    {
+      "id": "test_validate_handoff.Schema20::test_shipped_examples_validate",
+      "status": "PASS"
+    },
+    {
+      "id": "test_validate_handoff.Schema20::test_timestamps_are_strict_rfc3339",
+      "status": "PASS"
+    },
+    {
+      "id": "test_validate_handoff.Schema20::test_unresolved_placeholders_are_rejected_only_in_2_0",
+      "status": "PASS"
+    },
+    {
+      "id": "test_validate_handoff.Schema20::test_valid_envelopes",
+      "status": "PASS"
+    },
+    {
+      "id": "test_wf_cli.RoutingTests::test_no_command_prints_the_help_and_blocks",
+      "status": "PASS"
+    },
+    {
+      "id": "test_wf_cli.RoutingTests::test_unknown_command_is_a_usage_error",
+      "status": "PASS"
+    },
+    {
+      "id": "test_wf_cli.RoutingTests::test_version_of_an_installed_copy_comes_from_the_install_state",
+      "status": "PASS"
+    },
+    {
+      "id": "test_wf_cli.RoutingTests::test_version_prints_the_method_version",
+      "status": "PASS"
+    },
+    {
+      "id": "test_wf_cli.ValidatePassThroughTests::test_file_before_the_option_is_forwarded",
+      "status": "PASS"
+    },
+    {
+      "id": "test_wf_cli.ValidatePassThroughTests::test_help_is_the_validators_help",
+      "status": "PASS"
+    },
+    {
+      "id": "test_wf_cli.ValidatePassThroughTests::test_missing_file_is_a_usage_error",
+      "status": "PASS"
+    },
+    {
+      "id": "test_wf_cli.ValidatePassThroughTests::test_option_before_the_file_is_forwarded",
+      "status": "PASS"
+    },
+    {
+      "id": "test_workflow_state.Cli::test_full_cli_flow",
+      "status": "PASS"
+    },
+    {
+      "id": "test_workflow_state.Cli::test_missing_arguments_give_a_message_not_a_traceback",
+      "status": "PASS"
+    },
+    {
+      "id": "test_workflow_state.Cli::test_no_deprecation_warnings",
+      "status": "PASS"
+    },
+    {
+      "id": "test_workflow_state.Cli::test_slug_traversal_is_an_error_not_a_write",
+      "status": "PASS"
+    },
+    {
+      "id": "test_workflow_state.Cli::test_usage_and_unknown_command_keep_exit_code_1",
+      "status": "PASS"
+    },
+    {
+      "id": "test_workflow_state.Cli::test_works_when_stdout_cannot_encode_emoji",
+      "status": "PASS"
+    },
+    {
+      "id": "test_workflow_state.SlugSafety::test_legacy_slugs_keep_working",
+      "status": "PASS"
+    },
+    {
+      "id": "test_workflow_state.SlugSafety::test_traversal_and_empty_slugs_are_rejected",
+      "status": "PASS"
+    },
+    {
+      "id": "test_workflow_state.StateLog::test_a_short_sharing_violation_while_saving_is_retried",
+      "status": "PASS"
+    },
+    {
+      "id": "test_workflow_state.StateLog::test_dashboard_with_blockers_and_checkpoints_no_longer_crashes",
+      "status": "PASS"
+    },
+    {
+      "id": "test_workflow_state.StateLog::test_evidence_ellipsis_only_when_truncated",
+      "status": "PASS"
+    },
+    {
+      "id": "test_workflow_state.StateLog::test_no_directory_is_created_just_by_constructing",
+      "status": "PASS"
+    },
+    {
+      "id": "test_workflow_state.StateLog::test_no_temp_files_are_left_behind",
+      "status": "PASS"
+    },
+    {
+      "id": "test_workflow_state.StateLog::test_state_is_reloaded_and_blocker_can_be_resolved",
+      "status": "PASS"
+    },
+    {
+      "id": "test_workflow_state.StateLog::test_state_structure_and_timestamp_format_are_unchanged",
+      "status": "PASS"
+    },
+    {
+      "id": "test_workflow_state.StateLog::test_unicode_survives_a_round_trip",
+      "status": "PASS"
+    },
+    {
+      "id": "test_certify_change.CertifyChange::test_baseline_must_precede_change",
+      "status": "PASS"
+    },
+    {
+      "id": "test_certify_change.CertifyChange::test_clean_change_is_certified",
+      "status": "PASS"
+    },
+    {
+      "id": "test_certify_change.CertifyChange::test_contingencies_statement_is_required",
+      "status": "PASS"
+    },
+    {
+      "id": "test_certify_change.CertifyChange::test_contingencies_statement_read_from_decision_record_artifact",
+      "status": "PASS"
+    },
+    {
+      "id": "test_certify_change.CertifyChange::test_dirty_baseline_is_rejected",
+      "status": "PASS"
+    },
+    {
+      "id": "test_certify_change.CertifyChange::test_earlier_report_ignored_when_step_changed_since",
+      "status": "PASS"
+    },
+    {
+      "id": "test_certify_change.CertifyChange::test_earlier_revision_failure_is_not_done",
+      "status": "PASS"
+    },
+    {
+      "id": "test_certify_change.CertifyChange::test_exit_codes_for_clean_and_failing_change",
+      "status": "PASS"
+    },
+    {
+      "id": "test_certify_change.CertifyChange::test_insertion_policy_is_enforced",
+      "status": "PASS"
+    },
+    {
+      "id": "test_certify_change.CertifyChange::test_latest_report_is_chosen_by_instant_not_by_text",
+      "status": "PASS"
+    },
+    {
+      "id": "test_certify_change.CertifyChange::test_malformed_input_exits_2_with_a_message_not_a_traceback",
+      "status": "PASS"
+    },
+    {
+      "id": "test_certify_change.CertifyChange::test_missing_plan_blocks",
+      "status": "PASS"
+    },
+    {
+      "id": "test_certify_change.CertifyChange::test_missing_reverification_is_detected",
+      "status": "PASS"
+    },
+    {
+      "id": "test_certify_change.CertifyChange::test_missing_run_fails_without_crashing",
+      "status": "PASS"
+    },
+    {
+      "id": "test_certify_change.CertifyChange::test_newer_report_against_baseline_wins",
+      "status": "PASS"
+    },
+    {
+      "id": "test_certify_change.CertifyChange::test_parse_ts_is_a_superset_of_the_legacy_parser",
+      "status": "PASS"
+    },
+    {
+      "id": "test_certify_change.CertifyChange::test_record_version_1_1_is_supported_and_unknown_versions_are_not",
+      "status": "PASS"
+    },
+    {
+      "id": "test_certify_change.CertifyChange::test_regression_is_detected",
+      "status": "PASS"
+    },
+    {
+      "id": "test_certify_change.CertifyChange::test_removed_check_needs_declaration",
+      "status": "PASS"
+    },
+    {
+      "id": "test_certify_change.CertifyChange::test_silently_dropped_criterion_is_detected",
+      "status": "PASS"
+    },
+    {
+      "id": "test_certify_change.CertifyChange::test_steps_completed_under_an_earlier_revision_count_as_done",
+      "status": "PASS"
+    },
+    {
+      "id": "test_certify_change.CertifyChange::test_structured_contingencies_take_precedence",
+      "status": "PASS"
+    },
+    {
+      "id": "test_certify_change.CertifyChange::test_unapproved_plan_is_rejected",
+      "status": "PASS"
+    },
+    {
+      "id": "test_certify_change.CertifyChange::test_uncovered_scope_needs_characterization_or_waiver",
+      "status": "PASS"
+    },
+    {
+      "id": "test_certify_change.CertifyChange::test_undeclared_plan_change_is_detected",
+      "status": "PASS"
+    },
+    {
+      "id": "test_certify_change.CertifyChange::test_undeclared_reopen_is_detected",
+      "status": "PASS"
+    },
+    {
+      "id": "test_certify_change.CertifyChange::test_unplanned_blast_radius_is_detected",
+      "status": "PASS"
+    }
+  ]
+}
