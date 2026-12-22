@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "task_id": "review-rules",
+  "plan_path": "WORKFLOW_HANDOFFS/review-rules/plan.r5.approved.json",
+  "plan_sha256": "b040ef2786254f09b586931b64b8473bf349f02ad9b92bc21ad2044a4ae62b4e",
+  "step_id": "C1-BASE",
+  "criterion_ref": "REG1",
+  "command": "python -c \"import json; t=json.load(open('WORKFLOW_HANDOFFS/review-rules/change/runs/post.r5.json'))['tests']; assert t and all(x['status']!='FAIL' for x in t); print(len(t), 'checks')\"",
+  "cwd": ".",
+  "started_at": "2026-12-22T14:49:35Z",
+  "duration_seconds": 0.052,
+  "exit_code": 1,
+  "timed_out": false,
+  "output_tail": "Traceback (most recent call last):\n  File \"<string>\", line 1, in <module>\n    import json; t=json.load(open('WORKFLOW_HANDOFFS/review-rules/change/runs/post.r5.json'))['tests']; assert t and all(x['status']!='FAIL' for x in t); print(len(t), 'checks')\n                             ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nFileNotFoundError: [Errno 2] No such file or directory: 'WORKFLOW_HANDOFFS/review-rules/change/runs/post.r5.json'\n",
+  "output_sha256": "97794af04a4d50c2569b651baece41a068ef2285e23217493db76f7e3f4ad644",
+  "match": {
+    "exit_code": 0,
+    "regex": "checks"
+  },
+  "match_result": false
+}
