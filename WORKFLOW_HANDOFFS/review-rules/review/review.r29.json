@@ -1,0 +1,63 @@
+{
+  "record_version": "1.1",
+  "task_id": "review-rules",
+  "round": 29,
+  "created_at": "2026-12-22T21:37:46Z",
+  "plan": {
+    "path": "WORKFLOW_HANDOFFS/review-rules/plan.r9.approved.json",
+    "from_revision": 1
+  },
+  "reviewer": {
+    "kind": "tool",
+    "name": "/code-review high (Claude Code) on explicit file targets"
+  },
+  "compared": "the five listed files as in the working tree (round 29), given to the reviewer as explicit targets",
+  "limits": [
+    "No finding on the guides and the changelog."
+  ],
+  "files": [
+    {
+      "path": "ADOPTION_GUIDE.md",
+      "sha256": "94b43e7747b57b2f8434afdee64716e710ad40a101bf7d70129f18572148c61f"
+    },
+    {
+      "path": "CHANGELOG.md",
+      "sha256": "feaaa7bb10e64d3872c500c3cd860b8176bc91ecedc944f27c8f3241a887ba7b"
+    },
+    {
+      "path": "docs/USER_GUIDE.md",
+      "sha256": "e5fc322b1285ee86e8a10e1d4016a7b78d2cf2c616f9d6d6dda19d9f59e58365"
+    },
+    {
+      "path": "skills/agent-workflow/tests/test_install.py",
+      "sha256": "9ac6920a1ebed8eb10949b458c62cda92791da5878d017446ef3d4a63d1e9f7c"
+    },
+    {
+      "path": "skills/agent-workflow/wflib/inst_plan.py",
+      "sha256": "76c6f356228eee82d9683496a60bbdb18083a8664411d5c91203d5d2ad6f8e7d"
+    }
+  ],
+  "excluded": [],
+  "findings": [
+    {
+      "id": "R118",
+      "severity": "minor",
+      "origin": "correction",
+      "from": "R116",
+      "path": "skills/agent-workflow/wflib/inst_plan.py",
+      "status": "fixed",
+      "summary": "adopt refuses when a skills folder has the main skill linked to the adopted one and a skill of the project with a name of the method.",
+      "check": "skills/agent-workflow/tests/test_install.py test_next_to_a_linked_main_skill_the_content_tells_an_old_skill_from_one_of_the_project"
+    },
+    {
+      "id": "R120",
+      "severity": "important",
+      "origin": "correction",
+      "from": "R118",
+      "path": "skills/agent-workflow/wflib/inst_plan.py",
+      "status": "open",
+      "summary": "Next to a linked main skill, old skills that wf adopt or wf upgrade installed for other folders are taken for skills of the project: a warning instead of a refusal."
+    }
+  ],
+  "acceptance": null
+}

@@ -1,0 +1,8 @@
+FAIL: test_an_old_skill_next_to_a_linked_main_skill_is_another_copy (test_install.RealTemplateTests.test_an_old_skill_next_to_a_linked_main_skill_is_another_copy) (content='installed for other folders')
+AssertionError: Tuples differ: (0, None) != (1, True)
+FAIL: test_an_old_skill_next_to_a_linked_main_skill_is_another_copy (test_install.RealTemplateTests.test_an_old_skill_next_to_a_linked_main_skill_is_another_copy) (content='edited')
+AssertionError: Tuples differ: (0, None) != (1, True)
+FAIL: test_an_old_skill_next_to_a_linked_main_skill_is_another_copy (test_install.RealTemplateTests.test_an_old_skill_next_to_a_linked_main_skill_is_another_copy)
+AssertionError: 0 != 1 : []
+Ran 2 tests in 4.074s
+FAILED (failures=3)

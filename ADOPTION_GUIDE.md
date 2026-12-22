@@ -23,6 +23,7 @@ The folders do not matter: an earlier version is found in `agents/`, `instructio
 `wf adopt` never touches files in other folders, so it could leave two copies of the method. What it says depends on what it finds:
 
 - **The skills of the method:** "an earlier install of the method was found". `--apply` refuses and changes nothing.
+  It recognises them by name, whatever their text: where the main skill `agent-workflow` is a link to the adopted one, a skill of your project with a name of the method, for example `create-plan`, is enough for the refusal. **If the skills are yours, do not delete them:** the method is already installed in the folders where the link leads, so remove only the link (not what it leads to), run `wf adopt --apply` with the same options, for example `--harness copilot`, then put the link back. Your skills are not touched, and from then on use `wf upgrade`.
 - **Only agents or instructions** (`executor.agent.md` or `create-prompt.instructions.md`, with at least another name of the method): a warning, because files of your project may have the same names. If they are yours, ignore it. If they are an earlier copy, settle it first, or undo the adoption with `wf rollback --apply`.
 
 What to do with an earlier copy depends on what is there:

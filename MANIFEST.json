@@ -1,6 +1,6 @@
 {
   "manifest_version": 1,
-  "method_version": "2.2.0",
+  "method_version": "2.2.1",
   "files": [
     {
       "path": ".github/workflows/ci.yml",
@@ -20,8 +20,8 @@
       "path": "ADOPTION_GUIDE.md",
       "role": "doc",
       "install": false,
-      "sha256": "354b18b8967abf6189e94284e4ed0d104b92af74069fab97c64b3ed3aa0f75a3",
-      "bytes": 13011
+      "sha256": "28153bde95540f031f779d52eece65e5e8dce5b601e4a9d365de31496adf761c",
+      "bytes": 13568
     },
     {
       "path": "ARCHITECTURE.md",
@@ -34,8 +34,8 @@
       "path": "CHANGELOG.md",
       "role": "doc",
       "install": false,
-      "sha256": "3a72c1b8836031b9b01d36166f9f7aa105c94e744bec289ac320479a4d912149",
-      "bytes": 19198
+      "sha256": "c503e61f13f14662891123612f70550200700cbd8921081201412d3a3aa53d69",
+      "bytes": 20013
     },
     {
       "path": "INDEX.md",
@@ -83,7 +83,7 @@
       "path": "VERSION",
       "role": "meta",
       "install": false,
-      "sha256": "c4a2383a03bdb6739d16a0e24058e4b9c7da4e63d203e0be2f448868cc03c530",
+      "sha256": "fe650098093fad42070e8a2cacfb216a6c416af57bd26dd6ff479fef69f8bc71",
       "bytes": 6
     },
     {
@@ -125,8 +125,8 @@
       "path": "history/known-versions.json",
       "role": "history",
       "install": false,
-      "sha256": "9c981251463c692d6d56e46718354ee20ddce335ddec60ba8f48a583f96f6246",
-      "bytes": 34508
+      "sha256": "2f676e2b2b33dc4829f082937099547164f291b09abed9194d1f4206d13a26df",
+      "bytes": 47889
     },
     {
       "path": "history/legacy-1.5.2.zip",
@@ -150,6 +150,14 @@
       "install": false,
       "sha256": "987ca0ab6a9a3f39182c0dfee27b9031a853d4d98641d3112c902d0ac9236d11",
       "bytes": 481076,
+      "binary": true
+    },
+    {
+      "path": "history/legacy-2.2.0.zip",
+      "role": "history",
+      "install": false,
+      "sha256": "cc65df87fa0088a25b0e49a6718a19d3eb4a2252ebce8084bb9ecd257e5c2bb1",
+      "bytes": 506369,
       "binary": true
     },
     {
@@ -345,8 +353,8 @@
       "path": "skills/agent-workflow/tests/test_install.py",
       "role": "skill",
       "install": true,
-      "sha256": "fe72d07e1d542f41962d2e8a56102c8de75b691dd72c1a347f769b934f79fda3",
-      "bytes": 160408
+      "sha256": "854cda67c6e4ae323c3d86617e0884320b5fbf9ad12a7f63ba8d3addb19511c4",
+      "bytes": 164288
     },
     {
       "path": "skills/agent-workflow/tests/test_layout.py",
@@ -527,8 +535,8 @@
       "path": "skills/agent-workflow/wflib/inst_plan.py",
       "role": "skill",
       "install": true,
-      "sha256": "6809692784bb41b0b7e935901341d653560bd541e803e6e0bb1331a60dc784df",
-      "bytes": 40949
+      "sha256": "da5b7a3947b7370a07f673d632e8eecc5fc927077c17873877148ab50ac75626",
+      "bytes": 41103
     },
     {
       "path": "skills/agent-workflow/wflib/inst_registry.py",

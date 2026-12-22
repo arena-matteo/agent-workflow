@@ -1,0 +1,1551 @@
+{
+  "schema_version": "2.0",
+  "task_id": "review-rules",
+  "handoff_id": "review-rules.plan.r10.approved",
+  "revision": 10,
+  "created_at": "2026-12-22T21:47:34Z",
+  "stage": "plan",
+  "producer": "Planner",
+  "consumer": "Executor",
+  "predecessor": null,
+  "intent": {
+    "objective": "Method 2.2.0: the owner's two review rules (change the approach from round 3 when corrections bring defects; from round 6 defer non-blocking pre-existing findings to a tracked issue that blocks promotion) and the corrections found by the first trial of 2.1.0.",
+    "task_class": "substantial"
+  },
+  "scope": {
+    "allowed_paths": [
+      "ADOPTION_GUIDE.md",
+      "ARCHITECTURE.md",
+      "CHANGELOG.md",
+      "INDEX.md",
+      "MANIFEST.json",
+      "QUICKSTART.md",
+      "README.md",
+      "UPGRADE_GUIDE.md",
+      "VERSION",
+      "WORKFLOW_HANDOFFS/independent-review/review-folders.json",
+      "WORKFLOW_HANDOFFS/review-rules",
+      "agents/executor.agent.md",
+      "agents/planner.agent.md",
+      "docs",
+      "history",
+      "project-context.example.md",
+      "skills/adoption-upgrade/SKILL.md",
+      "skills/agent-workflow/SKILL.md",
+      "skills/agent-workflow/references/validation.md",
+      "skills/agent-workflow/tests/test_check_review.py",
+      "skills/agent-workflow/tests/test_install.py",
+      "skills/agent-workflow/wflib/inst_plan.py",
+      "skills/agent-workflow/wflib/install.py",
+      "skills/approval-gate/SKILL.md",
+      "skills/change-assurance/SKILL.md",
+      "skills/create-plan/SKILL.md",
+      "skills/independent-review",
+      "skills/independent-review/SKILL.md"
+    ],
+    "exclusions": [
+      "Schemas, validator, certifier, approvals and digests",
+      "agent-loop and project copies",
+      "Upgrading any project (a separate task per project)",
+      "Promotion to main and the tag: after this plan, when the owner confirms"
+    ],
+    "constraints": [
+      "The frozen files stay byte-identical and existing tests pass unchanged, except the tests of the checker that pin a rule this plan changes (named in the report)",
+      "Standard library only, Python 3.9+",
+      "Plans, rounds and closings written earlier stay valid",
+      "No owner project names in generic method files",
+      "Every edited file inside the current step's paths; the work of a step is committed after its report",
+      "Merge into env/dev only with green CI; promotion to main and tag only when the owner says",
+      "One path outside the scope of revision 4, authorised by the approval of this revision: WORKFLOW_HANDOFFS/independent-review/review-folders.json"
+    ]
+  },
+  "context": {
+    "facts": [
+      {
+        "id": "F1",
+        "statement": "The first trial of 2.1.0 took ten rounds; five findings were caused by corrections, nine existed before; the method contradicted itself on committing, criteria and cycles.",
+        "source_ref": "A2",
+        "locator": "Evidence"
+      },
+      {
+        "id": "F2",
+        "statement": "The owner set two rules for the reviewer and approved the sequence: method first, then the project upgrade, then the paused task.",
+        "source_ref": "A1",
+        "locator": "Owner (2026-12-21)"
+      },
+      {
+        "id": "F3",
+        "statement": "The owner asked for a clean restart path for versions older than 1.5.x: a prompt of the planning state, removal of the old method, a fresh adoption.",
+        "source_ref": "A3",
+        "locator": "Owner (2026-12-21)"
+      },
+      {
+        "id": "F4",
+        "statement": "The owner chose to accept signed reservations (exit code only, no --strict) and to correct the texts on wf adopt, with an issue for the code.",
+        "source_ref": "A4",
+        "locator": "Owner (2026-12-22)"
+      },
+      {
+        "id": "F5",
+        "statement": "The owner chose to let the command check the prohibition of reservations, and to defer R40, R42, R43 and R44 to two issues.",
+        "source_ref": "A5",
+        "locator": "Owner (2026-12-22)"
+      },
+      {
+        "id": "F6",
+        "statement": "The owner asked to fix the deferred issues 6-13 before the promotion to main and before any project receives 2.2.0.",
+        "source_ref": "A6",
+        "locator": "Owner (2026-12-22)"
+      },
+      {
+        "id": "F7",
+        "statement": "The owner asked to fix issue 15 and to put the explanation of the reviewer in the guide, in one plan, before the tag v2.2.0.",
+        "source_ref": "A11",
+        "locator": "Owner (2026-12-22)"
+      },
+      {
+        "id": "F8",
+        "statement": "The owner wants 2.2.1 as the official version once issue 15 is closed.",
+        "source_ref": "A12",
+        "locator": "Owner (2026-12-22)"
+      }
+    ],
+    "assumptions": [],
+    "blocking_unknowns": []
+  },
+  "artifacts": [
+    {
+      "id": "A1",
+      "path": "WORKFLOW_HANDOFFS/review-rules/REQUEST.md",
+      "purpose": "Owner request, in the owner's words"
+    },
+    {
+      "id": "A2",
+      "path": "WORKFLOW_HANDOFFS/review-rules/THINK.md",
+      "purpose": "Evidence and decisions"
+    },
+    {
+      "id": "A3",
+      "path": "WORKFLOW_HANDOFFS/review-rules/THINK.r2.md",
+      "purpose": "Decision 16: clean restart for versions older than 1.5.x"
+    },
+    {
+      "id": "A4",
+      "path": "WORKFLOW_HANDOFFS/review-rules/THINK.r3.md",
+      "purpose": "Decisions 17 and 18: the criterion of a review step is the exit code; wf adopt and a second copy"
+    },
+    {
+      "id": "A5",
+      "path": "WORKFLOW_HANDOFFS/review-rules/THINK.r4.md",
+      "purpose": "Decision 19: a project setting that forbids reservations, read by the command"
+    },
+    {
+      "id": "A6",
+      "path": "WORKFLOW_HANDOFFS/review-rules/change/THINK.r5.md",
+      "purpose": "Decisions 20-27: the ten deferred findings"
+    },
+    {
+      "id": "A7",
+      "path": "WORKFLOW_HANDOFFS/review-rules/change/change-record.r10.json",
+      "purpose": "Change record: impact, replan, regression"
+    },
+    {
+      "id": "A8",
+      "path": "WORKFLOW_HANDOFFS/review-rules/change/THINK.r6.md",
+      "purpose": "Decisions 28-29: the criteria of the baseline and of the certificate"
+    },
+    {
+      "id": "A9",
+      "path": "WORKFLOW_HANDOFFS/review-rules/change/THINK.r7.md",
+      "purpose": "Decisions 30-34: the names of the checks, the two messages of wf adopt"
+    },
+    {
+      "id": "A10",
+      "path": "WORKFLOW_HANDOFFS/review-rules/change/THINK.r8.md",
+      "purpose": "Decisions 35-37: the test that fails on Windows, the CI before the certificate"
+    },
+    {
+      "id": "A11",
+      "path": "WORKFLOW_HANDOFFS/review-rules/change/THINK.r9.md",
+      "purpose": "Decisions 38-42: issue 15, the explanation of the review in the guide"
+    },
+    {
+      "id": "A12",
+      "path": "WORKFLOW_HANDOFFS/review-rules/change/THINK.r10.md",
+      "purpose": "Decisions 43-47: the text of the skills instead of the digest, version 2.2.1"
+    }
+  ],
+  "acceptance_criteria": [
+    {
+      "id": "AC1",
+      "condition": "THINK 1-6: origin, approach change, deferred, pending and the statuses in check_review.py and the record example; tests seen failing first; 1.0 rounds stay valid.",
+      "verification": {
+        "kind": "command",
+        "instruction": "python skills/agent-workflow/wf.py selftest",
+        "expected_result": "selftest: OK",
+        "match": {
+          "exit_code": 0,
+          "regex": "selftest: OK"
+        }
+      }
+    },
+    {
+      "id": "AC2",
+      "condition": "THINK 7-9: the rules and the procedure corrections in the skill, roles, plan skills and example context; the exact criterion everywhere.",
+      "verification": {
+        "kind": "command",
+        "instruction": "python skills/agent-workflow/wf.py selftest",
+        "expected_result": "selftest: OK",
+        "match": {
+          "exit_code": 0,
+          "regex": "selftest: OK"
+        }
+      }
+    },
+    {
+      "id": "AC3",
+      "condition": "THINK 10: wf adopt --apply refuses with the second-copy finding; test seen failing first.",
+      "verification": {
+        "kind": "command",
+        "instruction": "python skills/agent-workflow/wf.py selftest",
+        "expected_result": "selftest: OK",
+        "match": {
+          "exit_code": 0,
+          "regex": "selftest: OK"
+        }
+      }
+    },
+    {
+      "id": "AC4",
+      "condition": "THINK 11, 13: VERSION 2.2.0, changelog, guides, manifest, and 2.1.0 among the known versions. The clean restart for versions older than 1.5.x is written in the guides (THINK.r2 16).",
+      "verification": {
+        "kind": "command",
+        "instruction": "python skills/agent-workflow/wf.py selftest",
+        "expected_result": "selftest: OK",
+        "match": {
+          "exit_code": 0,
+          "regex": "selftest: OK"
+        }
+      }
+    },
+    {
+      "id": "AC5",
+      "condition": "The frozen files are byte-identical to env/dev.",
+      "verification": {
+        "kind": "command",
+        "instruction": "git diff --exit-code origin/env/dev -- skills/agent-workflow/handoff.schema.json skills/agent-workflow/handoff.schema.v2.json skills/agent-workflow/validate_handoff.py skills/change-assurance/certify_change.py",
+        "expected_result": "exit 0, no difference",
+        "match": {
+          "exit_code": 0
+        }
+      }
+    },
+    {
+      "id": "AC6",
+      "condition": "THINK 11, 14: upgrade from 2.1.0 (installed and copied by hand), 2.0.0, 1.5.2 and older than 1.5.2, with rollback, adoption on a project without the method, earlier rounds and plans still valid, recorded in evidence/S5.trials.txt; full selftest passing. The clean restart works on a copy older than 1.5.2.",
+      "verification": {
+        "kind": "command",
+        "instruction": "python skills/agent-workflow/wf.py selftest",
+        "expected_result": "selftest: OK",
+        "match": {
+          "exit_code": 0,
+          "regex": "selftest: OK"
+        }
+      }
+    },
+    {
+      "id": "AC7",
+      "condition": "THINK 12: the independent review of this work recorded in review/ and passing under the new rules. The criterion of a review step is the exit code alone (THINK.r3 17). With forbid_reservations in .agent-workflow/review.json, check and close fail on the avoidable reservations after the last closing; without the file nothing changes (THINK.r4 19).",
+      "verification": {
+        "kind": "command",
+        "instruction": "python skills/independent-review/check_review.py check review-rules",
+        "expected_result": "Exit code 0: PASS, or PASS_WITH_RESERVATIONS accepted by a named human",
+        "match": {
+          "exit_code": 0
+        }
+      }
+    },
+    {
+      "id": "AC8",
+      "condition": "PR into env/dev, CI green on the last commit, review closed after the last report, squash-merge.",
+      "verification": {
+        "kind": "command",
+        "instruction": "gh run list --branch feat/review-rules --workflow ci --limit 1 --json conclusion --jq .[0].conclusion",
+        "expected_result": "success",
+        "match": {
+          "exit_code": 0,
+          "regex": "^success"
+        }
+      }
+    },
+    {
+      "id": "CR1",
+      "condition": "THINK.r5 20 (issues 6, 7, 13): rule 1 asks for an answer in the rounds that need one; fields of 1.1 are ignored in rounds of 1.0; tests seen failing first; the rounds of this task still pass.",
+      "verification": {
+        "kind": "command",
+        "instruction": "python -m unittest discover -s skills/agent-workflow/tests -p test_check_review.py",
+        "expected_result": "exit 0, every test passing",
+        "match": {
+          "exit_code": 0
+        }
+      }
+    },
+    {
+      "id": "CR2",
+      "condition": "THINK.r5 21-24 (issues 8, 9, 10, 12): the gate notices lost rounds, open important findings, replaced, linked, unreadable and copied folders; tests seen failing first.",
+      "verification": {
+        "kind": "command",
+        "instruction": "python -m unittest discover -s skills/agent-workflow/tests -p test_check_review.py",
+        "expected_result": "exit 0, every test passing",
+        "match": {
+          "exit_code": 0
+        }
+      }
+    },
+    {
+      "id": "CR3",
+      "condition": "THINK.r5 25 (issue 11): wf adopt --apply refuses for a leftover skills, agents or instructions folder; tests seen failing first.",
+      "verification": {
+        "kind": "command",
+        "instruction": "python -m unittest discover -s skills/agent-workflow/tests -p test_install.py",
+        "expected_result": "exit 0, every test passing",
+        "match": {
+          "exit_code": 0
+        }
+      }
+    },
+    {
+      "id": "CR4",
+      "condition": "THINK.r5 26-27: guides, changelog and manifest say what the code does; the two replaced folders are declared.",
+      "verification": {
+        "kind": "command",
+        "instruction": "python skills/agent-workflow/wf.py selftest",
+        "expected_result": "selftest: OK",
+        "match": {
+          "exit_code": 0,
+          "regex": "selftest: OK"
+        }
+      }
+    },
+    {
+      "id": "CR5",
+      "condition": "The change is reviewed in review/ from round 16 and the ten deferred findings are fixed with their checks.",
+      "verification": {
+        "kind": "command",
+        "instruction": "python skills/independent-review/check_review.py check review-rules",
+        "expected_result": "Exit code 0: PASS, or PASS_WITH_RESERVATIONS accepted by a named human",
+        "match": {
+          "exit_code": 0
+        }
+      }
+    },
+    {
+      "id": "CR6",
+      "condition": "The promotion gate passes: no deferred or open important finding in any task.",
+      "verification": {
+        "kind": "command",
+        "instruction": "python skills/independent-review/check_review.py pending",
+        "expected_result": "PENDING: none, exit 0",
+        "match": {
+          "exit_code": 0
+        }
+      }
+    },
+    {
+      "id": "REG1",
+      "condition": "The full suite passes before and after the change, with no check lost.",
+      "verification": {
+        "kind": "command",
+        "instruction": "python WORKFLOW_HANDOFFS/review-rules/change/check_baseline.py r10",
+        "expected_result": "exit 0: no check of the baseline is lost or worse, and the checks of the record pass",
+        "match": {
+          "exit_code": 0,
+          "regex": "baseline kept"
+        }
+      }
+    },
+    {
+      "id": "REG2",
+      "condition": "The frozen files are byte-identical to env/dev.",
+      "verification": {
+        "kind": "command",
+        "instruction": "git diff --exit-code origin/env/dev -- skills/agent-workflow/handoff.schema.json skills/agent-workflow/handoff.schema.v2.json skills/agent-workflow/validate_handoff.py skills/change-assurance/certify_change.py",
+        "expected_result": "exit 0, no difference",
+        "match": {
+          "exit_code": 0
+        }
+      }
+    },
+    {
+      "id": "REG3",
+      "condition": "The certifier recomputes the change from the persisted files and gives CERTIFIED, without reservations.",
+      "verification": {
+        "kind": "command",
+        "instruction": "python skills/change-assurance/certify_change.py WORKFLOW_HANDOFFS/review-rules/change/change-record.r10.json",
+        "expected_result": "exit 0, verdict CERTIFIED",
+        "match": {
+          "exit_code": 0,
+          "regex": "\\bCERTIFIED\\b(?!_)"
+        }
+      }
+    },
+    {
+      "id": "CR7",
+      "condition": "THINK.r7 31-32: a refused adoption ends by sending to the finding, and the finding names no version; tests seen failing first.",
+      "verification": {
+        "kind": "command",
+        "instruction": "python -m unittest discover -s skills/agent-workflow/tests -p test_install.py",
+        "expected_result": "exit 0, every test passing",
+        "match": {
+          "exit_code": 0
+        }
+      }
+    },
+    {
+      "id": "CR8",
+      "condition": "THINK.r8 35: the helper of the tests makes a link to a file when the target is a file; every test of the checker passes.",
+      "verification": {
+        "kind": "command",
+        "instruction": "python -m unittest discover -s skills/agent-workflow/tests -p test_check_review.py",
+        "expected_result": "exit 0, every test passing",
+        "match": {
+          "exit_code": 0
+        }
+      }
+    },
+    {
+      "id": "CR9",
+      "condition": "THINK.r8 36: the CI is green on Linux and Windows on the corrected test.",
+      "verification": {
+        "kind": "command",
+        "instruction": "gh run list --branch fix/review-gate --workflow ci --event push --limit 1 --json conclusion --jq .[0].conclusion",
+        "expected_result": "success",
+        "match": {
+          "exit_code": 0,
+          "regex": "^success"
+        }
+      }
+    },
+    {
+      "id": "CR10",
+      "condition": "THINK.r9 38-39 (issue 15): next to a linked main skill, wf adopt --apply warns for a skill of the project and refuses for an old skill of the method; tests seen failing first, and run also with links refused.",
+      "verification": {
+        "kind": "command",
+        "instruction": "python -m unittest discover -s skills/agent-workflow/tests -p test_install.py",
+        "expected_result": "exit 0, every test passing",
+        "match": {
+          "exit_code": 0
+        }
+      }
+    },
+    {
+      "id": "CR11",
+      "condition": "THINK.r9 40: the user guide explains the review round by round, without rules that the skill does not have; the adoption guide and the changelog say what wf adopt does.",
+      "verification": {
+        "kind": "command",
+        "instruction": "python skills/agent-workflow/wf.py selftest",
+        "expected_result": "selftest: OK",
+        "match": {
+          "exit_code": 0,
+          "regex": "selftest: OK"
+        }
+      }
+    },
+    {
+      "id": "CR12",
+      "condition": "THINK.r9 41: the CI is green on Linux and Windows before the certificate.",
+      "verification": {
+        "kind": "command",
+        "instruction": "gh run list --branch fix/adopt-own-skills --workflow ci --event push --limit 1 --json conclusion --jq .[0].conclusion",
+        "expected_result": "success",
+        "match": {
+          "exit_code": 0,
+          "regex": "^success"
+        }
+      }
+    },
+    {
+      "id": "CR13",
+      "condition": "THINK.r10 43-44 (R120): next to a linked main skill, a skill of the method is refused also when it was installed for other folders or edited; a skill of the project gives a warning; tests seen failing first, and run also with links refused.",
+      "verification": {
+        "kind": "command",
+        "instruction": "python -m unittest discover -s skills/agent-workflow/tests -p test_install.py",
+        "expected_result": "exit 0, every test passing",
+        "match": {
+          "exit_code": 0
+        }
+      }
+    },
+    {
+      "id": "CR14",
+      "condition": "THINK.r10 45: version 2.2.1 in VERSION, manifest, changelog and guide; wf upgrade recognises a copy of 2.2.0 made by hand, with a test.",
+      "verification": {
+        "kind": "command",
+        "instruction": "python skills/agent-workflow/wf.py version",
+        "expected_result": "2.2.1",
+        "match": {
+          "exit_code": 0,
+          "regex": "\\b2\\.2\\.1\\b"
+        }
+      }
+    }
+  ],
+  "payload": {
+    "summary": "CHANGE kind=fix task=review-rules baseline_plan=WORKFLOW_HANDOFFS/review-rules/plan.r9.approved.json rev=9. The correction of issue 15 let through old skills of the method installed for other folders (R120): the text is compared instead of the digest, and an edited old skill is refused again (THINK.r10 43-44). The version to release is 2.2.1. F4 to F7 of revision 9 are replaced by one review, verification and certificate for everything. All steps done are unchanged. Risk HIGH as the task. Rollback: revert the squash commit on env/dev. Merge, promotion to main and the tag v2.2.1 follow the certificate, outside the plan.",
+    "decision_record": "A12",
+    "risk": {
+      "level": "HIGH",
+      "triggers": [
+        "More than 10 files",
+        "The promotion gate of every project that uses the method"
+      ]
+    },
+    "steps": [
+      {
+        "id": "S1",
+        "action": "THINK 1-6: check_review.py (record 1.1 with origin and from, approach_change, deferred with issue/reason/decided_by from round 6, pending command, closing lists deferred findings), the record example and the tests.",
+        "paths": [
+          "skills/independent-review",
+          "skills/agent-workflow/tests/test_check_review.py",
+          "MANIFEST.json",
+          "WORKFLOW_HANDOFFS/review-rules/evidence"
+        ],
+        "depends_on": [],
+        "acceptance_refs": [
+          "AC1"
+        ],
+        "verification": {
+          "kind": "command",
+          "instruction": "python skills/agent-workflow/wf.py selftest",
+          "expected_result": "selftest: OK",
+          "match": {
+            "exit_code": 0,
+            "regex": "selftest: OK"
+          }
+        }
+      },
+      {
+        "id": "S2",
+        "action": "THINK 7-9: the skill independent-review (rules 1 and 2, procedure corrections, rounds versus cycles, exact criterion) and the texts that show the review step.",
+        "paths": [
+          "skills/independent-review/SKILL.md",
+          "agents/planner.agent.md",
+          "agents/executor.agent.md",
+          "skills/create-plan/SKILL.md",
+          "skills/approval-gate/SKILL.md",
+          "skills/change-assurance/SKILL.md",
+          "skills/agent-workflow/SKILL.md",
+          "skills/agent-workflow/references/validation.md",
+          "project-context.example.md",
+          "MANIFEST.json",
+          "WORKFLOW_HANDOFFS/review-rules/evidence"
+        ],
+        "depends_on": [
+          "S1"
+        ],
+        "acceptance_refs": [
+          "AC2"
+        ],
+        "verification": {
+          "kind": "command",
+          "instruction": "python skills/agent-workflow/wf.py selftest",
+          "expected_result": "selftest: OK",
+          "match": {
+            "exit_code": 0,
+            "regex": "selftest: OK"
+          }
+        }
+      },
+      {
+        "id": "S3",
+        "action": "THINK 10: wf adopt --apply refuses with the second-copy finding; test seen failing first.",
+        "paths": [
+          "skills/agent-workflow/wflib/inst_plan.py",
+          "skills/agent-workflow/wflib/install.py",
+          "skills/agent-workflow/tests/test_install.py",
+          "MANIFEST.json",
+          "WORKFLOW_HANDOFFS/review-rules/evidence"
+        ],
+        "depends_on": [],
+        "acceptance_refs": [
+          "AC3"
+        ],
+        "verification": {
+          "kind": "command",
+          "instruction": "python skills/agent-workflow/wf.py selftest",
+          "expected_result": "selftest: OK",
+          "match": {
+            "exit_code": 0,
+            "regex": "selftest: OK"
+          }
+        }
+      },
+      {
+        "id": "S4",
+        "action": "THINK 11, 13: VERSION 2.2.0, CHANGELOG, guides, manifest; history/legacy-2.1.0.zip and the 2.1.0 entry of history/known-versions.json, so that a copy of 2.1.0 made by hand is recognised; frozen files compared. THINK.r2 16: the clean restart for versions older than 1.5.x in UPGRADE_GUIDE.md, ADOPTION_GUIDE.md and skills/adoption-upgrade/SKILL.md.",
+        "paths": [
+          "ADOPTION_GUIDE.md",
+          "ARCHITECTURE.md",
+          "CHANGELOG.md",
+          "INDEX.md",
+          "MANIFEST.json",
+          "QUICKSTART.md",
+          "README.md",
+          "UPGRADE_GUIDE.md",
+          "VERSION",
+          "WORKFLOW_HANDOFFS/review-rules/evidence",
+          "docs",
+          "history",
+          "skills/adoption-upgrade/SKILL.md"
+        ],
+        "depends_on": [
+          "S1",
+          "S2",
+          "S3"
+        ],
+        "acceptance_refs": [
+          "AC4",
+          "AC5"
+        ],
+        "verification": {
+          "kind": "command",
+          "instruction": "git diff --exit-code origin/env/dev -- skills/agent-workflow/handoff.schema.json skills/agent-workflow/handoff.schema.v2.json skills/agent-workflow/validate_handoff.py skills/change-assurance/certify_change.py",
+          "expected_result": "exit 0, no difference",
+          "match": {
+            "exit_code": 0
+          }
+        }
+      },
+      {
+        "id": "S5",
+        "action": "THINK 11, 13, 14: trials on copies, written in evidence/S5.trials.txt: wf upgrade to 2.2.0 from 2.1.0 installed, 2.1.0 copied by hand, 2.0.0, 1.5.2 and a version older than 1.5.2 (customized files saved in the backup and listed in the report), each with --apply and wf rollback; wf adopt on a project without the method, and refused on one that has it, also when that one is older than 1.5.2; the full selftest with the legacy-parity tests; the rounds of earlier tasks read by the new checker; corrections with tests. THINK.r2 16: the clean restart tried on a copy older than 1.5.2 (prompt, commit, removal of the method folders only, wf adopt, WORKFLOW_HANDOFFS and the context file untouched).",
+        "paths": [
+          "ADOPTION_GUIDE.md",
+          "ARCHITECTURE.md",
+          "CHANGELOG.md",
+          "INDEX.md",
+          "MANIFEST.json",
+          "QUICKSTART.md",
+          "README.md",
+          "UPGRADE_GUIDE.md",
+          "VERSION",
+          "WORKFLOW_HANDOFFS/review-rules/evidence",
+          "agents/executor.agent.md",
+          "agents/planner.agent.md",
+          "docs",
+          "history",
+          "project-context.example.md",
+          "skills/adoption-upgrade/SKILL.md",
+          "skills/agent-workflow/SKILL.md",
+          "skills/agent-workflow/references/validation.md",
+          "skills/agent-workflow/tests/test_check_review.py",
+          "skills/agent-workflow/tests/test_install.py",
+          "skills/agent-workflow/wflib/inst_plan.py",
+          "skills/agent-workflow/wflib/install.py",
+          "skills/approval-gate/SKILL.md",
+          "skills/change-assurance/SKILL.md",
+          "skills/create-plan/SKILL.md",
+          "skills/independent-review",
+          "skills/independent-review/SKILL.md"
+        ],
+        "depends_on": [
+          "S4"
+        ],
+        "acceptance_refs": [
+          "AC6"
+        ],
+        "verification": {
+          "kind": "command",
+          "instruction": "python skills/agent-workflow/wf.py selftest",
+          "expected_result": "selftest: OK",
+          "match": {
+            "exit_code": 0,
+            "regex": "selftest: OK"
+          }
+        }
+      },
+      {
+        "id": "S6",
+        "action": "THINK 12: independent review in review/ with the new rules (reviewer given the round files as targets); corrections with tests. THINK.r3 17-18: remove check --strict and the match on the printed text everywhere; the texts on wf adopt and a second copy; the report lists the reservations. THINK.r4 19: the setting forbid_reservations of .agent-workflow/review.json in check_review.py, the skill, project-context.example.md and the changelog, tests seen failing first.",
+        "paths": [
+          "ADOPTION_GUIDE.md",
+          "ARCHITECTURE.md",
+          "CHANGELOG.md",
+          "INDEX.md",
+          "MANIFEST.json",
+          "QUICKSTART.md",
+          "README.md",
+          "UPGRADE_GUIDE.md",
+          "VERSION",
+          "WORKFLOW_HANDOFFS/review-rules/evidence",
+          "WORKFLOW_HANDOFFS/review-rules/review",
+          "agents/executor.agent.md",
+          "agents/planner.agent.md",
+          "docs",
+          "history",
+          "project-context.example.md",
+          "skills/adoption-upgrade/SKILL.md",
+          "skills/agent-workflow/SKILL.md",
+          "skills/agent-workflow/references/validation.md",
+          "skills/agent-workflow/tests/test_check_review.py",
+          "skills/agent-workflow/tests/test_install.py",
+          "skills/agent-workflow/wflib/inst_plan.py",
+          "skills/agent-workflow/wflib/install.py",
+          "skills/approval-gate/SKILL.md",
+          "skills/change-assurance/SKILL.md",
+          "skills/create-plan/SKILL.md",
+          "skills/independent-review",
+          "skills/independent-review/SKILL.md"
+        ],
+        "depends_on": [
+          "S5"
+        ],
+        "acceptance_refs": [
+          "AC7"
+        ],
+        "verification": {
+          "kind": "command",
+          "instruction": "python skills/independent-review/check_review.py check review-rules",
+          "expected_result": "Exit code 0: PASS, or PASS_WITH_RESERVATIONS accepted by a named human",
+          "match": {
+            "exit_code": 0
+          }
+        }
+      },
+      {
+        "id": "S7",
+        "action": "PR into env/dev; CI green on the last commit; after the report of this step check_review.py close; squash-merge.",
+        "paths": [
+          "WORKFLOW_HANDOFFS/review-rules/evidence",
+          "WORKFLOW_HANDOFFS/review-rules/review"
+        ],
+        "depends_on": [
+          "S6"
+        ],
+        "acceptance_refs": [
+          "AC8"
+        ],
+        "verification": {
+          "kind": "command",
+          "instruction": "gh run list --branch feat/review-rules --workflow ci --limit 1 --json conclusion --jq .[0].conclusion",
+          "expected_result": "success",
+          "match": {
+            "exit_code": 0,
+            "regex": "^success"
+          }
+        }
+      },
+      {
+        "id": "C1-BASE",
+        "action": "Run the suite on the unchanged code with change/run_suite.py and write change/runs/baseline.r6.json with wf run-suite.",
+        "paths": [
+          "WORKFLOW_HANDOFFS/review-rules/change",
+          "WORKFLOW_HANDOFFS/review-rules/evidence"
+        ],
+        "depends_on": [
+          "S7"
+        ],
+        "acceptance_refs": [
+          "REG1"
+        ],
+        "verification": {
+          "kind": "command",
+          "instruction": "python -c \"import glob,json; r={f:json.load(open(f))['tests'] for f in glob.glob('WORKFLOW_HANDOFFS/review-rules/change/runs/*.r6.json')}; assert any('baseline' in f for f in r) and all(t and all(x['status']!='FAIL' for x in t) for t in r.values()); print(len(r), 'run(s) without failures')\"",
+          "expected_result": "exit 0: the baseline is recorded and no run has a failed check",
+          "match": {
+            "exit_code": 0,
+            "regex": "without failures"
+          }
+        }
+      },
+      {
+        "id": "C2-RULE1",
+        "action": "THINK.r5 20: rule 1 by the rounds that ask for an answer, and rounds of 1.0 without the fields of 1.1, in check_review.py; tests seen failing first.",
+        "paths": [
+          "skills/independent-review/check_review.py",
+          "skills/agent-workflow/tests/test_check_review.py",
+          "MANIFEST.json",
+          "WORKFLOW_HANDOFFS/review-rules/evidence"
+        ],
+        "depends_on": [
+          "C1-BASE"
+        ],
+        "acceptance_refs": [
+          "CR1"
+        ],
+        "verification": {
+          "kind": "command",
+          "instruction": "python -m unittest discover -s skills/agent-workflow/tests -p test_check_review.py",
+          "expected_result": "exit 0, every test passing",
+          "match": {
+            "exit_code": 0
+          }
+        }
+      },
+      {
+        "id": "C3-GATE",
+        "action": "THINK.r5 21-24: closings that prove their rounds, open important findings, review-folders.json and one definition of the review folders, in check_review.py; tests seen failing first.",
+        "paths": [
+          "skills/independent-review/check_review.py",
+          "skills/agent-workflow/tests/test_check_review.py",
+          "MANIFEST.json",
+          "WORKFLOW_HANDOFFS/review-rules/evidence"
+        ],
+        "depends_on": [
+          "C2-RULE1"
+        ],
+        "acceptance_refs": [
+          "CR2"
+        ],
+        "verification": {
+          "kind": "command",
+          "instruction": "python -m unittest discover -s skills/agent-workflow/tests -p test_check_review.py",
+          "expected_result": "exit 0, every test passing",
+          "match": {
+            "exit_code": 0
+          }
+        }
+      },
+      {
+        "id": "C4-ADOPT",
+        "action": "THINK.r5 25: the refusal of wf adopt for any of the three folders; tests seen failing first.",
+        "paths": [
+          "skills/agent-workflow/wflib/inst_plan.py",
+          "skills/agent-workflow/tests/test_install.py",
+          "MANIFEST.json",
+          "WORKFLOW_HANDOFFS/review-rules/evidence"
+        ],
+        "depends_on": [
+          "C3-GATE"
+        ],
+        "acceptance_refs": [
+          "CR3"
+        ],
+        "verification": {
+          "kind": "command",
+          "instruction": "python -m unittest discover -s skills/agent-workflow/tests -p test_install.py",
+          "expected_result": "exit 0, every test passing",
+          "match": {
+            "exit_code": 0
+          }
+        }
+      },
+      {
+        "id": "C5-TEXTS",
+        "action": "THINK.r5 26-27: guides, changelog, manifest, and review-folders.json of independent-review.",
+        "paths": [
+          "ADOPTION_GUIDE.md",
+          "CHANGELOG.md",
+          "INDEX.md",
+          "README.md",
+          "UPGRADE_GUIDE.md",
+          "agents/executor.agent.md",
+          "docs",
+          "project-context.example.md",
+          "skills/adoption-upgrade/SKILL.md",
+          "skills/agent-workflow/SKILL.md",
+          "skills/approval-gate/SKILL.md",
+          "skills/independent-review/SKILL.md",
+          "MANIFEST.json",
+          "WORKFLOW_HANDOFFS/independent-review/review-folders.json",
+          "WORKFLOW_HANDOFFS/review-rules/evidence"
+        ],
+        "depends_on": [
+          "C4-ADOPT"
+        ],
+        "acceptance_refs": [
+          "CR4"
+        ],
+        "verification": {
+          "kind": "command",
+          "instruction": "python skills/agent-workflow/wf.py selftest",
+          "expected_result": "selftest: OK",
+          "match": {
+            "exit_code": 0,
+            "regex": "selftest: OK"
+          }
+        }
+      },
+      {
+        "id": "C6-REVIEW",
+        "action": "Independent review from round 16 in review/: the ten deferred findings marked fixed with their checks, the files of the change reviewed, corrections with tests.",
+        "paths": [
+          "ADOPTION_GUIDE.md",
+          "CHANGELOG.md",
+          "INDEX.md",
+          "MANIFEST.json",
+          "README.md",
+          "UPGRADE_GUIDE.md",
+          "WORKFLOW_HANDOFFS/independent-review/review-folders.json",
+          "WORKFLOW_HANDOFFS/review-rules/evidence",
+          "WORKFLOW_HANDOFFS/review-rules/review",
+          "agents/executor.agent.md",
+          "docs",
+          "project-context.example.md",
+          "skills/adoption-upgrade/SKILL.md",
+          "skills/agent-workflow/SKILL.md",
+          "skills/agent-workflow/tests/test_check_review.py",
+          "skills/agent-workflow/tests/test_install.py",
+          "skills/agent-workflow/wflib/inst_plan.py",
+          "skills/approval-gate/SKILL.md",
+          "skills/independent-review/SKILL.md",
+          "skills/independent-review/check_review.py"
+        ],
+        "depends_on": [
+          "C5-TEXTS"
+        ],
+        "acceptance_refs": [
+          "CR5",
+          "CR6"
+        ],
+        "verification": {
+          "kind": "command",
+          "instruction": "python skills/independent-review/check_review.py check review-rules",
+          "expected_result": "Exit code 0: PASS, or PASS_WITH_RESERVATIONS accepted by a named human",
+          "match": {
+            "exit_code": 0
+          }
+        }
+      },
+      {
+        "id": "C7-VERIFY",
+        "action": "Repeat the criteria of the reopened steps S1, S3, S5 and S6 after the change, with the frozen files and the promotion gate.",
+        "paths": [
+          "WORKFLOW_HANDOFFS/review-rules/evidence"
+        ],
+        "depends_on": [
+          "C6-REVIEW"
+        ],
+        "acceptance_refs": [
+          "AC1",
+          "AC3",
+          "AC6",
+          "AC7",
+          "CR6",
+          "REG2"
+        ],
+        "verification": {
+          "kind": "command",
+          "instruction": "python skills/agent-workflow/wf.py selftest",
+          "expected_result": "selftest: OK",
+          "match": {
+            "exit_code": 0,
+            "regex": "selftest: OK"
+          }
+        }
+      },
+      {
+        "id": "C8-POST",
+        "action": "Run the same suite after the change and write change/runs/post.r6.json.",
+        "paths": [
+          "WORKFLOW_HANDOFFS/review-rules/change",
+          "WORKFLOW_HANDOFFS/review-rules/evidence"
+        ],
+        "depends_on": [
+          "C7-VERIFY"
+        ],
+        "acceptance_refs": [
+          "REG1"
+        ],
+        "verification": {
+          "kind": "command",
+          "instruction": "python -c \"import glob,json; r={f:json.load(open(f))['tests'] for f in glob.glob('WORKFLOW_HANDOFFS/review-rules/change/runs/*.r6.json')}; assert any('baseline' in f for f in r) and all(t and all(x['status']!='FAIL' for x in t) for t in r.values()); print(len(r), 'run(s) without failures')\"",
+          "expected_result": "exit 0: the baseline is recorded and no run has a failed check",
+          "match": {
+            "exit_code": 0,
+            "regex": "without failures"
+          }
+        }
+      },
+      {
+        "id": "D1-BASE",
+        "action": "Prove the frozen baseline: every check of baseline.r6.json still exists and none is worse, and the checks named by the record are in it.",
+        "paths": [
+          "WORKFLOW_HANDOFFS/review-rules/change",
+          "WORKFLOW_HANDOFFS/review-rules/evidence"
+        ],
+        "depends_on": [
+          "C8-POST"
+        ],
+        "acceptance_refs": [
+          "REG1"
+        ],
+        "verification": {
+          "kind": "command",
+          "instruction": "python WORKFLOW_HANDOFFS/review-rules/change/check_baseline.py",
+          "expected_result": "exit 0: no check of the baseline is lost or worse, and the checks of the record pass",
+          "match": {
+            "exit_code": 0,
+            "regex": "baseline kept"
+          }
+        }
+      },
+      {
+        "id": "D2-TEXT",
+        "action": "THINK.r7 31-32: the last line of a refusal sends to the finding, the finding names no version. Tests first.",
+        "paths": [
+          "skills/agent-workflow/wflib/install.py",
+          "skills/agent-workflow/wflib/inst_plan.py",
+          "skills/agent-workflow/tests/test_install.py",
+          "ADOPTION_GUIDE.md",
+          "UPGRADE_GUIDE.md",
+          "CHANGELOG.md",
+          "MANIFEST.json",
+          "WORKFLOW_HANDOFFS/review-rules/evidence"
+        ],
+        "depends_on": [
+          "D1-BASE"
+        ],
+        "acceptance_refs": [
+          "CR7"
+        ],
+        "verification": {
+          "kind": "command",
+          "instruction": "python -m unittest discover -s skills/agent-workflow/tests -p test_install.py",
+          "expected_result": "exit 0, every test passing",
+          "match": {
+            "exit_code": 0
+          }
+        }
+      },
+      {
+        "id": "D3-REVIEW",
+        "action": "Independent review from round 26 in review/, on the files of D2-TEXT, with corrections and tests.",
+        "paths": [
+          "skills/agent-workflow/wflib/install.py",
+          "skills/agent-workflow/wflib/inst_plan.py",
+          "skills/agent-workflow/tests/test_install.py",
+          "ADOPTION_GUIDE.md",
+          "UPGRADE_GUIDE.md",
+          "CHANGELOG.md",
+          "MANIFEST.json",
+          "WORKFLOW_HANDOFFS/review-rules/evidence",
+          "WORKFLOW_HANDOFFS/review-rules/review"
+        ],
+        "depends_on": [
+          "D2-TEXT"
+        ],
+        "acceptance_refs": [
+          "CR5",
+          "CR6"
+        ],
+        "verification": {
+          "kind": "command",
+          "instruction": "python skills/independent-review/check_review.py check review-rules",
+          "expected_result": "Exit code 0: PASS, or PASS_WITH_RESERVATIONS accepted by a named human",
+          "match": {
+            "exit_code": 0
+          }
+        }
+      },
+      {
+        "id": "D4-VERIFY",
+        "action": "Repeat the criteria of the reopened steps, with the frozen files and the promotion gate.",
+        "paths": [
+          "WORKFLOW_HANDOFFS/review-rules/evidence"
+        ],
+        "depends_on": [
+          "D3-REVIEW"
+        ],
+        "acceptance_refs": [
+          "AC1",
+          "AC3",
+          "AC6",
+          "AC7",
+          "CR1",
+          "CR2",
+          "CR3",
+          "CR5",
+          "CR6",
+          "REG2"
+        ],
+        "verification": {
+          "kind": "command",
+          "instruction": "python skills/agent-workflow/wf.py selftest",
+          "expected_result": "selftest: OK",
+          "match": {
+            "exit_code": 0,
+            "regex": "selftest: OK"
+          }
+        }
+      },
+      {
+        "id": "D5-POST",
+        "action": "Run the same suite after the change and write change/runs/post.r7.json.",
+        "paths": [
+          "WORKFLOW_HANDOFFS/review-rules/change",
+          "WORKFLOW_HANDOFFS/review-rules/evidence"
+        ],
+        "depends_on": [
+          "D4-VERIFY"
+        ],
+        "acceptance_refs": [
+          "REG1"
+        ],
+        "verification": {
+          "kind": "command",
+          "instruction": "python WORKFLOW_HANDOFFS/review-rules/change/check_baseline.py",
+          "expected_result": "exit 0: no check of the baseline is lost or worse, and the checks of the record pass",
+          "match": {
+            "exit_code": 0,
+            "regex": "baseline kept"
+          }
+        }
+      },
+      {
+        "id": "D6-CERT",
+        "action": "Run certify_change.py: dry run, then --write.",
+        "paths": [
+          "WORKFLOW_HANDOFFS/review-rules/change",
+          "WORKFLOW_HANDOFFS/review-rules/evidence"
+        ],
+        "depends_on": [
+          "D5-POST"
+        ],
+        "acceptance_refs": [
+          "REG3"
+        ],
+        "verification": {
+          "kind": "command",
+          "instruction": "python skills/change-assurance/certify_change.py WORKFLOW_HANDOFFS/review-rules/change/change-record.r7.json",
+          "expected_result": "exit 0, verdict CERTIFIED",
+          "match": {
+            "exit_code": 0,
+            "regex": "\\bCERTIFIED\\b(?!_)"
+          }
+        }
+      },
+      {
+        "id": "E1-BASE",
+        "action": "Prove the frozen baseline: every check of baseline.r6.json still exists and none is worse.",
+        "paths": [
+          "WORKFLOW_HANDOFFS/review-rules/change",
+          "WORKFLOW_HANDOFFS/review-rules/evidence"
+        ],
+        "depends_on": [
+          "D6-CERT"
+        ],
+        "acceptance_refs": [
+          "REG1"
+        ],
+        "verification": {
+          "kind": "command",
+          "instruction": "python WORKFLOW_HANDOFFS/review-rules/change/check_baseline.py r8",
+          "expected_result": "exit 0: no check of the baseline is lost or worse, and the checks of the record pass",
+          "match": {
+            "exit_code": 0,
+            "regex": "baseline kept"
+          }
+        }
+      },
+      {
+        "id": "E2-TEST",
+        "action": "THINK.r8 35: correct the helper link() of the tests. The failing CI run is the evidence before.",
+        "paths": [
+          "skills/agent-workflow/tests/test_check_review.py",
+          "MANIFEST.json",
+          "WORKFLOW_HANDOFFS/review-rules/evidence"
+        ],
+        "depends_on": [
+          "E1-BASE"
+        ],
+        "acceptance_refs": [
+          "CR8"
+        ],
+        "verification": {
+          "kind": "command",
+          "instruction": "python -m unittest discover -s skills/agent-workflow/tests -p test_check_review.py",
+          "expected_result": "exit 0, every test passing",
+          "match": {
+            "exit_code": 0
+          }
+        }
+      },
+      {
+        "id": "E3-REVIEW",
+        "action": "Independent review from round 27 in review/, on the test file, with corrections.",
+        "paths": [
+          "skills/agent-workflow/tests/test_check_review.py",
+          "MANIFEST.json",
+          "WORKFLOW_HANDOFFS/review-rules/evidence",
+          "WORKFLOW_HANDOFFS/review-rules/review"
+        ],
+        "depends_on": [
+          "E2-TEST"
+        ],
+        "acceptance_refs": [
+          "CR5",
+          "CR6"
+        ],
+        "verification": {
+          "kind": "command",
+          "instruction": "python skills/independent-review/check_review.py check review-rules",
+          "expected_result": "Exit code 0: PASS, or PASS_WITH_RESERVATIONS accepted by a named human",
+          "match": {
+            "exit_code": 0
+          }
+        }
+      },
+      {
+        "id": "E4-VERIFY",
+        "action": "Push fix/review-gate and wait for the CI on Linux and Windows; repeat the criteria of the reopened steps, with the frozen files and the promotion gate.",
+        "paths": [
+          "WORKFLOW_HANDOFFS/review-rules/evidence"
+        ],
+        "depends_on": [
+          "E3-REVIEW"
+        ],
+        "acceptance_refs": [
+          "AC1",
+          "AC3",
+          "AC6",
+          "AC7",
+          "CR1",
+          "CR2",
+          "CR3",
+          "CR5",
+          "CR6",
+          "CR7",
+          "CR9",
+          "REG2"
+        ],
+        "verification": {
+          "kind": "command",
+          "instruction": "gh run list --branch fix/review-gate --workflow ci --event push --limit 1 --json conclusion --jq .[0].conclusion",
+          "expected_result": "success",
+          "match": {
+            "exit_code": 0,
+            "regex": "^success"
+          }
+        }
+      },
+      {
+        "id": "E5-POST",
+        "action": "Run the same suite after the change and write change/runs/post.r8.json.",
+        "paths": [
+          "WORKFLOW_HANDOFFS/review-rules/change",
+          "WORKFLOW_HANDOFFS/review-rules/evidence"
+        ],
+        "depends_on": [
+          "E4-VERIFY"
+        ],
+        "acceptance_refs": [
+          "REG1"
+        ],
+        "verification": {
+          "kind": "command",
+          "instruction": "python WORKFLOW_HANDOFFS/review-rules/change/check_baseline.py r8",
+          "expected_result": "exit 0: no check of the baseline is lost or worse, and the checks of the record pass",
+          "match": {
+            "exit_code": 0,
+            "regex": "baseline kept"
+          }
+        }
+      },
+      {
+        "id": "E6-CERT",
+        "action": "Run certify_change.py: dry run, then --write.",
+        "paths": [
+          "WORKFLOW_HANDOFFS/review-rules/change",
+          "WORKFLOW_HANDOFFS/review-rules/evidence"
+        ],
+        "depends_on": [
+          "E5-POST"
+        ],
+        "acceptance_refs": [
+          "REG3"
+        ],
+        "verification": {
+          "kind": "command",
+          "instruction": "python skills/change-assurance/certify_change.py WORKFLOW_HANDOFFS/review-rules/change/change-record.r8.json",
+          "expected_result": "exit 0, verdict CERTIFIED",
+          "match": {
+            "exit_code": 0,
+            "regex": "\\bCERTIFIED\\b(?!_)"
+          }
+        }
+      },
+      {
+        "id": "F1-BASE",
+        "action": "Run the suite on the delivered code and write change/runs/baseline.r9.json with wf run-suite.",
+        "paths": [
+          "WORKFLOW_HANDOFFS/review-rules/change",
+          "WORKFLOW_HANDOFFS/review-rules/evidence"
+        ],
+        "depends_on": [
+          "E6-CERT"
+        ],
+        "acceptance_refs": [
+          "REG1"
+        ],
+        "verification": {
+          "kind": "command",
+          "instruction": "python WORKFLOW_HANDOFFS/review-rules/change/check_baseline.py r9",
+          "expected_result": "exit 0: no check of the baseline is lost or worse, and the checks of the record pass",
+          "match": {
+            "exit_code": 0,
+            "regex": "baseline kept"
+          }
+        }
+      },
+      {
+        "id": "F2-ADOPT",
+        "action": "THINK.r9 38-39: in inst_plan.py, the content decides when the main skill leads to the adopted one. Tests first, then also with links refused.",
+        "paths": [
+          "skills/agent-workflow/wflib/inst_plan.py",
+          "skills/agent-workflow/tests/test_install.py",
+          "MANIFEST.json",
+          "WORKFLOW_HANDOFFS/review-rules/evidence"
+        ],
+        "depends_on": [
+          "F1-BASE"
+        ],
+        "acceptance_refs": [
+          "CR10"
+        ],
+        "verification": {
+          "kind": "command",
+          "instruction": "python -m unittest discover -s skills/agent-workflow/tests -p test_install.py",
+          "expected_result": "exit 0, every test passing",
+          "match": {
+            "exit_code": 0
+          }
+        }
+      },
+      {
+        "id": "F3-DOCS",
+        "action": "THINK.r9 40: the review round by round in docs/USER_GUIDE.md; ADOPTION_GUIDE.md, CHANGELOG.md and the indexes.",
+        "paths": [
+          "ADOPTION_GUIDE.md",
+          "CHANGELOG.md",
+          "INDEX.md",
+          "README.md",
+          "docs",
+          "MANIFEST.json",
+          "WORKFLOW_HANDOFFS/review-rules/evidence"
+        ],
+        "depends_on": [
+          "F2-ADOPT"
+        ],
+        "acceptance_refs": [
+          "CR11"
+        ],
+        "verification": {
+          "kind": "command",
+          "instruction": "python skills/agent-workflow/wf.py selftest",
+          "expected_result": "selftest: OK",
+          "match": {
+            "exit_code": 0,
+            "regex": "selftest: OK"
+          }
+        }
+      },
+      {
+        "id": "G1-BASE",
+        "action": "Prove the frozen baseline: every check of baseline.r9.json still exists and none is worse.",
+        "paths": [
+          "WORKFLOW_HANDOFFS/review-rules/change",
+          "WORKFLOW_HANDOFFS/review-rules/evidence"
+        ],
+        "depends_on": [
+          "F3-DOCS"
+        ],
+        "acceptance_refs": [
+          "REG1"
+        ],
+        "verification": {
+          "kind": "command",
+          "instruction": "python WORKFLOW_HANDOFFS/review-rules/change/check_baseline.py r10",
+          "expected_result": "exit 0: no check of the baseline is lost or worse, and the checks of the record pass",
+          "match": {
+            "exit_code": 0,
+            "regex": "baseline kept"
+          }
+        }
+      },
+      {
+        "id": "G2-FIX",
+        "action": "THINK.r10 43-44: in inst_plan.py, compare the lines of the text instead of the digest; guide and changelog. Tests first, with skills installed for other folders, then also with links refused.",
+        "paths": [
+          "skills/agent-workflow/wflib/inst_plan.py",
+          "skills/agent-workflow/tests/test_install.py",
+          "ADOPTION_GUIDE.md",
+          "CHANGELOG.md",
+          "MANIFEST.json",
+          "WORKFLOW_HANDOFFS/review-rules/evidence"
+        ],
+        "depends_on": [
+          "G1-BASE"
+        ],
+        "acceptance_refs": [
+          "CR13"
+        ],
+        "verification": {
+          "kind": "command",
+          "instruction": "python -m unittest discover -s skills/agent-workflow/tests -p test_install.py",
+          "expected_result": "exit 0, every test passing",
+          "match": {
+            "exit_code": 0
+          }
+        }
+      },
+      {
+        "id": "G3-VERSION",
+        "action": "THINK.r10 45: VERSION 2.2.1, changelog, guide, manifest; history/legacy-2.2.0.zip and the 2.2.0 entry of history/known-versions.json, taken from main.",
+        "paths": [
+          "VERSION",
+          "CHANGELOG.md",
+          "MANIFEST.json",
+          "README.md",
+          "INDEX.md",
+          "UPGRADE_GUIDE.md",
+          "docs",
+          "history",
+          "skills/agent-workflow/tests/test_install.py",
+          "WORKFLOW_HANDOFFS/review-rules/evidence"
+        ],
+        "depends_on": [
+          "G2-FIX"
+        ],
+        "acceptance_refs": [
+          "CR14"
+        ],
+        "verification": {
+          "kind": "command",
+          "instruction": "python skills/agent-workflow/wf.py version",
+          "expected_result": "2.2.1",
+          "match": {
+            "exit_code": 0,
+            "regex": "\\b2\\.2\\.1\\b"
+          }
+        }
+      },
+      {
+        "id": "G4-REVIEW",
+        "action": "Independent review from round 30 in review/, on the files of F2, F3, G2 and G3, with corrections and tests.",
+        "paths": [
+          "skills/agent-workflow/wflib/inst_plan.py",
+          "skills/agent-workflow/tests/test_install.py",
+          "ADOPTION_GUIDE.md",
+          "CHANGELOG.md",
+          "MANIFEST.json",
+          "VERSION",
+          "README.md",
+          "INDEX.md",
+          "UPGRADE_GUIDE.md",
+          "docs",
+          "history",
+          "WORKFLOW_HANDOFFS/review-rules/evidence",
+          "WORKFLOW_HANDOFFS/review-rules/review"
+        ],
+        "depends_on": [
+          "G3-VERSION"
+        ],
+        "acceptance_refs": [
+          "CR5",
+          "CR6"
+        ],
+        "verification": {
+          "kind": "command",
+          "instruction": "python skills/independent-review/check_review.py check review-rules",
+          "expected_result": "Exit code 0: PASS, or PASS_WITH_RESERVATIONS accepted by a named human",
+          "match": {
+            "exit_code": 0
+          }
+        }
+      },
+      {
+        "id": "G5-VERIFY",
+        "action": "Push fix/adopt-own-skills and wait for the CI on Linux and Windows; repeat the criteria of the reopened steps, with the frozen files and the promotion gate.",
+        "paths": [
+          "WORKFLOW_HANDOFFS/review-rules/evidence"
+        ],
+        "depends_on": [
+          "G4-REVIEW"
+        ],
+        "acceptance_refs": [
+          "AC3",
+          "AC6",
+          "AC7",
+          "CR10",
+          "CR11",
+          "CR12",
+          "CR13",
+          "CR14",
+          "CR3",
+          "CR5",
+          "CR6",
+          "CR7",
+          "REG2"
+        ],
+        "verification": {
+          "kind": "command",
+          "instruction": "gh run list --branch fix/adopt-own-skills --workflow ci --event push --limit 1 --json conclusion --jq .[0].conclusion",
+          "expected_result": "success",
+          "match": {
+            "exit_code": 0,
+            "regex": "^success"
+          }
+        }
+      },
+      {
+        "id": "G6-POST",
+        "action": "Run the same suite after the change and write change/runs/post.r10.json.",
+        "paths": [
+          "WORKFLOW_HANDOFFS/review-rules/change",
+          "WORKFLOW_HANDOFFS/review-rules/evidence"
+        ],
+        "depends_on": [
+          "G5-VERIFY"
+        ],
+        "acceptance_refs": [
+          "REG1"
+        ],
+        "verification": {
+          "kind": "command",
+          "instruction": "python WORKFLOW_HANDOFFS/review-rules/change/check_baseline.py r10",
+          "expected_result": "exit 0: no check of the baseline is lost or worse, and the checks of the record pass",
+          "match": {
+            "exit_code": 0,
+            "regex": "baseline kept"
+          }
+        }
+      },
+      {
+        "id": "G7-CERT",
+        "action": "Run certify_change.py: dry run, then --write.",
+        "paths": [
+          "WORKFLOW_HANDOFFS/review-rules/change",
+          "WORKFLOW_HANDOFFS/review-rules/evidence"
+        ],
+        "depends_on": [
+          "G6-POST"
+        ],
+        "acceptance_refs": [
+          "REG3"
+        ],
+        "verification": {
+          "kind": "command",
+          "instruction": "python skills/change-assurance/certify_change.py WORKFLOW_HANDOFFS/review-rules/change/change-record.r10.json",
+          "expected_result": "exit 0, verdict CERTIFIED",
+          "match": {
+            "exit_code": 0,
+            "regex": "\\bCERTIFIED\\b(?!_)"
+          }
+        }
+      }
+    ]
+  },
+  "next_action": "Owner reviews and approves the exact plan revision with wf approve.",
+  "approval": {
+    "status": "approved",
+    "evidence": {
+      "source_ref": "wf approve WORKFLOW_HANDOFFS/review-rules/plan.r10.json",
+      "statement": "semola reviewed plan revision 10 (digest ce147db659b4) and approved it with `wf approve` (explicit --confirm ce147db6). HIGH-risk triggers acknowledged: More than 10 files; The promotion gate of every project that uses the method.",
+      "approved_revision": 10,
+      "approved_sha256": "ce147db659b446a5e46268644a388c03c6b89c75b769969807bdd26cd894ef86",
+      "approved_by": "semola",
+      "approved_at": "2026-12-22T21:47:34Z"
+    }
+  }
+}

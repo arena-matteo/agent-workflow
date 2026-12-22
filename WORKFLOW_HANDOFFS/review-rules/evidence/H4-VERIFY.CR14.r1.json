@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "task_id": "review-rules",
+  "plan_path": "WORKFLOW_HANDOFFS/review-rules/plan.r11.approved.json",
+  "plan_sha256": "89bd0d182410afc331ff7ae3ad6a86dc9dfb56f1131ddc253732a1983ecb1d56",
+  "step_id": "H4-VERIFY",
+  "criterion_ref": "CR14",
+  "command": "python skills/agent-workflow/wf.py version",
+  "cwd": ".",
+  "started_at": "2026-12-22T22:32:24Z",
+  "duration_seconds": 0.18,
+  "exit_code": 0,
+  "timed_out": false,
+  "output_tail": "agent-workflow 2.2.1\n",
+  "output_sha256": "594d430b577b443d42a8c2e4e803181dce43cd34e39ab553568da413530594de",
+  "match": {
+    "exit_code": 0,
+    "regex": "\\b2\\.2\\.1\\b"
+  },
+  "match_result": true
+}

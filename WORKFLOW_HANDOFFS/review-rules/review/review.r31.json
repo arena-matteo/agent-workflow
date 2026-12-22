@@ -1,0 +1,83 @@
+{
+  "record_version": "1.1",
+  "task_id": "review-rules",
+  "round": 31,
+  "created_at": "2026-12-22T22:04:03Z",
+  "plan": {
+    "path": "WORKFLOW_HANDOFFS/review-rules/plan.r10.approved.json",
+    "from_revision": 1
+  },
+  "reviewer": {
+    "kind": "tool",
+    "name": "/code-review high (Claude Code) on explicit file targets"
+  },
+  "compared": "the four listed files as in the working tree (round 31), given to the reviewer as explicit targets",
+  "limits": [],
+  "files": [
+    {
+      "path": "ADOPTION_GUIDE.md",
+      "sha256": "66ade9a72b9e890014e74f24260d096e50e5127f1d788f80bd1faf4dc28ef4d5"
+    },
+    {
+      "path": "CHANGELOG.md",
+      "sha256": "e5da7863c219e47003de1ba778abc47801ca286d5c56b0f47c5890e7968f53d5"
+    },
+    {
+      "path": "skills/agent-workflow/tests/test_install.py",
+      "sha256": "d87c672f01f2a3d55ebdf618fe140922b946dcbf553780f1a709fcfcd014de46"
+    },
+    {
+      "path": "skills/agent-workflow/wflib/inst_plan.py",
+      "sha256": "d6c9a14a431f74167557d68488e3bf993f199ef06e08038f4c139514521adabf"
+    }
+  ],
+  "excluded": [],
+  "findings": [
+    {
+      "id": "R121",
+      "severity": "minor",
+      "origin": "correction",
+      "from": "R120",
+      "path": "skills/agent-workflow/wflib/inst_plan.py",
+      "status": "open",
+      "summary": "Next to a linked main skill, an old skill of a version before 1.5.2 with less than half of the text of a known release gives a warning and not a refusal.",
+      "reason": "Decided by semola: not seen on real copies. The skills of two projects that still use a version older than 1.5.x hold at least 76% of a known release and are refused."
+    },
+    {
+      "id": "R122",
+      "severity": "important",
+      "origin": "pre-existing",
+      "path": "skills/agent-workflow/wflib/inst_plan.py",
+      "status": "fixed",
+      "summary": "wf adopt says nothing of old skills next to a main skill whose file SKILL.md is a link, instead of its folder.",
+      "check": "skills/agent-workflow/tests/test_install.py test_a_main_skill_whose_file_is_a_link_does_not_hide_old_skills"
+    },
+    {
+      "id": "R123",
+      "severity": "important",
+      "origin": "correction",
+      "from": "R120",
+      "path": "skills/agent-workflow/wflib/inst_plan.py",
+      "status": "fixed",
+      "summary": "Next to a linked main skill, an old skill saved as UTF-16 is taken for a skill of the project: a warning instead of a refusal.",
+      "check": "skills/agent-workflow/tests/test_install.py test_an_old_skill_next_to_a_linked_main_skill_is_another_copy"
+    },
+    {
+      "id": "R124",
+      "severity": "important",
+      "origin": "correction",
+      "from": "R120",
+      "path": "skills/agent-workflow/wflib/inst_plan.py",
+      "status": "open",
+      "summary": "Next to a linked main skill, an old skill whose lines were wrapped again by an editor is taken for a skill of the project: a warning instead of a refusal."
+    }
+  ],
+  "acceptance": null,
+  "approach_change": {
+    "summary": "Approach 23, after R123. In doubt wf adopt refuses: next to a linked main skill the warning is only for files that can be read as text and are proved different from every release. Folders are found by their main file, link or not (R122).",
+    "approved_by": "semola",
+    "findings": [
+      "R123"
+    ]
+  }
+}

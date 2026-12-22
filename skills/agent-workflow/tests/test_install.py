@@ -2563,6 +2563,23 @@ class RealTemplateTests(unittest.TestCase):
             with (self.target / installed_path(rel, layout)).open("ab") as stream:
                 stream.write(line)
 
+    def test_every_earlier_version_copied_by_hand_is_recognised(self):
+        source = inst_state.load_source(REAL_ROOT)
+        versions = [version for version in source.known_versions() if version != "1.5.2"]
+        self.assertIn("2.2.0", versions)
+        self.assertNotIn(source.version, versions)
+        for version in versions:
+            with self.subTest(version=version):
+                shutil.rmtree(str(self.target), False, _force_remove)
+                self.target.mkdir()
+                for name in source.known_files(version):
+                    if name.split("/")[0] in ("agents", "instructions", "skills"):
+                        path = self.target / installed_path(name, GITHUB)
+                        path.parent.mkdir(parents=True, exist_ok=True)
+                        path.write_bytes(source.legacy_content(version, name))
+                plan = engine.plan_upgrade(REAL_ROOT, self.target, {})
+                self.assertEqual((plan.legacy["label"], plan.legacy["exact"], plan.legacy["modified"]), (version, True, 0))
+
     def test_a_2_0_0_copied_by_hand_is_recognised_and_upgraded(self):
         for layout, rendered in ((TEMPLATE, False), (GITHUB, False), (GITHUB, True)):
             with self.subTest(layout=layout.name, rendered=rendered):
@@ -2774,6 +2791,47 @@ class RealTemplateTests(unittest.TestCase):
         self.refused("agents in agents", "instructions in instructions", "skills in skills")
         shutil.rmtree(str(self.target / "skills"), False, _force_remove)
         self.warned("agents in agents", "instructions in instructions")
+
+    def test_a_main_skill_whose_file_is_a_link_does_not_hide_old_skills(self):
+        self.copy_2_0_0(GITHUB)
+        main, name = p("skills", "agent-workflow", "SKILL.md"), p("skills", "create-plan", "SKILL.md")
+        (self.target / ".claude" / main).parent.mkdir(parents=True)
+        try:
+            os.symlink(str(self.target / ".github" / main), str(self.target / ".claude" / main))
+        except (OSError, NotImplementedError) as error:
+            self.skipTest("symbolic links not available: %s" % error)
+        self.warned()  # only a link: nothing to say
+        (self.target / ".claude" / name).parent.mkdir()
+        shutil.copyfile(str(self.target / ".github" / name), str(self.target / ".claude" / name))
+        self.refused("skills in .claude/skills")
+
+    def test_a_skill_of_the_project_with_a_name_of_the_method_is_kept_by_the_way_of_the_guide(self):
+        own = ".claude/" + p("skills", "create-plan", "SKILL.md")
+        for harness in ("local", "copilot"):
+            with self.subTest(harness=harness):
+                shutil.rmtree(str(self.target), False, _force_remove)
+                self.target.mkdir()
+                args = ("adopt", "--source", REAL_ROOT, "--target", self.target, "--layout", "github", "--harness", harness, "--apply")
+                self.assertEqual(run_cli(*args)[0], 0)
+                shutil.rmtree(str(self.target / ".agent-workflow"), False, _force_remove)  # as copied by hand
+                (self.target / ".github" / CTX).unlink()
+                write_files(self.target, {own: "# my own skill\n"}, "\n")
+                link = self.target / ".claude" / "skills" / "agent-workflow"
+                try:
+                    os.symlink(str(self.target / ".github" / "skills" / "agent-workflow"), str(link), target_is_directory=True)
+                except (OSError, NotImplementedError) as error:
+                    self.skipTest("symbolic links not available: %s" % error)
+                self.refused("skills in .claude/skills", args=("--layout", "github", "--harness", harness))  # it cannot tell whose they are
+                link.unlink()
+                code, out, err = run_cli(*args)
+                self.assertEqual(code, 0, out + err)
+                os.symlink(str(self.target / ".github" / "skills" / "agent-workflow"), str(link), target_is_directory=True)
+                self.assertEqual((self.target / own).read_bytes(), b"# my own skill\n")
+                self.assertTrue((self.target / ".github" / CTX).is_file())
+                state = json.loads((self.target / ".agent-workflow" / "install.json").read_text(encoding="utf-8"))
+                self.assertEqual(state["harness"], harness)
+                plan = engine.plan_upgrade(REAL_ROOT, self.target, {})
+                self.assertEqual((plan.has_changes, plan.findings), (False, []))
 
     def test_a_partial_install_in_use_is_upgraded_where_it_is(self):
         self.copy_2_0_0(TEMPLATE, modify={PLANNER: b"\nmy rule\n"})
