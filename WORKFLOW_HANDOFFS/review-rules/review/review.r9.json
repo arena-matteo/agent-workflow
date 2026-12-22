@@ -1,0 +1,164 @@
+{
+  "record_version": "1.1",
+  "task_id": "review-rules",
+  "round": 9,
+  "created_at": "2026-12-22T12:06:41Z",
+  "plan": {
+    "path": "WORKFLOW_HANDOFFS/review-rules/plan.r2.approved.json",
+    "from_revision": 1
+  },
+  "reviewer": {
+    "kind": "tool",
+    "name": "/code-review high (Claude Code) on explicit file targets"
+  },
+  "compared": "the seven listed files as in the working tree (round 9), given to the reviewer as explicit targets",
+  "limits": [
+    "The reviewer reported again R23, R24, R29, R30 and R34, already deferred: they are not repeated here.",
+    "R36-R38 are pre-existing: the regex of decision 8 (THINK.md) also refused every review with reservations, and close never did."
+  ],
+  "files": [
+    {
+      "path": "CHANGELOG.md",
+      "sha256": "9c8cc48d37f9415bd493efbdf1e45a46dfcf0f4d8e0b2137fa983299b0ae5235"
+    },
+    {
+      "path": "UPGRADE_GUIDE.md",
+      "sha256": "3f769b972a3fb26f4f49c65a3edef82173f68eba15e279532a6f336063fcfc13"
+    },
+    {
+      "path": "agents/planner.agent.md",
+      "sha256": "fad7655bfea8db09d11229208560b36b2cff114548dd337130b1294b82a78b94"
+    },
+    {
+      "path": "skills/agent-workflow/tests/test_check_review.py",
+      "sha256": "91d5f92f15401d0fe07d6f18240c66933d90b25e50c9e86670e2f066e4551604"
+    },
+    {
+      "path": "skills/create-plan/SKILL.md",
+      "sha256": "65c569bec0ef67d614c8e1cc54f4b99ff05758ad26fd8a5f49cd0c613f2883cf"
+    },
+    {
+      "path": "skills/independent-review/SKILL.md",
+      "sha256": "47d4a72211f321e0070b095ebb1c1fa97ebe2f4457a0093ee65644f1656b5c00"
+    },
+    {
+      "path": "skills/independent-review/check_review.py",
+      "sha256": "230efc0ce9231985e7127918f49e8c4da6158c245acca778c8b416c2efb484e2"
+    }
+  ],
+  "excluded": [],
+  "findings": [
+    {
+      "id": "R29",
+      "severity": "important",
+      "origin": "pre-existing",
+      "path": "skills/independent-review/check_review.py",
+      "summary": "When the last round files are lost after a closing, pending prints PENDING: none and check passes, although the closing lists the deferred finding.",
+      "status": "deferred",
+      "issue": "arena-matteo/agent-workflow#8",
+      "reason": "It needs a lost round file, which the method forbids to remove; the review can be used. To be solved with the other findings on the promotion gate.",
+      "decided_by": "semola"
+    },
+    {
+      "id": "R30",
+      "severity": "important",
+      "origin": "pre-existing",
+      "path": "skills/independent-review/check_review.py",
+      "summary": "A deferred finding fixed and then reopened as important fails the verdict but is not listed by pending.",
+      "status": "deferred",
+      "issue": "arena-matteo/agent-workflow#9",
+      "reason": "The verdict still fails for that finding; only the gate misses it. The review can be used. To be solved with the other findings on the promotion gate.",
+      "decided_by": "semola"
+    },
+    {
+      "id": "R31",
+      "severity": "important",
+      "origin": "correction",
+      "from": "R28",
+      "path": "skills/independent-review/SKILL.md",
+      "summary": "The anchored criterion regex fails a passing review when any line, for example a warning on stderr, is printed before the verdict.",
+      "status": "fixed",
+      "check": "skills/agent-workflow/tests/test_check_review.py::ReviewRulesTests::test_the_criterion_reads_only_the_verdict"
+    },
+    {
+      "id": "R32",
+      "severity": "important",
+      "origin": "correction",
+      "from": "R28",
+      "path": "skills/agent-workflow/tests/test_check_review.py",
+      "summary": "The test of the criterion regex reads the CHANGELOG.md of the project where the method is installed, so wf selftest fails there.",
+      "status": "fixed",
+      "check": "test_check_review.py run in a project with its own CHANGELOG.md after wf adopt --layout template --apply"
+    },
+    {
+      "id": "R33",
+      "severity": "important",
+      "origin": "pre-existing",
+      "path": "UPGRADE_GUIDE.md",
+      "summary": "The clean restart says that wf adopt refuses while the old copy is present, but it does not when that copy is in the folders adoption uses.",
+      "status": "fixed",
+      "check": "trial of wf adopt --apply on a project with an old copy in .github: applied, with .new files, as the guide now says"
+    },
+    {
+      "id": "R34",
+      "severity": "important",
+      "origin": "pre-existing",
+      "path": "skills/independent-review/check_review.py",
+      "summary": "A review started over in another folder keeps blocking pending through the abandoned folder.",
+      "status": "deferred",
+      "issue": "arena-matteo/agent-workflow#10",
+      "reason": "It only blocks, it never lets a defect through, and concerns only a review started over. To be solved with the other findings on the promotion gate.",
+      "decided_by": "semola"
+    },
+    {
+      "id": "R35",
+      "severity": "important",
+      "origin": "correction",
+      "from": "R32",
+      "path": "skills/agent-workflow/tests/test_check_review.py",
+      "summary": "The test of the criterion reads the wording of the installed review skill, so wf selftest fails in a project that customized it.",
+      "status": "open"
+    },
+    {
+      "id": "R36",
+      "severity": "important",
+      "origin": "pre-existing",
+      "path": "skills/independent-review/SKILL.md",
+      "summary": "After a closing with a reservation the review criterion fails for every later change of the same task, also when the new work is clean.",
+      "status": "open"
+    },
+    {
+      "id": "R37",
+      "severity": "important",
+      "origin": "pre-existing",
+      "path": "skills/independent-review/SKILL.md",
+      "summary": "A plan that changes no project file can never pass the review criterion, because its best verdict is PASS_WITH_RESERVATIONS.",
+      "status": "open"
+    },
+    {
+      "id": "R38",
+      "severity": "important",
+      "origin": "pre-existing",
+      "path": "skills/independent-review/check_review.py",
+      "summary": "close accepts a review with reservations also when the criterion of the plan refuses them.",
+      "status": "open"
+    },
+    {
+      "id": "R39",
+      "severity": "important",
+      "origin": "pre-existing",
+      "path": "UPGRADE_GUIDE.md",
+      "summary": "The guide and the changelog say that wf adopt refuses a second copy in other folders, but it notices only a leftover skills folder.",
+      "status": "open"
+    }
+  ],
+  "acceptance": null,
+  "approach_change": {
+    "summary": "Approach 5, after R31 and R32 (both caused by the correction of R28): the criterion of a review step no longer reads the printed text. check --strict gives the outcome as an exit code (1 also with reservations), so notes and warnings cannot change it; the documents name the option instead of repeating a regex, and the test runs the criterion written in the skill instead of searching files that may belong to the project.",
+    "approved_by": "semola",
+    "findings": [
+      "R31",
+      "R32"
+    ]
+  }
+}

@@ -1,0 +1,102 @@
+................................................................EEEEF........................
+======================================================================
+ERROR: test_strict_belongs_to_check (test_check_review.ReviewRulesTests.test_strict_belongs_to_check) (command='start')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "skills/agent-workflow/tests/test_check_review.py", line 924, in test_strict_belongs_to_check
+    code, out = self.run_tool(command, "--strict")
+                ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+  File "skills/agent-workflow/tests/test_check_review.py", line 61, in run_tool
+    code = cr.main([args[0], SLUG, "--root", str(self.root), *args[1:]])
+  File "skills/independent-review/check_review.py", line 528, in main
+    args = parser.parse_args(argv)
+  File ".tools/python/cpython-3.13.18-macos-x86_64-none/lib/python3.13/argparse.py", line 1930, in parse_args
+    self.error(msg)
+    ~~~~~~~~~~^^^^^
+  File ".tools/python/cpython-3.13.18-macos-x86_64-none/lib/python3.13/argparse.py", line 2686, in error
+    self.exit(2, _('%(prog)s: error: %(message)s\n') % args)
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File ".tools/python/cpython-3.13.18-macos-x86_64-none/lib/python3.13/argparse.py", line 2673, in exit
+    _sys.exit(status)
+    ~~~~~~~~~^^^^^^^^
+SystemExit: 2
+
+======================================================================
+ERROR: test_strict_belongs_to_check (test_check_review.ReviewRulesTests.test_strict_belongs_to_check) (command='close')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "skills/agent-workflow/tests/test_check_review.py", line 924, in test_strict_belongs_to_check
+    code, out = self.run_tool(command, "--strict")
+                ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+  File "skills/agent-workflow/tests/test_check_review.py", line 61, in run_tool
+    code = cr.main([args[0], SLUG, "--root", str(self.root), *args[1:]])
+  File "skills/independent-review/check_review.py", line 528, in main
+    args = parser.parse_args(argv)
+  File ".tools/python/cpython-3.13.18-macos-x86_64-none/lib/python3.13/argparse.py", line 1930, in parse_args
+    self.error(msg)
+    ~~~~~~~~~~^^^^^
+  File ".tools/python/cpython-3.13.18-macos-x86_64-none/lib/python3.13/argparse.py", line 2686, in error
+    self.exit(2, _('%(prog)s: error: %(message)s\n') % args)
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File ".tools/python/cpython-3.13.18-macos-x86_64-none/lib/python3.13/argparse.py", line 2673, in exit
+    _sys.exit(status)
+    ~~~~~~~~~^^^^^^^^
+SystemExit: 2
+
+======================================================================
+ERROR: test_strict_belongs_to_check (test_check_review.ReviewRulesTests.test_strict_belongs_to_check) (command='pending')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "skills/agent-workflow/tests/test_check_review.py", line 924, in test_strict_belongs_to_check
+    code, out = self.run_tool(command, "--strict")
+                ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+  File "skills/agent-workflow/tests/test_check_review.py", line 61, in run_tool
+    code = cr.main([args[0], SLUG, "--root", str(self.root), *args[1:]])
+  File "skills/independent-review/check_review.py", line 528, in main
+    args = parser.parse_args(argv)
+  File ".tools/python/cpython-3.13.18-macos-x86_64-none/lib/python3.13/argparse.py", line 1930, in parse_args
+    self.error(msg)
+    ~~~~~~~~~~^^^^^
+  File ".tools/python/cpython-3.13.18-macos-x86_64-none/lib/python3.13/argparse.py", line 2686, in error
+    self.exit(2, _('%(prog)s: error: %(message)s\n') % args)
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File ".tools/python/cpython-3.13.18-macos-x86_64-none/lib/python3.13/argparse.py", line 2673, in exit
+    _sys.exit(status)
+    ~~~~~~~~~^^^^^^^^
+SystemExit: 2
+
+======================================================================
+ERROR: test_strict_fails_on_reservations_and_changes_nothing_else (test_check_review.ReviewRulesTests.test_strict_fails_on_reservations_and_changes_nothing_else)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "skills/agent-workflow/tests/test_check_review.py", line 911, in test_strict_fails_on_reservations_and_changes_nothing_else
+    code, out = self.run_tool("check", "--strict")
+                ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+  File "skills/agent-workflow/tests/test_check_review.py", line 61, in run_tool
+    code = cr.main([args[0], SLUG, "--root", str(self.root), *args[1:]])
+  File "skills/independent-review/check_review.py", line 528, in main
+    args = parser.parse_args(argv)
+  File ".tools/python/cpython-3.13.18-macos-x86_64-none/lib/python3.13/argparse.py", line 1930, in parse_args
+    self.error(msg)
+    ~~~~~~~~~~^^^^^
+  File ".tools/python/cpython-3.13.18-macos-x86_64-none/lib/python3.13/argparse.py", line 2686, in error
+    self.exit(2, _('%(prog)s: error: %(message)s\n') % args)
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File ".tools/python/cpython-3.13.18-macos-x86_64-none/lib/python3.13/argparse.py", line 2673, in exit
+    _sys.exit(status)
+    ~~~~~~~~~^^^^^^^^
+SystemExit: 2
+
+======================================================================
+FAIL: test_the_criterion_reads_only_the_verdict (test_check_review.ReviewRulesTests.test_the_criterion_reads_only_the_verdict)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "skills/agent-workflow/tests/test_check_review.py", line 907, in test_the_criterion_reads_only_the_verdict
+    self.assertTrue(self.criterion(before="warning: printed by the interpreter\n"))
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: False is not true
+
+----------------------------------------------------------------------
+Ran 91 tests in 2.880s
+
+FAILED (failures=1, errors=4)

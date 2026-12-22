@@ -39,7 +39,8 @@ STATUSES = ("open", "fixed", "rejected", "accepted", "deferred")
 ORIGINS = ("correction", "pre-existing")
 APPROACH_FROM = 3  # rule 1: from this round a defect caused by a correction changes the approach
 DEFER_FROM = 6  # rule 2: from this round an important pre-existing finding may be deferred to an issue
-COMPUTED = ("first_round", "status_round", "ever_important", "ever_fixed", "deferral", "rule1", "rule2")  # derived, never written
+COMPUTED = ("first_round", "status_round", "ever_important", "deferral", "rule1", "rule2")  # derived, never written
+SETTINGS = STATE_DIR + "/review.json"  # optional, written by the project: {"forbid_reservations": true}
 PLACEHOLDER = "<FILL"
 FOLDER = "folder"
 HOOK_FILES = (STATE_DIR + "/hook-state.json", STATE_DIR + "/hook.log")  # rewritten whenever a guard hook runs
@@ -58,6 +59,16 @@ def text(value: Any) -> bool:
 def need(condition: bool, message: str) -> None:
     if not condition:
         raise Blocked(message)
+
+
+INPUT_ERRORS = (Blocked, WfError, KeyError, TypeError, ValueError, AttributeError, IndexError, OSError)
+
+
+def explain(error: BaseException) -> str:
+    """The message of an input error, in words also when the input is malformed in a way nobody foresaw."""
+    if isinstance(error, (Blocked, WfError)):
+        return str(error)
+    return "malformed or unreadable input (%s: %s)" % (type(error).__name__, error)
 
 
 def project_path(value: Any, label: str) -> str:
@@ -201,7 +212,11 @@ def own_work(paths: Iterable[str]) -> List[str]:
 # --------------------------------------------------------------------------- what the rounds say
 
 def load_rounds(folder: Path, slug: str) -> List[Dict[str, Any]]:
-    return [load_round(path, number, slug) for number, path in enumerate(numbered(folder, "review"), 1)]
+    records = [load_round(path, number, slug) for number, path in enumerate(numbered(folder, "review"), 1)]
+    for earlier, record in zip(records, records[1:]):
+        need(record["record_version"] != "1.0" or earlier["record_version"] == "1.0",
+             "review.r%d.json: record version 1.0 after a round of 1.1" % record["round"])
+    return records
 
 
 def closed_work(folder: Path, slug: str) -> Tuple[Set[str], int]:
@@ -264,9 +279,9 @@ def last_status(records: List[Dict[str, Any]]) -> Dict[str, Dict[str, Any]]:
 
     The rules of the rounds are judged here, once, from the history and never from the last status alone:
     ``first_round`` (where it appeared), ``status_round`` (the last round that names it), ``ever_important``,
-    ``ever_fixed`` (fixed with a check in some round), ``deferral`` (``issue`` and ``decided_by`` of a valid deferral that
-    no fix with a check has closed since), ``rule1`` (it needs an approach change) and ``rule2`` (why its deferral breaks
-    rule 2). The verdict, the closing and the promotion gate only read these facts.
+    ``deferral`` (``issue`` and ``decided_by`` of a valid deferral that no fix with a check has closed since),
+    ``rule1`` (it needs an approach change) and ``rule2`` (why its deferral breaks rule 2). The verdict, the closing and
+    the promotion gate only read these facts.
     """
     findings: Dict[str, Dict[str, Any]] = {}
     for record in records:
@@ -288,16 +303,13 @@ def last_status(records: List[Dict[str, Any]]) -> Dict[str, Dict[str, Any]]:
             findings[item["id"]] = dict(
                 item, origin=origin, first_round=earlier.get("first_round", record["round"]), status_round=record["round"],
                 ever_important=earlier.get("ever_important", False) or item["severity"] == "important",
-                ever_fixed=earlier.get("ever_fixed", False) or fixed_now, deferral=deferral)
+                deferral=deferral)
     for name, item in findings.items():
         if item["origin"] == "correction":
             need(item.get("from") in findings and item.get("from") != name,
                  "%s: caused by a correction, but from names no finding of this review" % name)
-        # Rule 1: a defect that a correction brought from round 3 is answered by a new approach, unless it was never
-        # corrected at all (rejected as no defect, or accepted by a person) - lowering it or rejecting a patch does not count.
-        untouched = item["status"] in ("rejected", "accepted") and not item["ever_fixed"]
-        item["rule1"] = (item["origin"] == "correction" and item["ever_important"] and item["first_round"] >= APPROACH_FROM
-                         and not untouched)
+        # Rule 1: a defect that a correction brought from round 3 is answered by a new approach, whatever its later status.
+        item["rule1"] = item["origin"] == "correction" and item["ever_important"] and item["first_round"] >= APPROACH_FROM
         # Rule 2: a deferral is judged on the last status; one that was valid is settled only by a fix with a check.
         if item["status"] == "deferred":
             item["rule2"] = deferral_problems(item, item["origin"], item["status_round"])
@@ -317,6 +329,24 @@ def outstanding_deferrals(findings: Dict[str, Dict[str, Any]]) -> List[Dict[str,
 def rule2_problems(findings: Dict[str, Dict[str, Any]]) -> List[str]:
     """The deferrals that break rule 2, in words: the verdict fails on them and the promotion gate stops on them."""
     return ["%s (%s) %s" % (name, item["summary"], reason) for name, item in findings.items() for reason in item["rule2"]]
+
+
+def forbids_reservations(root: Path) -> bool:
+    """The setting of the project; without the file nothing is forbidden. A file that cannot be understood is never ignored."""
+    path = root / SETTINGS
+    try:
+        os.lstat(str(path))
+    except (FileNotFoundError, NotADirectoryError):
+        return False
+    except OSError as error:
+        raise Blocked("%s: %s" % (SETTINGS, explain(error))) from error
+    try:
+        setting = load_json(path)
+    except INPUT_ERRORS as error:
+        raise Blocked("%s: %s" % (SETTINGS, explain(error))) from error
+    need(isinstance(setting, dict) and set(setting) == {"forbid_reservations"} and isinstance(setting["forbid_reservations"], bool),
+         '%s: it must be {"forbid_reservations": true} or false' % SETTINGS)
+    return setting["forbid_reservations"]
 
 
 def accepted_by(acceptance: Any) -> Optional[str]:
@@ -371,6 +401,15 @@ def start(root: Path, slug: str, folder: Path, from_revision: int) -> Path:
 def check(root: Path, slug: str, folder: Path) -> Dict[str, List[str]]:
     result: Dict[str, List[str]] = {"problems": [], "reservations": [], "deferred": [], "notes": []}
     problems, reservations, notes = result["problems"], result["reservations"], result["notes"]
+    forbidden = forbids_reservations(root)
+
+    def reserve(message: str, open_work: bool) -> None:
+        """A reservation that a review could avoid: a problem where the project forbids it, unless a closing covers it."""
+        if forbidden and open_work:
+            problems.append("%s: this project forbids reservations (%s)" % (message, SETTINGS))
+        else:
+            reservations.append(message)
+
     records = load_rounds(folder, slug)
     if not records:
         problems.append("no review is recorded in %s" % folder.relative_to(root).as_posix())
@@ -412,7 +451,7 @@ def check(root: Path, slug: str, folder: Path) -> Dict[str, List[str]]:
             if by is None:
                 problems.append("%s was not reviewed in its last form and no named person accepted it" % path)
             else:
-                reservations.append("%s was not reviewed in its last form, accepted by %s" % (path, by))
+                reserve("%s was not reviewed in its last form, accepted by %s" % (path, by), path in current)
     judged = current or finished
     if judged and all(path in excluded for path in judged):
         if person is None:
@@ -446,7 +485,7 @@ def check(root: Path, slug: str, folder: Path) -> Dict[str, List[str]]:
             problems.append("%s is important and open" % title)
         elif status == "accepted":
             if text(item.get("accepted_by")):
-                reservations.append("%s is important and accepted by %s" % (title, item["accepted_by"]))
+                reserve("%s is important and accepted by %s" % (title, item["accepted_by"]), item["status_round"] > last_round)
             else:
                 problems.append("%s is important and accepted without naming who accepted it" % title)
     problems.extend(rule2_problems(findings))
@@ -473,19 +512,28 @@ def close(root: Path, slug: str, folder: Path, result: Dict[str, List[str]]) -> 
     return destination
 
 
-def pending(root: Path, slug: Optional[str]) -> List[str]:
-    """Deferred findings that no later round fixed, in every review folder of one task or of every task."""
+def pending(root: Path, slug: Optional[str]) -> Tuple[List[str], List[str]]:
+    """Deferred findings that no later round fixed, in every review folder of one task or of every task.
+
+    The second list names the review folders that cannot be read: they do not hide the findings of the others.
+    """
     base = root / WORKFLOW_DIR
-    tasks = [task_dir(root, slug)] if slug else sorted(path for path in base.iterdir() if path.is_dir()) if base.is_dir() else []
-    found = []
+    need(base.is_dir(), "no %s folder in %s: is it the project?" % (WORKFLOW_DIR, root))
+    tasks = [task_dir(root, slug)] if slug else sorted(path for path in base.iterdir() if path.is_dir())
+    found: List[str] = []
+    unreadable: List[str] = []
     for task in tasks:
         for folder in sorted({path.parent for path in task.rglob("review.r*.json")}):
             where = task.name if folder.name == "review" and folder.parent == task else folder.relative_to(base).as_posix()
-            findings = last_status(load_rounds(folder, task.name))
+            try:
+                findings = last_status(load_rounds(folder, task.name))
+            except INPUT_ERRORS as error:
+                unreadable.append("%s: %s" % (where, explain(error)))
+                continue
             for item in outstanding_deferrals(findings):
                 found.append("%s: %s (%s): %s" % (where, item["id"], item["summary"], item["issue"]))
             found.extend("%s: %s" % (where, problem) for problem in rule2_problems(findings))
-    return found
+    return found, unreadable
 
 
 def render(result: Dict[str, List[str]]) -> str:
@@ -513,9 +561,13 @@ def main(argv: Optional[List[str]] = None) -> int:
         root = (args.root or find_project_root()).resolve()
         if args.command == "pending":
             need(args.slug is None or task_dir(root, args.slug).is_dir(), "task folder not found: %s" % args.slug)
-            found = pending(root, args.slug)
-            print("PENDING: %s" % ("%d deferred finding(s)" % len(found) if found else "none"))
-            print("".join("  %s\n" % item for item in found), end="")
+            found, unreadable = pending(root, args.slug)
+            if found or not unreadable:
+                print("PENDING: %s" % ("%d deferred finding(s)" % len(found) if found else "none"))
+                print("".join("  %s\n" % item for item in found), end="")
+            if unreadable:
+                print("REVIEW: BLOCKED\n" + "\n".join("  %s" % item for item in unreadable), file=sys.stderr)
+                return 2
             return 1 if found else 0
         need(args.slug is not None, "the command %s needs the task" % args.command)
         folder = review_dir(root, args.slug, args.dir)
@@ -528,11 +580,8 @@ def main(argv: Optional[List[str]] = None) -> int:
             return 0
         result = check(root, args.slug, folder)
         closing = close(root, args.slug, folder, result) if args.command == "close" else None
-    except (Blocked, WfError) as error:
-        print("REVIEW: BLOCKED\n  %s" % error, file=sys.stderr)
-        return 2
-    except (KeyError, TypeError, ValueError, AttributeError, IndexError, OSError) as error:
-        print("REVIEW: BLOCKED\n  malformed or unreadable input (%s: %s)" % (type(error).__name__, error), file=sys.stderr)
+    except INPUT_ERRORS as error:
+        print("REVIEW: BLOCKED\n  %s" % explain(error), file=sys.stderr)
         return 2
     print(render(result))
     if args.command == "close" and not result["problems"]:

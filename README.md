@@ -28,7 +28,7 @@ python /path/to/agent-workflow/skills/agent-workflow/wf.py adopt            # dr
 python /path/to/agent-workflow/skills/agent-workflow/wf.py adopt --apply    # install (backup + rollback available)
 ```
 
-**New in 2.2:** rules for the review rounds: from round 3 a defect caused by a correction asks for a different approach, from round 6 the human may defer a pre-existing defect to an issue that blocks the promotion (`check_review.py pending`); a clean restart for versions older than 1.5.x; `wf adopt` no longer adds a second copy of the method. Formats and approvals are unchanged.
+**New in 2.2:** rules for the review rounds: from round 3 a defect caused by a correction asks for a different approach, from round 6 the human may defer a pre-existing defect to an issue that blocks the promotion (`check_review.py pending`); a clean restart for versions older than 1.5.x; `wf adopt` refuses to add a second copy next to a leftover skills folder. Formats and approvals are unchanged.
 
 **New in 2.1:** plans of MEDIUM and HIGH risk include an [independent review](./skills/independent-review/SKILL.md) by default; a 2.0.0 copied by hand is recognised by the upgrade. Formats and approvals are unchanged: every earlier plan stays valid.
 

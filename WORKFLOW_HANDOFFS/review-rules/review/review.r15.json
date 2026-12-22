@@ -1,0 +1,74 @@
+{
+  "record_version": "1.1",
+  "task_id": "review-rules",
+  "round": 15,
+  "created_at": "2026-12-22T14:06:23Z",
+  "plan": {
+    "path": "WORKFLOW_HANDOFFS/review-rules/plan.r4.approved.json",
+    "from_revision": 1
+  },
+  "reviewer": {
+    "kind": "tool",
+    "name": "/code-review high (Claude Code) on an explicit file target"
+  },
+  "compared": "the listed file as in the working tree (round 15), given to the reviewer as explicit target",
+  "limits": [
+    "The reviewer reported one finding: adding the origin by hand to an entry born in a round of 1.0 (round 3 or later) triggers rule 1. It named R42 as the cause; the owner (semola, 2026-12-22) decided that it is part of R42, deferred to arena-matteo/agent-workflow#13, where the case was added."
+  ],
+  "files": [
+    {
+      "path": "skills/independent-review/SKILL.md",
+      "sha256": "f6aa20e02ddf14ad27bb163ae414b5f73413049b8d32a1757630946926f275e8"
+    }
+  ],
+  "excluded": [],
+  "findings": [
+    {
+      "id": "R54",
+      "severity": "important",
+      "origin": "correction",
+      "from": "R53",
+      "path": "skills/independent-review/SKILL.md",
+      "summary": "The skill says that a review in progress stops every promotion, but a completed round with an important finding open does not stop pending.",
+      "status": "fixed",
+      "check": "skills/independent-review/SKILL.md, Promotion gate, read against pending on a completed round with an open finding"
+    },
+    {
+      "id": "R55",
+      "severity": "important",
+      "origin": "correction",
+      "from": "R52",
+      "path": "skills/independent-review/SKILL.md",
+      "summary": "An accepted entry copied whole from a round without origin (1.0, or rounds 1-2) is blocked from round 3, and the skill does not say to add the origin.",
+      "status": "fixed",
+      "check": "trial: an entry without origin copied whole into round 3 with the origin added gives REVIEW: PASS"
+    },
+    {
+      "id": "R56",
+      "severity": "important",
+      "origin": "pre-existing",
+      "path": "skills/independent-review/SKILL.md",
+      "summary": "The skill does not say on which checkout to run pending: on a branch that is not the one promoted it can miss a deferral.",
+      "status": "fixed",
+      "check": "skills/independent-review/SKILL.md, Promotion gate: an up-to-date checkout of the branch to promote"
+    },
+    {
+      "id": "R57",
+      "severity": "important",
+      "origin": "pre-existing",
+      "path": "skills/independent-review/SKILL.md",
+      "summary": "The skill does not say that a deferred finding, once corrected, must be copied by hand into the next round as fixed: until then pending keeps listing it.",
+      "status": "fixed",
+      "check": "trial: a deferred entry copied whole into round 7 as fixed gives PENDING: none with exit code 0"
+    }
+  ],
+  "acceptance": null,
+  "approach_change": {
+    "summary": "Approach 11, after R54 and R55: one rule (Procedure, point 5) says how an entry that start does not list is carried to the next round; the paragraphs on forbidden reservations and on the promotion gate refer to it instead of repeating it. The gate paragraph says what the command reads and what it does not report, instead of promising an effect.",
+    "approved_by": "semola",
+    "findings": [
+      "R54",
+      "R55"
+    ]
+  }
+}

@@ -520,8 +520,8 @@ class MethodTests(unittest.TestCase):
 
         plan = json.loads((SKILL / "templates" / "plan.template.json").read_text(encoding="utf-8"))
         plan = json.loads(json.dumps(plan).replace("<FILL", "filled").replace(">", ""))
-        verification = {"kind": "command", "instruction": self.COMMAND % plan["task_id"], "expected_result": "REVIEW: PASS",
-                        "match": {"exit_code": 0, "regex": "REVIEW: PASS"}}
+        verification = {"kind": "command", "instruction": self.COMMAND % plan["task_id"], "expected_result": "exit code 0",
+                        "match": {"exit_code": 0}}
         folder = "WORKFLOW_HANDOFFS/%s/review" % plan["task_id"]
         plan["scope"]["allowed_paths"].append(folder)
         plan["acceptance_criteria"].append({"id": "AC2", "condition": "The work is reviewed.", "verification": verification})
@@ -637,9 +637,20 @@ class ReviewRulesTests(ReviewCase):
         self.verdict(2, "BLOCKED", "F1: origin must be correction or pre-existing")
 
     def test_rounds_of_1_0_need_no_origin(self):
-        record = self.rounds(3, findings=[finding(status="fixed", check="t")])
-        self.put(TASK + "/review/review.r3.json", dict(record, record_version="1.0"))
+        self.rounds(3, findings=[finding(status="fixed", check="t")])
+        for number in (1, 2, 3):
+            self.relabel(number)
         self.verdict(0, "PASS")
+
+    def relabel(self, number):
+        """Round ``number`` as if it was written before method 2.2.0."""
+        rel = "%s/review/review.r%d.json" % (TASK, number)
+        self.put(rel, dict(json.loads((self.root / rel).read_text(encoding="utf-8")), record_version="1.0"))
+
+    def test_a_round_of_1_0_does_not_follow_one_of_1_1(self):
+        self.rounds(4, findings=[finding(status="fixed", check="t")])
+        self.relabel(4)
+        self.verdict(2, "BLOCKED", "review.r4.json: record version 1.0 after a round of 1.1")
 
     def test_a_finding_caused_by_a_correction_names_it(self):
         for fields, message in (({}, "names no finding"), ({"from": "F9"}, "names no finding")):
@@ -672,10 +683,16 @@ class ReviewRulesTests(ReviewCase):
                 self.rounds(last, findings=[FIXED_F1, finding(id="F2", status="fixed", check="t", **fields)])
                 self.verdict(0, "PASS")
 
-    def test_rule_1_does_not_apply_to_a_finding_rejected_as_not_a_defect(self):
+    def answered(self, number, verdict="PASS"):
+        """Round ``number`` records the approach change that answers F2: only then the check passes."""
+        self.verdict(1, "FAIL", "round 3 found F2 (wrong total), caused by a correction: a later round must record approach_change")
+        self.round(number, approach_change={"summary": "one place for totals", "approved_by": None, "findings": ["F2"]})
+        self.verdict(0, verdict, "approach changed in round %d" % number)
+
+    def test_rule_1_applies_to_a_finding_rejected_without_a_correction(self):
         rejected = finding(id="F2", origin="correction", status="rejected", reason="false positive", **{"from": "F1"})
         self.rounds(3, findings=[FIXED_F1, rejected])
-        self.verdict(0, "PASS")
+        self.answered(4)
 
     def test_rule_1_accepts_the_approach_change_in_a_later_round(self):
         fixed = finding(id="F2", origin="correction", status="fixed", check="t", **{"from": "F1"})
@@ -691,10 +708,10 @@ class ReviewRulesTests(ReviewCase):
         self.round(4, approach_change={"summary": "another change", "approved_by": None, "findings": ["F1"]})
         self.verdict(1, "FAIL", "a later round must record approach_change")
 
-    def test_rule_1_does_not_apply_to_a_finding_accepted_by_a_person(self):
+    def test_rule_1_applies_to_a_finding_accepted_by_a_person(self):
         accepted = finding(id="F2", origin="correction", status="accepted", reason="cosmetic", accepted_by="Ann", **{"from": "F1"})
         self.rounds(3, findings=[FIXED_F1, accepted])
-        self.verdict(0, "PASS_WITH_RESERVATIONS", "accepted by Ann")
+        self.answered(4, "PASS_WITH_RESERVATIONS")
 
     def test_an_approach_change_is_described(self):
         for value in ({"summary": " ", "approved_by": None, "findings": ["F1"]}, {"summary": "x", "findings": ["F1"]},
@@ -834,6 +851,54 @@ class ReviewRulesTests(ReviewCase):
         self.round(4, findings=[dict(patched, status="rejected", reason="fine after all")])
         self.verdict(1, "FAIL", "a later round must record approach_change")
 
+    def test_rule_1_is_not_avoided_by_lowering_and_accepting_without_a_name(self):
+        caused = finding(id="F2", origin="correction", **{"from": "F1"})
+        self.rounds(3, findings=[FIXED_F1, caused])
+        self.round(4, findings=[dict(caused, severity="minor", status="accepted", reason="small")])
+        self.answered(5)
+
+    def test_rule_1_is_not_avoided_by_rejecting_a_finding_fixed_without_a_check(self):
+        caused = finding(id="F2", origin="correction", **{"from": "F1"})
+        self.rounds(3, findings=[FIXED_F1, dict(caused, status="fixed")])
+        self.round(4, findings=[dict(caused, status="rejected", reason="fine after all")])
+        self.answered(5)
+
+    def test_pending_is_blocked_when_there_is_no_folder_of_tasks(self):
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out), contextlib.redirect_stderr(out):
+            code = cr.main(["pending", "--root", str(self.root / "elsewhere")])
+        self.assertEqual(code, 2, out.getvalue())
+        self.assertIn("no WORKFLOW_HANDOFFS folder in", out.getvalue())
+        self.assertNotIn("PENDING", out.getvalue())
+
+    def test_pending_names_an_unreadable_review_and_still_lists_the_others(self):
+        self.rounds(6, findings=[self.deferred()])
+        self.put("WORKFLOW_HANDOFFS/aaa/review/review.r1.json", "{}")
+        self.put("WORKFLOW_HANDOFFS/zzz/review-2/review.r1.json", "not json")
+        code, out = self.pending()
+        self.assertEqual(code, 2, out)
+        for item in ("PENDING: 1 deferred finding(s)", "orders: F1", "REVIEW: BLOCKED", "aaa: review.r1.json: ", "zzz/review-2: "):
+            self.assertIn(item, out)
+
+    def test_pending_never_says_none_when_a_review_is_unreadable(self):
+        self.put("WORKFLOW_HANDOFFS/aaa/review/review.r1.json", "{}")
+        code, out = self.pending()
+        self.assertEqual(code, 2, out)
+        self.assertNotIn("PENDING", out)
+
+    def test_the_exit_code_accepts_only_what_a_named_person_accepted(self):
+        """The criterion of a review step is the exit code alone: a reservation passes when somebody signed it."""
+        signed = finding(origin="pre-existing", status="accepted", reason="rare", accepted_by="Ann")
+        record = self.round(findings=[{key: value for key, value in signed.items() if key != "accepted_by"}])
+        self.verdict(1, "FAIL", "accepted without naming who accepted it")
+        self.put(TASK + "/review/review.r1.json", dict(record, findings=[signed]))
+        self.verdict(0, "PASS_WITH_RESERVATIONS", "accepted by Ann", command="close")
+        self.put("src/new.py", "three\n")
+        self.report("S3", 1, ["src/new.py"])
+        self.verdict(1, "FAIL", "src/new.py was changed by the task and not reviewed")
+        self.round(2)
+        self.verdict(0, "PASS_WITH_RESERVATIONS", "accepted by Ann")
+
     def test_pending_reads_every_review_folder_of_every_task(self):
         for number in range(1, 7):
             self.round(number, folder="review-2", **({"findings": [self.deferred()]} if number == 6 else {}))
@@ -841,6 +906,98 @@ class ReviewRulesTests(ReviewCase):
         code, out = self.pending()
         self.assertEqual(code, 1, out)
         self.assertIn("orders/review-2: F1", out)
+
+
+class ForbiddenReservationsTests(ReviewCase):
+    """``.agent-workflow/review.json``: a project may forbid the reservations that a person can avoid."""
+
+    SETTING = ".agent-workflow/review.json"
+    SIGNED = dict(origin="pre-existing", status="accepted", reason="rare", accepted_by="Ann")
+
+    def forbid(self, value=True):
+        self.put(self.SETTING, {"forbid_reservations": value})
+
+    def test_an_accepted_finding_fails_the_check_and_the_closing(self):
+        self.round(findings=[finding(**self.SIGNED)])
+        self.forbid(False)
+        self.verdict(0, "PASS_WITH_RESERVATIONS", "accepted by Ann")
+        self.forbid()
+        for command in ("check", "close"):
+            out = self.verdict(1, "FAIL", "F1 (wrong total) is important and accepted by Ann", "forbids reservations", command=command)
+            self.assertNotIn("RESERVATION:", out)
+        self.assertFalse((self.root / TASK / "review/close.r1.json").exists())
+        self.round(2, findings=[finding(origin="pre-existing", status="fixed", check="t")])
+        self.verdict(0, "PASS")
+
+    def test_a_file_accepted_without_a_review_fails(self):
+        record = self.round(acceptance={"accepted_by": "Ann", "statement": "one word"})
+        record["files"][0]["reviewed"] = False
+        self.put(TASK + "/review/review.r1.json", record)
+        self.verdict(0, "PASS_WITH_RESERVATIONS")
+        self.forbid()
+        self.verdict(1, "FAIL", "src/a.py was not reviewed in its last form, accepted by Ann", "forbids reservations")
+        record["files"][0]["reviewed"] = True
+        self.put(TASK + "/review/review.r1.json", record)
+        self.verdict(0, "PASS")
+
+    def test_minor_findings_and_deferrals_are_not_reservations(self):
+        self.forbid()
+        for number in range(1, 7):
+            self.round(number)
+        self.round(7, findings=[
+            finding(severity="minor", **self.SIGNED),
+            finding(id="F2", origin="pre-existing", status="deferred", issue="o/r#1", reason="rare", decided_by="Ann")])
+        self.verdict(0, "PASS", "DEFERRED: F2")
+
+    def test_work_that_cannot_do_better_still_passes_with_a_signature(self):
+        self.forbid()
+        signed = {"accepted_by": "Ann", "statement": "I read it"}
+        record = self.round()
+        self.put(TASK + "/review/review.r1.json", dict(
+            record, files=[], excluded=[{"path": item["path"], "reason": "generated"} for item in record["files"]], acceptance=signed))
+        self.verdict(0, "PASS_WITH_RESERVATIONS", "every changed path is excluded")
+        for step in ("S1", "S2"):
+            self.report(step, 1, [])
+        self.put(TASK + "/review/review.r1.json", dict(record, files=[], acceptance=signed))
+        self.verdict(0, "PASS_WITH_RESERVATIONS", "there is no work to review")
+
+    def test_closed_work_is_not_judged_again(self):
+        record = self.round(findings=[finding(**self.SIGNED)], acceptance={"accepted_by": "Ann", "statement": "one word"})
+        record["files"][0]["reviewed"] = False
+        self.put(TASK + "/review/review.r1.json", record)
+        self.verdict(0, "PASS_WITH_RESERVATIONS", command="close")
+        self.forbid()
+        self.verdict(0, "PASS_WITH_RESERVATIONS")
+        self.put("src/new.py", "three\n")
+        self.report("S3", 1, ["src/new.py"])
+        self.round(2)
+        self.verdict(0, "PASS_WITH_RESERVATIONS")
+        self.round(3, findings=[finding(id="F2", summary="new defect", **self.SIGNED)])
+        out = self.verdict(1, "FAIL", "F2 (new defect) is important and accepted by Ann")
+        self.assertIn("RESERVATION: F1", out)
+
+    def test_a_malformed_setting_is_blocked_and_never_ignored(self):
+        self.round()
+        for content in ("", "not json", "[]", "{}", "null", '{"forbid_reservations": "yes"}', '{"forbid_reservations": 1}',
+                        '{"forbid_reservation": true}', '{"forbid_reservations": true, "other": 1}'):
+            with self.subTest(content=content):
+                self.put(self.SETTING, content)
+                for command in ("check", "close"):
+                    self.verdict(2, "BLOCKED", self.SETTING, command=command)
+        (self.root / self.SETTING).unlink()
+        self.verdict(0, "PASS")
+
+    def test_a_setting_that_leads_nowhere_is_blocked(self):
+        self.round()
+        path = self.root / self.SETTING
+        path.mkdir(parents=True)
+        self.verdict(2, "BLOCKED", self.SETTING)
+        path.rmdir()
+        try:
+            path.symlink_to(self.root / "missing.json")
+        except (OSError, NotImplementedError):
+            self.skipTest("symbolic links are not available")
+        self.verdict(2, "BLOCKED", self.SETTING)
 
 
 class ExampleTests(ReviewCase):

@@ -1,0 +1,160 @@
+{
+  "record_version": "1.1",
+  "task_id": "review-rules",
+  "round": 8,
+  "created_at": "2026-12-22T11:56:23Z",
+  "plan": {
+    "path": "WORKFLOW_HANDOFFS/review-rules/plan.r2.approved.json",
+    "from_revision": 1
+  },
+  "reviewer": {
+    "kind": "tool",
+    "name": "/code-review high (Claude Code) on explicit file targets"
+  },
+  "compared": "the seven listed files as in the working tree (round 8), given to the reviewer as explicit targets",
+  "limits": [
+    "The reviewer did not name R25-R28: their correction is proved by the tests named in their check, seen failing before it."
+  ],
+  "files": [
+    {
+      "path": "CHANGELOG.md",
+      "sha256": "3143a46ce1476fa722a4915ec221461f8ebdb2cce02ebe18bea16c96be01153b"
+    },
+    {
+      "path": "UPGRADE_GUIDE.md",
+      "sha256": "33a67497c22bdfe14a90df0b06aac332ebec67ddae38b690d0e7f3fdea6022ed"
+    },
+    {
+      "path": "agents/planner.agent.md",
+      "sha256": "97ebb801a97b36e672d1ef44bd99aca5b6544a5f9540e463d51cb09299238b57"
+    },
+    {
+      "path": "skills/agent-workflow/tests/test_check_review.py",
+      "sha256": "80ef7c89bdf46916023eed4330f9c4932e2f9e1a943aa4ecd279783566c774b2"
+    },
+    {
+      "path": "skills/create-plan/SKILL.md",
+      "sha256": "9d86f627a2c0577416c48d264780217941329c262eeaa192f9f14103c7e11631"
+    },
+    {
+      "path": "skills/independent-review/SKILL.md",
+      "sha256": "4453434c7c5a1d7c2bc0b48316691f7c440bdf025487aa00f7a725a21802cc16"
+    },
+    {
+      "path": "skills/independent-review/check_review.py",
+      "sha256": "949579ea575f3ef796fc608911284e439f779beb064890c7236454b1cb48b5f7"
+    }
+  ],
+  "excluded": [],
+  "findings": [
+    {
+      "id": "R23",
+      "severity": "important",
+      "origin": "pre-existing",
+      "path": "skills/independent-review/check_review.py",
+      "summary": "Rule 1 is avoided when a finding caused by a correction appears before round 3 as minor and becomes important from round 3.",
+      "status": "deferred",
+      "issue": "arena-matteo/agent-workflow#6",
+      "reason": "It needs an unusual history of rounds and does not stop the review from being used; it touches the core of rule 1, where corrections have already brought defects.",
+      "decided_by": "semola"
+    },
+    {
+      "id": "R24",
+      "severity": "important",
+      "origin": "pre-existing",
+      "path": "skills/independent-review/check_review.py",
+      "summary": "One approach change answers a finding for ever, also when the same finding is reopened as important after it.",
+      "status": "deferred",
+      "issue": "arena-matteo/agent-workflow#7",
+      "reason": "It needs an unusual history of rounds and does not stop the review from being used; it touches the core of rule 1, where corrections have already brought defects.",
+      "decided_by": "semola"
+    },
+    {
+      "id": "R25",
+      "severity": "important",
+      "origin": "pre-existing",
+      "path": "skills/independent-review/check_review.py",
+      "summary": "pending prints PENDING: none with exit 0 when the WORKFLOW_HANDOFFS folder does not exist, for example with a wrong --root.",
+      "status": "fixed",
+      "check": "skills/agent-workflow/tests/test_check_review.py::ReviewRulesTests::test_pending_is_blocked_when_there_is_no_folder_of_tasks"
+    },
+    {
+      "id": "R26",
+      "severity": "important",
+      "origin": "pre-existing",
+      "path": "skills/independent-review/check_review.py",
+      "summary": "A round of record version 1.0 after rounds of 1.1 is accepted and avoids the origin and rule 1.",
+      "status": "fixed",
+      "check": "skills/agent-workflow/tests/test_check_review.py::ReviewRulesTests::test_a_round_of_1_0_does_not_follow_one_of_1_1"
+    },
+    {
+      "id": "R27",
+      "severity": "important",
+      "origin": "pre-existing",
+      "path": "skills/independent-review/check_review.py",
+      "summary": "One unfinished round in any task stops pending without naming the task and hides the deferred findings of the others.",
+      "status": "fixed",
+      "check": "skills/agent-workflow/tests/test_check_review.py::ReviewRulesTests::test_pending_names_an_unreadable_review_and_still_lists_the_others"
+    },
+    {
+      "id": "R28",
+      "severity": "important",
+      "origin": "pre-existing",
+      "path": "skills/independent-review/SKILL.md",
+      "summary": "The criterion regex also matches REVIEW: PASS inside a note, so it accepts a verdict with reservations.",
+      "status": "fixed",
+      "check": "skills/agent-workflow/tests/test_check_review.py::ReviewRulesTests::test_the_criterion_reads_only_the_verdict"
+    },
+    {
+      "id": "R29",
+      "severity": "important",
+      "origin": "pre-existing",
+      "path": "skills/independent-review/check_review.py",
+      "summary": "When the last round files are lost after a closing, pending prints PENDING: none and check passes, although the closing lists the deferred finding.",
+      "status": "open"
+    },
+    {
+      "id": "R30",
+      "severity": "important",
+      "origin": "pre-existing",
+      "path": "skills/independent-review/check_review.py",
+      "summary": "A deferred finding fixed and then reopened as important fails the verdict but is not listed by pending.",
+      "status": "open"
+    },
+    {
+      "id": "R31",
+      "severity": "important",
+      "origin": "correction",
+      "from": "R28",
+      "path": "skills/independent-review/SKILL.md",
+      "summary": "The anchored criterion regex fails a passing review when any line, for example a warning on stderr, is printed before the verdict.",
+      "status": "open"
+    },
+    {
+      "id": "R32",
+      "severity": "important",
+      "origin": "correction",
+      "from": "R28",
+      "path": "skills/agent-workflow/tests/test_check_review.py",
+      "summary": "The test of the criterion regex reads the CHANGELOG.md of the project where the method is installed, so wf selftest fails there.",
+      "status": "open"
+    },
+    {
+      "id": "R33",
+      "severity": "important",
+      "origin": "pre-existing",
+      "path": "UPGRADE_GUIDE.md",
+      "summary": "The clean restart says that wf adopt refuses while the old copy is present, but it does not when that copy is in the folders adoption uses.",
+      "status": "open"
+    },
+    {
+      "id": "R34",
+      "severity": "important",
+      "origin": "pre-existing",
+      "path": "skills/independent-review/check_review.py",
+      "summary": "A review started over in another folder keeps blocking pending through the abandoned folder.",
+      "status": "open"
+    }
+  ],
+  "acceptance": null
+}
