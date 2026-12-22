@@ -34,7 +34,8 @@ from wflib.inst_state import (
     BaseStore,
     LegacyIndex,
     Source,
-    _marker_hits,
+    CANDIDATE_DIRS,
+    LEGACY_MARKERS,
     check_target,
     detect_legacy,
     dumps_json,
@@ -42,7 +43,6 @@ from wflib.inst_state import (
     load_source,
     load_state,
     normalized_sha,
-    normalized_text_lines,
     owned_categories,
     requested_layout,
     state_layout,
@@ -225,14 +225,17 @@ class _Planner:
 
         They are recognised by names, whatever the version or the changes. A project may have its own ``executor.agent.md``:
         next to the main file of the agents, or of the instructions, another name is needed. A folder whose files all lead to
-        the adopted one, by links at any level, is not another copy; one different file is enough to be one.
+        the adopted one, by links at any level, is not another copy; one different file is enough to be one, also when the main
+        file is a link.
         """
         def real(place: str, name: str) -> str:
             return os.path.realpath(str(self.target / place / name))
 
         adopted = self.layout.dir_of(category)
         found = []
-        for place in _marker_hits(self.target, category):
+        for place in CANDIDATE_DIRS[category]:
+            if not (self.target / place / LEGACY_MARKERS[category]).is_file():
+                continue
             files = self._method_files(category, place)
             if (category == "skills" or len(files) > 1) and any(real(place, name) != real(adopted, name) for name in files):
                 found.append(place)
@@ -241,8 +244,9 @@ class _Planner:
     def _surely_of_the_method(self, place: str) -> bool:
         """Whether a folder of ``_other_places("skills")`` holds a copy, and not only skills of the project with the same names.
 
-        Its main skill says so. When that one only leads to the adopted skill, another file must hold at least half of the lines
-        of one of its releases, or be unreadable. Not the digest: an install rewrites the paths in the text, and its owner edits it.
+        Its main skill says so. When that one only leads to the adopted skill, in doubt it is a copy: the other files are of the
+        project only if each one can be read as UTF-8 and holds less than half of the lines of every release of that file.
+        Not the digest: an install rewrites the paths in the text, and its owner edits it.
         """
         adopted = self.layout.dir_of("skills")
         others = [name for name in self._method_files("skills", place)
@@ -250,12 +254,14 @@ class _Planner:
         if "agent-workflow/SKILL.md" in others:
             return True
         def lines(data: bytes) -> Set[str]:
-            return {line.strip() for line in normalized_text_lines(data)} - {""}
+            return {line.strip() for line in data.decode("utf-8").splitlines()} - {""}
 
         for name in others:
             try:
                 present = lines((self.target / place / name).read_bytes())
-            except OSError:
+            except (OSError, UnicodeDecodeError):
+                return True
+            if any("\0" in line for line in present):  # UTF-16 without a mark
                 return True
             template_rel = "skills/" + name
             releases = [self.source.legacy_content(version, template_rel) for version in self.source.known_versions()]

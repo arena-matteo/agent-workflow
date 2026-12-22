@@ -2826,6 +2826,8 @@ class RealTemplateTests(unittest.TestCase):
         contents = {
             "released": old, "current": source.read(name), "other line endings": old.replace(b"\n", b"\r\n"),
             "installed for other folders": elsewhere, "edited": elsewhere + b"\nmy rule\n" * 200,
+            "UTF-16": old.decode("utf-8").encode("utf-16"), "UTF-16 without a mark": old.decode("utf-8").encode("utf-16-le"),
+            "not UTF-8": b"# my skill: perch\xe9\n",  # in doubt it refuses
         }
         self.copy_2_0_0(GITHUB)
         skill = self.target / ".claude" / name
@@ -2841,6 +2843,20 @@ class RealTemplateTests(unittest.TestCase):
         lines = old.decode("utf-8").splitlines(True)
         skill.write_text("".join(lines[:len(lines) // 4]) + "my own text\n", encoding="utf-8")
         self.warned("skills in .claude/skills")  # little of the method is left
+
+    def test_a_main_skill_whose_file_is_a_link_does_not_hide_old_skills(self):
+        self.copy_2_0_0(GITHUB)
+        main, name = p("skills", "agent-workflow", "SKILL.md"), p("skills", "create-plan", "SKILL.md")
+        (self.target / ".claude" / main).parent.mkdir(parents=True)
+        try:
+            os.symlink(str(self.target / ".github" / main), str(self.target / ".claude" / main))
+        except (OSError, NotImplementedError) as error:
+            self.skipTest("symbolic links not available: %s" % error)
+        self.warned()  # only a link: nothing to say
+        write_files(self.target, {".claude/" + name: "# my own skill\n"}, "\n")
+        self.warned("skills in .claude/skills")
+        shutil.copyfile(str(self.target / ".github" / name), str(self.target / ".claude" / name))
+        self.refused("skills in .claude/skills")
 
     def test_a_partial_install_in_use_is_upgraded_where_it_is(self):
         self.copy_2_0_0(TEMPLATE, modify={PLANNER: b"\nmy rule\n"})

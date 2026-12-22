@@ -9,7 +9,8 @@
 - `wf upgrade` recognises an untracked copy of 2.2.0 (`history/legacy-2.2.0.zip`).
 
 ### Fixed
-- `wf adopt --apply` refused next to a skill of the project with a name of the method (for example `create-plan`), in a folder where the main skill is only a link to the adopted one. There the text of the other skills now decides: it refuses if one holds at least half of a released one, also when it was installed for other folders or edited, or cannot be read; otherwise it warns and goes on (#15).
+- `wf adopt --apply` refused next to a skill of the project with a name of the method (for example `create-plan`), in a folder where the main skill is only a link to the adopted one. There the text of the other skills now decides: it refuses if one holds at least half of a released one, also when it was installed for other folders or edited, or cannot be read as UTF-8 text; otherwise it warns and goes on (#15).
+- `wf adopt` said nothing of old skills next to a main skill whose file, and not its folder, is a link.
 
 ## [2.2.0] — Rules of the review rounds
 
