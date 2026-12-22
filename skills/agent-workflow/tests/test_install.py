@@ -2624,7 +2624,7 @@ class RealTemplateTests(unittest.TestCase):
         self.assertEqual(snapshot(self.target), before)
         found = [item for item in data["findings"] if item.startswith(engine.SECOND_COPY)]
         self.assertEqual(len(found), 1, data["findings"])
-        self.assertIn(": %s (" % "; ".join(places), found[0])
+        self.assertIn(": %s. This adoption" % "; ".join(places), found[0])
         self.assertIn("ADOPTION_GUIDE.md", found[0])
         self.assertNotIn("where it is", found[0])  # no short advice: the guide says what to name
 
@@ -2682,6 +2682,19 @@ class RealTemplateTests(unittest.TestCase):
         self.assertEqual(snapshot(self.target / ".github"), before)
         plan = engine.plan_upgrade(REAL_ROOT, self.target, {})
         self.assertEqual((plan.harness, plan.has_changes), ("copilot", False))
+
+    def test_a_refusal_names_no_version_and_ends_with_the_finding(self):
+        self.copy_2_0_0(TEMPLATE)
+        write_files(self.target, {".github/skills/agent-workflow/SKILL.md": "# very old\n"}, "\n")
+        code, out, err = run_cli("adopt", "--source", REAL_ROOT, "--target", self.target, "--layout", "template", "--apply")
+        self.assertEqual(code, 1, out + err)
+        lines = out.strip().splitlines()
+        finding = [line for line in lines if engine.SECOND_COPY in line]
+        self.assertEqual(len(finding), 1, out)
+        self.assertNotIn("2.0.0", finding[0])  # the version of the other copy
+        self.assertTrue(lines[-1].startswith("REFUSED: nothing was written"), lines[-1])
+        self.assertIn("finding above", lines[-1])
+        self.assertNotIn("wf upgrade", lines[-1])
 
     def test_agents_of_the_project_do_not_stop_an_adoption_and_are_kept(self):
         mine = {p(".claude", "agents", name + ".agent.md"): "# mine\n" for name in ("executor", "planner")}

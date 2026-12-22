@@ -119,7 +119,7 @@ def _print_plan(plan: Plan, dry_run: bool, journal: Optional[Journal], refused: 
             if action.kind == "report" and action.path in (REPORT_FILE, UPGRADE_REPORT_FILE) and action.mutates:
                 print("report: %s" % action.path)
     if refused:
-        print("REFUSED: nothing was written; use `wf upgrade` for a project that already has the method.")
+        print("REFUSED: nothing was written; the finding above says why and what to read.")
     elif dry_run:
         print("DRY-RUN: nothing was written. Add --apply to perform these actions." if plan.has_changes else "DRY-RUN: nothing to do.")
 

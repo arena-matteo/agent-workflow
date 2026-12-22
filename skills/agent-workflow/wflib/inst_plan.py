@@ -249,9 +249,9 @@ class _Planner:
             return
         writes = "This adoption writes to " + ", ".join(self.layout.dir_of(category) for category in CATEGORIES)
         if elsewhere.get("skills"):
-            self.findings.append("%s: %s (%s). %s and would leave two copies. Before a `wf upgrade`, read what to name in it: "
+            self.findings.append("%s: %s. %s and would leave two copies. Before a `wf upgrade`, read what to name in it: "
                                  "\"An earlier copy in other folders\" in ADOPTION_GUIDE.md" % (
-                                     SECOND_COPY, places, detect_legacy(self.target, self.source)["label"] or "unknown version", writes))
+                                     SECOND_COPY, places, writes))
         else:
             self.warnings.append("files that look like the method are also in other folders (%s). %s and does not touch them: if they are an earlier "
                                  "copy, see \"An earlier copy in other folders\" in ADOPTION_GUIDE.md" % (places, writes))

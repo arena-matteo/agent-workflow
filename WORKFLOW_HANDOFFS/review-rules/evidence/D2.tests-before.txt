@@ -1,0 +1,10 @@
+FAIL: test_a_folder_with_one_link_and_old_files_is_another_copy (test_install.RealTemplateTests.test_a_folder_with_one_link_and_old_files_is_another_copy)
+AssertionError: ': agents in agents; instructions in instructions; skills in skills. This adoption' not found in 'an earlier install of the method was found: agents in agents; instructions in instructions; skills in skills (2.0.0)
+FAIL: test_a_refusal_names_no_version_and_ends_with_the_finding (test_install.RealTemplateTests.test_a_refusal_names_no_version_and_ends_with_the_finding)
+AssertionError: '2.0.0' unexpectedly found in 'FINDING: an earlier install of the method was found: skills in .github/skills (2.0.0). This adoption writes to agents, instructions, skills and would leave two copies. Before a `wf up
+FAIL: test_adopting_next_to_any_leftover_folder_of_the_method_is_noticed (test_install.RealTemplateTests.test_adopting_next_to_any_leftover_folder_of_the_method_is_noticed) (categories=('skills',))
+AssertionError: ': skills in skills. This adoption' not found in 'an earlier install of the method was found: skills in skills (2.0.0). This adoption writes to .github/agents, .github/instructions, .github/skills and would leave t
+FAIL: test_adopting_next_to_any_leftover_folder_of_the_method_is_noticed (test_install.RealTemplateTests.test_adopting_next_to_any_leftover_folder_of_the_method_is_noticed) (categories=('agents', 'instructions', 'skills'))
+AssertionError: ': agents in agents; instructions in instructions; skills in skills. This adoption' not found in 'an earlier install of the method was found: agents in agents; instructions in instructions; skills in skills (2.0.0)
+Ran 19 tests in 6.562s
+FAILED (failures=4)
