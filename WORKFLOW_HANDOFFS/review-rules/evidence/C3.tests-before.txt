@@ -1,0 +1,434 @@
+..................................................FFFF.FFFFFFFFFF.FFFFFFFFFF.FFFFF.FFFF....F....................................................
+======================================================================
+FAIL: test_a_broken_link_is_named (test_check_review.PromotionGateTests.test_a_broken_link_is_named)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "skills/agent-workflow/tests/test_check_review.py", line 1169, in test_a_broken_link_is_named
+    self.gate(2, "orders/review: broken link", absent=("PENDING",))
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "skills/agent-workflow/tests/test_check_review.py", line 1021, in gate
+    self.assertEqual(found, code, out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+AssertionError: 0 != 2 : PENDING: none
+
+
+======================================================================
+FAIL: test_a_closing_without_any_round_blocks_the_gate (test_check_review.PromotionGateTests.test_a_closing_without_any_round_blocks_the_gate)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "skills/agent-workflow/tests/test_check_review.py", line 1046, in test_a_closing_without_any_round_blocks_the_gate
+    self.gate(2, "orders: close.r1.json closed round 1, but only 0 round(s) are present")
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "skills/agent-workflow/tests/test_check_review.py", line 1021, in gate
+    self.assertEqual(found, code, out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+AssertionError: 0 != 2 : PENDING: none
+
+
+======================================================================
+FAIL: test_a_copy_among_the_records_of_the_task_is_not_a_review (test_check_review.PromotionGateTests.test_a_copy_among_the_records_of_the_task_is_not_a_review)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "skills/agent-workflow/tests/test_check_review.py", line 1141, in test_a_copy_among_the_records_of_the_task_is_not_a_review
+    self.gate(0, "PENDING: none")
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+  File "skills/agent-workflow/tests/test_check_review.py", line 1021, in gate
+    self.assertEqual(found, code, out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+AssertionError: 2 != 0 : REVIEW: BLOCKED
+  orders/change/runs: the files review.r<N>.json are not numbered 1..N without gaps
+  orders/evidence: the files review.r<N>.json are not numbered 1..N without gaps
+  orders/evidence/old: the files review.r<N>.json are not numbered 1..N without gaps
+
+
+======================================================================
+FAIL: test_a_deferred_finding_reopened_after_its_fix_is_listed_as_open (test_check_review.PromotionGateTests.test_a_deferred_finding_reopened_after_its_fix_is_listed_as_open)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "skills/agent-workflow/tests/test_check_review.py", line 1059, in test_a_deferred_finding_reopened_after_its_fix_is_listed_as_open
+    self.gate(1, "orders: F1 (wrong total): important and open", absent=("owner/repo#12", "deferred"))
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "skills/agent-workflow/tests/test_check_review.py", line 1021, in gate
+    self.assertEqual(found, code, out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+AssertionError: 0 != 1 : PENDING: none
+
+
+======================================================================
+FAIL: test_a_folder_is_not_replaced_by_an_unfinished_review (test_check_review.PromotionGateTests.test_a_folder_is_not_replaced_by_an_unfinished_review)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "skills/agent-workflow/tests/test_check_review.py", line 1122, in test_a_folder_is_not_replaced_by_an_unfinished_review
+    self.gate(2, "review-2 holds no completed review", "orders: F1", absent=("NOTE",))
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "skills/agent-workflow/tests/test_check_review.py", line 1023, in gate
+    self.assertIn(item, out)
+    ~~~~~~~~~~~~~^^^^^^^^^^^
+AssertionError: 'review-2 holds no completed review' not found in 'REVIEW: BLOCKED\n  orders/review-2: review.r1.json: reviewer needs a kind (tool, agent, human) and a name\n'
+
+======================================================================
+FAIL: test_a_folder_that_cannot_be_read_is_named_and_hides_nothing (test_check_review.PromotionGateTests.test_a_folder_that_cannot_be_read_is_named_and_hides_nothing)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "skills/agent-workflow/tests/test_check_review.py", line 1179, in test_a_folder_that_cannot_be_read_is_named_and_hides_nothing
+    self.gate(2, "zzz", "orders: F1", "REVIEW: BLOCKED")
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "skills/agent-workflow/tests/test_check_review.py", line 1021, in gate
+    self.assertEqual(found, code, out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 2 : PENDING: 1 deferred finding(s)
+  orders: F1 (wrong total): owner/repo#12
+
+
+======================================================================
+FAIL: test_a_linked_review_folder_is_read_once (test_check_review.PromotionGateTests.test_a_linked_review_folder_is_read_once)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "skills/agent-workflow/tests/test_check_review.py", line 1159, in test_a_linked_review_folder_is_read_once
+    out = self.gate(1, "PENDING: 1 deferred finding(s)\n")
+  File "skills/agent-workflow/tests/test_check_review.py", line 1021, in gate
+    self.assertEqual(found, code, out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+AssertionError: 0 != 1 : PENDING: none
+
+
+======================================================================
+FAIL: test_a_malformed_declaration_blocks (test_check_review.PromotionGateTests.test_a_malformed_declaration_blocks) (content='not json')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "skills/agent-workflow/tests/test_check_review.py", line 1128, in test_a_malformed_declaration_blocks
+    self.gate(2, "orders: review-folders.json", absent=("PENDING",))
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "skills/agent-workflow/tests/test_check_review.py", line 1021, in gate
+    self.assertEqual(found, code, out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+AssertionError: 0 != 2 : PENDING: none
+
+
+======================================================================
+FAIL: test_a_malformed_declaration_blocks (test_check_review.PromotionGateTests.test_a_malformed_declaration_blocks) (content=[])
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "skills/agent-workflow/tests/test_check_review.py", line 1128, in test_a_malformed_declaration_blocks
+    self.gate(2, "orders: review-folders.json", absent=("PENDING",))
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "skills/agent-workflow/tests/test_check_review.py", line 1021, in gate
+    self.assertEqual(found, code, out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+AssertionError: 0 != 2 : PENDING: none
+
+
+======================================================================
+FAIL: test_a_malformed_declaration_blocks (test_check_review.PromotionGateTests.test_a_malformed_declaration_blocks) (content={})
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "skills/agent-workflow/tests/test_check_review.py", line 1128, in test_a_malformed_declaration_blocks
+    self.gate(2, "orders: review-folders.json", absent=("PENDING",))
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "skills/agent-workflow/tests/test_check_review.py", line 1021, in gate
+    self.assertEqual(found, code, out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+AssertionError: 0 != 2 : PENDING: none
+
+
+======================================================================
+FAIL: test_a_malformed_declaration_blocks (test_check_review.PromotionGateTests.test_a_malformed_declaration_blocks) (content={'replaced': {}})
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "skills/agent-workflow/tests/test_check_review.py", line 1128, in test_a_malformed_declaration_blocks
+    self.gate(2, "orders: review-folders.json", absent=("PENDING",))
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "skills/agent-workflow/tests/test_check_review.py", line 1021, in gate
+    self.assertEqual(found, code, out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+AssertionError: 0 != 2 : PENDING: none
+
+
+======================================================================
+FAIL: test_a_malformed_declaration_blocks (test_check_review.PromotionGateTests.test_a_malformed_declaration_blocks) (content={'replaced': ['review']})
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "skills/agent-workflow/tests/test_check_review.py", line 1128, in test_a_malformed_declaration_blocks
+    self.gate(2, "orders: review-folders.json", absent=("PENDING",))
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "skills/agent-workflow/tests/test_check_review.py", line 1021, in gate
+    self.assertEqual(found, code, out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+AssertionError: 0 != 2 : PENDING: none
+
+
+======================================================================
+FAIL: test_a_malformed_declaration_blocks (test_check_review.PromotionGateTests.test_a_malformed_declaration_blocks) (content={'replaced': [], 'other': 1})
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "skills/agent-workflow/tests/test_check_review.py", line 1128, in test_a_malformed_declaration_blocks
+    self.gate(2, "orders: review-folders.json", absent=("PENDING",))
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "skills/agent-workflow/tests/test_check_review.py", line 1021, in gate
+    self.assertEqual(found, code, out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+AssertionError: 0 != 2 : PENDING: none
+
+
+======================================================================
+FAIL: test_a_replaced_folder_is_not_judged_and_is_named (test_check_review.PromotionGateTests.test_a_replaced_folder_is_not_judged_and_is_named)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "skills/agent-workflow/tests/test_check_review.py", line 1078, in test_a_replaced_folder_is_not_judged_and_is_named
+    self.gate(0, "PENDING: none", "NOTE: orders/review is replaced by orders/review-2, decided by Ann: started over", absent=("BLOCKED",))
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "skills/agent-workflow/tests/test_check_review.py", line 1021, in gate
+    self.assertEqual(found, code, out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+AssertionError: 2 != 0 : REVIEW: BLOCKED
+  orders: review.r1.json: reviewer needs a kind (tool, agent, human) and a name
+
+
+======================================================================
+FAIL: test_a_round_lost_after_its_closing_blocks_every_command (test_check_review.PromotionGateTests.test_a_round_lost_after_its_closing_blocks_every_command)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "skills/agent-workflow/tests/test_check_review.py", line 1035, in test_a_round_lost_after_its_closing_blocks_every_command
+    self.gate(2, message, absent=("PENDING",))
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "skills/agent-workflow/tests/test_check_review.py", line 1021, in gate
+    self.assertEqual(found, code, out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+AssertionError: 0 != 2 : PENDING: none
+
+
+======================================================================
+FAIL: test_a_wrong_declaration_blocks_and_replaces_nothing (test_check_review.PromotionGateTests.test_a_wrong_declaration_blocks_and_replaces_nothing) (message='review-9 holds no review', items=({'by': 'review-9'},))
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "skills/agent-workflow/tests/test_check_review.py", line 1116, in test_a_wrong_declaration_blocks_and_replaces_nothing
+    self.gate(2, "orders: review-folders.json: ", message, "orders: F1 (wrong total): important and open", absent=("NOTE",))
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "skills/agent-workflow/tests/test_check_review.py", line 1021, in gate
+    self.assertEqual(found, code, out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+AssertionError: 0 != 2 : PENDING: none
+
+
+======================================================================
+FAIL: test_a_wrong_declaration_blocks_and_replaces_nothing (test_check_review.PromotionGateTests.test_a_wrong_declaration_blocks_and_replaces_nothing) (message='review-9 holds no review', items=({'folder': 'review-9'},))
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "skills/agent-workflow/tests/test_check_review.py", line 1116, in test_a_wrong_declaration_blocks_and_replaces_nothing
+    self.gate(2, "orders: review-folders.json: ", message, "orders: F1 (wrong total): important and open", absent=("NOTE",))
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "skills/agent-workflow/tests/test_check_review.py", line 1021, in gate
+    self.assertEqual(found, code, out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+AssertionError: 0 != 2 : PENDING: none
+
+
+======================================================================
+FAIL: test_a_wrong_declaration_blocks_and_replaces_nothing (test_check_review.PromotionGateTests.test_a_wrong_declaration_blocks_and_replaces_nothing) (message='replaced in a circle', items=({'by': 'review'},))
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "skills/agent-workflow/tests/test_check_review.py", line 1116, in test_a_wrong_declaration_blocks_and_replaces_nothing
+    self.gate(2, "orders: review-folders.json: ", message, "orders: F1 (wrong total): important and open", absent=("NOTE",))
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "skills/agent-workflow/tests/test_check_review.py", line 1021, in gate
+    self.assertEqual(found, code, out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+AssertionError: 0 != 2 : PENDING: none
+
+
+======================================================================
+FAIL: test_a_wrong_declaration_blocks_and_replaces_nothing (test_check_review.PromotionGateTests.test_a_wrong_declaration_blocks_and_replaces_nothing) (message='replaced in a circle', items=({}, {'folder': 'review-2', 'by': 'review'}))
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "skills/agent-workflow/tests/test_check_review.py", line 1116, in test_a_wrong_declaration_blocks_and_replaces_nothing
+    self.gate(2, "orders: review-folders.json: ", message, "orders: F1 (wrong total): important and open", absent=("NOTE",))
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "skills/agent-workflow/tests/test_check_review.py", line 1021, in gate
+    self.assertEqual(found, code, out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+AssertionError: 0 != 2 : PENDING: none
+
+
+======================================================================
+FAIL: test_a_wrong_declaration_blocks_and_replaces_nothing (test_check_review.PromotionGateTests.test_a_wrong_declaration_blocks_and_replaces_nothing) (message='review is replaced twice', items=({}, {}))
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "skills/agent-workflow/tests/test_check_review.py", line 1116, in test_a_wrong_declaration_blocks_and_replaces_nothing
+    self.gate(2, "orders: review-folders.json: ", message, "orders: F1 (wrong total): important and open", absent=("NOTE",))
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "skills/agent-workflow/tests/test_check_review.py", line 1021, in gate
+    self.assertEqual(found, code, out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+AssertionError: 0 != 2 : PENDING: none
+
+
+======================================================================
+FAIL: test_a_wrong_declaration_blocks_and_replaces_nothing (test_check_review.PromotionGateTests.test_a_wrong_declaration_blocks_and_replaces_nothing) (message='needs folder, by, reason and decided_by', items=({'reason': ' '},))
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "skills/agent-workflow/tests/test_check_review.py", line 1116, in test_a_wrong_declaration_blocks_and_replaces_nothing
+    self.gate(2, "orders: review-folders.json: ", message, "orders: F1 (wrong total): important and open", absent=("NOTE",))
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "skills/agent-workflow/tests/test_check_review.py", line 1021, in gate
+    self.assertEqual(found, code, out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+AssertionError: 0 != 2 : PENDING: none
+
+
+======================================================================
+FAIL: test_a_wrong_declaration_blocks_and_replaces_nothing (test_check_review.PromotionGateTests.test_a_wrong_declaration_blocks_and_replaces_nothing) (message='needs folder, by, reason and decided_by', items=({'decided_by': None},))
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "skills/agent-workflow/tests/test_check_review.py", line 1116, in test_a_wrong_declaration_blocks_and_replaces_nothing
+    self.gate(2, "orders: review-folders.json: ", message, "orders: F1 (wrong total): important and open", absent=("NOTE",))
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "skills/agent-workflow/tests/test_check_review.py", line 1021, in gate
+    self.assertEqual(found, code, out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+AssertionError: 0 != 2 : PENDING: none
+
+
+======================================================================
+FAIL: test_a_wrong_declaration_blocks_and_replaces_nothing (test_check_review.PromotionGateTests.test_a_wrong_declaration_blocks_and_replaces_nothing) (message='needs folder, by, reason and decided_by', items=({'note': 'x'},))
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "skills/agent-workflow/tests/test_check_review.py", line 1116, in test_a_wrong_declaration_blocks_and_replaces_nothing
+    self.gate(2, "orders: review-folders.json: ", message, "orders: F1 (wrong total): important and open", absent=("NOTE",))
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "skills/agent-workflow/tests/test_check_review.py", line 1021, in gate
+    self.assertEqual(found, code, out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+AssertionError: 0 != 2 : PENDING: none
+
+
+======================================================================
+FAIL: test_a_wrong_declaration_blocks_and_replaces_nothing (test_check_review.PromotionGateTests.test_a_wrong_declaration_blocks_and_replaces_nothing) (message='path outside the project', items=({'folder': '../orders/review'},))
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "skills/agent-workflow/tests/test_check_review.py", line 1116, in test_a_wrong_declaration_blocks_and_replaces_nothing
+    self.gate(2, "orders: review-folders.json: ", message, "orders: F1 (wrong total): important and open", absent=("NOTE",))
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "skills/agent-workflow/tests/test_check_review.py", line 1021, in gate
+    self.assertEqual(found, code, out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+AssertionError: 0 != 2 : PENDING: none
+
+
+======================================================================
+FAIL: test_deferred_and_open_findings_are_counted_apart (test_check_review.PromotionGateTests.test_deferred_and_open_findings_are_counted_apart)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "skills/agent-workflow/tests/test_check_review.py", line 1069, in test_deferred_and_open_findings_are_counted_apart
+    self.gate(1, "PENDING: 1 deferred finding(s), 1 important finding(s) open")
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "skills/agent-workflow/tests/test_check_review.py", line 1023, in gate
+    self.assertIn(item, out)
+    ~~~~~~~~~~~~~^^^^^^^^^^^
+AssertionError: 'PENDING: 1 deferred finding(s), 1 important finding(s) open' not found in 'PENDING: 1 deferred finding(s)\n  orders: F1 (wrong total): owner/repo#12\n'
+
+======================================================================
+FAIL: test_dir_refuses_the_folders_of_the_records (test_check_review.PromotionGateTests.test_dir_refuses_the_folders_of_the_records) [evidence]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "skills/agent-workflow/tests/test_check_review.py", line 1151, in test_dir_refuses_the_folders_of_the_records
+    self.assertEqual(code, 2, out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+AssertionError: 0 != 2 : Created WORKFLOW_HANDOFFS/orders/evidence/review.r1.json
+
+
+======================================================================
+FAIL: test_dir_refuses_the_folders_of_the_records (test_check_review.PromotionGateTests.test_dir_refuses_the_folders_of_the_records) [change/review]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "skills/agent-workflow/tests/test_check_review.py", line 1151, in test_dir_refuses_the_folders_of_the_records
+    self.assertEqual(code, 2, out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+AssertionError: 0 != 2 : Created WORKFLOW_HANDOFFS/orders/change/review/review.r1.json
+
+
+======================================================================
+FAIL: test_dir_refuses_the_folders_of_the_records (test_check_review.PromotionGateTests.test_dir_refuses_the_folders_of_the_records) [Evidence]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "skills/agent-workflow/tests/test_check_review.py", line 1152, in test_dir_refuses_the_folders_of_the_records
+    self.assertIn("--dir", out)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^
+AssertionError: '--dir' not found in 'REVIEW: BLOCKED\n  review.r1.json: reviewer needs a kind (tool, agent, human) and a name\n'
+
+======================================================================
+FAIL: test_dir_refuses_the_folders_of_the_records (test_check_review.PromotionGateTests.test_dir_refuses_the_folders_of_the_records) [./change]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "skills/agent-workflow/tests/test_check_review.py", line 1151, in test_dir_refuses_the_folders_of_the_records
+    self.assertEqual(code, 2, out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+AssertionError: 0 != 2 : Created WORKFLOW_HANDOFFS/orders/change/review.r1.json
+
+
+======================================================================
+FAIL: test_replaced_folders_may_form_a_chain (test_check_review.PromotionGateTests.test_replaced_folders_may_form_a_chain)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "skills/agent-workflow/tests/test_check_review.py", line 1097, in test_replaced_folders_may_form_a_chain
+    self.gate(0, "PENDING: none", "orders/review is replaced", "orders/review-2 is replaced")
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "skills/agent-workflow/tests/test_check_review.py", line 1023, in gate
+    self.assertIn(item, out)
+    ~~~~~~~~~~~~~^^^^^^^^^^^
+AssertionError: 'orders/review is replaced' not found in 'PENDING: none\n'
+
+======================================================================
+FAIL: test_the_folder_that_replaces_is_judged (test_check_review.PromotionGateTests.test_the_folder_that_replaces_is_judged)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "skills/agent-workflow/tests/test_check_review.py", line 1090, in test_the_folder_that_replaces_is_judged
+    self.gate(1, "orders/review-2: F1 (wrong total): important and open")
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "skills/agent-workflow/tests/test_check_review.py", line 1021, in gate
+    self.assertEqual(found, code, out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+AssertionError: 2 != 1 : REVIEW: BLOCKED
+  orders: review.r1.json: reviewer needs a kind (tool, agent, human) and a name
+
+
+======================================================================
+FAIL: test_the_gate_lists_important_findings_still_open (test_check_review.PromotionGateTests.test_the_gate_lists_important_findings_still_open)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "skills/agent-workflow/tests/test_check_review.py", line 1052, in test_the_gate_lists_important_findings_still_open
+    self.gate(1, "PENDING: 1 important finding(s) open", "orders: F1 (wrong total): important and open", absent=("F2", "deferred"))
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "skills/agent-workflow/tests/test_check_review.py", line 1021, in gate
+    self.assertEqual(found, code, out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+AssertionError: 0 != 1 : PENDING: none
+
+
+======================================================================
+FAIL: test_the_note_names_what_a_replaced_folder_left_unsettled (test_check_review.PromotionGateTests.test_the_note_names_what_a_replaced_folder_left_unsettled)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "skills/agent-workflow/tests/test_check_review.py", line 1084, in test_the_note_names_what_a_replaced_folder_left_unsettled
+    self.gate(0, "PENDING: none", "left there: F1, F2")
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "skills/agent-workflow/tests/test_check_review.py", line 1021, in gate
+    self.assertEqual(found, code, out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 0 : PENDING: 1 deferred finding(s)
+  orders: F1 (wrong total): owner/repo#12
+
+
+======================================================================
+FAIL: test_a_fix_with_its_check_closes_the_deferral_for_good (test_check_review.ReviewRulesTests.test_a_fix_with_its_check_closes_the_deferral_for_good)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "skills/agent-workflow/tests/test_check_review.py", line 843, in test_a_fix_with_its_check_closes_the_deferral_for_good
+    self.assertEqual(code, 1, out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+AssertionError: 0 != 1 : PENDING: none
+
+
+----------------------------------------------------------------------
+Ran 128 tests in 3.151s
+
+FAILED (failures=34)

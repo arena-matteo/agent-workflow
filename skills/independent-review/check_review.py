@@ -5,9 +5,9 @@ It is the same with and without git, and contents are compared, not commits.
 
 ``start`` writes the skeleton of the next review round of a task; ``check`` decides, from the persisted rounds
 only, whether the work was reviewed in its present form and its important findings are settled; ``close`` records,
-when ``check`` passes, that the work is finished, so that later tasks may change the same files; ``pending`` lists the
-findings deferred to an issue and not fixed yet, in every task, before a promotion.
-From record version 1.1 a finding has an origin: from round 3, one caused by a correction asks the next round for an
+when ``check`` passes, that the work is finished, so that later tasks may change the same files; ``pending``, before a
+promotion, lists the findings deferred to an issue and not fixed yet and the important ones still open, in every task.
+From record version 1.1 a finding has an origin: from round 3, one caused by a correction asks a later round for an
 approach change (rule 1); from round 6, an important pre-existing finding may be deferred to an issue (rule 2).
 It does not see edits made outside a step, and it does not prove that the review was good or that a named person is real.
 Standard library only; Python >= 3.9.
@@ -42,6 +42,8 @@ DEFER_FROM = 6  # rule 2: from this round an important pre-existing finding may 
 NEW_FIELDS = ("origin", "from")  # of a finding, since record version 1.1
 COMPUTED = ("status_round", "deferral", "rule1", "rule2")  # derived, never written
 SETTINGS = STATE_DIR + "/review.json"  # optional, written by the project: {"forbid_reservations": true}
+EVIDENCE = "evidence"  # of the task folder: a copy of a round kept there is not a review
+REPLACED = "review-folders.json"  # optional, in the task folder, decided by a human: reviews started over in another folder
 PLACEHOLDER = "<FILL"
 FOLDER = "folder"
 HOOK_FILES = (STATE_DIR + "/hook-state.json", STATE_DIR + "/hook.log")  # rewritten whenever a guard hook runs
@@ -98,6 +100,7 @@ def review_dir(root: Path, slug: str, relative: str) -> Path:
     parts = PurePosixPath(relative).parts
     need(bool(parts) and not relative.startswith("/") and ".." not in parts and "\\" not in relative and ":" not in relative,
          "--dir must be a folder inside the task folder: %s" % relative)
+    need(parts[0].lower() != EVIDENCE, "--dir cannot be in %s/: copies of rounds may be kept there, so it is not searched for reviews" % EVIDENCE)
     return task_dir(root, slug).joinpath(*parts)
 
 
@@ -222,6 +225,10 @@ def load_rounds(folder: Path, slug: str) -> List[Dict[str, Any]]:
     for earlier, record in zip(records, records[1:]):
         need(record["record_version"] != "1.0" or earlier["record_version"] == "1.0",
              "review.r%d.json: record version 1.0 after a round of 1.1" % record["round"])
+    closings = numbered(folder, "close")
+    last_round = closed_work(folder, slug)[1]
+    need(last_round <= len(records), "close.r%d.json closed round %d, but only %d round(s) are present: a round was lost" % (
+        len(closings), last_round, len(records)))
     return records
 
 
@@ -537,28 +544,147 @@ def close(root: Path, slug: str, folder: Path, result: Dict[str, List[str]]) -> 
     return destination
 
 
-def pending(root: Path, slug: Optional[str]) -> Tuple[List[str], List[str]]:
-    """Deferred findings that no later round fixed, in every review folder of one task or of every task.
+def review_folders(task: Path) -> Tuple[List[Path], List[str]]:
+    """The review folders of a task, and what could not be read while looking for them.
 
-    The second list names the review folders that cannot be read: they do not hide the findings of the others.
+    A review folder holds rounds or closings, at any depth and also through a link (each real folder once). Only the
+    folder ``evidence`` at the top of the task is not searched: ``--dir`` refuses it.
     """
+    found: List[Path] = []
+    unreadable: List[str] = []
+    seen: Set[str] = set()
+
+    def visit(folder: Path) -> None:
+        real = os.path.realpath(str(folder))
+        if real in seen:
+            return
+        seen.add(real)
+        where = folder.relative_to(task.parent).as_posix()
+        inside: List[Path] = []
+        try:
+            entries = sorted(os.scandir(str(folder)), key=lambda entry: (entry.is_symlink(), entry.name))
+            for entry in entries:
+                if folder == task and entry.name == EVIDENCE:
+                    continue
+                if entry.is_dir():
+                    inside.append(folder / entry.name)
+                elif entry.is_symlink() and not os.path.exists(entry.path):
+                    unreadable.append("%s/%s: broken link: what it held cannot be judged" % (where, entry.name))
+        except OSError as error:
+            unreadable.append("%s: %s" % (where, explain(error)))
+            return
+        if any(re.match(r"(review|close)\.r.*\.json$", entry.name) for entry in entries):
+            found.append(folder)
+        for path in inside:
+            visit(path)
+
+    visit(task)
+    return found, unreadable
+
+
+def replaced_folders(task: Path, reviews: List[Path]) -> Dict[Path, Dict[str, Any]]:
+    """The folders of reviews started over, as a human declared them; a declaration that does not hold is Blocked."""
+    path = task / REPLACED
+    if not os.path.lexists(str(path)):
+        return {}
+    try:
+        declared = load_json(path)
+    except INPUT_ERRORS as error:
+        raise Blocked("%s: %s" % (REPLACED, explain(error))) from error
+    need(isinstance(declared, dict) and set(declared) == {"replaced"} and isinstance(declared["replaced"], list)
+         and all(isinstance(item, dict) for item in declared["replaced"]), '%s: expected {"replaced": [...]}, a list of objects' % REPLACED)
+    replaced: Dict[Path, Dict[str, Any]] = {}
+    for item in declared["replaced"]:
+        need(set(item) == {"folder", "by", "reason", "decided_by"} and all(text(value) for value in item.values()),
+             "%s: each item needs folder, by, reason and decided_by, and nothing else" % REPLACED)
+        folder, by = (task / project_path(item[key], REPLACED) for key in ("folder", "by"))
+        need(folder not in replaced, "%s: %s is replaced twice" % (REPLACED, item["folder"]))
+        for name, place in ((item["folder"], folder), (item["by"], by)):
+            need(place in reviews, "%s: %s holds no review" % (REPLACED, name))
+        replaced[folder] = dict(item, by=by)
+    for folder, item in replaced.items():
+        by, passed = item["by"], {folder}
+        while by in replaced and by not in passed:
+            passed.add(by)
+            by = replaced[by]["by"]
+        need(by not in passed, "%s: %s is replaced in a circle" % (REPLACED, folder.relative_to(task).as_posix()))
+        name = item["by"].relative_to(task).as_posix()
+        try:
+            records = load_rounds(item["by"], task.name)
+        except INPUT_ERRORS as error:
+            raise Blocked("%s: %s holds no completed review: %s" % (REPLACED, name, explain(error))) from error
+        need(bool(records), "%s: %s holds no completed review" % (REPLACED, name))
+    return replaced
+
+
+def unsettled(findings: Dict[str, Dict[str, Any]]) -> Tuple[List[str], List[str]]:
+    """What stops a promotion, in words: the deferrals (outstanding or against rule 2) and the important findings still open."""
+    deferred = ["%s (%s): %s" % (item["id"], item["summary"], item["issue"]) for item in outstanding_deferrals(findings)]
+    still_open = ["%s (%s): important and open" % (name, item["summary"]) for name, item in findings.items()
+                  if item["severity"] == "important" and item["status"] == "open" and item["deferral"] is None]
+    return deferred + rule2_problems(findings), still_open
+
+
+class Gate:
+    """What stands between the work and its promotion, for one task or for every task."""
+
+    def __init__(self) -> None:
+        self.deferred: List[str] = []
+        self.open: List[str] = []
+        self.unreadable: List[str] = []  # reviews that cannot be judged: they do not hide the findings of the others
+        self.notes: List[str] = []
+
+    def read(self, task: Path) -> None:
+        reviews, unreadable = review_folders(task)
+        self.unreadable.extend(unreadable)
+        try:
+            replaced = replaced_folders(task, reviews)
+        except INPUT_ERRORS as error:
+            self.unreadable.append("%s: %s" % (task.name, explain(error)))
+            replaced = {}
+        for folder in reviews:
+            if folder in replaced:
+                self.notes.append(self.replacement(task, folder, replaced[folder]))
+                continue
+            where = task.name if folder == task / "review" else folder.relative_to(task.parent).as_posix()
+            try:
+                deferred, still_open = unsettled(last_status(load_rounds(folder, task.name)))
+            except INPUT_ERRORS as error:
+                self.unreadable.append("%s: %s" % (where, explain(error)))
+                continue
+            self.deferred.extend("%s: %s" % (where, item) for item in deferred)
+            self.open.extend("%s: %s" % (where, item) for item in still_open)
+
+    @staticmethod
+    def replacement(task: Path, folder: Path, item: Dict[str, Any]) -> str:
+        """A replaced folder is not judged, but what it left unsettled is named for the person who promotes."""
+        note = "%s is replaced by %s, decided by %s: %s" % (
+            folder.relative_to(task.parent).as_posix(), item["by"].relative_to(task.parent).as_posix(), item["decided_by"], item["reason"])
+        try:
+            findings = last_status(load_rounds(folder, task.name))
+        except INPUT_ERRORS:
+            return note + " (not completed)"
+        left = [name for name, found in findings.items()
+                if found["deferral"] is not None or found["rule2"] or (found["severity"] == "important" and found["status"] == "open")]
+        return note + (" (left there: %s)" % ", ".join(left) if left else "")
+
+
+def pending(root: Path, slug: Optional[str]) -> Gate:
+    """The promotion gate, over every review folder of one task or of every task."""
     base = root / WORKFLOW_DIR
     need(base.is_dir(), "no %s folder in %s: is it the project?" % (WORKFLOW_DIR, root))
-    tasks = [task_dir(root, slug)] if slug else sorted(path for path in base.iterdir() if path.is_dir())
-    found: List[str] = []
-    unreadable: List[str] = []
-    for task in tasks:
-        for folder in sorted({path.parent for path in task.rglob("review.r*.json")}):
-            where = task.name if folder.name == "review" and folder.parent == task else folder.relative_to(base).as_posix()
-            try:
-                findings = last_status(load_rounds(folder, task.name))
-            except INPUT_ERRORS as error:
-                unreadable.append("%s: %s" % (where, explain(error)))
-                continue
-            for item in outstanding_deferrals(findings):
-                found.append("%s: %s (%s): %s" % (where, item["id"], item["summary"], item["issue"]))
-            found.extend("%s: %s" % (where, problem) for problem in rule2_problems(findings))
-    return found, unreadable
+    gate = Gate()
+    for task in [task_dir(root, slug)] if slug else sorted(path for path in base.iterdir() if path.is_dir()):
+        gate.read(task)
+    return gate
+
+
+def render_gate(gate: Gate) -> str:
+    counts = [text % len(items) for text, items in (("%d deferred finding(s)", gate.deferred), ("%d important finding(s) open", gate.open)) if items]
+    lines = [] if gate.unreadable and not counts else ["PENDING: " + (", ".join(counts) or "none")]
+    lines.extend("  " + item for item in gate.deferred + gate.open)
+    lines.extend("  NOTE: " + item for item in gate.notes)
+    return "\n".join(lines)
 
 
 def render(result: Dict[str, List[str]]) -> str:
@@ -573,7 +699,7 @@ def main(argv: Optional[List[str]] = None) -> int:
     parser = argparse.ArgumentParser(description="Record and check the independent review of a task.")
     parser.add_argument("command", choices=("start", "check", "close", "pending"),
                         help="start: write the next round's skeleton; check: give the verdict; close: check, then record that the work "
-                             "is finished; pending: list the deferred findings not fixed yet (before a promotion)")
+                             "is finished; pending: list the deferred and the open important findings (before a promotion)")
     parser.add_argument("slug", nargs="?", help="task folder under WORKFLOW_HANDOFFS (pending: optional, default every task)")
     parser.add_argument("--root", type=Path, help="project root (default: found from the current folder)")
     parser.add_argument("--dir", default="review", help="folder of the rounds inside the task folder (default: review)")
@@ -586,14 +712,14 @@ def main(argv: Optional[List[str]] = None) -> int:
         root = (args.root or find_project_root()).resolve()
         if args.command == "pending":
             need(args.slug is None or task_dir(root, args.slug).is_dir(), "task folder not found: %s" % args.slug)
-            found, unreadable = pending(root, args.slug)
-            if found or not unreadable:
-                print("PENDING: %s" % ("%d deferred finding(s)" % len(found) if found else "none"))
-                print("".join("  %s\n" % item for item in found), end="")
-            if unreadable:
-                print("REVIEW: BLOCKED\n" + "\n".join("  %s" % item for item in unreadable), file=sys.stderr)
+            gate = pending(root, args.slug)
+            shown = render_gate(gate)
+            if shown:
+                print(shown)
+            if gate.unreadable:
+                print("REVIEW: BLOCKED\n" + "\n".join("  %s" % item for item in gate.unreadable), file=sys.stderr)
                 return 2
-            return 1 if found else 0
+            return 1 if gate.deferred or gate.open else 0
         need(args.slug is not None, "the command %s needs the task" % args.command)
         folder = review_dir(root, args.slug, args.dir)
         need(task_dir(root, args.slug).is_dir(), "task folder not found: %s" % args.slug)

@@ -839,7 +839,9 @@ class ReviewRulesTests(ReviewRulesBase):
         self.assertEqual(self.pending(), (0, "PENDING: none\n"))
         self.put(TASK + "/review/review.r8.json", dict(record, findings=[finding(origin="pre-existing")]))
         self.verdict(1, "FAIL", "important and open")
-        self.assertEqual(self.pending(), (0, "PENDING: none\n"))
+        code, out = self.pending()
+        self.assertEqual(code, 1, out)
+        self.assertNotIn("owner/repo#12", out)
 
     def test_rule_1_is_not_avoided_by_lowering_the_finding(self):
         self.rounds(3, findings=[FIXED_F1, finding(id="F2", origin="correction", **{"from": "F1"})])
@@ -993,6 +995,191 @@ class ApproachRequestTests(ReviewRulesBase):
         self.relabel(1)
         self.round(2, findings=[finding(origin="pre-existing", status="fixed", check="t")])
         self.verdict(0, "PASS")
+
+
+class PromotionGateTests(ReviewRulesBase):
+    """What ``pending`` reads: every review folder of every task, whole, and nothing that is not a review."""
+
+    FOLDERS = TASK + "/review-folders.json"
+
+    def unfinished(self, folder="review"):
+        code, out = self.run_tool("start", "--dir", folder)
+        self.assertEqual(code, 0, out)
+
+    def declare(self, *items, **fields):
+        entry = {"folder": "review", "by": "review-2", "reason": "started over", "decided_by": "Ann"}
+        self.put(self.FOLDERS, {"replaced": [dict(entry, **item) for item in (items or ({},))], **fields})
+
+    def link(self, rel, target):
+        try:
+            os.symlink(str(target), str(self.root / rel), target_is_directory=True)
+        except (OSError, NotImplementedError) as error:
+            self.skipTest("symbolic links not available: %s" % error)
+
+    def gate(self, code, *texts, absent=()):
+        found, out = self.pending()
+        self.assertEqual(found, code, out)
+        for item in texts:
+            self.assertIn(item, out)
+        for item in absent:
+            self.assertNotIn(item, out)
+        return out
+
+    # a closing proves its rounds
+
+    def test_a_round_lost_after_its_closing_blocks_every_command(self):
+        self.rounds(6, findings=[self.deferred()])
+        self.verdict(0, "PASS", "Created", command="close")
+        (self.root / TASK / "review/review.r6.json").unlink()
+        message = "close.r1.json closed round 6, but only 5 round(s) are present"
+        self.gate(2, message, absent=("PENDING",))
+        for command in ("check", "close"):
+            self.verdict(2, "BLOCKED", message, command=command)
+        code, out = self.run_tool("start")
+        self.assertEqual(code, 2, out)
+        self.assertIn(message, out)
+
+    def test_a_closing_without_any_round_blocks_the_gate(self):
+        self.round()
+        self.verdict(0, "PASS", "Created", command="close")
+        (self.root / TASK / "review/review.r1.json").unlink()
+        self.gate(2, "orders: close.r1.json closed round 1, but only 0 round(s) are present")
+
+    # important findings still open
+
+    def test_the_gate_lists_important_findings_still_open(self):
+        self.round(findings=[finding(origin="pre-existing"), finding(id="F2", severity="minor", summary="typo")])
+        self.gate(1, "PENDING: 1 important finding(s) open", "orders: F1 (wrong total): important and open", absent=("F2", "deferred"))
+
+    def test_a_deferred_finding_reopened_after_its_fix_is_listed_as_open(self):
+        self.rounds(6, findings=[self.deferred()])
+        self.round(7, findings=[finding(origin="pre-existing", status="fixed", check="test_total")])
+        self.gate(0, "PENDING: none")
+        self.round(8, findings=[finding(origin="pre-existing")])
+        self.gate(1, "orders: F1 (wrong total): important and open", absent=("owner/repo#12", "deferred"))
+
+    def test_a_deferred_finding_reopened_before_its_fix_is_listed_once(self):
+        self.rounds(6, findings=[self.deferred()])
+        self.round(7, findings=[finding(origin="pre-existing")])
+        out = self.gate(1, "PENDING: 1 deferred finding(s)\n", "F1 (wrong total): owner/repo#12")
+        self.assertEqual(out.count("F1"), 1)
+
+    def test_deferred_and_open_findings_are_counted_apart(self):
+        self.rounds(6, findings=[self.deferred(), finding(id="F2", summary="lost row", origin="pre-existing")])
+        self.gate(1, "PENDING: 1 deferred finding(s), 1 important finding(s) open")
+
+    # folders replaced
+
+    def test_a_replaced_folder_is_not_judged_and_is_named(self):
+        self.unfinished()
+        self.round(folder="review-2")
+        self.gate(2, "REVIEW: BLOCKED", "orders: review.r1.json")
+        self.declare()
+        self.gate(0, "PENDING: none", "NOTE: orders/review is replaced by orders/review-2, decided by Ann: started over", absent=("BLOCKED",))
+
+    def test_the_note_names_what_a_replaced_folder_left_unsettled(self):
+        self.rounds(6, findings=[self.deferred(), finding(id="F2", summary="lost row", origin="pre-existing")])
+        self.round(folder="review-2")
+        self.declare()
+        self.gate(0, "PENDING: none", "left there: F1, F2")
+
+    def test_the_folder_that_replaces_is_judged(self):
+        self.unfinished()
+        self.round(folder="review-2", findings=[finding(origin="pre-existing")])
+        self.declare()
+        self.gate(1, "orders/review-2: F1 (wrong total): important and open")
+
+    def test_replaced_folders_may_form_a_chain(self):
+        self.round(findings=[finding()])
+        self.round(folder="review-2", findings=[finding()])
+        self.round(folder="review-3")
+        self.declare({}, {"folder": "review-2", "by": "review-3"})
+        self.gate(0, "PENDING: none", "orders/review is replaced", "orders/review-2 is replaced")
+
+    def test_a_wrong_declaration_blocks_and_replaces_nothing(self):
+        for items, message in (
+                (({"by": "review-9"},), "review-9 holds no review"),
+                (({"folder": "review-9"},), "review-9 holds no review"),
+                (({"by": "review"},), "replaced in a circle"),
+                (({}, {"folder": "review-2", "by": "review"}), "replaced in a circle"),
+                (({}, {}), "review is replaced twice"),
+                (({"reason": " "},), "needs folder, by, reason and decided_by"),
+                (({"decided_by": None},), "needs folder, by, reason and decided_by"),
+                (({"note": "x"},), "needs folder, by, reason and decided_by"),
+                (({"folder": "../orders/review"},), "path outside the project"),
+        ):
+            with self.subTest(message=message, items=items):
+                self.setUp()
+                self.round(findings=[finding()])
+                self.round(folder="review-2")
+                self.declare(*items)
+                self.gate(2, "orders: review-folders.json: ", message, "orders: F1 (wrong total): important and open", absent=("NOTE",))
+
+    def test_a_folder_is_not_replaced_by_an_unfinished_review(self):
+        self.round(findings=[finding()])
+        self.unfinished("review-2")
+        self.declare()
+        self.gate(2, "review-2 holds no completed review", "orders: F1", absent=("NOTE",))
+
+    def test_a_malformed_declaration_blocks(self):
+        for content in ("not json", [], {}, {"replaced": {}}, {"replaced": ["review"]}, {"replaced": [], "other": 1}):
+            with self.subTest(content=content):
+                self.put(self.FOLDERS, content)
+                self.gate(2, "orders: review-folders.json", absent=("PENDING",))
+
+    def test_check_does_not_read_the_declaration(self):
+        self.round()
+        self.put(self.FOLDERS, "not json")
+        self.verdict(0, "PASS")
+
+    # which folders are reviews
+
+    def test_a_copy_kept_as_evidence_is_not_a_review(self):
+        self.round()
+        for folder in ("evidence", "evidence/old"):
+            self.put("%s/%s/review.r2.json" % (TASK, folder), "a copy")
+        self.gate(0, "PENDING: none")
+
+    def test_a_review_in_any_other_folder_is_read(self):
+        self.put(TASK + "/parts/evidence/review.r1.json", "{}")
+        self.gate(2, "orders/parts/evidence: ")
+        shutil.rmtree(str(self.root / TASK / "parts"))
+        self.round(folder="change/review-r2", findings=[finding(origin="pre-existing")])
+        self.gate(1, "orders/change/review-r2: F1 (wrong total): important and open")
+
+    def test_dir_refuses_the_folder_of_the_evidence(self):
+        for folder in ("evidence", "evidence/review", "Evidence", "./evidence"):
+            with self.subTest(folder):
+                code, out = self.run_tool("start", "--dir", folder)
+                self.assertEqual(code, 2, out)
+                self.assertIn("--dir", out)
+
+    def test_a_linked_review_folder_is_read_once(self):
+        self.rounds(6, findings=[self.deferred()])
+        shutil.move(str(self.root / TASK / "review"), str(self.root / "kept"))
+        self.link(TASK + "/review", self.root / "kept")
+        self.link(TASK + "/again", self.root / "kept")
+        out = self.gate(1, "PENDING: 1 deferred finding(s)\n")
+        self.assertEqual(out.count("F1"), 1)
+
+    def test_links_in_a_circle_end(self):
+        self.round()
+        self.link(TASK + "/loop", self.root / TASK)
+        self.gate(0, "PENDING: none")
+
+    def test_a_broken_link_is_named(self):
+        self.link(TASK + "/review", self.root / "gone")
+        self.gate(2, "orders/review: broken link", absent=("PENDING",))
+
+    @unittest.skipIf(os.name == "nt" or not hasattr(os, "geteuid") or os.geteuid() == 0, "needs folder permissions")
+    def test_a_folder_that_cannot_be_read_is_named_and_hides_nothing(self):
+        self.rounds(6, findings=[self.deferred()])
+        self.put("WORKFLOW_HANDOFFS/zzz/review/review.r1.json", "{}")
+        closed = self.root / "WORKFLOW_HANDOFFS/zzz/review"
+        self.addCleanup(closed.chmod, 0o700)
+        for mode in (0o000, 0o400):
+            closed.chmod(mode)
+            self.gate(2, "zzz", "orders: F1", "REVIEW: BLOCKED")
 
 
 class ForbiddenReservationsTests(ReviewCase):
