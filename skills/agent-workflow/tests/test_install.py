@@ -2792,58 +2792,6 @@ class RealTemplateTests(unittest.TestCase):
         shutil.rmtree(str(self.target / "skills"), False, _force_remove)
         self.warned("agents in agents", "instructions in instructions")
 
-    def test_next_to_a_linked_main_skill_the_content_tells_an_old_skill_from_one_of_the_project(self):
-        self.copy_2_0_0(GITHUB)
-        skills = self.target / ".claude" / "skills"
-        skills.mkdir(parents=True)
-        try:
-            os.symlink(str(self.target / ".github" / "skills" / "agent-workflow"), str(skills / "agent-workflow"), target_is_directory=True)
-        except (OSError, NotImplementedError) as error:
-            self.skipTest("symbolic links not available: %s" % error)
-        own = ".claude/skills/create-plan/SKILL.md"
-        write_files(self.target, {own: "# my own skill\n"}, "\n")
-        self.warned("skills in .claude/skills")
-        read = Path.read_bytes
-
-        def refuse(path):
-            if path.parent == self.target / ".claude" / "skills" / "create-plan":
-                raise PermissionError(13, "Permission denied")
-            return read(path)
-
-        with mock.patch.object(Path, "read_bytes", refuse):  # it cannot be judged: refused, as before
-            self.assertEqual(len(self.second_copy(engine.plan_adopt(REAL_ROOT, self.target, {"layout": "github"}))), 1)
-        code, out, err = run_cli("adopt", "--source", REAL_ROOT, "--target", self.target, "--layout", "github", "--apply")
-        self.assertEqual(code, 0, out + err)
-        self.assertIn("WARNING: files that look like the method are also in other folders (skills in .claude/skills)", out)
-        self.assertEqual((self.target / own).read_bytes(), b"# my own skill\n")
-
-    def test_an_old_skill_next_to_a_linked_main_skill_is_another_copy(self):
-        name = p("skills", "create-plan", "SKILL.md")
-        source = inst_state.load_source(REAL_ROOT)
-        old = source.legacy_content("2.1.0", name)
-        elsewhere = inst_state.render_bytes(name, old, inst_state.Layout("tools/agents", ".claude/instructions", ".claude/skills", "docs/" + CTX))
-        self.assertNotEqual(old, elsewhere)
-        contents = {
-            "released": old, "current": source.read(name), "other line endings": old.replace(b"\n", b"\r\n"),
-            "installed for other folders": elsewhere, "edited": elsewhere + b"\nmy rule\n" * 200,
-            "UTF-16": old.decode("utf-8").encode("utf-16"), "UTF-16 without a mark": old.decode("utf-8").encode("utf-16-le"),
-            "not UTF-8": b"# my skill: perch\xe9\n",  # in doubt it refuses
-        }
-        self.copy_2_0_0(GITHUB)
-        skill = self.target / ".claude" / name
-        skill.parent.mkdir(parents=True)
-        try:
-            os.symlink(str(self.target / ".github" / "skills" / "agent-workflow"), str(skill.parent.parent / "agent-workflow"), target_is_directory=True)
-        except (OSError, NotImplementedError) as error:
-            self.skipTest("symbolic links not available: %s" % error)
-        for label, content in contents.items():
-            with self.subTest(content=label):
-                skill.write_bytes(content)
-                self.refused("skills in .claude/skills")
-        lines = old.decode("utf-8").splitlines(True)
-        skill.write_text("".join(lines[:len(lines) // 4]) + "my own text\n", encoding="utf-8")
-        self.warned("skills in .claude/skills")  # little of the method is left
-
     def test_a_main_skill_whose_file_is_a_link_does_not_hide_old_skills(self):
         self.copy_2_0_0(GITHUB)
         main, name = p("skills", "agent-workflow", "SKILL.md"), p("skills", "create-plan", "SKILL.md")
@@ -2853,10 +2801,27 @@ class RealTemplateTests(unittest.TestCase):
         except (OSError, NotImplementedError) as error:
             self.skipTest("symbolic links not available: %s" % error)
         self.warned()  # only a link: nothing to say
-        write_files(self.target, {".claude/" + name: "# my own skill\n"}, "\n")
-        self.warned("skills in .claude/skills")
+        (self.target / ".claude" / name).parent.mkdir()
         shutil.copyfile(str(self.target / ".github" / name), str(self.target / ".claude" / name))
         self.refused("skills in .claude/skills")
+
+    def test_a_skill_of_the_project_with_a_name_of_the_method_is_kept_by_the_way_of_the_guide(self):
+        self.copy_2_0_0(GITHUB)
+        context = ".github/" + CTX
+        own = ".claude/" + p("skills", "create-plan", "SKILL.md")
+        write_files(self.target, {own: "# my own skill\n", context: "# Project Context\n"}, "\n")
+        try:
+            os.symlink(str(self.target / ".github" / "skills" / "agent-workflow"), str(self.target / ".claude" / "skills" / "agent-workflow"),
+                       target_is_directory=True)
+        except (OSError, NotImplementedError) as error:
+            self.skipTest("symbolic links not available: %s" % error)
+        self.refused("skills in .claude/skills")  # recognised by name: it cannot tell whose they are
+        folders = [item for category in ("agents", "instructions", "skills") for item in ("--%s-dir" % category, ".github/" + category)]
+        code, out, err = run_cli("upgrade", "--source", REAL_ROOT, "--target", self.target, *folders, "--context-file", context, "--apply")
+        self.assertEqual(code, 0, out + err)
+        self.assertEqual((self.target / own).read_bytes(), b"# my own skill\n")
+        plan = engine.plan_upgrade(REAL_ROOT, self.target, {})
+        self.assertEqual((plan.has_changes, plan.findings), (False, []))
 
     def test_a_partial_install_in_use_is_upgraded_where_it_is(self):
         self.copy_2_0_0(TEMPLATE, modify={PLANNER: b"\nmy rule\n"})

@@ -32,10 +32,9 @@ from wflib.inst_model import (
 from wflib.inst_scan import scan_artifacts
 from wflib.inst_state import (
     BaseStore,
+    LEGACY_MARKERS,
     LegacyIndex,
     Source,
-    CANDIDATE_DIRS,
-    LEGACY_MARKERS,
     check_target,
     detect_legacy,
     dumps_json,
@@ -47,7 +46,7 @@ from wflib.inst_state import (
     requested_layout,
     state_layout,
 )
-from wflib.layout import CATEGORIES, GITHUB, Layout, installed_path, render_bytes, template_path
+from wflib.layout import CANDIDATE_DIRS, CATEGORIES, GITHUB, Layout, installed_path, render_bytes, template_path
 
 PROTECTED_TOP = (".git", WORKFLOW_DIR)
 
@@ -241,47 +240,18 @@ class _Planner:
                 found.append(place)
         return found
 
-    def _surely_of_the_method(self, place: str) -> bool:
-        """Whether a folder of ``_other_places("skills")`` holds a copy, and not only skills of the project with the same names.
-
-        Its main skill says so. When that one only leads to the adopted skill, in doubt it is a copy: the other files are of the
-        project only if each one can be read as UTF-8 and holds less than half of the lines of every release of that file.
-        Not the digest: an install rewrites the paths in the text, and its owner edits it.
-        """
-        adopted = self.layout.dir_of("skills")
-        others = [name for name in self._method_files("skills", place)
-                  if os.path.realpath(str(self.target / place / name)) != os.path.realpath(str(self.target / adopted / name))]
-        if "agent-workflow/SKILL.md" in others:
-            return True
-        def lines(data: bytes) -> Set[str]:
-            return {line.strip() for line in data.decode("utf-8").splitlines()} - {""}
-
-        for name in others:
-            try:
-                present = lines((self.target / place / name).read_bytes())
-            except (OSError, UnicodeDecodeError):
-                return True
-            if any("\0" in line for line in present):  # UTF-16 without a mark
-                return True
-            template_rel = "skills/" + name
-            releases = [self.source.legacy_content(version, template_rel) for version in self.source.known_versions()]
-            releases.append(self.source.read(template_rel) if template_rel in self.source.entries else None)
-            if any(2 * len(present & released) >= len(released) for released in map(lines, filter(None, releases)) if released):
-                return True
-        return False
-
     def _warn_about_another_copy(self) -> None:
         """Adopting in other folders than an earlier install leaves two copies of the method: say so before ``--apply``.
 
-        ``--apply`` refuses for skills that are certainly of the method. Agents and instructions are recognised by common
-        names, and may be of the project, like single skills next to a linked main skill: a warning.
+        The skills are certainly of the method: ``--apply`` refuses. Agents and instructions are recognised by common
+        names, and may be of the project: a warning.
         """
         elsewhere = {category: self._other_places(category) for category in CATEGORIES}
         places = "; ".join("%s in %s" % (category, " and ".join(found)) for category, found in elsewhere.items() if found)
         if not places:
             return
         writes = "This adoption writes to " + ", ".join(self.layout.dir_of(category) for category in CATEGORIES)
-        if any(self._surely_of_the_method(place) for place in elsewhere["skills"]):
+        if elsewhere.get("skills"):
             self.findings.append("%s: %s. %s and would leave two copies. Before a `wf upgrade`, read what to name in it: "
                                  "\"An earlier copy in other folders\" in ADOPTION_GUIDE.md" % (
                                      SECOND_COPY, places, writes))

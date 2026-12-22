@@ -1,16 +1,16 @@
 # Changelog — Agent Workflow
 
-## [2.2.1] — Skills of the project next to a linked method
+## [2.2.1] — The review explained
 
 **Compatibility.** Formats, commands, approvals and the rules of the review are those of 2.2.0; every earlier plan, round and closing stays valid.
 
 ### Added
 - The user guide explains the review round by round.
 - `wf upgrade` recognises an untracked copy of 2.2.0 (`history/legacy-2.2.0.zip`).
+- The adoption guide says what to do when `wf adopt` refuses because of skills of your own project with a name of the method (#15): `wf upgrade` with the folders named, which keeps them. The refusal itself does not change: telling such a skill from an old one by its text let old copies through.
 
 ### Fixed
-- `wf adopt --apply` refused next to a skill of the project with a name of the method (for example `create-plan`), in a folder where the main skill is only a link to the adopted one. There the text of the other skills now decides: it refuses if one holds at least half of a released one, also when it was installed for other folders or edited, or cannot be read as UTF-8 text; otherwise it warns and goes on (#15).
-- `wf adopt` said nothing of old skills next to a main skill whose file, and not its folder, is a link.
+- `wf adopt` said nothing of another copy whose main file (`agent-workflow/SKILL.md`, for the skills) is a link to the adopted one, instead of its folder.
 
 ## [2.2.0] — Rules of the review rounds
 
