@@ -1259,6 +1259,8 @@ class PromotionGateTests(ReviewRulesBase):
 
     def test_a_review_folder_cannot_be_a_link(self):
         self.rounds(6, findings=[self.deferred()])
+        self.link("probe", self.root)  # without links the whole test is skipped, before anything is moved
+        (self.root / "probe").unlink()
         for place in (self.root / "kept", self.root / "WORKFLOW_HANDOFFS/zeta/kept"):
             with self.subTest(place=place.name):
                 place.parent.mkdir(exist_ok=True)

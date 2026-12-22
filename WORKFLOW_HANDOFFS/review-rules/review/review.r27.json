@@ -1,0 +1,47 @@
+{
+  "record_version": "1.1",
+  "task_id": "review-rules",
+  "round": 27,
+  "created_at": "2026-12-22T20:29:34Z",
+  "plan": {
+    "path": "WORKFLOW_HANDOFFS/review-rules/plan.r8.approved.json",
+    "from_revision": 1
+  },
+  "reviewer": {
+    "kind": "tool",
+    "name": "/code-review high (Claude Code) on explicit file targets"
+  },
+  "compared": "the listed file as in the working tree (round 27), given to the reviewer as an explicit target",
+  "limits": [
+    "No finding on the helper corrected by E2-TEST."
+  ],
+  "files": [
+    {
+      "path": "skills/agent-workflow/tests/test_check_review.py",
+      "sha256": "960bf7026425eeaafc8d6709fd10e2e86749a54328431875c441dc083864dc94"
+    }
+  ],
+  "excluded": [],
+  "findings": [
+    {
+      "id": "R118",
+      "severity": "minor",
+      "origin": "correction",
+      "from": "R116",
+      "path": "skills/agent-workflow/wflib/inst_plan.py",
+      "status": "open",
+      "summary": "adopt refuses when a skills folder has the main skill linked to the adopted one and a skill of the project with a name of the method.",
+      "reason": "Decided by semola: nothing is written, and wf upgrade with the folders named, as the guide says, works and keeps the skill. Followed in arena-matteo/agent-workflow#15."
+    },
+    {
+      "id": "R119",
+      "severity": "important",
+      "origin": "correction",
+      "from": "R66",
+      "path": "skills/agent-workflow/tests/test_check_review.py",
+      "status": "open",
+      "summary": "On a machine that cannot make links a test fails instead of being skipped: it moves the review folder before it makes the link."
+    }
+  ],
+  "acceptance": null
+}
