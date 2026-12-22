@@ -20,8 +20,8 @@
       "path": "ADOPTION_GUIDE.md",
       "role": "doc",
       "install": false,
-      "sha256": "354b18b8967abf6189e94284e4ed0d104b92af74069fab97c64b3ed3aa0f75a3",
-      "bytes": 13011
+      "sha256": "94b43e7747b57b2f8434afdee64716e710ad40a101bf7d70129f18572148c61f",
+      "bytes": 13364
     },
     {
       "path": "ARCHITECTURE.md",
@@ -34,8 +34,8 @@
       "path": "CHANGELOG.md",
       "role": "doc",
       "install": false,
-      "sha256": "3a72c1b8836031b9b01d36166f9f7aa105c94e744bec289ac320479a4d912149",
-      "bytes": 19198
+      "sha256": "feaaa7bb10e64d3872c500c3cd860b8176bc91ecedc944f27c8f3241a887ba7b",
+      "bytes": 19419
     },
     {
       "path": "INDEX.md",

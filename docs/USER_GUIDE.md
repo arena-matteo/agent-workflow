@@ -92,7 +92,7 @@ The Planner computes a risk level per step (LOW / MEDIUM / HIGH) following [appr
 
 ### Independent review
 
-The risk level also decides whether the work is reviewed before it is integrated, by a tool, an agent in a fresh session or a person that did not write it: LOW optional, MEDIUM by default, HIGH always. A MEDIUM plan without a review says why, and you read it before approving. Each round is a file in `WORKFLOW_HANDOFFS/<slug>/review/`; `check_review.py check <slug>` passes only when every changed file was reviewed in its present form and no important finding is open. The files are those the steps changed, taken from their reports; an edit made outside a step is not noticed. `check_review.py close <slug>`, after the last report, records that the work is finished: later tasks may then change the same files. It proves that the review is recorded and current, not that it was good. Each finding says whether a correction caused it: from round 3 such a defect asks for a different approach instead of another patch; from round 6 you may defer a pre-existing defect to an issue, and `check_review.py pending` keeps the work from being promoted until a later round fixes it. Details: [independent-review](../skills/independent-review/SKILL.md).
+The risk level also decides whether the work is reviewed before it is integrated, by a tool, an agent in a fresh session or a person that did not write it: LOW optional, MEDIUM by default, HIGH always. A MEDIUM plan without a review says why, and you read it before approving. Each round is a file in `WORKFLOW_HANDOFFS/<slug>/review/`; `check_review.py check <slug>` passes only when every changed file was reviewed in its present form and no important finding is open. The files are those the steps changed, taken from their reports; an edit made outside a step is not noticed. `check_review.py close <slug>`, after the last report, records that the work is finished: later tasks may then change the same files. It proves that the review is recorded and current, not that it was good. Each finding says whether a correction caused it: from round 3 such a defect asks for a different approach instead of another patch; from round 6 you may defer a pre-existing defect to an issue, and `check_review.py pending` keeps the work from being promoted until a later round fixes it. How it goes in practice: [The review, round by round](#the-review-round-by-round). Details: [independent-review](../skills/independent-review/SKILL.md).
 
 ### Context budget
 
@@ -257,6 +257,42 @@ The report never invents a PASS: results come from the real check. The step ends
 - **PASS**: stop. Start a fresh Executor session for the next step (`wf next add-export` prints what to paste).
 - **FAIL**: the Executor may try up to **5 correction cycles**, each based on evidence; then it stops and follows [feedback-loop](../skills/feedback-loop/SKILL.md) (outcomes R1–R6, possibly a human-approved replan).
 - **BLOCKED**: something is missing or ambiguous; answer it or replan.
+
+### The review, round by round
+
+When the plan has a review step ([Independent review](#independent-review)), this is how it goes.
+
+**Why.** Who writes the code also writes the checks, often with the same wrong assumption in both. So someone or something that did not write the work reads it. Two different things are involved:
+
+- **the reviewer** (a review tool, an agent in a fresh session, or a person) looks for the defects and corrects nothing;
+- **`check_review.py`** checks that the review is recorded, complete, current and that its rules were followed. It cannot say whether the review was good.
+
+**A round**
+
+1. `python skills/independent-review/check_review.py start <slug>` writes the round, with the files to read and the digest of each one: a file that changes afterwards must be read again.
+2. You launch the reviewer on exactly those files. The Executor never launches it.
+3. Every problem found is recorded as `important` (wrong result, lost data, security, broken behavior, an unmet criterion) or `minor`. From round 3 it also says where it comes from: `correction`, when the correction of another problem caused it, or `pre-existing`.
+4. You are told the important ones; they are corrected, and the checks pass again.
+5. The next round lists only what changed and what is still open. It ends when a round brings nothing important.
+6. `check <slug>` gives the verdict; after the last report of the task, `close <slug>` records that the review is finished.
+
+**Two rules keep it from going on for ever**
+
+- **From round 3, change the approach.** When a correction causes an important problem, another patch is not enough: a later round records a different approach (`approach_change`), approved by you when it changes what you tried or the scope.
+- **From round 6, you may defer.** An important problem that was already there, and does not stop the feature from being used, can go to an issue of your tracker. Only you decide it.
+
+| Verdict | Exit | Meaning |
+|---|---|---|
+| `PASS` | 0 | Everything was reviewed as it is now, and nothing important is open (what you deferred is listed) |
+| `PASS_WITH_RESERVATIONS` | 0 | The same, but a named person accepted something, for example a known problem |
+| `FAIL` | 1 | Something was not reviewed or changed since, an important problem is not settled, or a rule was not followed |
+| `BLOCKED` | 2 | It cannot be judged, for example because a record is incomplete or unreadable |
+
+**Before a promotion**, for example from the test branch to `main`, run `python skills/independent-review/check_review.py pending`: it reads the reviews of every task and stops on what is deferred, unsettled or unreadable. Promote only when its exit code is 0.
+
+When in doubt it blocks: a link to a folder inside a task, or a copy of a round kept under the same name, stops the promotion until you settle it. The message names the place.
+
+Your part is to launch the reviewer, to decide on what is accepted or deferred, and to approve a new approach when asked. An agent never writes one of these decisions in your name unless you stated it. The complete rules are in [independent-review](../skills/independent-review/SKILL.md).
 
 ### Step 6 — Where am I?
 
