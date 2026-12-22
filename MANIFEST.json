@@ -34,15 +34,15 @@
       "path": "CHANGELOG.md",
       "role": "doc",
       "install": false,
-      "sha256": "fd78f6856806eda4486507ad5f529a531d67370c8047c1d5760d7615185b8290",
-      "bytes": 17963
+      "sha256": "9f8ebd02ff6ee00cce266b25bdc639e6e214795ff9119648327bf9762967c60a",
+      "bytes": 18525
     },
     {
       "path": "INDEX.md",
       "role": "doc",
       "install": false,
-      "sha256": "a49ffe4b806c6ecce6fa7bd816f29aab09e97736d0dab46e1f327387b34f7048",
-      "bytes": 8734
+      "sha256": "c8b965f753647dde8c40d03586ffee56ba908c417376ba4a63a518cbc562d130",
+      "bytes": 8752
     },
     {
       "path": "INTEGRATED_FLOW_EXAMPLE.md",
@@ -69,15 +69,15 @@
       "path": "README.md",
       "role": "doc",
       "install": false,
-      "sha256": "a51fdd1ed41a411313881672ce5c4277546f3d2d1e6aa59354853f2f09009913",
-      "bytes": 18382
+      "sha256": "a4c693eadfb9a15d7d69dd2a65126baa44ca7ad52d2ca7b8bc806bfaf91c5ac1",
+      "bytes": 18392
     },
     {
       "path": "UPGRADE_GUIDE.md",
       "role": "doc",
       "install": false,
-      "sha256": "7331f4ecaaa445cfdd0b4e7f9d94e02c34d794fba41f819d37dda95854a6b504",
-      "bytes": 9592
+      "sha256": "186379d727176f3e740c955ce230b8af5574bd83d71a79a6e44f5baa31ae40f6",
+      "bytes": 9808
     },
     {
       "path": "VERSION",
@@ -90,8 +90,8 @@
       "path": "agents/executor.agent.md",
       "role": "agent",
       "install": true,
-      "sha256": "bd133ee13d58511d956104cdebe1c57dc6f2c7394074349f0d38237e13811a42",
-      "bytes": 9454
+      "sha256": "dd5f5115d78c4bbf44a782c537e599831b4a3a46976563a1771f9e3682ddcd66",
+      "bytes": 9480
     },
     {
       "path": "agents/mcp-agent.agent.md",
@@ -772,8 +772,8 @@
       "path": "skills/independent-review/SKILL.md",
       "role": "skill",
       "install": true,
-      "sha256": "f6aa20e02ddf14ad27bb163ae414b5f73413049b8d32a1757630946926f275e8",
-      "bytes": 14542
+      "sha256": "999bf7f7059d6f9dff3fa0f2b19b000aa1d3ae9c2e6f70d8a48ac3496caa59db",
+      "bytes": 16083
     },
     {
       "path": "skills/independent-review/check_review.py",
