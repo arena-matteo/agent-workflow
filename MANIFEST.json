@@ -20,8 +20,8 @@
       "path": "ADOPTION_GUIDE.md",
       "role": "doc",
       "install": false,
-      "sha256": "94b43e7747b57b2f8434afdee64716e710ad40a101bf7d70129f18572148c61f",
-      "bytes": 13364
+      "sha256": "31d4a2684abf455cea5800ab734494f134b647fede84628ab57ca7bcd66a1e09",
+      "bytes": 13429
     },
     {
       "path": "ARCHITECTURE.md",
@@ -34,8 +34,8 @@
       "path": "CHANGELOG.md",
       "role": "doc",
       "install": false,
-      "sha256": "feaaa7bb10e64d3872c500c3cd860b8176bc91ecedc944f27c8f3241a887ba7b",
-      "bytes": 19419
+      "sha256": "649f183ff0be35174c4e0a6708cba03b52eb06e9025244e74a9f6ec057ecba11",
+      "bytes": 19437
     },
     {
       "path": "INDEX.md",
@@ -345,8 +345,8 @@
       "path": "skills/agent-workflow/tests/test_install.py",
       "role": "skill",
       "install": true,
-      "sha256": "9ac6920a1ebed8eb10949b458c62cda92791da5878d017446ef3d4a63d1e9f7c",
-      "bytes": 163236
+      "sha256": "564a114f17d13fab0cd87644d02d305fe1e2fc6895f3817c2debbcfe8c1464aa",
+      "bytes": 163405
     },
     {
       "path": "skills/agent-workflow/tests/test_layout.py",
@@ -527,8 +527,8 @@
       "path": "skills/agent-workflow/wflib/inst_plan.py",
       "role": "skill",
       "install": true,
-      "sha256": "76c6f356228eee82d9683496a60bbdb18083a8664411d5c91203d5d2ad6f8e7d",
-      "bytes": 42225
+      "sha256": "61efb529f135faffcc6a5c0577b246c49cc4a65b9222dc930dad80f3a237794b",
+      "bytes": 42607
     },
     {
       "path": "skills/agent-workflow/wflib/inst_registry.py",

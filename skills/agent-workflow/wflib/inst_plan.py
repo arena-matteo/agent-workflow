@@ -42,6 +42,7 @@ from wflib.inst_state import (
     load_source,
     load_state,
     normalized_sha,
+    normalized_text_lines,
     owned_categories,
     requested_layout,
     state_layout,
@@ -240,22 +241,26 @@ class _Planner:
     def _surely_of_the_method(self, place: str) -> bool:
         """Whether a folder of ``_other_places("skills")`` holds a copy, and not only skills of the project with the same names.
 
-        Its main skill says so. When that one only leads to the adopted skill, another file must have the content of a release,
-        or be unreadable.
+        Its main skill says so. When that one only leads to the adopted skill, another file must hold at least half of the lines
+        of one of its releases, or be unreadable. Not the digest: an install rewrites the paths in the text, and its owner edits it.
         """
         adopted = self.layout.dir_of("skills")
         others = [name for name in self._method_files("skills", place)
                   if os.path.realpath(str(self.target / place / name)) != os.path.realpath(str(self.target / adopted / name))]
         if "agent-workflow/SKILL.md" in others:
             return True
-        releases = [self.source.known_files(version) for version in self.source.known_versions()]
-        releases.append({path: entry["sha256"] for path, entry in self.source.entries.items()})
+        def lines(data: bytes) -> Set[str]:
+            return {line.strip() for line in normalized_text_lines(data)} - {""}
+
         for name in others:
             try:
-                digest = normalized_sha((self.target / place / name).read_bytes())
+                present = lines((self.target / place / name).read_bytes())
             except OSError:
                 return True
-            if digest in [files.get("skills/" + name) for files in releases]:
+            template_rel = "skills/" + name
+            releases = [self.source.legacy_content(version, template_rel) for version in self.source.known_versions()]
+            releases.append(self.source.read(template_rel) if template_rel in self.source.entries else None)
+            if any(2 * len(present & released) >= len(released) for released in map(lines, filter(None, releases)) if released):
                 return True
         return False
 

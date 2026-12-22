@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "task_id": "review-rules",
+  "plan_path": "WORKFLOW_HANDOFFS/review-rules/plan.r10.approved.json",
+  "plan_sha256": "e9d39b1ca9d64ebc67d8408264b3c97511818167863325a44222c7a631ddd9f9",
+  "step_id": "G2-FIX",
+  "criterion_ref": "CR13",
+  "command": "python -m unittest discover -s skills/agent-workflow/tests -p test_install.py",
+  "cwd": ".",
+  "started_at": "2026-12-22T21:51:16Z",
+  "duration_seconds": 38.163,
+  "exit_code": 0,
+  "timed_out": false,
+  "output_tail": "............................................................................................................................................................................\n----------------------------------------------------------------------\nRan 172 tests in 37.916s\n\nOK\n",
+  "output_sha256": "ed120af404d7bf8f3f031ad8b5e8707907f5ca536cee41817ac20c6907f3a4ff",
+  "match": {
+    "exit_code": 0
+  },
+  "match_result": true
+}

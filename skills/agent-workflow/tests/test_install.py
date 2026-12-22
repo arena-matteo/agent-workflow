@@ -2801,24 +2801,29 @@ class RealTemplateTests(unittest.TestCase):
         self.assertEqual((self.target / own).read_bytes(), b"# my own skill\n")
 
     def test_an_old_skill_next_to_a_linked_main_skill_is_another_copy(self):
-        name = "create-plan/SKILL.md"
-        for label, content in (("released", None), ("current", (REAL_ROOT / "skills" / name).read_bytes())):
+        name = p("skills", "create-plan", "SKILL.md")
+        source = inst_state.load_source(REAL_ROOT)
+        old = source.legacy_content("2.1.0", name)
+        elsewhere = inst_state.render_bytes(name, old, inst_state.Layout("tools/agents", ".claude/instructions", ".claude/skills", "docs/" + CTX))
+        self.assertNotEqual(old, elsewhere)
+        contents = {
+            "released": old, "current": source.read(name), "other line endings": old.replace(b"\n", b"\r\n"),
+            "installed for other folders": elsewhere, "edited": elsewhere + b"\nmy rule\n" * 200,
+        }
+        self.copy_2_0_0(GITHUB)
+        skill = self.target / ".claude" / name
+        skill.parent.mkdir(parents=True)
+        try:
+            os.symlink(str(self.target / ".github" / "skills" / "agent-workflow"), str(skill.parent.parent / "agent-workflow"), target_is_directory=True)
+        except (OSError, NotImplementedError) as error:
+            self.skipTest("symbolic links not available: %s" % error)
+        for label, content in contents.items():
             with self.subTest(content=label):
-                shutil.rmtree(str(self.target), False, _force_remove)
-                self.target.mkdir()
-                self.copy_2_0_0(GITHUB)
-                skills = self.target / ".claude" / "skills"
-                skills.mkdir(parents=True)
-                try:
-                    os.symlink(str(self.target / ".github" / "skills" / "agent-workflow"), str(skills / "agent-workflow"), target_is_directory=True)
-                except (OSError, NotImplementedError) as error:
-                    self.skipTest("symbolic links not available: %s" % error)
-                old = (self.target / ".github" / "skills" / name).read_bytes() if content is None else content
-                (skills / "create-plan").mkdir()
-                (skills / name).write_bytes(old.replace(b"\n", b"\r\n"))  # line endings do not count
+                skill.write_bytes(content)
                 self.refused("skills in .claude/skills")
-                (skills / name).write_bytes(old + b"\nmy rule\n")
-                self.warned("skills in .claude/skills")  # edited: it cannot be told from a skill of the project
+        lines = old.decode("utf-8").splitlines(True)
+        skill.write_text("".join(lines[:len(lines) // 4]) + "my own text\n", encoding="utf-8")
+        self.warned("skills in .claude/skills")  # little of the method is left
 
     def test_a_partial_install_in_use_is_upgraded_where_it_is(self):
         self.copy_2_0_0(TEMPLATE, modify={PLANNER: b"\nmy rule\n"})
