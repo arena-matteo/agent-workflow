@@ -32,9 +32,9 @@ from wflib.inst_model import (
 from wflib.inst_scan import scan_artifacts
 from wflib.inst_state import (
     BaseStore,
+    LEGACY_MARKERS,
     LegacyIndex,
     Source,
-    _marker_hits,
     check_target,
     detect_legacy,
     dumps_json,
@@ -46,7 +46,7 @@ from wflib.inst_state import (
     requested_layout,
     state_layout,
 )
-from wflib.layout import CATEGORIES, GITHUB, Layout, installed_path, render_bytes, template_path
+from wflib.layout import CANDIDATE_DIRS, CATEGORIES, GITHUB, Layout, installed_path, render_bytes, template_path
 
 PROTECTED_TOP = (".git", WORKFLOW_DIR)
 
@@ -224,14 +224,17 @@ class _Planner:
 
         They are recognised by names, whatever the version or the changes. A project may have its own ``executor.agent.md``:
         next to the main file of the agents, or of the instructions, another name is needed. A folder whose files all lead to
-        the adopted one, by links at any level, is not another copy; one different file is enough to be one.
+        the adopted one, by links at any level, is not another copy; one different file is enough to be one, also when the main
+        file is a link.
         """
         def real(place: str, name: str) -> str:
             return os.path.realpath(str(self.target / place / name))
 
         adopted = self.layout.dir_of(category)
         found = []
-        for place in _marker_hits(self.target, category):
+        for place in CANDIDATE_DIRS[category]:
+            if not (self.target / place / LEGACY_MARKERS[category]).is_file():
+                continue
             files = self._method_files(category, place)
             if (category == "skills" or len(files) > 1) and any(real(place, name) != real(adopted, name) for name in files):
                 found.append(place)

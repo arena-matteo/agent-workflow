@@ -1,0 +1,221 @@
+{
+  "record_version": "1.1",
+  "change_id": "CR-002",
+  "task_id": "review-rules",
+  "kind": "fix",
+  "trigger": {
+    "source": "issue 15 (R118), review rounds 29-31 (R120, R122, R123, R124) and request of the owner",
+    "description": "The correction of issue 15 let old copies through in three ways: it is taken back and the case is explained. A main skill whose file is a link hid old skills. The guide explains the review. Version 2.2.1."
+  },
+  "baseline_plan": {
+    "path": "WORKFLOW_HANDOFFS/review-rules/plan.r10.approved.json",
+    "revision": 10
+  },
+  "new_plan": {
+    "path": "WORKFLOW_HANDOFFS/review-rules/plan.r11.approved.json",
+    "revision": 11
+  },
+  "impact": {
+    "affected_paths": [
+      "skills/agent-workflow/wflib/inst_plan.py"
+    ],
+    "expected_collateral": [
+      "skills/agent-workflow/tests/test_install.py",
+      "ADOPTION_GUIDE.md",
+      "CHANGELOG.md",
+      "MANIFEST.json",
+      "VERSION",
+      "README.md",
+      "INDEX.md",
+      "UPGRADE_GUIDE.md",
+      "docs",
+      "history",
+      "WORKFLOW_HANDOFFS/review-rules/review",
+      "WORKFLOW_HANDOFFS/review-rules/evidence"
+    ],
+    "invariants": [
+      "Schemas, validator and certifier byte-identical",
+      "check_review.py byte-identical",
+      "wf adopt refuses a whole second copy of the skills, also when edited",
+      "wf upgrade behaves as before"
+    ]
+  },
+  "insertion": {
+    "policy": "immediate",
+    "anchor_step": null,
+    "rationale": "The steps of the baseline not done are replaced."
+  },
+  "replan": [
+    {
+      "step_id": "G4-REVIEW",
+      "disposition": "removed",
+      "reason": "Replaced by the review, verification, run and certificate of revision 11, which cover it."
+    },
+    {
+      "step_id": "G5-VERIFY",
+      "disposition": "removed",
+      "reason": "Replaced by the review, verification, run and certificate of revision 11, which cover it."
+    },
+    {
+      "step_id": "G6-POST",
+      "disposition": "removed",
+      "reason": "Replaced by the review, verification, run and certificate of revision 11, which cover it."
+    },
+    {
+      "step_id": "G7-CERT",
+      "disposition": "removed",
+      "reason": "Replaced by the review, verification, run and certificate of revision 11, which cover it."
+    },
+    {
+      "step_id": "H1-BASE",
+      "disposition": "added",
+      "role": "baseline",
+      "reason": "Prove the baseline taken before the change."
+    },
+    {
+      "step_id": "H2-BACK",
+      "disposition": "added",
+      "role": "change",
+      "reason": "R124."
+    },
+    {
+      "step_id": "H3-REVIEW",
+      "disposition": "added",
+      "role": "change",
+      "reason": "A HIGH change needs an independent review."
+    },
+    {
+      "step_id": "H4-VERIFY",
+      "disposition": "added",
+      "role": "verify",
+      "reason": "Re-verify the reopened steps."
+    },
+    {
+      "step_id": "H5-POST",
+      "disposition": "added",
+      "role": "post",
+      "reason": "Compare with the baseline."
+    },
+    {
+      "step_id": "H6-CERT",
+      "disposition": "added",
+      "role": "certify",
+      "reason": "Certify the change."
+    },
+    {
+      "step_id": "S3",
+      "disposition": "reopened",
+      "reason": "Its paths include the corrected file."
+    },
+    {
+      "step_id": "S5",
+      "disposition": "reopened",
+      "reason": "Its paths include the corrected file."
+    },
+    {
+      "step_id": "S6",
+      "disposition": "reopened",
+      "reason": "Its paths include the corrected file."
+    },
+    {
+      "step_id": "C4-ADOPT",
+      "disposition": "reopened",
+      "reason": "Its paths include the corrected file."
+    },
+    {
+      "step_id": "C6-REVIEW",
+      "disposition": "reopened",
+      "reason": "Its paths include the corrected file."
+    },
+    {
+      "step_id": "D2-TEXT",
+      "disposition": "reopened",
+      "reason": "Its paths include the corrected file."
+    },
+    {
+      "step_id": "D3-REVIEW",
+      "disposition": "reopened",
+      "reason": "Its paths include the corrected file."
+    },
+    {
+      "step_id": "F2-ADOPT",
+      "disposition": "reopened",
+      "reason": "Its paths include the corrected file."
+    },
+    {
+      "step_id": "G2-FIX",
+      "disposition": "reopened",
+      "reason": "Its paths include the corrected file."
+    }
+  ],
+  "reverification": [
+    {
+      "step_id": "S3",
+      "by_step": "H4-VERIFY"
+    },
+    {
+      "step_id": "S5",
+      "by_step": "H4-VERIFY"
+    },
+    {
+      "step_id": "S6",
+      "by_step": "H4-VERIFY"
+    },
+    {
+      "step_id": "C4-ADOPT",
+      "by_step": "H4-VERIFY"
+    },
+    {
+      "step_id": "C6-REVIEW",
+      "by_step": "H4-VERIFY"
+    },
+    {
+      "step_id": "D2-TEXT",
+      "by_step": "H4-VERIFY"
+    },
+    {
+      "step_id": "D3-REVIEW",
+      "by_step": "H4-VERIFY"
+    },
+    {
+      "step_id": "F2-ADOPT",
+      "by_step": "H4-VERIFY"
+    },
+    {
+      "step_id": "G2-FIX",
+      "by_step": "H4-VERIFY"
+    }
+  ],
+  "regression": {
+    "suite_id": "method",
+    "command": "python WORKFLOW_HANDOFFS/review-rules/change/run_suite.py",
+    "baseline_run": "WORKFLOW_HANDOFFS/review-rules/change/runs/baseline.r9.json",
+    "post_run": "WORKFLOW_HANDOFFS/review-rules/change/runs/post.r11.json",
+    "coverage_map": [
+      {
+        "path": "skills/agent-workflow/wflib/inst_plan.py",
+        "checks": [
+          "test_install.RealTemplateTests::test_adopting_in_other_folders_is_refused_on_apply_and_changes_nothing",
+          "test_install.RealTemplateTests::test_adopting_next_to_other_agents_is_no_finding",
+          "test_install.RealTemplateTests::test_a_folder_with_one_link_and_old_files_is_another_copy"
+        ]
+      }
+    ],
+    "coverage_waivers": [],
+    "known_failures": [],
+    "allowed_removals": []
+  },
+  "change_criteria": [
+    "CR10",
+    "CR11",
+    "CR12",
+    "CR13",
+    "CR14",
+    "CR15"
+  ],
+  "dropped_criteria": [],
+  "contingencies": {
+    "mode": "as_written"
+  },
+  "rollback": "Revert the squash commit on env/dev; no schema, validator or certifier file changes."
+}

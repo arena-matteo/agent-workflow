@@ -1,6 +1,6 @@
 """REG1 of plan revisions 7 and later: the baseline taken before the change is there, green, and no check of it is lost or worse.
 
-Usage, from the project root: python WORKFLOW_HANDOFFS/review-rules/change/check_baseline.py [r8]
+Usage, from the project root: python WORKFLOW_HANDOFFS/review-rules/change/check_baseline.py [r8|r9|r10|r11]
 """
 import json
 import sys
@@ -14,9 +14,9 @@ def statuses(name):
     return {item["id"]: item["status"] for item in tests}
 
 
-base = statuses("baseline.r6.json")
 rev = sys.argv[1] if len(sys.argv) > 1 else "r7"
-earlier = "r%d" % (int(rev[1:]) - 1)
+base = statuses("baseline.%s.json" % ("r6" if rev in ("r7", "r8") else "r9" if rev in ("r10", "r11") else rev))
+earlier = "r8" if rev in ("r10", "r11") else "r%d" % (int(rev[1:]) - 1)  # r9 and r10 stopped before their run
 last = "post.%s.json" % (rev if (HERE / "runs" / ("post.%s.json" % rev)).is_file() else earlier)
 now = statuses(last)
 record = json.loads((HERE / ("change-record.%s.json" % rev)).read_text(encoding="utf-8"))

@@ -1,0 +1,8 @@
+FAIL: test_an_old_skill_next_to_a_linked_main_skill_is_another_copy (test_install.RealTemplateTests.test_an_old_skill_next_to_a_linked_main_skill_is_another_copy) (content='released')
+AssertionError: Lists differ: ['an earlier install of the method was fou[235 chars].md'] != []
+FAIL: test_an_old_skill_next_to_a_linked_main_skill_is_another_copy (test_install.RealTemplateTests.test_an_old_skill_next_to_a_linked_main_skill_is_another_copy) (content='current')
+AssertionError: Lists differ: ['an earlier install of the method was fou[235 chars].md'] != []
+FAIL: test_next_to_a_linked_main_skill_the_content_tells_an_old_skill_from_one_of_the_project (test_install.RealTemplateTests.test_next_to_a_linked_main_skill_the_content_tells_an_old_skill_from_one_of_the_project)
+AssertionError: Lists differ: ['an earlier install of the method was fou[235 chars].md'] != []
+Ran 2 tests in 2.304s
+FAILED (failures=3)

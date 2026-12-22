@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "task_id": "review-rules",
+  "plan_path": "WORKFLOW_HANDOFFS/review-rules/plan.r9.approved.json",
+  "plan_sha256": "7964d7bf30d8adfbfe82dba6daf802e61d757725985a0a3d05829e41b6dff6ff",
+  "step_id": "F4-REVIEW",
+  "criterion_ref": "CR6",
+  "command": "python skills/independent-review/check_review.py pending",
+  "cwd": ".",
+  "started_at": "2026-12-22T21:44:12Z",
+  "duration_seconds": 0.148,
+  "exit_code": 1,
+  "timed_out": false,
+  "output_tail": "PENDING: 2 problem(s)\n  review-rules: round 29 found R120 (Next to a linked main skill, old skills that wf adopt or wf upgrade installed for other folders are taken for skills of the project: a warning instead of a refusal.), caused by a correction: a later round must record approach_change, a different implementation that removes the cause (rule 1)\n  review-rules: R120 (Next to a linked main skill, old skills that wf adopt or wf upgrade installed for other folders are taken for skills of the project: a warning instead of a refusal.) is important and open\n  NOTE: independent-review/review is replaced by independent-review/review-r2, decided by semola: Decision 25 of the task (THINK.r3.md): the rounds stay as history and the review starts over in review-r2, then in review-r3 (left there: G1, G2, G3, G4, G5, G6, G7, G8, G9)\n  NOTE: independent-review/review-r2 is replaced by independent-review/review-r3, decided by semola: Decision 25 of the task (THINK.r3.md): the rounds stay as history and the review starts over in review-r3 (left there: J1, J2, J3, J4, J5, J6, J7, J8, J9)\n",
+  "output_sha256": "07325026aa482aaf4579a94d657f66c962c73837f215b5ec74126717043432f3",
+  "match": {
+    "exit_code": 0
+  },
+  "match_result": false
+}

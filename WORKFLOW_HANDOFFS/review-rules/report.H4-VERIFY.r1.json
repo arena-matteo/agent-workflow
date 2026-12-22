@@ -1,0 +1,563 @@
+{
+  "schema_version": "2.0",
+  "task_id": "review-rules",
+  "handoff_id": "review-rules.report.H4-VERIFY.r1",
+  "revision": 1,
+  "created_at": "2026-12-22T22:34:36Z",
+  "stage": "report",
+  "producer": "Executor",
+  "consumer": "User",
+  "predecessor": {
+    "path": "WORKFLOW_HANDOFFS/review-rules/plan.r11.approved.json",
+    "handoff_id": "review-rules.plan.r11.approved",
+    "revision": 11,
+    "sha256": "89bd0d182410afc331ff7ae3ad6a86dc9dfb56f1131ddc253732a1983ecb1d56"
+  },
+  "intent": {
+    "objective": "Method 2.2.0: the owner's two review rules (change the approach from round 3 when corrections bring defects; from round 6 defer non-blocking pre-existing findings to a tracked issue that blocks promotion) and the corrections found by the first trial of 2.1.0.",
+    "task_class": "substantial"
+  },
+  "scope": {
+    "allowed_paths": [
+      "ADOPTION_GUIDE.md",
+      "ARCHITECTURE.md",
+      "CHANGELOG.md",
+      "INDEX.md",
+      "MANIFEST.json",
+      "QUICKSTART.md",
+      "README.md",
+      "UPGRADE_GUIDE.md",
+      "VERSION",
+      "WORKFLOW_HANDOFFS/independent-review/review-folders.json",
+      "WORKFLOW_HANDOFFS/review-rules",
+      "agents/executor.agent.md",
+      "agents/planner.agent.md",
+      "docs",
+      "history",
+      "project-context.example.md",
+      "skills/adoption-upgrade/SKILL.md",
+      "skills/agent-workflow/SKILL.md",
+      "skills/agent-workflow/references/validation.md",
+      "skills/agent-workflow/tests/test_check_review.py",
+      "skills/agent-workflow/tests/test_install.py",
+      "skills/agent-workflow/wflib/inst_plan.py",
+      "skills/agent-workflow/wflib/install.py",
+      "skills/approval-gate/SKILL.md",
+      "skills/change-assurance/SKILL.md",
+      "skills/create-plan/SKILL.md",
+      "skills/independent-review",
+      "skills/independent-review/SKILL.md"
+    ],
+    "exclusions": [
+      "Schemas, validator, certifier, approvals and digests",
+      "agent-loop and project copies",
+      "Upgrading any project (a separate task per project)",
+      "Promotion to main and the tag: after this plan, when the owner confirms"
+    ],
+    "constraints": [
+      "The frozen files stay byte-identical and existing tests pass unchanged, except the tests of the checker that pin a rule this plan changes (named in the report)",
+      "Standard library only, Python 3.9+",
+      "Plans, rounds and closings written earlier stay valid",
+      "No owner project names in generic method files",
+      "Every edited file inside the current step's paths; the work of a step is committed after its report",
+      "Merge into env/dev only with green CI; promotion to main and tag only when the owner says",
+      "One path outside the scope of revision 4, authorised by the approval of this revision: WORKFLOW_HANDOFFS/independent-review/review-folders.json"
+    ]
+  },
+  "context": {
+    "facts": [],
+    "assumptions": [],
+    "blocking_unknowns": []
+  },
+  "artifacts": [
+    {
+      "id": "PLAN",
+      "path": "WORKFLOW_HANDOFFS/review-rules/plan.r11.approved.json",
+      "purpose": "Approved plan executed by this report",
+      "sha256": "89bd0d182410afc331ff7ae3ad6a86dc9dfb56f1131ddc253732a1983ecb1d56"
+    }
+  ],
+  "acceptance_criteria": [
+    {
+      "id": "AC1",
+      "condition": "THINK 1-6: origin, approach change, deferred, pending and the statuses in check_review.py and the record example; tests seen failing first; 1.0 rounds stay valid.",
+      "verification": {
+        "kind": "command",
+        "instruction": "python skills/agent-workflow/wf.py selftest",
+        "expected_result": "selftest: OK",
+        "match": {
+          "exit_code": 0,
+          "regex": "selftest: OK"
+        }
+      }
+    },
+    {
+      "id": "AC2",
+      "condition": "THINK 7-9: the rules and the procedure corrections in the skill, roles, plan skills and example context; the exact criterion everywhere.",
+      "verification": {
+        "kind": "command",
+        "instruction": "python skills/agent-workflow/wf.py selftest",
+        "expected_result": "selftest: OK",
+        "match": {
+          "exit_code": 0,
+          "regex": "selftest: OK"
+        }
+      }
+    },
+    {
+      "id": "AC3",
+      "condition": "THINK 10: wf adopt --apply refuses with the second-copy finding; test seen failing first.",
+      "verification": {
+        "kind": "command",
+        "instruction": "python skills/agent-workflow/wf.py selftest",
+        "expected_result": "selftest: OK",
+        "match": {
+          "exit_code": 0,
+          "regex": "selftest: OK"
+        }
+      }
+    },
+    {
+      "id": "AC4",
+      "condition": "THINK 11, 13: VERSION 2.2.0, changelog, guides, manifest, and 2.1.0 among the known versions. The clean restart for versions older than 1.5.x is written in the guides (THINK.r2 16).",
+      "verification": {
+        "kind": "command",
+        "instruction": "python skills/agent-workflow/wf.py selftest",
+        "expected_result": "selftest: OK",
+        "match": {
+          "exit_code": 0,
+          "regex": "selftest: OK"
+        }
+      }
+    },
+    {
+      "id": "AC5",
+      "condition": "The frozen files are byte-identical to env/dev.",
+      "verification": {
+        "kind": "command",
+        "instruction": "git diff --exit-code origin/env/dev -- skills/agent-workflow/handoff.schema.json skills/agent-workflow/handoff.schema.v2.json skills/agent-workflow/validate_handoff.py skills/change-assurance/certify_change.py",
+        "expected_result": "exit 0, no difference",
+        "match": {
+          "exit_code": 0
+        }
+      }
+    },
+    {
+      "id": "AC6",
+      "condition": "THINK 11, 14: upgrade from 2.1.0 (installed and copied by hand), 2.0.0, 1.5.2 and older than 1.5.2, with rollback, adoption on a project without the method, earlier rounds and plans still valid, recorded in evidence/S5.trials.txt; full selftest passing. The clean restart works on a copy older than 1.5.2.",
+      "verification": {
+        "kind": "command",
+        "instruction": "python skills/agent-workflow/wf.py selftest",
+        "expected_result": "selftest: OK",
+        "match": {
+          "exit_code": 0,
+          "regex": "selftest: OK"
+        }
+      }
+    },
+    {
+      "id": "AC7",
+      "condition": "THINK 12: the independent review of this work recorded in review/ and passing under the new rules. The criterion of a review step is the exit code alone (THINK.r3 17). With forbid_reservations in .agent-workflow/review.json, check and close fail on the avoidable reservations after the last closing; without the file nothing changes (THINK.r4 19).",
+      "verification": {
+        "kind": "command",
+        "instruction": "python skills/independent-review/check_review.py check review-rules",
+        "expected_result": "Exit code 0: PASS, or PASS_WITH_RESERVATIONS accepted by a named human",
+        "match": {
+          "exit_code": 0
+        }
+      }
+    },
+    {
+      "id": "AC8",
+      "condition": "PR into env/dev, CI green on the last commit, review closed after the last report, squash-merge.",
+      "verification": {
+        "kind": "command",
+        "instruction": "gh run list --branch feat/review-rules --workflow ci --limit 1 --json conclusion --jq .[0].conclusion",
+        "expected_result": "success",
+        "match": {
+          "exit_code": 0,
+          "regex": "^success"
+        }
+      }
+    },
+    {
+      "id": "CR1",
+      "condition": "THINK.r5 20 (issues 6, 7, 13): rule 1 asks for an answer in the rounds that need one; fields of 1.1 are ignored in rounds of 1.0; tests seen failing first; the rounds of this task still pass.",
+      "verification": {
+        "kind": "command",
+        "instruction": "python -m unittest discover -s skills/agent-workflow/tests -p test_check_review.py",
+        "expected_result": "exit 0, every test passing",
+        "match": {
+          "exit_code": 0
+        }
+      }
+    },
+    {
+      "id": "CR2",
+      "condition": "THINK.r5 21-24 (issues 8, 9, 10, 12): the gate notices lost rounds, open important findings, replaced, linked, unreadable and copied folders; tests seen failing first.",
+      "verification": {
+        "kind": "command",
+        "instruction": "python -m unittest discover -s skills/agent-workflow/tests -p test_check_review.py",
+        "expected_result": "exit 0, every test passing",
+        "match": {
+          "exit_code": 0
+        }
+      }
+    },
+    {
+      "id": "CR3",
+      "condition": "THINK.r5 25 (issue 11): wf adopt --apply refuses for a leftover skills, agents or instructions folder; tests seen failing first.",
+      "verification": {
+        "kind": "command",
+        "instruction": "python -m unittest discover -s skills/agent-workflow/tests -p test_install.py",
+        "expected_result": "exit 0, every test passing",
+        "match": {
+          "exit_code": 0
+        }
+      }
+    },
+    {
+      "id": "CR4",
+      "condition": "THINK.r5 26-27: guides, changelog and manifest say what the code does; the two replaced folders are declared.",
+      "verification": {
+        "kind": "command",
+        "instruction": "python skills/agent-workflow/wf.py selftest",
+        "expected_result": "selftest: OK",
+        "match": {
+          "exit_code": 0,
+          "regex": "selftest: OK"
+        }
+      }
+    },
+    {
+      "id": "CR5",
+      "condition": "The change is reviewed in review/ from round 16 and the ten deferred findings are fixed with their checks.",
+      "verification": {
+        "kind": "command",
+        "instruction": "python skills/independent-review/check_review.py check review-rules",
+        "expected_result": "Exit code 0: PASS, or PASS_WITH_RESERVATIONS accepted by a named human",
+        "match": {
+          "exit_code": 0
+        }
+      }
+    },
+    {
+      "id": "CR6",
+      "condition": "The promotion gate passes: no deferred or open important finding in any task.",
+      "verification": {
+        "kind": "command",
+        "instruction": "python skills/independent-review/check_review.py pending",
+        "expected_result": "PENDING: none, exit 0",
+        "match": {
+          "exit_code": 0
+        }
+      }
+    },
+    {
+      "id": "REG1",
+      "condition": "The full suite passes before and after the change, with no check lost.",
+      "verification": {
+        "kind": "command",
+        "instruction": "python WORKFLOW_HANDOFFS/review-rules/change/check_baseline.py r11",
+        "expected_result": "exit 0: no check of the baseline is lost or worse, and the checks of the record pass",
+        "match": {
+          "exit_code": 0,
+          "regex": "baseline kept"
+        }
+      }
+    },
+    {
+      "id": "REG2",
+      "condition": "The frozen files are byte-identical to env/dev.",
+      "verification": {
+        "kind": "command",
+        "instruction": "git diff --exit-code origin/env/dev -- skills/agent-workflow/handoff.schema.json skills/agent-workflow/handoff.schema.v2.json skills/agent-workflow/validate_handoff.py skills/change-assurance/certify_change.py",
+        "expected_result": "exit 0, no difference",
+        "match": {
+          "exit_code": 0
+        }
+      }
+    },
+    {
+      "id": "REG3",
+      "condition": "The certifier recomputes the change from the persisted files and gives CERTIFIED, without reservations.",
+      "verification": {
+        "kind": "command",
+        "instruction": "python skills/change-assurance/certify_change.py WORKFLOW_HANDOFFS/review-rules/change/change-record.r11.json",
+        "expected_result": "exit 0, verdict CERTIFIED",
+        "match": {
+          "exit_code": 0,
+          "regex": "\\bCERTIFIED\\b(?!_)"
+        }
+      }
+    },
+    {
+      "id": "CR7",
+      "condition": "THINK.r7 31-32: a refused adoption ends by sending to the finding, and the finding names no version; tests seen failing first.",
+      "verification": {
+        "kind": "command",
+        "instruction": "python -m unittest discover -s skills/agent-workflow/tests -p test_install.py",
+        "expected_result": "exit 0, every test passing",
+        "match": {
+          "exit_code": 0
+        }
+      }
+    },
+    {
+      "id": "CR8",
+      "condition": "THINK.r8 35: the helper of the tests makes a link to a file when the target is a file; every test of the checker passes.",
+      "verification": {
+        "kind": "command",
+        "instruction": "python -m unittest discover -s skills/agent-workflow/tests -p test_check_review.py",
+        "expected_result": "exit 0, every test passing",
+        "match": {
+          "exit_code": 0
+        }
+      }
+    },
+    {
+      "id": "CR9",
+      "condition": "THINK.r8 36: the CI is green on Linux and Windows on the corrected test.",
+      "verification": {
+        "kind": "command",
+        "instruction": "gh run list --branch fix/review-gate --workflow ci --event push --limit 1 --json conclusion --jq .[0].conclusion",
+        "expected_result": "success",
+        "match": {
+          "exit_code": 0,
+          "regex": "^success"
+        }
+      }
+    },
+    {
+      "id": "CR10",
+      "condition": "Replaced by CR15 (THINK.r11 48): the behavior asked by revisions 9 and 10 is taken back; every test of the installation passes.",
+      "verification": {
+        "kind": "command",
+        "instruction": "python -m unittest discover -s skills/agent-workflow/tests -p test_install.py",
+        "expected_result": "exit 0, every test passing",
+        "match": {
+          "exit_code": 0
+        }
+      }
+    },
+    {
+      "id": "CR11",
+      "condition": "THINK.r9 40: the user guide explains the review round by round, without rules that the skill does not have; the adoption guide and the changelog say what wf adopt does.",
+      "verification": {
+        "kind": "command",
+        "instruction": "python skills/agent-workflow/wf.py selftest",
+        "expected_result": "selftest: OK",
+        "match": {
+          "exit_code": 0,
+          "regex": "selftest: OK"
+        }
+      }
+    },
+    {
+      "id": "CR12",
+      "condition": "THINK.r9 41: the CI is green on Linux and Windows before the certificate.",
+      "verification": {
+        "kind": "command",
+        "instruction": "gh run list --branch fix/adopt-own-skills --workflow ci --event push --limit 1 --json conclusion --jq .[0].conclusion",
+        "expected_result": "success",
+        "match": {
+          "exit_code": 0,
+          "regex": "^success"
+        }
+      }
+    },
+    {
+      "id": "CR13",
+      "condition": "Replaced by CR15 (THINK.r11 48): the behavior asked by revisions 9 and 10 is taken back; every test of the installation passes.",
+      "verification": {
+        "kind": "command",
+        "instruction": "python -m unittest discover -s skills/agent-workflow/tests -p test_install.py",
+        "expected_result": "exit 0, every test passing",
+        "match": {
+          "exit_code": 0
+        }
+      }
+    },
+    {
+      "id": "CR14",
+      "condition": "THINK.r10 45: version 2.2.1 in VERSION, manifest, changelog and guide; wf upgrade recognises a copy of 2.2.0 made by hand, with a test.",
+      "verification": {
+        "kind": "command",
+        "instruction": "python skills/agent-workflow/wf.py version",
+        "expected_result": "2.2.1",
+        "match": {
+          "exit_code": 0,
+          "regex": "\\b2\\.2\\.1\\b"
+        }
+      }
+    },
+    {
+      "id": "CR15",
+      "condition": "THINK.r11 48-50: wf adopt refuses as in 2.2.0 next to skills with names of the method, also when only the main file is a link (R122); the guide says what to do when they are of the project, and a test follows it to the end; run also with links refused.",
+      "verification": {
+        "kind": "command",
+        "instruction": "python -m unittest discover -s skills/agent-workflow/tests -p test_install.py",
+        "expected_result": "exit 0, every test passing",
+        "match": {
+          "exit_code": 0
+        }
+      }
+    }
+  ],
+  "approval": {
+    "status": "pending",
+    "evidence": null
+  },
+  "payload": {
+    "plan_ref": "PLAN",
+    "step_id": "H4-VERIFY",
+    "status": "PASS",
+    "correction_cycles": 0,
+    "changed_paths": [
+      "WORKFLOW_HANDOFFS/review-rules/evidence/H4-VERIFY.AC3.r1.json",
+      "WORKFLOW_HANDOFFS/review-rules/evidence/H4-VERIFY.AC6.r1.json",
+      "WORKFLOW_HANDOFFS/review-rules/evidence/H4-VERIFY.AC7.r1.json",
+      "WORKFLOW_HANDOFFS/review-rules/evidence/H4-VERIFY.CR10.r1.json",
+      "WORKFLOW_HANDOFFS/review-rules/evidence/H4-VERIFY.CR11.r1.json",
+      "WORKFLOW_HANDOFFS/review-rules/evidence/H4-VERIFY.CR12.r1.json",
+      "WORKFLOW_HANDOFFS/review-rules/evidence/H4-VERIFY.CR13.r1.json",
+      "WORKFLOW_HANDOFFS/review-rules/evidence/H4-VERIFY.CR14.r1.json",
+      "WORKFLOW_HANDOFFS/review-rules/evidence/H4-VERIFY.CR15.r1.json",
+      "WORKFLOW_HANDOFFS/review-rules/evidence/H4-VERIFY.CR3.r1.json",
+      "WORKFLOW_HANDOFFS/review-rules/evidence/H4-VERIFY.CR5.r1.json",
+      "WORKFLOW_HANDOFFS/review-rules/evidence/H4-VERIFY.CR6.r1.json",
+      "WORKFLOW_HANDOFFS/review-rules/evidence/H4-VERIFY.CR7.r1.json",
+      "WORKFLOW_HANDOFFS/review-rules/evidence/H4-VERIFY.REG2.r1.json"
+    ],
+    "results": [
+      {
+        "criterion_ref": "AC3",
+        "status": "PASS",
+        "evidence": "exit_code=0; output_sha256=899cb243c79cdd5dba94c0d837e103f2470bde58e60a6e74e3a2da8c7e8d7f6b. CI green on Linux and Windows for the pushed commit; the criteria of the reopened steps repeated.",
+        "evidence_ref": {
+          "path": "WORKFLOW_HANDOFFS/review-rules/evidence/H4-VERIFY.AC3.r1.json",
+          "sha256": "3739a5bc32afacd1f6104e8669e3d8304331f5486a2573f903753d74c68788db"
+        }
+      },
+      {
+        "criterion_ref": "AC6",
+        "status": "PASS",
+        "evidence": "exit_code=0; output_sha256=9723e9b33ed29233e25ee668e5ddd9bea69064a0ff137a2e38288c632ad0f2f6. CI green on Linux and Windows for the pushed commit; the criteria of the reopened steps repeated.",
+        "evidence_ref": {
+          "path": "WORKFLOW_HANDOFFS/review-rules/evidence/H4-VERIFY.AC6.r1.json",
+          "sha256": "a9fea6220e4b609a427c75e69e1645a92d8785de48cb206fa8d22a14f48aef80"
+        }
+      },
+      {
+        "criterion_ref": "AC7",
+        "status": "PASS",
+        "evidence": "exit_code=0; output_sha256=cc8dbb3ffb962939990ffa43e8cae555bf285bc37651bf320dfc5e10be545ded. CI green on Linux and Windows for the pushed commit; the criteria of the reopened steps repeated.",
+        "evidence_ref": {
+          "path": "WORKFLOW_HANDOFFS/review-rules/evidence/H4-VERIFY.AC7.r1.json",
+          "sha256": "07115a9e6e269c10471bc5731bc2c9c7e94c068f9020ebd6682132cc44148697"
+        }
+      },
+      {
+        "criterion_ref": "CR10",
+        "status": "PASS",
+        "evidence": "exit_code=0; output_sha256=b0e54297d2074b087fb36430f4eb081e5ec374ff44f7c0d628f0829a4d4529b7. CI green on Linux and Windows for the pushed commit; the criteria of the reopened steps repeated.",
+        "evidence_ref": {
+          "path": "WORKFLOW_HANDOFFS/review-rules/evidence/H4-VERIFY.CR10.r1.json",
+          "sha256": "fec8e6425a84ffc089dfa4855f2bf6288405ec6e992f8e756f87a06025c9b88f"
+        }
+      },
+      {
+        "criterion_ref": "CR11",
+        "status": "PASS",
+        "evidence": "exit_code=0; output_sha256=f935398977c66a33765f4e26317ab8d7da10d0f7677bc0ae20879231f28dddff. CI green on Linux and Windows for the pushed commit; the criteria of the reopened steps repeated.",
+        "evidence_ref": {
+          "path": "WORKFLOW_HANDOFFS/review-rules/evidence/H4-VERIFY.CR11.r1.json",
+          "sha256": "44fb875a6524bc03fda51dbd6ec732e515ccdb12cd08b3099cd6270a6b4880b3"
+        }
+      },
+      {
+        "criterion_ref": "CR12",
+        "status": "PASS",
+        "evidence": "exit_code=0; output_sha256=81b2bd4ea98c8db66554fbc8d7637a1a69a130f331feb732b75caab4c4868fd5. CI green on Linux and Windows for the pushed commit; the criteria of the reopened steps repeated.",
+        "evidence_ref": {
+          "path": "WORKFLOW_HANDOFFS/review-rules/evidence/H4-VERIFY.CR12.r1.json",
+          "sha256": "9b5f18ab7c0701524b4970582f83a5a4684a2098d836ac950568bf5e179cc4e1"
+        }
+      },
+      {
+        "criterion_ref": "CR13",
+        "status": "PASS",
+        "evidence": "exit_code=0; output_sha256=588fd7727e13c0f1a733e294f35d45636dccfebc713b0ffb300613030ed87f98. CI green on Linux and Windows for the pushed commit; the criteria of the reopened steps repeated.",
+        "evidence_ref": {
+          "path": "WORKFLOW_HANDOFFS/review-rules/evidence/H4-VERIFY.CR13.r1.json",
+          "sha256": "6c95957babe392d89b938e6de0b0356b5ce5ece3d544ab14511e5147a8836c54"
+        }
+      },
+      {
+        "criterion_ref": "CR14",
+        "status": "PASS",
+        "evidence": "exit_code=0; output_sha256=594d430b577b443d42a8c2e4e803181dce43cd34e39ab553568da413530594de. CI green on Linux and Windows for the pushed commit; the criteria of the reopened steps repeated.",
+        "evidence_ref": {
+          "path": "WORKFLOW_HANDOFFS/review-rules/evidence/H4-VERIFY.CR14.r1.json",
+          "sha256": "3a743ab46d0b49243f7ba1c65f6c30b6ed79071bae551310d5c40337f497a6ff"
+        }
+      },
+      {
+        "criterion_ref": "CR15",
+        "status": "PASS",
+        "evidence": "exit_code=0; output_sha256=78f7a397b4ecc23f0a56f026cc4b329bbb1c6e25a04c1896feb181d436d51339. CI green on Linux and Windows for the pushed commit; the criteria of the reopened steps repeated.",
+        "evidence_ref": {
+          "path": "WORKFLOW_HANDOFFS/review-rules/evidence/H4-VERIFY.CR15.r1.json",
+          "sha256": "9a0239132205c83bfd50b2ded953150aa545299f6cc8136b1990337b23426ab5"
+        }
+      },
+      {
+        "criterion_ref": "CR3",
+        "status": "PASS",
+        "evidence": "exit_code=0; output_sha256=49312a62eea9243ba7c7d3ba2452361e0e1131587fd2ff790c44a8cea47dbdb5. CI green on Linux and Windows for the pushed commit; the criteria of the reopened steps repeated.",
+        "evidence_ref": {
+          "path": "WORKFLOW_HANDOFFS/review-rules/evidence/H4-VERIFY.CR3.r1.json",
+          "sha256": "080ab570974448b0ff44af67c928136c31450ff86b9940eea32b7e8e102b57a9"
+        }
+      },
+      {
+        "criterion_ref": "CR5",
+        "status": "PASS",
+        "evidence": "exit_code=0; output_sha256=cc8dbb3ffb962939990ffa43e8cae555bf285bc37651bf320dfc5e10be545ded. CI green on Linux and Windows for the pushed commit; the criteria of the reopened steps repeated.",
+        "evidence_ref": {
+          "path": "WORKFLOW_HANDOFFS/review-rules/evidence/H4-VERIFY.CR5.r1.json",
+          "sha256": "9dfd2c4e2666b4da38fef87492979fa6b56736a27ef6531fad98a99f30717f43"
+        }
+      },
+      {
+        "criterion_ref": "CR6",
+        "status": "PASS",
+        "evidence": "exit_code=0; output_sha256=db056d9c6e4ab97e796e2fbbf9e3e8caafb9f28655c77855bb4c19b16af5859e. CI green on Linux and Windows for the pushed commit; the criteria of the reopened steps repeated.",
+        "evidence_ref": {
+          "path": "WORKFLOW_HANDOFFS/review-rules/evidence/H4-VERIFY.CR6.r1.json",
+          "sha256": "bac04ae3bdbb888b4b6d91932fea024fcd5216b41592d0dc8e995e1f9584f19a"
+        }
+      },
+      {
+        "criterion_ref": "CR7",
+        "status": "PASS",
+        "evidence": "exit_code=0; output_sha256=dd59d9d29ea045f1d7a984dbcde4a13b6b63190de8a7bffd04f2ad54eecf2f48. CI green on Linux and Windows for the pushed commit; the criteria of the reopened steps repeated.",
+        "evidence_ref": {
+          "path": "WORKFLOW_HANDOFFS/review-rules/evidence/H4-VERIFY.CR7.r1.json",
+          "sha256": "73f955e439fbe0f285f9ef49b800fd33bd3d4f34e0abee9c284cd70e81a37659"
+        }
+      },
+      {
+        "criterion_ref": "REG2",
+        "status": "PASS",
+        "evidence": "exit_code=0; output_sha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855. CI green on Linux and Windows for the pushed commit; the criteria of the reopened steps repeated.",
+        "evidence_ref": {
+          "path": "WORKFLOW_HANDOFFS/review-rules/evidence/H4-VERIFY.REG2.r1.json",
+          "sha256": "9544d77600681987057e3035f8149b8018902abdb73cf16c7c9c896058e20225"
+        }
+      }
+    ],
+    "next_step": null
+  },
+  "next_action": "Human reviews the report; the next step starts only on an explicit go-ahead."
+}

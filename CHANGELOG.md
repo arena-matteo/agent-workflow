@@ -1,5 +1,17 @@
 # Changelog — Agent Workflow
 
+## [2.2.1] — The review explained
+
+**Compatibility.** Formats, commands, approvals and the rules of the review are those of 2.2.0; every earlier plan, round and closing stays valid.
+
+### Added
+- The user guide explains the review round by round.
+- `wf upgrade` recognises an untracked copy of 2.2.0 (`history/legacy-2.2.0.zip`).
+- The adoption guide says what to do when `wf adopt` refuses because of skills of your own project with a name of the method (#15): remove the link to the main skill, adopt, put the link back; they are kept. The refusal itself does not change: telling such a skill from an old one by its text let old copies through.
+
+### Fixed
+- `wf adopt` said nothing of another copy whose main file (`agent-workflow/SKILL.md`, for the skills) is a link to the adopted one, instead of its folder.
+
 ## [2.2.0] — Rules of the review rounds
 
 **Compatibility.** Schemas 1.0 and 2.0, the validator, approvals, reports and the certifier are byte-identical to 2.1.0. Plans, review rounds and closings written earlier stay valid: rounds of record version 1.0 keep their meaning (fields that 1.1 added are ignored there), the new rules apply to rounds of 1.1, written by `check_review.py start` from this version on.
