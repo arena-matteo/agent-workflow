@@ -116,7 +116,7 @@ Every prompt declares a context budget: hand over near **50%** of the window, st
 ```sh
 git clone https://github.com/arena-matteo/agent-workflow.git
 cd agent-workflow
-python skills/agent-workflow/wf.py version     # prints 2.2.0
+python skills/agent-workflow/wf.py version     # prints 2.2.1
 python skills/agent-workflow/wf.py selftest    # unit tests + documentation consistency checks
 ```
 

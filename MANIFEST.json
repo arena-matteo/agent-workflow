@@ -1,6 +1,6 @@
 {
   "manifest_version": 1,
-  "method_version": "2.2.0",
+  "method_version": "2.2.1",
   "files": [
     {
       "path": ".github/workflows/ci.yml",
@@ -34,8 +34,8 @@
       "path": "CHANGELOG.md",
       "role": "doc",
       "install": false,
-      "sha256": "649f183ff0be35174c4e0a6708cba03b52eb06e9025244e74a9f6ec057ecba11",
-      "bytes": 19437
+      "sha256": "cd8bbba70a5704cfc8ef46c347ca8548945f857c9165c0be2ca3e1c1fd32e91d",
+      "bytes": 19967
     },
     {
       "path": "INDEX.md",
@@ -83,7 +83,7 @@
       "path": "VERSION",
       "role": "meta",
       "install": false,
-      "sha256": "c4a2383a03bdb6739d16a0e24058e4b9c7da4e63d203e0be2f448868cc03c530",
+      "sha256": "fe650098093fad42070e8a2cacfb216a6c416af57bd26dd6ff479fef69f8bc71",
       "bytes": 6
     },
     {
@@ -125,8 +125,8 @@
       "path": "history/known-versions.json",
       "role": "history",
       "install": false,
-      "sha256": "9c981251463c692d6d56e46718354ee20ddce335ddec60ba8f48a583f96f6246",
-      "bytes": 34508
+      "sha256": "2f676e2b2b33dc4829f082937099547164f291b09abed9194d1f4206d13a26df",
+      "bytes": 47889
     },
     {
       "path": "history/legacy-1.5.2.zip",
@@ -150,6 +150,14 @@
       "install": false,
       "sha256": "987ca0ab6a9a3f39182c0dfee27b9031a853d4d98641d3112c902d0ac9236d11",
       "bytes": 481076,
+      "binary": true
+    },
+    {
+      "path": "history/legacy-2.2.0.zip",
+      "role": "history",
+      "install": false,
+      "sha256": "cc65df87fa0088a25b0e49a6718a19d3eb4a2252ebce8084bb9ecd257e5c2bb1",
+      "bytes": 506369,
       "binary": true
     },
     {
@@ -345,8 +353,8 @@
       "path": "skills/agent-workflow/tests/test_install.py",
       "role": "skill",
       "install": true,
-      "sha256": "564a114f17d13fab0cd87644d02d305fe1e2fc6895f3817c2debbcfe8c1464aa",
-      "bytes": 163405
+      "sha256": "0e4463f50504ab211e62b31eab8d9b2116db873823616a2d1612e9d4e0f1f7e1",
+      "bytes": 164456
     },
     {
       "path": "skills/agent-workflow/tests/test_layout.py",

@@ -1,5 +1,16 @@
 # Changelog — Agent Workflow
 
+## [2.2.1] — Skills of the project next to a linked method
+
+**Compatibility.** Formats, commands, approvals and the rules of the review are those of 2.2.0; every earlier plan, round and closing stays valid.
+
+### Added
+- The user guide explains the review round by round.
+- `wf upgrade` recognises an untracked copy of 2.2.0 (`history/legacy-2.2.0.zip`).
+
+### Fixed
+- `wf adopt --apply` refused next to a skill of the project with a name of the method (for example `create-plan`), in a folder where the main skill is only a link to the adopted one. There the text of the other skills now decides: it refuses if one holds at least half of a released one, also when it was installed for other folders or edited, or cannot be read; otherwise it warns and goes on (#15).
+
 ## [2.2.0] — Rules of the review rounds
 
 **Compatibility.** Schemas 1.0 and 2.0, the validator, approvals, reports and the certifier are byte-identical to 2.1.0. Plans, review rounds and closings written earlier stay valid: rounds of record version 1.0 keep their meaning (fields that 1.1 added are ignored there), the new rules apply to rounds of 1.1, written by `check_review.py start` from this version on.
@@ -13,13 +24,12 @@
 - **Reservations forbidden by the project**: with `{"forbid_reservations": true}` in the optional file `.agent-workflow/review.json`, `check_review.py check` and `close` fail on an important finding accepted and on a file accepted without a review of its last form. Without the file nothing changes.
 - **Reviews started over**: the optional file `WORKFLOW_HANDOFFS/<slug>/review-folders.json`, decided by a human, names the folder that replaces another; `pending` reads it, does not judge the replaced folder and says so.
 - **Clean restart** for versions older than 1.5.x, in the upgrade and adoption guides.
-- The user guide explains the review round by round.
 - `wf upgrade` recognises an untracked copy of 2.1.0 (`history/legacy-2.1.0.zip`).
 
 ### Changed
 - The review step goes before the human's own trial; the reviewer gets the files of the round as explicit targets; a round is opened only when the corrections pass their checks; the work of the review step is committed after its report.
 - The review criterion is the exit code of `check_review.py check <slug>`, no longer a regex on the printed text, which also matched the same words inside a note. As before, it accepts the reservations that a named human accepted; the report of the step lists them.
-- `wf adopt --apply` refuses, and changes nothing, when the skills of the method are in others of the usual folders (2.1.0 only reported it); the output says `refused` and the exit code is 1. When only agents or instructions with the names of the method are there, it warns and goes on, because they may be files of the project. Links to the adopted files are not another copy; next to a main skill that is such a link, skills with names of the method are judged by their text: one that holds at least half of a released one is refused, any other gives a warning. What to do is in ADOPTION_GUIDE.md, "An earlier copy in other folders".
+- `wf adopt --apply` refuses, and changes nothing, when the skills of the method are in others of the usual folders (2.1.0 only reported it); the output says `refused` and the exit code is 1. When only agents or instructions with the names of the method are there, it warns and goes on, because they may be files of the project. Links to the adopted files are not another copy. What to do is in ADOPTION_GUIDE.md, "An earlier copy in other folders".
 - Known limits: `wf adopt` does not notice a leftover without its main file (`executor.agent.md`, `create-prompt.instructions.md`, `agent-workflow/SKILL.md`); `wf upgrade` of a copy without `.agent-workflow/` takes, as before, the first place found for each category (the root, `.github/`, `.claude/`) and does not mention a second copy.
 - `check_review.py` follows no link inside a task: a link to a folder blocks `pending`, and a review folder cannot be one.
 

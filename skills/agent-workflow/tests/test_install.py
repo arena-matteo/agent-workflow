@@ -2563,6 +2563,23 @@ class RealTemplateTests(unittest.TestCase):
             with (self.target / installed_path(rel, layout)).open("ab") as stream:
                 stream.write(line)
 
+    def test_every_earlier_version_copied_by_hand_is_recognised(self):
+        source = inst_state.load_source(REAL_ROOT)
+        versions = [version for version in source.known_versions() if version != "1.5.2"]
+        self.assertIn("2.2.0", versions)
+        self.assertNotIn(source.version, versions)
+        for version in versions:
+            with self.subTest(version=version):
+                shutil.rmtree(str(self.target), False, _force_remove)
+                self.target.mkdir()
+                for name in source.known_files(version):
+                    if name.split("/")[0] in ("agents", "instructions", "skills"):
+                        path = self.target / installed_path(name, GITHUB)
+                        path.parent.mkdir(parents=True, exist_ok=True)
+                        path.write_bytes(source.legacy_content(version, name))
+                plan = engine.plan_upgrade(REAL_ROOT, self.target, {})
+                self.assertEqual((plan.legacy["label"], plan.legacy["exact"], plan.legacy["modified"]), (version, True, 0))
+
     def test_a_2_0_0_copied_by_hand_is_recognised_and_upgraded(self):
         for layout, rendered in ((TEMPLATE, False), (GITHUB, False), (GITHUB, True)):
             with self.subTest(layout=layout.name, rendered=rendered):
