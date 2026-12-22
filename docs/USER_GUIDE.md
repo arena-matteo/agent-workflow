@@ -92,7 +92,7 @@ The Planner computes a risk level per step (LOW / MEDIUM / HIGH) following [appr
 
 ### Independent review
 
-The risk level also decides whether the work is reviewed before it is integrated, by a tool, an agent in a fresh session or a person that did not write it: LOW optional, MEDIUM by default, HIGH always. A MEDIUM plan without a review says why, and you read it before approving. Each round is a file in `WORKFLOW_HANDOFFS/<slug>/review/`; `check_review.py check <slug>` passes only when every changed file was reviewed in its present form and no important finding is open. The files are those the steps changed, taken from their reports; an edit made outside a step is not noticed. `check_review.py close <slug>`, after the last report, records that the work is finished: later tasks may then change the same files. It proves that the review is recorded and current, not that it was good. Details: [independent-review](../skills/independent-review/SKILL.md).
+The risk level also decides whether the work is reviewed before it is integrated, by a tool, an agent in a fresh session or a person that did not write it: LOW optional, MEDIUM by default, HIGH always. A MEDIUM plan without a review says why, and you read it before approving. Each round is a file in `WORKFLOW_HANDOFFS/<slug>/review/`; `check_review.py check <slug>` passes only when every changed file was reviewed in its present form and no important finding is open. The files are those the steps changed, taken from their reports; an edit made outside a step is not noticed. `check_review.py close <slug>`, after the last report, records that the work is finished: later tasks may then change the same files. It proves that the review is recorded and current, not that it was good. Each finding says whether a correction caused it: from round 3 such a defect asks for a different approach instead of another patch; from round 6 you may defer a pre-existing defect to an issue, and `check_review.py pending` keeps the work from being promoted until a later round fixes it. Details: [independent-review](../skills/independent-review/SKILL.md).
 
 ### Context budget
 
@@ -116,7 +116,7 @@ Every prompt declares a context budget: hand over near **50%** of the window, st
 ```sh
 git clone https://github.com/arena-matteo/agent-workflow.git
 cd agent-workflow
-python skills/agent-workflow/wf.py version     # prints 2.1.0
+python skills/agent-workflow/wf.py version     # prints 2.2.0
 python skills/agent-workflow/wf.py selftest    # unit tests + documentation consistency checks
 ```
 
@@ -305,7 +305,7 @@ Run `wf <command> -h` for every option. Exit codes: `0` ok, `1` findings / verif
 | Approval (human only) | `wf approve` |
 | Step flow (Executor) | `wf step start`, `wf check`, `wf report`, `wf step finish`, `wf step status` |
 | Orientation | `wf status`, `wf next` |
-| Independent review | `check_review.py start`, `check_review.py check`, `check_review.py close` |
+| Independent review | `check_review.py start`, `check_review.py check`, `check_review.py close`, `check_review.py pending` |
 | Change assurance | `wf replan`, `wf run-suite`, `certify_change.py` |
 | Install engine | `wf detect`, `wf adopt`, `wf upgrade`, `wf adopt-task`, `wf rollback`, `wf uninstall`, `wf doctor` |
 | Harness | `wf hooks`, `wf render-agents` |

@@ -1,0 +1,12 @@
+FAIL: test_a_reopened_deferral_keeps_its_issue_and_the_closing_agrees_with_pending
+FAIL: test_a_wrong_deferral_can_be_corrected_by_a_later_round
+FAIL: test_an_approach_change_is_described
+FAIL: test_an_approach_change_is_described
+FAIL: test_rule_1_does_not_apply_to_a_finding_accepted_by_a_person
+FAIL: test_rule_1_needs_an_approach_change_that_names_the_finding
+FAIL: test_start_writes_only_the_fields_of_a_finding
+Ran 76 tests in 0.775s
+FAILED
+FAIL: test_adopting_in_other_folders_is_refused_on_apply_and_changes_nothing
+Ran 8 tests in 0.404s
+FAILED

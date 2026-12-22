@@ -1,0 +1,162 @@
+Trials of method 2.2.0 on copies of projects (plan r2, S5), Linux. Each is applied and rolled back.
+== project without the method, .github: wf adopt --layout github
+   apply exit 0
+   summary: add 103, context-create 1, state-write 1
+   task files unchanged: yes (0 files)
+   after: installed:      yes, method 2.2.0, github layout
+   checker installed: yes
+   pending after install: exit 0, PENDING: none
+   doctor: doctor: 0 problem(s), 0 warning(s)
+   rollback exit 0: identical
+== folder without the method, .claude: wf adopt --agents-dir .claude/agents --skills-dir .claude/skills --instructions-dir .claude/instructions
+   apply exit 0
+   summary: add 103, context-create 1, state-write 1
+   task files unchanged: yes (0 files)
+   after: installed:      yes, method 2.2.0, custom layout
+   checker installed: yes
+   pending after install: exit 0, PENDING: none
+   doctor: doctor: 0 problem(s), 0 warning(s)
+   rollback exit 0: identical
+== real project C (2.1.0 installed): wf upgrade 
+   current:  method 2.1.0 (install.json)
+   apply exit 0
+   summary: noop 88, replace 14, report-update 1, state-write 1
+   task files unchanged: yes (1548 files)
+   after: installed:      yes, method 2.2.0, template layout
+   checker installed: yes
+   pending after install: exit 0, PENDING: none
+   doctor: doctor: 0 problem(s), 0 warning(s)
+   rollback exit 0: identical
+== 2.1.0 installed: wf upgrade 
+   current:  method 2.1.0 (install.json)
+   apply exit 0
+   summary: add 1, noop 87, replace 14, state-write 1
+   task files unchanged: yes (0 files)
+   after: installed:      yes, method 2.2.0, template layout
+   checker installed: yes
+   pending after install: exit 0, PENDING: none
+   doctor: doctor: 0 problem(s), 0 warning(s)
+   rollback exit 0: identical
+== 2.1.0 installed, customized agent: wf upgrade 
+   current:  method 2.1.0 (install.json)
+   apply exit 1
+   summary: add 1, conflict-new 1, noop 87, replace 13, state-write 1
+   FINDING: conflict: agents/planner.agent.md was kept; review agents/planner.agent.md.new
+   task files unchanged: yes (0 files)
+   after: installed:      yes, method 2.2.0, template layout
+   checker installed: yes
+   pending after install: exit 0, PENDING: none
+   doctor: doctor: 1 problem(s), 1 warning(s)
+   rollback exit 0: identical
+== 2.1.0 copied by hand: wf upgrade 
+   current:  earlier install without state file: 2.1.0, 101 pristine / 0 modified / 0 missing of 101 known files
+   apply exit 0
+   summary: add 1, noop 87, replace 14, state-write 1
+   task files unchanged: yes (0 files)
+   after: installed:      yes, method 2.2.0, template layout
+   checker installed: yes
+   pending after install: exit 0, PENDING: none
+   doctor: doctor: 0 problem(s), 1 warning(s)
+   rollback exit 0: identical
+== 2.1.0 copied by hand, customized agent: wf upgrade 
+   current:  earlier install without state file: 2.1.0, 100 pristine / 1 modified / 0 missing of 101 known files
+   apply exit 1
+   summary: add 1, conflict-new 1, noop 87, replace 13, state-write 1
+   FINDING: conflict: agents/planner.agent.md was kept; review agents/planner.agent.md.new
+   task files unchanged: yes (0 files)
+   after: installed:      yes, method 2.2.0, template layout
+   checker installed: yes
+   pending after install: exit 0, PENDING: none
+   doctor: doctor: 1 problem(s), 2 warning(s)
+   rollback exit 0: identical
+== 2.0.0 installed: wf upgrade 
+   current:  method 2.0.0 (install.json)
+   apply exit 0
+   summary: add 5, noop 86, replace 11, state-write 1
+   task files unchanged: yes (0 files)
+   after: installed:      yes, method 2.2.0, template layout
+   checker installed: yes
+   pending after install: exit 0, PENDING: none
+   doctor: doctor: 0 problem(s), 0 warning(s)
+   rollback exit 0: identical
+== 2.0.0 copied by hand: wf upgrade 
+   current:  earlier install without state file: 2.0.0, 97 pristine / 0 modified / 0 missing of 97 known files
+   apply exit 0
+   summary: add 5, noop 86, replace 11, state-write 1
+   task files unchanged: yes (0 files)
+   after: installed:      yes, method 2.2.0, template layout
+   checker installed: yes
+   pending after install: exit 0, PENDING: none
+   doctor: doctor: 0 problem(s), 1 warning(s)
+   rollback exit 0: identical
+== 1.5.2: wf upgrade 
+   current:  earlier install without state file: 1.5.2, 32 pristine / 0 modified / 0 missing of 32 known files
+   apply exit 0
+   summary: add 71, noop 3, remove-obsolete 1, replace 28, state-write 1
+   task files unchanged: yes (0 files)
+   after: installed:      yes, method 2.2.0, template layout
+   checker installed: yes
+   pending after install: exit 0, PENDING: none
+   doctor: doctor: 0 problem(s), 1 warning(s)
+   rollback exit 0: identical
+== real project A (older than 1.5.2): wf upgrade 
+   current:  earlier install without state file: ~1.0.x (approx.), 7 pristine / 10 modified / 15 missing of 32 known files
+   apply exit 0
+   summary: add 86, block-update 1, legacy-replace 9, noop 2, remove-obsolete 1, replace 5, state-write 1
+   task files unchanged: yes (76 files)
+   after: installed:      yes, method 2.2.0, custom layout
+   checker installed: yes
+   pending after install: exit 0, PENDING: none
+   doctor: doctor: 0 problem(s), 1 warning(s)
+   rollback exit 0: identical
+== real project B (older than 1.5.2): wf upgrade 
+   current:  earlier install without state file: ~1.0.x (approx.), 7 pristine / 10 modified / 15 missing of 32 known files
+   apply exit 0
+   summary: add 86, block-update 1, legacy-replace 9, noop 2, remove-obsolete 1, replace 5, state-write 1
+   task files unchanged: yes (55 files)
+   after: installed:      yes, method 2.2.0, template layout
+   checker installed: yes
+   pending after install: exit 0, PENDING: none
+   doctor: doctor: 0 problem(s), 1 warning(s)
+   rollback exit 0: identical
+== 2.0.0 copied by hand, adopted in other folders: wf adopt --layout github
+   apply exit 1
+   summary: add 103, context-create 1, state-write 1
+   FINDING: an earlier install of the method was found in skills (2.0.0); this adoption would add a second copy in .github/skills: use `wf upgrade` instead
+   task files unchanged: yes (0 files)
+   project unchanged after the refusal: yes
+== real project A (older than 1.5.2), adopted in other folders: wf adopt --layout github
+   current:  earlier install without state file: unknown, 0 pristine / 5 modified / 96 missing of 101 known files
+   apply exit 1
+   summary: add 98, block-update 1, conflict-new 5, context-create 1, state-write 1
+   FINDING: an earlier install of the method was found in skills (~1.0.x (approx.)); this adoption would add a second copy in .github/skills: use `wf upgrade` instead
+   FINDING: conflict: .github/agents/executor.agent.md was kept; review .github/agents/executor.agent.md.new
+   FINDING: conflict: .github/agents/mcp-agent.agent.md was kept; review .github/agents/mcp-agent.agent.md.new
+   FINDING: conflict: .github/agents/planner.agent.md was kept; review .github/agents/planner.agent.md.new
+   FINDING: conflict: .github/agents/prompter.agent.md was kept; review .github/agents/prompter.agent.md.new
+   FINDING: conflict: .github/agents/promptizer.agent.md was kept; review .github/agents/promptizer.agent.md.new
+   task files unchanged: yes (76 files)
+   project unchanged after the refusal: yes
+== clean restart, real project A (older than 1.5.2)
+   before: installed:      earlier install without state file: ~1.0.x (approx.) (custom layout, approximate)
+   removed the method folders named by wf detect --json (legacy.categories): .github/agents, instructions, skills
+   after removal: installed:      no
+   adopt --apply exit 0; summary: add 103, block-update 1, context-create 1, state-write 1
+   after: installed:      yes, method 2.2.0, template layout
+   task files unchanged: yes (76 files)
+   context file unchanged: yes (the project had none: adopt wrote a draft)
+   doctor: doctor: 0 problem(s), 1 warning(s)
+   way back: git shows 45 changed paths against the commit of point 2
+== review rounds of earlier tasks, read by the new checker (record 1.0)
+   this repository, task of 2.1.0, folder review-r3: REVIEW: PASS (exit 0)
+   this repository, superseded folder review: REVIEW: FAIL (exit 1)
+   this repository, superseded folder review-r2: REVIEW: FAIL (exit 1)
+   real project C, paused task: REVIEW: FAIL (exit 1)
+   pending, this repository: PENDING: none (exit 0)
+   pending, real project C: PENDING: none (exit 0)
+
+Notes
+- A first run of these trials (same day) compared the copies with their own Python bytecode, written by the checker it launched inside them: every rollback then showed only __pycache__ files. The record above ignores __pycache__.
+- In the first run the clean restart removed fixed folders (agents, instructions, skills) instead of those named by wf detect; the agents of real project A live in .github/agents and were left, and wf detect still reported an install. The upgrade guide now names legacy.categories of `wf detect --json` and asks to move out the user's own files first; the run above follows it.
+- Doctor problems in the two customized cases are the expected `.new` file left for the human to merge.
+- Full selftest: 786 tests, 0 problems (4 skipped: Windows only).

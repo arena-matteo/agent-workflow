@@ -1,0 +1,117 @@
+{
+  "record_version": "1.1",
+  "task_id": "review-rules",
+  "round": 7,
+  "created_at": "2026-12-22T11:43:34Z",
+  "plan": {
+    "path": "WORKFLOW_HANDOFFS/review-rules/plan.r2.approved.json",
+    "from_revision": 1
+  },
+  "reviewer": {
+    "kind": "tool",
+    "name": "/code-review high (Claude Code) on explicit file targets"
+  },
+  "compared": "the four listed files as in the working tree (round 7), given to the reviewer as explicit targets",
+  "limits": [
+    "The reviewer text mentions eight findings, its list holds six: only the six listed are recorded.",
+    "The reviewer did not name R21 and R22: their correction is proved by the tests named in their check, seen failing before it."
+  ],
+  "files": [
+    {
+      "path": "CHANGELOG.md",
+      "sha256": "31fd21802454b38037f35207ea6c6d3d07dfd64ae543477433543005c7498aa1"
+    },
+    {
+      "path": "skills/agent-workflow/tests/test_check_review.py",
+      "sha256": "8ec1c0b154e7d2ae64f002b3dc5deed774421a6b4bf5679e7da215ab789173ea"
+    },
+    {
+      "path": "skills/independent-review/SKILL.md",
+      "sha256": "699d0cd370ed7c9eb0efe3d3b5edba33b78db8d59e4ba60d43d34930e53fe31f"
+    },
+    {
+      "path": "skills/independent-review/check_review.py",
+      "sha256": "cdf379a4335e3ba4b927a2e67916216ba2f2ee63a320f962bbc5eae6c20742cc"
+    }
+  ],
+  "excluded": [],
+  "findings": [
+    {
+      "id": "R21",
+      "severity": "important",
+      "origin": "correction",
+      "from": "R20",
+      "path": "skills/independent-review/check_review.py",
+      "summary": "Rule 1 is avoided by lowering the finding to minor and marking it accepted without naming who accepted it.",
+      "status": "fixed",
+      "check": "skills/agent-workflow/tests/test_check_review.py::ReviewRulesTests::test_rule_1_is_not_avoided_by_lowering_and_accepting_without_a_name"
+    },
+    {
+      "id": "R22",
+      "severity": "important",
+      "origin": "correction",
+      "from": "R20",
+      "path": "skills/independent-review/check_review.py",
+      "summary": "Rule 1 is avoided by rejecting a finding that a round marked fixed without a check.",
+      "status": "fixed",
+      "check": "skills/agent-workflow/tests/test_check_review.py::ReviewRulesTests::test_rule_1_is_not_avoided_by_rejecting_a_finding_fixed_without_a_check"
+    },
+    {
+      "id": "R23",
+      "severity": "important",
+      "origin": "pre-existing",
+      "path": "skills/independent-review/check_review.py",
+      "summary": "Rule 1 is avoided when a finding caused by a correction appears before round 3 as minor and becomes important from round 3.",
+      "status": "open"
+    },
+    {
+      "id": "R24",
+      "severity": "important",
+      "origin": "pre-existing",
+      "path": "skills/independent-review/check_review.py",
+      "summary": "One approach change answers a finding for ever, also when the same finding is reopened as important after it.",
+      "status": "open"
+    },
+    {
+      "id": "R25",
+      "severity": "important",
+      "origin": "pre-existing",
+      "path": "skills/independent-review/check_review.py",
+      "summary": "pending prints PENDING: none with exit 0 when the WORKFLOW_HANDOFFS folder does not exist, for example with a wrong --root.",
+      "status": "open"
+    },
+    {
+      "id": "R26",
+      "severity": "important",
+      "origin": "pre-existing",
+      "path": "skills/independent-review/check_review.py",
+      "summary": "A round of record version 1.0 after rounds of 1.1 is accepted and avoids the origin and rule 1.",
+      "status": "open"
+    },
+    {
+      "id": "R27",
+      "severity": "important",
+      "origin": "pre-existing",
+      "path": "skills/independent-review/check_review.py",
+      "summary": "One unfinished round in any task stops pending without naming the task and hides the deferred findings of the others.",
+      "status": "open"
+    },
+    {
+      "id": "R28",
+      "severity": "important",
+      "origin": "pre-existing",
+      "path": "skills/independent-review/SKILL.md",
+      "summary": "The criterion regex also matches REVIEW: PASS inside a note, so it accepts a verdict with reservations.",
+      "status": "open"
+    }
+  ],
+  "acceptance": null,
+  "approach_change": {
+    "summary": "Approach 4, after R21 and R22: rule 1 has no exemption. The exemption for a finding never corrected and then rejected or accepted (brought by the corrections of R2 and R12) needed a definition of \"never corrected\" that each patch left avoidable; it is removed, not narrowed. Rule 1 now depends only on facts that later rounds cannot undo: caused by a correction, important in any round, first found from round 3.",
+    "approved_by": "semola",
+    "findings": [
+      "R21",
+      "R22"
+    ]
+  }
+}

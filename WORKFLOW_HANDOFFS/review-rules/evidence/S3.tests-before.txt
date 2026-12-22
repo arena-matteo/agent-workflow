@@ -1,0 +1,4 @@
+FAIL: test_adopting_in_other_folders_is_refused_on_apply_and_changes_nothing (tests.test_install.RealTemplateTests.test_adopting_in_other_folders_is_refused_on_apply_and_changes_nothing)
+AssertionError: {'.github': None, '.agent-workflow': None, [4371209 chars].\n'} != {'skills': None, 'instructions': None, 'age[1469067 chars].\n'}
+Ran 8 tests in 1.245s
+FAILED (failures=1)

@@ -1,0 +1,56 @@
+{
+  "record_version": "1.1",
+  "task_id": "review-rules",
+  "round": 3,
+  "created_at": "2026-12-21T21:52:51Z",
+  "plan": {
+    "path": "WORKFLOW_HANDOFFS/review-rules/plan.r2.approved.json",
+    "from_revision": 1
+  },
+  "reviewer": {
+    "kind": "tool",
+    "name": "/code-review high (Claude Code) on explicit file targets"
+  },
+  "compared": "git diff HEAD (corrections of rounds 1 and 2, base 5641470) of the six listed files, whole files read; review.r1.json and review.r2.json read for context",
+  "limits": [],
+  "files": [
+    {
+      "path": "CHANGELOG.md",
+      "sha256": "6ffc986259bc4ed30068d30f32d42e8d9515dd62ecaba5e4800ba5236f3f0753"
+    },
+    {
+      "path": "skills/agent-workflow/tests/test_check_review.py",
+      "sha256": "800e19d56fdd156752cd79817efc57c57b0056071c8c75226e1458814b01bea3"
+    },
+    {
+      "path": "skills/agent-workflow/tests/test_install.py",
+      "sha256": "67cfb2b1880e825f57c2df6e252ca39672fc06325619784f083fd320447e1654"
+    },
+    {
+      "path": "skills/agent-workflow/wflib/install.py",
+      "sha256": "d7bfcd21800d4f0595d6d28b9d418320c6b0f22e45d2723aaca4f5c4e9d67331"
+    },
+    {
+      "path": "skills/independent-review/SKILL.md",
+      "sha256": "0d1f89e573bcbf79f53219377e08f5d19dbf68bdfa25a218d8949570e1a179ce"
+    },
+    {
+      "path": "skills/independent-review/check_review.py",
+      "sha256": "ea01b4b7e68c3f051211d130c6c0cb0d94bbbf9102c14094cd490a19ac361d86"
+    }
+  ],
+  "excluded": [],
+  "findings": [
+    {
+      "id": "R14",
+      "severity": "important",
+      "origin": "correction",
+      "from": "R6",
+      "path": "skills/independent-review/check_review.py",
+      "summary": "A deferral made before round 6 fails the check for ever, also after a later round fixes the finding, while the skill says a wrong deferral can be corrected.",
+      "status": "fixed",
+      "check": "skills/agent-workflow/tests/test_check_review.py::ReviewRulesTests.test_a_deferral_before_round_6_is_judged_on_the_last_status"
+    }
+  ],
+  "acceptance": null
+}

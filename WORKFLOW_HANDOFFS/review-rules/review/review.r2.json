@@ -1,0 +1,127 @@
+{
+  "record_version": "1.1",
+  "task_id": "review-rules",
+  "round": 2,
+  "created_at": "2026-12-21T21:48:44Z",
+  "plan": {
+    "path": "WORKFLOW_HANDOFFS/review-rules/plan.r2.approved.json",
+    "from_revision": 1
+  },
+  "reviewer": {
+    "kind": "tool",
+    "name": "/code-review high (Claude Code) on explicit file targets"
+  },
+  "compared": "git diff HEAD (uncommitted corrections of round 1, base 5641470) of the six listed files, whole files read",
+  "limits": [
+    "The reviewer reported that its second look did not finish: only its first-pass findings are recorded."
+  ],
+  "files": [
+    {
+      "path": "skills/agent-workflow/references/validation.md",
+      "sha256": "488b280884315e69035c4111bfd31c9212b72bf6443c05da45fd9dca9c0bcc56"
+    },
+    {
+      "path": "skills/agent-workflow/tests/test_check_review.py",
+      "sha256": "d76884d7353ae0a78169ab4b02d9b91c3560ad190a43c69359199f2856dbeb2f"
+    },
+    {
+      "path": "skills/agent-workflow/tests/test_install.py",
+      "sha256": "74f5ba72cc50dc51e7d103c4299aee1424a2bffecc12ac87464b3deb657dd40b"
+    },
+    {
+      "path": "skills/agent-workflow/wflib/install.py",
+      "sha256": "b0e961efa2c34ea19c9eb6ee67ef62a5927f531e6df8e362b039c878e4754824"
+    },
+    {
+      "path": "skills/independent-review/SKILL.md",
+      "sha256": "fba2d250c2213a1b317f3f62cf2da6fc2baab73767fe37cbcfe35e9cd3d601a4"
+    },
+    {
+      "path": "skills/independent-review/check_review.py",
+      "sha256": "9ee3a669835f7e0287780d186d3224993c71078e074d369ee28bc8a0491a8578"
+    }
+  ],
+  "excluded": [],
+  "findings": [
+    {
+      "id": "R6",
+      "severity": "important",
+      "origin": "correction",
+      "path": "skills/independent-review/check_review.py",
+      "summary": "A deferral made by mistake (a minor finding, too early, without issue) marks the finding as deferred for ever: no later round can correct it.",
+      "status": "fixed",
+      "from": "R4",
+      "check": "skills/agent-workflow/tests/test_check_review.py::ReviewRulesTests.test_a_wrong_deferral_can_be_corrected_by_a_later_round"
+    },
+    {
+      "id": "R7",
+      "severity": "important",
+      "origin": "correction",
+      "path": "skills/independent-review/check_review.py",
+      "summary": "Any approach_change of any later round satisfies rule 1, also one written for another finding.",
+      "status": "fixed",
+      "from": "R3",
+      "check": "skills/agent-workflow/tests/test_check_review.py::ReviewRulesTests.test_rule_1_needs_an_approach_change_that_names_the_finding"
+    },
+    {
+      "id": "R8",
+      "severity": "important",
+      "origin": "correction",
+      "path": "skills/independent-review/check_review.py",
+      "summary": "pending prints None as the issue of a deferred finding that a later round reopened.",
+      "status": "fixed",
+      "from": "R4",
+      "check": "skills/agent-workflow/tests/test_check_review.py::ReviewRulesTests.test_a_reopened_deferral_keeps_its_issue_and_the_closing_agrees_with_pending"
+    },
+    {
+      "id": "R9",
+      "severity": "important",
+      "origin": "correction",
+      "path": "skills/independent-review/check_review.py",
+      "summary": "The closing lists only findings deferred now, while pending lists findings ever deferred and not fixed.",
+      "status": "fixed",
+      "from": "R4",
+      "check": "skills/agent-workflow/tests/test_check_review.py::ReviewRulesTests.test_a_reopened_deferral_keeps_its_issue_and_the_closing_agrees_with_pending"
+    },
+    {
+      "id": "R10",
+      "severity": "important",
+      "origin": "correction",
+      "path": "skills/agent-workflow/wflib/install.py",
+      "summary": "A refused wf adopt --apply ends with \"Add --apply to perform these actions\".",
+      "status": "fixed",
+      "from": "R1",
+      "check": "skills/agent-workflow/tests/test_install.py::RealTemplateTests.test_adopting_in_other_folders_is_refused_on_apply_and_changes_nothing"
+    },
+    {
+      "id": "R11",
+      "severity": "important",
+      "origin": "correction",
+      "path": "skills/agent-workflow/wflib/install.py",
+      "summary": "The JSON of a refused adoption says ok true next to refused true.",
+      "status": "rejected",
+      "from": "R1",
+      "reason": "Not a defect: in every wf install command ok is false only when the command is blocked by an error; outcomes with findings (conflicts, a refusal) keep ok true and give exit_code 1, as the refusal does, with refused true."
+    },
+    {
+      "id": "R12",
+      "severity": "important",
+      "origin": "correction",
+      "path": "skills/independent-review/check_review.py",
+      "summary": "Rule 1 asks for an approach change also for a finding accepted by a named human, which nobody corrects.",
+      "status": "fixed",
+      "from": "R2",
+      "check": "skills/agent-workflow/tests/test_check_review.py::ReviewRulesTests.test_rule_1_does_not_apply_to_a_finding_accepted_by_a_person"
+    },
+    {
+      "id": "R13",
+      "severity": "important",
+      "origin": "pre-existing",
+      "path": "skills/independent-review/check_review.py",
+      "summary": "start copies the computed keys of last_status (first_round and the deferral state) into the next round.",
+      "status": "fixed",
+      "check": "skills/agent-workflow/tests/test_check_review.py::ReviewRulesTests.test_start_writes_only_the_fields_of_a_finding"
+    }
+  ],
+  "acceptance": null
+}

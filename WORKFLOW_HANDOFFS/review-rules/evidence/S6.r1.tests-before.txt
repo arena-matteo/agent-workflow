@@ -1,0 +1,8 @@
+FAIL: test_a_deferred_finding_leaves_the_gate_only_when_fixed
+FAIL: test_rule_1_accepts_the_approach_change_in_a_later_round
+FAIL: test_rule_1_does_not_apply_to_a_finding_rejected_as_not_a_defect
+Ran 71 tests in 0.672s
+FAILED
+FAIL: test_adopting_in_other_folders_is_refused_on_apply_and_changes_nothing
+Ran 8 tests in 0.300s
+FAILED

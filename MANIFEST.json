@@ -1,6 +1,6 @@
 {
   "manifest_version": 1,
-  "method_version": "2.1.0",
+  "method_version": "2.2.0",
   "files": [
     {
       "path": ".github/workflows/ci.yml",
@@ -20,29 +20,29 @@
       "path": "ADOPTION_GUIDE.md",
       "role": "doc",
       "install": false,
-      "sha256": "ddfb5796bf0ccce16a4f314234bdd3a657cc3298c1ff1d370c38e22471aa8ee9",
-      "bytes": 10295
+      "sha256": "36792bcd2aa319e87fe9b71c1629a28da8ae7ec2b4e97364f9cc32ca0d9fbd32",
+      "bytes": 10471
     },
     {
       "path": "ARCHITECTURE.md",
       "role": "doc",
       "install": false,
-      "sha256": "841367838e59d0d7980ae4f5033f70f6a5dd7dd7a480a0a8d73e0d547c00e392",
-      "bytes": 16357
+      "sha256": "721e4ab8e93c08c7e3f40915b2be8338488c3d0bb51a0f3fdec75fe7fb2dae6d",
+      "bytes": 16547
     },
     {
       "path": "CHANGELOG.md",
       "role": "doc",
       "install": false,
-      "sha256": "fb0fea9d9446604f1a6b4adcd3d1742a57c5634607922852ad69cb2eb92f8aae",
-      "bytes": 14702
+      "sha256": "fd78f6856806eda4486507ad5f529a531d67370c8047c1d5760d7615185b8290",
+      "bytes": 17963
     },
     {
       "path": "INDEX.md",
       "role": "doc",
       "install": false,
-      "sha256": "91e505cad897bc1520f9042fa592eaba9db39e71a5e7780f03ea886154ae23b3",
-      "bytes": 8571
+      "sha256": "a49ffe4b806c6ecce6fa7bd816f29aab09e97736d0dab46e1f327387b34f7048",
+      "bytes": 8734
     },
     {
       "path": "INTEGRATED_FLOW_EXAMPLE.md",
@@ -69,29 +69,29 @@
       "path": "README.md",
       "role": "doc",
       "install": false,
-      "sha256": "eea81debff228aaaea9c9e7bdbda10e7ebd700ab80e473100986077d0fae0029",
-      "bytes": 17962
+      "sha256": "a51fdd1ed41a411313881672ce5c4277546f3d2d1e6aa59354853f2f09009913",
+      "bytes": 18382
     },
     {
       "path": "UPGRADE_GUIDE.md",
       "role": "doc",
       "install": false,
-      "sha256": "7f588457712bfffe2e33d70a8bf2dd59c699ab13ac4b85cb1a805b0da1b0ef4a",
-      "bytes": 6813
+      "sha256": "7331f4ecaaa445cfdd0b4e7f9d94e02c34d794fba41f819d37dda95854a6b504",
+      "bytes": 9592
     },
     {
       "path": "VERSION",
       "role": "meta",
       "install": false,
-      "sha256": "c89b87c262e9d5ffd20e73aac74a1772adcc9f5a21682cc33adcf5086e5fef5c",
+      "sha256": "c4a2383a03bdb6739d16a0e24058e4b9c7da4e63d203e0be2f448868cc03c530",
       "bytes": 6
     },
     {
       "path": "agents/executor.agent.md",
       "role": "agent",
       "install": true,
-      "sha256": "7576d598eaf127b3e084343e5a4ec49a93ca932c50e47adfb2504b591c8fbfc5",
-      "bytes": 9077
+      "sha256": "bd133ee13d58511d956104cdebe1c57dc6f2c7394074349f0d38237e13811a42",
+      "bytes": 9454
     },
     {
       "path": "agents/mcp-agent.agent.md",
@@ -104,8 +104,8 @@
       "path": "agents/planner.agent.md",
       "role": "agent",
       "install": true,
-      "sha256": "82aaeeb6aead86d5c9177824de6d61359eba4e69a67646786c7e19a2bdd300ba",
-      "bytes": 9947
+      "sha256": "4b12cab2670d00302de6b1482ff6e254d607767d12e94d18090717aaa973d204",
+      "bytes": 10036
     },
     {
       "path": "agents/prompter.agent.md",
@@ -125,8 +125,8 @@
       "path": "history/known-versions.json",
       "role": "history",
       "install": false,
-      "sha256": "416d484f6bf2ffc4cdc97fa8cca19068bf4ceb6ce6774ddb0e60ef40f6f9c571",
-      "bytes": 21127
+      "sha256": "9c981251463c692d6d56e46718354ee20ddce335ddec60ba8f48a583f96f6246",
+      "bytes": 34508
     },
     {
       "path": "history/legacy-1.5.2.zip",
@@ -142,6 +142,14 @@
       "install": false,
       "sha256": "bceeaa21ccfe674b917e8e74bff2716b8667cfa1cbd970e1e8151ebd84cda4c8",
       "bytes": 459086,
+      "binary": true
+    },
+    {
+      "path": "history/legacy-2.1.0.zip",
+      "role": "history",
+      "install": false,
+      "sha256": "987ca0ab6a9a3f39182c0dfee27b9031a853d4d98641d3112c902d0ac9236d11",
+      "bytes": 481076,
       "binary": true
     },
     {
@@ -162,8 +170,8 @@
       "path": "project-context.example.md",
       "role": "example",
       "install": false,
-      "sha256": "6df9b173ad4c73a0bffc8e951351cd644b5b75e49a1651aba17dd80dfaa261cf",
-      "bytes": 3161
+      "sha256": "1564f42f50f1010d93a7141f239a4b48c3b1148fad6a0b4e022ae6803e2e9437",
+      "bytes": 3361
     },
     {
       "path": "requirements.txt",
@@ -183,15 +191,15 @@
       "path": "skills/adoption-upgrade/SKILL.md",
       "role": "skill",
       "install": true,
-      "sha256": "61d9c50ca514294ce856d5acbd8a760d3408931935bb606574458b84e902ac60",
-      "bytes": 6213
+      "sha256": "fbbd7a4a20feedd972836b0c85561676521a9a4706b7ac45f0de7ed23516588a",
+      "bytes": 6829
     },
     {
       "path": "skills/agent-workflow/SKILL.md",
       "role": "skill",
       "install": true,
-      "sha256": "7fa00fd3d3ff277fbb0b45c2ea887989bb790103690e5c6e7673f4f5381beda6",
-      "bytes": 6289
+      "sha256": "9da9579f599d4a27cad4af949246c153d9e04906de784d0aa9dc5a52d68c6542",
+      "bytes": 6518
     },
     {
       "path": "skills/agent-workflow/handoff.example.json",
@@ -267,8 +275,8 @@
       "path": "skills/agent-workflow/references/validation.md",
       "role": "skill",
       "install": true,
-      "sha256": "589e6c5e3053b4dbf5e25098f986d62a6233220bbfe193f864978fb0b28da407",
-      "bytes": 7191
+      "sha256": "488b280884315e69035c4111bfd31c9212b72bf6443c05da45fd9dca9c0bcc56",
+      "bytes": 7345
     },
     {
       "path": "skills/agent-workflow/templates/brief.template.json",
@@ -309,8 +317,8 @@
       "path": "skills/agent-workflow/tests/test_check_review.py",
       "role": "skill",
       "install": true,
-      "sha256": "9d4e1484f4a4a4285e5ead072c1d44c8f8db204036532bb275e6b0e0387c6eb4",
-      "bytes": 31325
+      "sha256": "5fd3f016c68679616ffd1b29292aefb347a5fda74d8a249fc5b1b9028ef8126a",
+      "bytes": 53295
     },
     {
       "path": "skills/agent-workflow/tests/test_common.py",
@@ -337,8 +345,8 @@
       "path": "skills/agent-workflow/tests/test_install.py",
       "role": "skill",
       "install": true,
-      "sha256": "0f27a88ca8a7691c884d55c3d93dc253f9f6d11cd3f402358de121a95cf06a09",
-      "bytes": 147252
+      "sha256": "67cfb2b1880e825f57c2df6e252ca39672fc06325619784f083fd320447e1654",
+      "bytes": 148217
     },
     {
       "path": "skills/agent-workflow/tests/test_layout.py",
@@ -519,8 +527,8 @@
       "path": "skills/agent-workflow/wflib/inst_plan.py",
       "role": "skill",
       "install": true,
-      "sha256": "928a88f02ffde69955bec4b73b4ce88165f5c55b1584f9b767459ec029fdd5d4",
-      "bytes": 38563
+      "sha256": "9fd5f25f820fa9055a03667365b75bd4790956ebde7a94b0737e985d70fa55f0",
+      "bytes": 38630
     },
     {
       "path": "skills/agent-workflow/wflib/inst_registry.py",
@@ -561,8 +569,8 @@
       "path": "skills/agent-workflow/wflib/install.py",
       "role": "skill",
       "install": true,
-      "sha256": "b24a661c5294f45c60318cd9ec1fc1912fc3e7dfa7f5f0e257cc8f557f0d656c",
-      "bytes": 20181
+      "sha256": "d7bfcd21800d4f0595d6d28b9d418320c6b0f22e45d2723aaca4f5c4e9d67331",
+      "bytes": 20762
     },
     {
       "path": "skills/agent-workflow/wflib/layout.py",
@@ -680,8 +688,8 @@
       "path": "skills/approval-gate/SKILL.md",
       "role": "skill",
       "install": true,
-      "sha256": "24d720a14067c8bc9f8309bcdf4f3f9994744b94fb9a5ea88a965f458be9e77b",
-      "bytes": 3770
+      "sha256": "af5d87e9d1c551570c6ea71da47a38a5c1ccd6b61428bff4d9d628eabd2db8ef",
+      "bytes": 3903
     },
     {
       "path": "skills/ask-questions/SKILL.md",
@@ -750,8 +758,8 @@
       "path": "skills/create-plan/SKILL.md",
       "role": "skill",
       "install": true,
-      "sha256": "b4c15385b69e2e5cc1a7455f86fc11a2079c11f617e9e3f5acd951c9287d58c4",
-      "bytes": 4847
+      "sha256": "45fb9350d7ed6e73974bcbc38492aeef9b453dea7e962703eb2725798590e048",
+      "bytes": 4951
     },
     {
       "path": "skills/feedback-loop/SKILL.md",
@@ -764,22 +772,22 @@
       "path": "skills/independent-review/SKILL.md",
       "role": "skill",
       "install": true,
-      "sha256": "e3fde931b95d96efde5ea3da17d4252ab1992b864549eb95f0cecedd22205893",
-      "bytes": 7425
+      "sha256": "f6aa20e02ddf14ad27bb163ae414b5f73413049b8d32a1757630946926f275e8",
+      "bytes": 14542
     },
     {
       "path": "skills/independent-review/check_review.py",
       "role": "skill",
       "install": true,
-      "sha256": "c13f347c64986b1f62f7ee0a83114ca2c8dd768f3cb79bea444f65e5235a351f",
-      "bytes": 21916
+      "sha256": "9a50d05c3121ed9dbd9fb0c6850e9b2ecea4299b257525e69172675fe2a27cac",
+      "bytes": 33295
     },
     {
       "path": "skills/independent-review/review-record.example.json",
       "role": "skill",
       "install": true,
-      "sha256": "b43ccd845a9d14e16ecebf9fd1b5a1610d8c30b8f026993928c7cabdc50d6eee",
-      "bytes": 1264
+      "sha256": "0dff759a8c2c8a03974a6d59388cee1b8da97d5e1031f067d1e9b19b1a9d98de",
+      "bytes": 1372
     },
     {
       "path": "skills/model-selection/SKILL.md",

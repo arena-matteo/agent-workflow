@@ -16,7 +16,7 @@ python <template>\skills\agent-workflow\wf.py <command> --target <your project>
 | Has any earlier version, also one before 1.5.0 or copied by hand | `wf upgrade` ([UPGRADE_GUIDE.md](./UPGRADE_GUIDE.md)) |
 | You do not know | `wf detect`: it only reads, and recommends one of the two |
 
-The folders do not matter: an earlier version is found in `agents/`, `instructions/`, `skills/` at the root, under `.github/` or `.claude/`. If `wf adopt` reports "an earlier install of the method was found", stop before `--apply` and use `wf upgrade`: adopting in other folders would leave two copies.
+The folders do not matter: an earlier version is found in `agents/`, `instructions/`, `skills/` at the root, under `.github/` or `.claude/`. If `wf adopt` reports "an earlier install of the method was found", use `wf upgrade`: adopting in other folders would leave two copies, so `--apply` refuses and changes nothing. For a version older than 1.5.x see the [clean restart](./UPGRADE_GUIDE.md#clean-restart-versions-older-than-15x): it removes the old method first, then adopts.
 
 ## What adoption does and does not do
 

@@ -1,5 +1,27 @@
 # Changelog — Agent Workflow
 
+## [2.2.0] — Rules of the review rounds
+
+**Compatibility.** Schemas 1.0 and 2.0, the validator, approvals, reports and the certifier are byte-identical to 2.1.0. Plans, review rounds and closings written earlier stay valid: rounds of record version 1.0 keep their meaning, the new rules apply to rounds of 1.1, written by `check_review.py start` from this version on.
+
+### Added
+- **Origin of a finding**: `correction` (with `from`, the finding whose correction caused it) or `pre-existing`; required from round 3.
+- **Rule 1, change the approach**: from round 3, an important finding caused by a correction asks a later round (normally the next) for `approach_change` naming it (a different implementation that removes the cause, approved by the human when it changes what they tried or the scope); without it `check` fails, whatever the finding becomes later (fixed, lowered to minor, rejected or accepted). It replaces "after three rounds stop and let the human decide".
+- **Rule 2, defer to an issue**: from round 6, the human may defer an important pre-existing finding that does not stop the feature from being used: status `deferred` with `issue`, `reason` and `decided_by`. The review passes and lists it as `DEFERRED`; the closing records it.
+- **Promotion gate**: `check_review.py pending` lists the deferred findings that no later round fixed with a check, and the deferrals that break rule 2 (exit 1); promote only when its exit code is 0. A review that cannot be read, or a project without `WORKFLOW_HANDOFFS/`, blocks it (exit 2) without hiding the findings of the other tasks. Only a fix with its check settles a deferred finding.
+- The rules are judged from the whole history of each finding (important in any round, deferral closed by a fix), so the verdict, the closing and the gate cannot disagree.
+- **Reservations forbidden by the project**: with `{"forbid_reservations": true}` in the optional file `.agent-workflow/review.json`, `check_review.py check` and `close` fail on an important finding accepted and on a file accepted without a review of its last form. Without the file nothing changes.
+- **Clean restart** for versions older than 1.5.x, in the upgrade and adoption guides.
+- `wf upgrade` recognises an untracked copy of 2.1.0 (`history/legacy-2.1.0.zip`).
+
+### Changed
+- The review step goes before the human's own trial; the reviewer gets the files of the round as explicit targets; a round is opened only when the corrections pass their checks; the work of the review step is committed after its report.
+- The review criterion is the exit code of `check_review.py check <slug>`, no longer a regex on the printed text, which also matched the same words inside a note. As before, it accepts the reservations that a named human accepted; the report of the step lists them.
+- `wf adopt --apply` refuses, and changes nothing, when an earlier install exists in other folders (2.1.0 only reported it); the output says `refused` and the exit code is 1. In this version it notices only a leftover skills folder: check with `wf detect` for the others.
+
+### Fixed
+- The review skill asked to commit the work before the round, and also said that files committed before their report are not seen: it now asks to commit after the report.
+
 ## [2.1.0] — Independent review before integration
 
 **Compatibility.** Schemas 1.0 and 2.0, the validator, approvals, reports and the certifier are byte-identical to 2.0.0. Plans approved earlier stay valid; the new rule applies to plans written from this version on.

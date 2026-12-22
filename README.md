@@ -1,4 +1,4 @@
-# AI Agent Workflow — Method 2.1
+# AI Agent Workflow — Method 2.2
 
 A reusable template for AI-assisted maintenance workflows with concise prompts, verifiable plans, and human-mediated handoffs.
 
@@ -27,6 +27,8 @@ python /path/to/agent-workflow/skills/agent-workflow/wf.py detect           # wh
 python /path/to/agent-workflow/skills/agent-workflow/wf.py adopt            # dry run
 python /path/to/agent-workflow/skills/agent-workflow/wf.py adopt --apply    # install (backup + rollback available)
 ```
+
+**New in 2.2:** rules for the review rounds: from round 3 a defect caused by a correction asks for a different approach, from round 6 the human may defer a pre-existing defect to an issue that blocks the promotion (`check_review.py pending`); a clean restart for versions older than 1.5.x; `wf adopt` refuses to add a second copy next to a leftover skills folder. Formats and approvals are unchanged.
 
 **New in 2.1:** plans of MEDIUM and HIGH risk include an [independent review](./skills/independent-review/SKILL.md) by default; a 2.0.0 copied by hand is recognised by the upgrade. Formats and approvals are unchanged: every earlier plan stays valid.
 
@@ -121,7 +123,7 @@ agent-workflow/
   README.md  INDEX.md  QUICKSTART.md  ARCHITECTURE.md  OPERATIONS_GUIDE.md  INTEGRATED_FLOW_EXAMPLE.md
   ADOPTION_GUIDE.md  UPGRADE_GUIDE.md  CHANGELOG.md  project-context.example.md
   .github/workflows/ci.yml
-  history/                      known-versions.json, legacy-1.5.2.zip, legacy-2.0.0.zip (reference copies of earlier releases)
+  history/                      known-versions.json, legacy-1.5.2.zip, legacy-2.0.0.zip, legacy-2.1.0.zip (reference copies of earlier releases)
   agents/                       promptizer, prompter, planner, executor, mcp-agent (optional)
   instructions/                 create-prompt, mcp-integration
   skills/

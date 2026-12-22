@@ -1,0 +1,122 @@
+{
+  "record_version": "1.1",
+  "task_id": "review-rules",
+  "round": 13,
+  "created_at": "2026-12-22T13:48:36Z",
+  "plan": {
+    "path": "WORKFLOW_HANDOFFS/review-rules/plan.r4.approved.json",
+    "from_revision": 1
+  },
+  "reviewer": {
+    "kind": "tool",
+    "name": "/code-review high (Claude Code) on explicit file targets"
+  },
+  "compared": "the six listed files as in the working tree (round 13), given to the reviewer as explicit targets",
+  "limits": [
+    "R47-R50 are corrections of texts: the check named is a reading against the behaviour of the command, tried on a temporary project."
+  ],
+  "files": [
+    {
+      "path": "INDEX.md",
+      "sha256": "a49ffe4b806c6ecce6fa7bd816f29aab09e97736d0dab46e1f327387b34f7048"
+    },
+    {
+      "path": "README.md",
+      "sha256": "a51fdd1ed41a411313881672ce5c4277546f3d2d1e6aa59354853f2f09009913"
+    },
+    {
+      "path": "agents/executor.agent.md",
+      "sha256": "25f747bf5fc71250a4a736244d6745ae74a5610fba1c93193728b765a6ca0bea"
+    },
+    {
+      "path": "skills/agent-workflow/SKILL.md",
+      "sha256": "d471580bd57960bda6a7af772c454d750eee4bf973e6b9aa71b5fe44aa3a59bd"
+    },
+    {
+      "path": "skills/approval-gate/SKILL.md",
+      "sha256": "7fcc5d840c408dcba2e941f4bc6b5d89e90839210df3adf51f9cffc010782ae3"
+    },
+    {
+      "path": "skills/independent-review/SKILL.md",
+      "sha256": "0fa2882115909ebca2c9be4da7c5178b4d369c1090cfbd4669c3fd785bc90e20"
+    }
+  ],
+  "excluded": [],
+  "findings": [
+    {
+      "id": "R47",
+      "severity": "important",
+      "origin": "correction",
+      "from": "R41",
+      "path": "skills/independent-review/SKILL.md",
+      "summary": "Where reservations are forbidden, the skill does not say that an accepted finding, once corrected, must be added by hand to the next round.",
+      "status": "fixed",
+      "check": "trial: the accepted finding and file written by hand in the next round give REVIEW: PASS"
+    },
+    {
+      "id": "R48",
+      "severity": "important",
+      "origin": "correction",
+      "from": "R45",
+      "path": "skills/independent-review/SKILL.md",
+      "summary": "The skill says that the check passes after lowering, rejecting or excluding, but rule 1, rule 2 and a work made only of excluded files make it fail.",
+      "status": "fixed",
+      "check": "skills/independent-review/SKILL.md, section Verdict: no outcome is promised"
+    },
+    {
+      "id": "R49",
+      "severity": "important",
+      "origin": "correction",
+      "from": "R41",
+      "path": "skills/independent-review/SKILL.md",
+      "summary": "In a git project the setting written while a step is active counts as a change of that step, and the skill does not say so.",
+      "status": "fixed",
+      "check": "skills/independent-review/SKILL.md, section Verdict: only with no step active"
+    },
+    {
+      "id": "R50",
+      "severity": "important",
+      "origin": "pre-existing",
+      "path": "agents/executor.agent.md",
+      "summary": "The executor, the method skill and the index forbid a promotion only while pending lists a deferred finding, not when it is blocked (exit 2).",
+      "status": "fixed",
+      "check": "the same condition in agents/executor.agent.md, skills/agent-workflow/SKILL.md, skills/approval-gate/SKILL.md; exit 2 in INDEX.md"
+    },
+    {
+      "id": "R51",
+      "severity": "important",
+      "origin": "correction",
+      "from": "R50",
+      "path": "skills/approval-gate/SKILL.md",
+      "summary": "The promotion rule names the text printed by pending: a criterion that searches it passes when the summary of a deferred finding holds the same words.",
+      "status": "open"
+    },
+    {
+      "id": "R52",
+      "severity": "important",
+      "origin": "correction",
+      "from": "R47",
+      "path": "skills/independent-review/SKILL.md",
+      "summary": "The instruction to write an accepted finding by hand in the next round omits the fields the command needs (severity, origin, from), so it ends in BLOCKED.",
+      "status": "open"
+    },
+    {
+      "id": "R53",
+      "severity": "important",
+      "origin": "pre-existing",
+      "path": "skills/independent-review/SKILL.md",
+      "summary": "A round just created by start, in any task, blocks pending for the whole project until it is completed, and the skill does not say so.",
+      "status": "open"
+    }
+  ],
+  "acceptance": null,
+  "approach_change": {
+    "summary": "Approach 9, within decision 19, after R47-R49: the text on the setting no longer predicts the verdict. It says what the person does (write the corrected finding and the file by hand in the next round; change the setting with no step active) and leaves every outcome to the rules already written. The instructions were followed to the letter on a trial project.",
+    "approved_by": "semola",
+    "findings": [
+      "R47",
+      "R48",
+      "R49"
+    ]
+  }
+}

@@ -1,0 +1,91 @@
+{
+  "record_version": "1.1",
+  "task_id": "review-rules",
+  "round": 12,
+  "created_at": "2026-12-22T13:43:02Z",
+  "plan": {
+    "path": "WORKFLOW_HANDOFFS/review-rules/plan.r4.approved.json",
+    "from_revision": 1
+  },
+  "reviewer": {
+    "kind": "tool",
+    "name": "/code-review high (Claude Code) on an explicit file target"
+  },
+  "compared": "the listed file as in the working tree (round 12), given to the reviewer as explicit target",
+  "limits": [
+    "R45 and R46 are settled by a limit written in the skill, not by a test: no command can verify a judgment of the reviewer."
+  ],
+  "files": [
+    {
+      "path": "skills/independent-review/SKILL.md",
+      "sha256": "c0db3cc9d25976fce262e6518e36a01f183278b8aed2598cfd58f8133ac4455b"
+    }
+  ],
+  "excluded": [],
+  "findings": [
+    {
+      "id": "R45",
+      "severity": "important",
+      "origin": "correction",
+      "from": "R41",
+      "path": "skills/independent-review/check_review.py",
+      "summary": "Where reservations are forbidden, an accepted important finding passes unsigned when a later round lowers it to minor.",
+      "status": "fixed",
+      "check": "skills/independent-review/SKILL.md, section Verdict, read against the behaviour of check on the same cases (lowered, rejected, excluded)"
+    },
+    {
+      "id": "R46",
+      "severity": "important",
+      "origin": "correction",
+      "from": "R41",
+      "path": "skills/independent-review/check_review.py",
+      "summary": "Where reservations are forbidden, a file accepted without a review passes unsigned when a later round moves it to excluded.",
+      "status": "fixed",
+      "check": "skills/independent-review/SKILL.md, section Verdict, read against the behaviour of check on the same cases (lowered, rejected, excluded)"
+    },
+    {
+      "id": "R47",
+      "severity": "important",
+      "origin": "correction",
+      "from": "R41",
+      "path": "skills/independent-review/SKILL.md",
+      "summary": "Where reservations are forbidden, the skill does not say that an accepted finding, once corrected, must be added by hand to the next round.",
+      "status": "open"
+    },
+    {
+      "id": "R48",
+      "severity": "important",
+      "origin": "correction",
+      "from": "R45",
+      "path": "skills/independent-review/SKILL.md",
+      "summary": "The skill says that the check passes after lowering, rejecting or excluding, but rule 1, rule 2 and a work made only of excluded files make it fail.",
+      "status": "open"
+    },
+    {
+      "id": "R49",
+      "severity": "important",
+      "origin": "correction",
+      "from": "R41",
+      "path": "skills/independent-review/SKILL.md",
+      "summary": "In a git project the setting written while a step is active counts as a change of that step, and the skill does not say so.",
+      "status": "open"
+    },
+    {
+      "id": "R50",
+      "severity": "important",
+      "origin": "pre-existing",
+      "path": "agents/executor.agent.md",
+      "summary": "The executor, the method skill and the index forbid a promotion only while pending lists a deferred finding, not when it is blocked (exit 2).",
+      "status": "open"
+    }
+  ],
+  "acceptance": null,
+  "approach_change": {
+    "summary": "Approach 8, within decision 19, after R45 and R46: the setting is no longer presented as a barrier against every way to pass an accepted defect. It stops acceptances; lowering, rejecting and excluding are judgments of the reviewer that no command can verify, so the skill states the limit and the report of the step lists them with their reason. No code is added.",
+    "approved_by": "semola",
+    "findings": [
+      "R45",
+      "R46"
+    ]
+  }
+}

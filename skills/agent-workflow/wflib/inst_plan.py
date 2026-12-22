@@ -52,6 +52,9 @@ PROTECTED_TOP = (".git", WORKFLOW_DIR)
 
 # --------------------------------------------------------------------------- optional collaborators
 
+SECOND_COPY = "an earlier install of the method was found"  # `wf adopt --apply` refuses a plan with this finding
+
+
 def load_agent_renderer() -> Tuple[Optional[Callable[..., str]], str]:
     """``render_agent`` of the optional ``render_agents`` module and a problem text when it is unavailable."""
     try:
@@ -213,9 +216,8 @@ class _Planner:
         probe = detect_legacy(self.target, self.source)
         skills = probe["categories"]["skills"]["dir"]
         if skills is not None and skills != self.layout.dir_of("skills"):
-            self.findings.append(
-                "an earlier install of the method was found in %s (%s); this adoption would add a second copy in %s: use `wf upgrade` instead" % (
-                    skills, probe["label"], self.layout.dir_of("skills")))
+            self.findings.append(SECOND_COPY + " in %s (%s); this adoption would add a second copy in %s: use `wf upgrade` instead" % (
+                skills, probe["label"], self.layout.dir_of("skills")))
 
     def _effective_options(self) -> Dict[str, Any]:
         return {
