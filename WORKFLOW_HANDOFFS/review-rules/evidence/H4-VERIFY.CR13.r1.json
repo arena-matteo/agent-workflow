@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "task_id": "review-rules",
+  "plan_path": "WORKFLOW_HANDOFFS/review-rules/plan.r11.approved.json",
+  "plan_sha256": "89bd0d182410afc331ff7ae3ad6a86dc9dfb56f1131ddc253732a1983ecb1d56",
+  "step_id": "H4-VERIFY",
+  "criterion_ref": "CR13",
+  "command": "python -m unittest discover -s skills/agent-workflow/tests -p test_install.py",
+  "cwd": ".",
+  "started_at": "2026-12-22T22:31:41Z",
+  "duration_seconds": 42.485,
+  "exit_code": 0,
+  "timed_out": false,
+  "output_tail": ".............................................................................................................................................................................\n----------------------------------------------------------------------\nRan 173 tests in 42.222s\n\nOK\n",
+  "output_sha256": "588fd7727e13c0f1a733e294f35d45636dccfebc713b0ffb300613030ed87f98",
+  "match": {
+    "exit_code": 0
+  },
+  "match_result": true
+}
