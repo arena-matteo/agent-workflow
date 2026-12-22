@@ -20,8 +20,8 @@
       "path": "ADOPTION_GUIDE.md",
       "role": "doc",
       "install": false,
-      "sha256": "02d713dac925796e18ad0ed40215af33206fce355158546c99f2add58ac30e25",
-      "bytes": 13501
+      "sha256": "28153bde95540f031f779d52eece65e5e8dce5b601e4a9d365de31496adf761c",
+      "bytes": 13568
     },
     {
       "path": "ARCHITECTURE.md",
@@ -34,8 +34,8 @@
       "path": "CHANGELOG.md",
       "role": "doc",
       "install": false,
-      "sha256": "c8e00cc9b3c8fcca1ab105f114c44bf8a3da2ca39036ee956e659f543c51bc32",
-      "bytes": 19992
+      "sha256": "c503e61f13f14662891123612f70550200700cbd8921081201412d3a3aa53d69",
+      "bytes": 20013
     },
     {
       "path": "INDEX.md",
@@ -353,8 +353,8 @@
       "path": "skills/agent-workflow/tests/test_install.py",
       "role": "skill",
       "install": true,
-      "sha256": "3298937fdb9865b6d5ea46d07b58846c53269a0e4ab9aad8872bd1fc2279451b",
-      "bytes": 163538
+      "sha256": "854cda67c6e4ae323c3d86617e0884320b5fbf9ad12a7f63ba8d3addb19511c4",
+      "bytes": 164288
     },
     {
       "path": "skills/agent-workflow/tests/test_layout.py",

@@ -1,0 +1,80 @@
+{
+  "record_version": "1.1",
+  "task_id": "review-rules",
+  "round": 33,
+  "created_at": "2026-12-22T22:22:51Z",
+  "plan": {
+    "path": "WORKFLOW_HANDOFFS/review-rules/plan.r11.approved.json",
+    "from_revision": 1
+  },
+  "reviewer": {
+    "kind": "human",
+    "name": "semola: decided that this round has no code review"
+  },
+  "compared": "nothing: the last reviewed content of the three files is the one of round 32; the changes after it are the sentence of the guide, its line in the changelog and the test that follows it",
+  "limits": [
+    "The three files were not reviewed in their last form. The way that the guide gives was run by the author on four throwaway projects and by the test."
+  ],
+  "files": [
+    {
+      "path": "ADOPTION_GUIDE.md",
+      "sha256": "28153bde95540f031f779d52eece65e5e8dce5b601e4a9d365de31496adf761c",
+      "reviewed": false
+    },
+    {
+      "path": "CHANGELOG.md",
+      "sha256": "c503e61f13f14662891123612f70550200700cbd8921081201412d3a3aa53d69",
+      "reviewed": false
+    },
+    {
+      "path": "skills/agent-workflow/tests/test_install.py",
+      "sha256": "854cda67c6e4ae323c3d86617e0884320b5fbf9ad12a7f63ba8d3addb19511c4",
+      "reviewed": false
+    }
+  ],
+  "excluded": [],
+  "findings": [
+    {
+      "id": "R118",
+      "severity": "minor",
+      "origin": "correction",
+      "from": "R116",
+      "path": "skills/agent-workflow/wflib/inst_plan.py",
+      "status": "open",
+      "summary": "adopt refuses when a skills folder has the main skill linked to the adopted one and a skill of the project with a name of the method.",
+      "reason": "Decided by semola with the approval of plan revision 11: the refusal stays, because telling such a skill from an old copy let old copies through; the guide gives the way that keeps the skill, and a test follows it."
+    },
+    {
+      "id": "R125",
+      "severity": "important",
+      "origin": "correction",
+      "from": "R124",
+      "path": "ADOPTION_GUIDE.md",
+      "status": "fixed",
+      "summary": "For a project with agents installed for Copilot, the guide sends to wf upgrade, which records the wrong harness.",
+      "check": "skills/agent-workflow/tests/test_install.py test_a_skill_of_the_project_with_a_name_of_the_method_is_kept_by_the_way_of_the_guide"
+    },
+    {
+      "id": "R126",
+      "severity": "important",
+      "origin": "correction",
+      "from": "R124",
+      "path": "ADOPTION_GUIDE.md",
+      "status": "fixed",
+      "summary": "A project without project-context.md that follows the guide ends without one: wf upgrade does not write the draft.",
+      "check": "skills/agent-workflow/tests/test_install.py test_a_skill_of_the_project_with_a_name_of_the_method_is_kept_by_the_way_of_the_guide"
+    }
+  ],
+  "acceptance": {
+    "accepted_by": "semola",
+    "statement": "Correct the new sentence of the guide and then do not do a code review; go on with the remaining steps (translated from Italian, 2026-12-22)."
+  },
+  "approach_change": {
+    "summary": "Approach 25, after R125 and R126: the guide no longer sends to wf upgrade. The link to the main skill is removed, wf adopt runs with its normal options and writes everything it should, the link is put back.",
+    "approved_by": "semola",
+    "findings": [
+      "R125",
+      "R126"
+    ]
+  }
+}

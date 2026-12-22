@@ -2806,22 +2806,32 @@ class RealTemplateTests(unittest.TestCase):
         self.refused("skills in .claude/skills")
 
     def test_a_skill_of_the_project_with_a_name_of_the_method_is_kept_by_the_way_of_the_guide(self):
-        self.copy_2_0_0(GITHUB)
-        context = ".github/" + CTX
         own = ".claude/" + p("skills", "create-plan", "SKILL.md")
-        write_files(self.target, {own: "# my own skill\n", context: "# Project Context\n"}, "\n")
-        try:
-            os.symlink(str(self.target / ".github" / "skills" / "agent-workflow"), str(self.target / ".claude" / "skills" / "agent-workflow"),
-                       target_is_directory=True)
-        except (OSError, NotImplementedError) as error:
-            self.skipTest("symbolic links not available: %s" % error)
-        self.refused("skills in .claude/skills")  # recognised by name: it cannot tell whose they are
-        folders = [item for category in ("agents", "instructions", "skills") for item in ("--%s-dir" % category, ".github/" + category)]
-        code, out, err = run_cli("upgrade", "--source", REAL_ROOT, "--target", self.target, *folders, "--context-file", context, "--apply")
-        self.assertEqual(code, 0, out + err)
-        self.assertEqual((self.target / own).read_bytes(), b"# my own skill\n")
-        plan = engine.plan_upgrade(REAL_ROOT, self.target, {})
-        self.assertEqual((plan.has_changes, plan.findings), (False, []))
+        for harness in ("local", "copilot"):
+            with self.subTest(harness=harness):
+                shutil.rmtree(str(self.target), False, _force_remove)
+                self.target.mkdir()
+                args = ("adopt", "--source", REAL_ROOT, "--target", self.target, "--layout", "github", "--harness", harness, "--apply")
+                self.assertEqual(run_cli(*args)[0], 0)
+                shutil.rmtree(str(self.target / ".agent-workflow"), False, _force_remove)  # as copied by hand
+                (self.target / ".github" / CTX).unlink()
+                write_files(self.target, {own: "# my own skill\n"}, "\n")
+                link = self.target / ".claude" / "skills" / "agent-workflow"
+                try:
+                    os.symlink(str(self.target / ".github" / "skills" / "agent-workflow"), str(link), target_is_directory=True)
+                except (OSError, NotImplementedError) as error:
+                    self.skipTest("symbolic links not available: %s" % error)
+                self.refused("skills in .claude/skills", args=("--layout", "github", "--harness", harness))  # it cannot tell whose they are
+                link.unlink()
+                code, out, err = run_cli(*args)
+                self.assertEqual(code, 0, out + err)
+                os.symlink(str(self.target / ".github" / "skills" / "agent-workflow"), str(link), target_is_directory=True)
+                self.assertEqual((self.target / own).read_bytes(), b"# my own skill\n")
+                self.assertTrue((self.target / ".github" / CTX).is_file())
+                state = json.loads((self.target / ".agent-workflow" / "install.json").read_text(encoding="utf-8"))
+                self.assertEqual(state["harness"], harness)
+                plan = engine.plan_upgrade(REAL_ROOT, self.target, {})
+                self.assertEqual((plan.has_changes, plan.findings), (False, []))
 
     def test_a_partial_install_in_use_is_upgraded_where_it_is(self):
         self.copy_2_0_0(TEMPLATE, modify={PLANNER: b"\nmy rule\n"})

@@ -7,7 +7,7 @@
 ### Added
 - The user guide explains the review round by round.
 - `wf upgrade` recognises an untracked copy of 2.2.0 (`history/legacy-2.2.0.zip`).
-- The adoption guide says what to do when `wf adopt` refuses because of skills of your own project with a name of the method (#15): `wf upgrade` with the folders named, which keeps them. The refusal itself does not change: telling such a skill from an old one by its text let old copies through.
+- The adoption guide says what to do when `wf adopt` refuses because of skills of your own project with a name of the method (#15): remove the link to the main skill, adopt, put the link back; they are kept. The refusal itself does not change: telling such a skill from an old one by its text let old copies through.
 
 ### Fixed
 - `wf adopt` said nothing of another copy whose main file (`agent-workflow/SKILL.md`, for the skills) is a link to the adopted one, instead of its folder.
