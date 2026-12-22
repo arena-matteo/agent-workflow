@@ -14,4 +14,4 @@ Paused on 2026-12-21 at the owner's request, after review round 6. Step S6 is re
 2. Tests first (seen failing), then the change; record `approach_change` with `findings: ["R21", "R22"]` in round 7, then review round 7 with explicit file targets.
 3. R21 and R22 come from corrections: rule 2 cannot defer them.
 4. When the check passes: run `wf step start` on S6 again, `wf check` S6, write the S6 report, finish the step, commit; then S7 (push, pull request into env/dev, CI on three systems, report, `check_review.py close`, squash-merge).
-5. Afterwards: upgrade semola-code to 2.2.0 (its own plan), then resume its paused epoch task with a plan revision.
+5. Afterwards: upgrade the projects that use the method to 2.2.0 (one plan each), then resume the paused trial task with a plan revision.
