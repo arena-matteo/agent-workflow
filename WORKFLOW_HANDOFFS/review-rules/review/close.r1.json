@@ -1,0 +1,71 @@
+{
+  "record_version": "1.1",
+  "task_id": "review-rules",
+  "closed_at": "2026-12-22T14:37:16Z",
+  "last_round": 15,
+  "reports": [
+    "report.S1.r1.json",
+    "report.S2.r1.json",
+    "report.S3.r1.json",
+    "report.S3.r2.json",
+    "report.S4.r1.json",
+    "report.S5.r1.json",
+    "report.S6.r1.json",
+    "report.S6.r2.json",
+    "report.S6.r3.json",
+    "report.S6.r4.json",
+    "report.S7.r1.json"
+  ],
+  "deferred": [
+    {
+      "id": "R23",
+      "summary": "Rule 1 is avoided when a finding caused by a correction appears before round 3 as minor and becomes important from round 3.",
+      "issue": "arena-matteo/agent-workflow#6"
+    },
+    {
+      "id": "R24",
+      "summary": "One approach change answers a finding for ever, also when the same finding is reopened as important after it.",
+      "issue": "arena-matteo/agent-workflow#7"
+    },
+    {
+      "id": "R29",
+      "summary": "When the last round files are lost after a closing, pending prints PENDING: none and check passes, although the closing lists the deferred finding.",
+      "issue": "arena-matteo/agent-workflow#8"
+    },
+    {
+      "id": "R30",
+      "summary": "A deferred finding fixed and then reopened as important fails the verdict but is not listed by pending.",
+      "issue": "arena-matteo/agent-workflow#9"
+    },
+    {
+      "id": "R34",
+      "summary": "A review started over in another folder keeps blocking pending through the abandoned folder.",
+      "issue": "arena-matteo/agent-workflow#10"
+    },
+    {
+      "id": "R39",
+      "summary": "The guide and the changelog say that wf adopt refuses a second copy in other folders, but it notices only a leftover skills folder.",
+      "issue": "arena-matteo/agent-workflow#11"
+    },
+    {
+      "id": "R40",
+      "summary": "pending prints PENDING: none when a review folder cannot be entered or is a symbolic link: the search skips it in silence.",
+      "issue": "arena-matteo/agent-workflow#12"
+    },
+    {
+      "id": "R42",
+      "summary": "After an upgrade rule 1 is applied to a finding that appeared in a round of record version 1.0, against the promise that the new rules hold for rounds of 1.1.",
+      "issue": "arena-matteo/agent-workflow#13"
+    },
+    {
+      "id": "R43",
+      "summary": "A file named review.r<N>.json kept elsewhere in the task, for example in evidence/, is read as a review and blocks pending.",
+      "issue": "arena-matteo/agent-workflow#12"
+    },
+    {
+      "id": "R44",
+      "summary": "A round of 1.0 with an extra field named origin or approach_change, ignored by 2.1.0, is now blocked.",
+      "issue": "arena-matteo/agent-workflow#13"
+    }
+  ]
+}
