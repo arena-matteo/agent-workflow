@@ -1,0 +1,432 @@
+F.....................................................FFF.F.FF...FF.F.FFFFFFFFF.F..FFFFFFFF..........................................................
+======================================================================
+FAIL: test_a_finding_left_out_of_a_round_stays_open_there (test_check_review.ApproachRequestTests.test_a_finding_left_out_of_a_round_stays_open_there)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "skills/agent-workflow/tests/test_check_review.py", line 961, in test_a_finding_left_out_of_a_round_stays_open_there
+    self.verdict(1, "FAIL", self.ASKS % 3)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "skills/agent-workflow/tests/test_check_review.py", line 85, in verdict
+    self.assertEqual((found, out.splitlines()[0]), (code, "REVIEW: " + verdict), out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Tuples differ: (0, 'REVIEW: PASS') != (1, 'REVIEW: FAIL')
+
+First differing element 0:
+0
+1
+
+- (0, 'REVIEW: PASS')
+?  ^           ^ ^^
+
++ (1, 'REVIEW: FAIL')
+?  ^           ^ ^^
+ : REVIEW: PASS
+
+
+======================================================================
+FAIL: test_a_copy_kept_as_evidence_is_not_a_review (test_check_review.PromotionGateTests.test_a_copy_kept_as_evidence_is_not_a_review)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "skills/agent-workflow/tests/test_check_review.py", line 1179, in test_a_copy_kept_as_evidence_is_not_a_review
+    self.gate(2, "orders/evidence: ", "review-folders.json")
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "skills/agent-workflow/tests/test_check_review.py", line 1029, in gate
+    self.assertEqual(found, code, out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+AssertionError: 0 != 2 : PENDING: none
+
+
+======================================================================
+FAIL: test_a_deferred_finding_reopened_after_its_fix_is_listed_as_open (test_check_review.PromotionGateTests.test_a_deferred_finding_reopened_after_its_fix_is_listed_as_open)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "skills/agent-workflow/tests/test_check_review.py", line 1067, in test_a_deferred_finding_reopened_after_its_fix_is_listed_as_open
+    self.gate(1, "orders: F1 (wrong total) is important and open", absent=("owner/repo#12", "deferred"))
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "skills/agent-workflow/tests/test_check_review.py", line 1031, in gate
+    self.assertIn(item, out)
+    ~~~~~~~~~~~~~^^^^^^^^^^^
+AssertionError: 'orders: F1 (wrong total) is important and open' not found in 'PENDING: 1 important finding(s) open\n  orders: F1 (wrong total): important and open\n'
+
+======================================================================
+FAIL: test_a_deferred_finding_reopened_before_its_fix_keeps_its_issue (test_check_review.PromotionGateTests.test_a_deferred_finding_reopened_before_its_fix_keeps_its_issue)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "skills/agent-workflow/tests/test_check_review.py", line 1072, in test_a_deferred_finding_reopened_before_its_fix_keeps_its_issue
+    self.gate(1, "PENDING: 1 deferred finding(s), 1 problem(s)\n", "F1 (wrong total): owner/repo#12", "F1 (wrong total) is important and open")
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "skills/agent-workflow/tests/test_check_review.py", line 1031, in gate
+    self.assertIn(item, out)
+    ~~~~~~~~~~~~~^^^^^^^^^^^
+AssertionError: 'PENDING: 1 deferred finding(s), 1 problem(s)\n' not found in 'PENDING: 1 deferred finding(s)\n  orders: F1 (wrong total): owner/repo#12\n'
+
+======================================================================
+FAIL: test_a_folder_is_not_replaced_by_one_that_is_not_a_review (test_check_review.PromotionGateTests.test_a_folder_is_not_replaced_by_one_that_is_not_a_review)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "skills/agent-workflow/tests/test_check_review.py", line 1199, in test_a_folder_is_not_replaced_by_one_that_is_not_a_review
+    self.gate(2, "review-2 is declared not a review", "orders: F1")
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "skills/agent-workflow/tests/test_check_review.py", line 1031, in gate
+    self.assertIn(item, out)
+    ~~~~~~~~~~~~~^^^^^^^^^^^
+AssertionError: 'review-2 is declared not a review' not found in 'PENDING: 1 important finding(s) open\n  orders: F1 (wrong total): important and open\nREVIEW: BLOCKED\n  orders: review-folders.json: expected {"replaced": [...]}, a list of objects\n'
+
+======================================================================
+FAIL: test_a_link_that_cannot_be_followed_hides_nothing (test_check_review.PromotionGateTests.test_a_link_that_cannot_be_followed_hides_nothing)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "skills/agent-workflow/tests/test_check_review.py", line 1232, in test_a_link_that_cannot_be_followed_hides_nothing
+    self.gate(2, "orders/again: ", "orders: F1 (wrong total): owner/repo#12")
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "skills/agent-workflow/tests/test_check_review.py", line 1031, in gate
+    self.assertIn(item, out)
+    ~~~~~~~~~~~~~^^^^^^^^^^^
+AssertionError: 'orders/again: ' not found in "REVIEW: BLOCKED\n  orders: malformed or unreadable input (OSError: [Errno 62] Too many levels of symbolic links: '.tmp/tmpgneu4wey/WORKFLOW_HANDOFFS/orders/again')\n"
+
+======================================================================
+FAIL: test_a_link_to_another_task_is_read_only_there (test_check_review.PromotionGateTests.test_a_link_to_another_task_is_read_only_there)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "skills/agent-workflow/tests/test_check_review.py", line 1226, in test_a_link_to_another_task_is_read_only_there
+    out = self.gate(1, "PENDING: 1 problem(s)\n", "orders: F1")
+  File "skills/agent-workflow/tests/test_check_review.py", line 1029, in gate
+    self.assertEqual(found, code, out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+AssertionError: 2 != 1 : PENDING: 1 important finding(s) open
+  orders: F1 (wrong total): important and open
+REVIEW: BLOCKED
+  old: review.r1.json: belongs to another task
+  zeta/previous/review: review.r1.json: belongs to another task
+
+
+======================================================================
+FAIL: test_a_review_in_any_other_folder_is_read (test_check_review.PromotionGateTests.test_a_review_in_any_other_folder_is_read)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "skills/agent-workflow/tests/test_check_review.py", line 1210, in test_a_review_in_any_other_folder_is_read
+    self.gate(1, "orders/change/review-r2: F1 (wrong total) is important and open")
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "skills/agent-workflow/tests/test_check_review.py", line 1031, in gate
+    self.assertIn(item, out)
+    ~~~~~~~~~~~~~^^^^^^^^^^^
+AssertionError: 'orders/change/review-r2: F1 (wrong total) is important and open' not found in 'PENDING: 1 important finding(s) open\n  orders/change/review-r2: F1 (wrong total): important and open\n'
+
+======================================================================
+FAIL: test_a_review_kept_in_evidence_is_judged (test_check_review.PromotionGateTests.test_a_review_kept_in_evidence_is_judged)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "skills/agent-workflow/tests/test_check_review.py", line 1202, in test_a_review_kept_in_evidence_is_judged
+    self.round(folder="evidence/review", findings=[finding(origin="pre-existing")])
+    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "skills/agent-workflow/tests/test_check_review.py", line 75, in round
+    self.assertEqual(code, 0, out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+AssertionError: 2 != 0 : REVIEW: BLOCKED
+  --dir cannot be in evidence/: copies of rounds may be kept there, so it is not searched for reviews
+
+
+======================================================================
+FAIL: test_a_setting_that_cannot_be_read_hides_no_finding (test_check_review.PromotionGateTests.test_a_setting_that_cannot_be_read_hides_no_finding)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "skills/agent-workflow/tests/test_check_review.py", line 1104, in test_a_setting_that_cannot_be_read_hides_no_finding
+    self.gate(2, ".agent-workflow/review.json", "owner/repo#12")
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "skills/agent-workflow/tests/test_check_review.py", line 1029, in gate
+    self.assertEqual(found, code, out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 2 : PENDING: 1 deferred finding(s)
+  orders: F1 (wrong total): owner/repo#12
+
+
+======================================================================
+FAIL: test_a_wrong_declaration_blocks_and_replaces_nothing (test_check_review.PromotionGateTests.test_a_wrong_declaration_blocks_and_replaces_nothing) (message='review-9 holds no review', items=({'by': 'review-9'},))
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "skills/agent-workflow/tests/test_check_review.py", line 1155, in test_a_wrong_declaration_blocks_and_replaces_nothing
+    self.gate(2, "orders: review-folders.json: ", message, "orders: F1 (wrong total) is important and open", absent=("NOTE",))
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "skills/agent-workflow/tests/test_check_review.py", line 1031, in gate
+    self.assertIn(item, out)
+    ~~~~~~~~~~~~~^^^^^^^^^^^
+AssertionError: 'orders: F1 (wrong total) is important and open' not found in 'PENDING: 1 important finding(s) open\n  orders: F1 (wrong total): important and open\nREVIEW: BLOCKED\n  orders: review-folders.json: review-9 holds no review\n'
+
+======================================================================
+FAIL: test_a_wrong_declaration_blocks_and_replaces_nothing (test_check_review.PromotionGateTests.test_a_wrong_declaration_blocks_and_replaces_nothing) (message='review-9 holds no review', items=({'folder': 'review-9'},))
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "skills/agent-workflow/tests/test_check_review.py", line 1155, in test_a_wrong_declaration_blocks_and_replaces_nothing
+    self.gate(2, "orders: review-folders.json: ", message, "orders: F1 (wrong total) is important and open", absent=("NOTE",))
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "skills/agent-workflow/tests/test_check_review.py", line 1031, in gate
+    self.assertIn(item, out)
+    ~~~~~~~~~~~~~^^^^^^^^^^^
+AssertionError: 'orders: F1 (wrong total) is important and open' not found in 'PENDING: 1 important finding(s) open\n  orders: F1 (wrong total): important and open\nREVIEW: BLOCKED\n  orders: review-folders.json: review-9 holds no review\n'
+
+======================================================================
+FAIL: test_a_wrong_declaration_blocks_and_replaces_nothing (test_check_review.PromotionGateTests.test_a_wrong_declaration_blocks_and_replaces_nothing) (message='replaced in a circle', items=({'by': 'review'},))
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "skills/agent-workflow/tests/test_check_review.py", line 1155, in test_a_wrong_declaration_blocks_and_replaces_nothing
+    self.gate(2, "orders: review-folders.json: ", message, "orders: F1 (wrong total) is important and open", absent=("NOTE",))
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "skills/agent-workflow/tests/test_check_review.py", line 1031, in gate
+    self.assertIn(item, out)
+    ~~~~~~~~~~~~~^^^^^^^^^^^
+AssertionError: 'orders: F1 (wrong total) is important and open' not found in 'PENDING: 1 important finding(s) open\n  orders: F1 (wrong total): important and open\nREVIEW: BLOCKED\n  orders: review-folders.json: review is replaced in a circle\n'
+
+======================================================================
+FAIL: test_a_wrong_declaration_blocks_and_replaces_nothing (test_check_review.PromotionGateTests.test_a_wrong_declaration_blocks_and_replaces_nothing) (message='replaced in a circle', items=({}, {'folder': 'review-2', 'by': 'review'}))
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "skills/agent-workflow/tests/test_check_review.py", line 1155, in test_a_wrong_declaration_blocks_and_replaces_nothing
+    self.gate(2, "orders: review-folders.json: ", message, "orders: F1 (wrong total) is important and open", absent=("NOTE",))
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "skills/agent-workflow/tests/test_check_review.py", line 1031, in gate
+    self.assertIn(item, out)
+    ~~~~~~~~~~~~~^^^^^^^^^^^
+AssertionError: 'orders: F1 (wrong total) is important and open' not found in 'PENDING: 1 important finding(s) open\n  orders: F1 (wrong total): important and open\nREVIEW: BLOCKED\n  orders: review-folders.json: review is replaced in a circle\n'
+
+======================================================================
+FAIL: test_a_wrong_declaration_blocks_and_replaces_nothing (test_check_review.PromotionGateTests.test_a_wrong_declaration_blocks_and_replaces_nothing) (message='review is declared twice', items=({}, {}))
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "skills/agent-workflow/tests/test_check_review.py", line 1155, in test_a_wrong_declaration_blocks_and_replaces_nothing
+    self.gate(2, "orders: review-folders.json: ", message, "orders: F1 (wrong total) is important and open", absent=("NOTE",))
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "skills/agent-workflow/tests/test_check_review.py", line 1031, in gate
+    self.assertIn(item, out)
+    ~~~~~~~~~~~~~^^^^^^^^^^^
+AssertionError: 'review is declared twice' not found in 'PENDING: 1 important finding(s) open\n  orders: F1 (wrong total): important and open\nREVIEW: BLOCKED\n  orders: review-folders.json: review is replaced twice\n'
+
+======================================================================
+FAIL: test_a_wrong_declaration_blocks_and_replaces_nothing (test_check_review.PromotionGateTests.test_a_wrong_declaration_blocks_and_replaces_nothing) (message='needs folder, by, reason and decided_by', items=({'reason': ' '},))
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "skills/agent-workflow/tests/test_check_review.py", line 1155, in test_a_wrong_declaration_blocks_and_replaces_nothing
+    self.gate(2, "orders: review-folders.json: ", message, "orders: F1 (wrong total) is important and open", absent=("NOTE",))
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "skills/agent-workflow/tests/test_check_review.py", line 1031, in gate
+    self.assertIn(item, out)
+    ~~~~~~~~~~~~~^^^^^^^^^^^
+AssertionError: 'orders: F1 (wrong total) is important and open' not found in 'PENDING: 1 important finding(s) open\n  orders: F1 (wrong total): important and open\nREVIEW: BLOCKED\n  orders: review-folders.json: each item needs folder, by, reason and decided_by, and nothing else\n'
+
+======================================================================
+FAIL: test_a_wrong_declaration_blocks_and_replaces_nothing (test_check_review.PromotionGateTests.test_a_wrong_declaration_blocks_and_replaces_nothing) (message='needs folder, by, reason and decided_by', items=({'decided_by': None},))
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "skills/agent-workflow/tests/test_check_review.py", line 1155, in test_a_wrong_declaration_blocks_and_replaces_nothing
+    self.gate(2, "orders: review-folders.json: ", message, "orders: F1 (wrong total) is important and open", absent=("NOTE",))
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "skills/agent-workflow/tests/test_check_review.py", line 1031, in gate
+    self.assertIn(item, out)
+    ~~~~~~~~~~~~~^^^^^^^^^^^
+AssertionError: 'orders: F1 (wrong total) is important and open' not found in 'PENDING: 1 important finding(s) open\n  orders: F1 (wrong total): important and open\nREVIEW: BLOCKED\n  orders: review-folders.json: each item needs folder, by, reason and decided_by, and nothing else\n'
+
+======================================================================
+FAIL: test_a_wrong_declaration_blocks_and_replaces_nothing (test_check_review.PromotionGateTests.test_a_wrong_declaration_blocks_and_replaces_nothing) (message='needs folder, by, reason and decided_by', items=({'note': 'x'},))
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "skills/agent-workflow/tests/test_check_review.py", line 1155, in test_a_wrong_declaration_blocks_and_replaces_nothing
+    self.gate(2, "orders: review-folders.json: ", message, "orders: F1 (wrong total) is important and open", absent=("NOTE",))
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "skills/agent-workflow/tests/test_check_review.py", line 1031, in gate
+    self.assertIn(item, out)
+    ~~~~~~~~~~~~~^^^^^^^^^^^
+AssertionError: 'orders: F1 (wrong total) is important and open' not found in 'PENDING: 1 important finding(s) open\n  orders: F1 (wrong total): important and open\nREVIEW: BLOCKED\n  orders: review-folders.json: each item needs folder, by, reason and decided_by, and nothing else\n'
+
+======================================================================
+FAIL: test_a_wrong_declaration_blocks_and_replaces_nothing (test_check_review.PromotionGateTests.test_a_wrong_declaration_blocks_and_replaces_nothing) (message='path outside the project', items=({'folder': '../orders/review'},))
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "skills/agent-workflow/tests/test_check_review.py", line 1155, in test_a_wrong_declaration_blocks_and_replaces_nothing
+    self.gate(2, "orders: review-folders.json: ", message, "orders: F1 (wrong total) is important and open", absent=("NOTE",))
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "skills/agent-workflow/tests/test_check_review.py", line 1031, in gate
+    self.assertIn(item, out)
+    ~~~~~~~~~~~~~^^^^^^^^^^^
+AssertionError: 'orders: F1 (wrong total) is important and open' not found in 'PENDING: 1 important finding(s) open\n  orders: F1 (wrong total): important and open\nREVIEW: BLOCKED\n  orders: review-folders.json: path outside the project: ../orders/review\n'
+
+======================================================================
+FAIL: test_deferred_and_open_findings_are_counted_apart (test_check_review.PromotionGateTests.test_deferred_and_open_findings_are_counted_apart)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "skills/agent-workflow/tests/test_check_review.py", line 1108, in test_deferred_and_open_findings_are_counted_apart
+    self.gate(1, "PENDING: 1 deferred finding(s), 1 problem(s)\n")
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "skills/agent-workflow/tests/test_check_review.py", line 1031, in gate
+    self.assertIn(item, out)
+    ~~~~~~~~~~~~~^^^^^^^^^^^
+AssertionError: 'PENDING: 1 deferred finding(s), 1 problem(s)\n' not found in 'PENDING: 1 deferred finding(s), 1 important finding(s) open\n  orders: F1 (wrong total): owner/repo#12\n  orders: F2 (lost row): important and open\n'
+
+======================================================================
+FAIL: test_the_folder_that_replaces_is_judged (test_check_review.PromotionGateTests.test_the_folder_that_replaces_is_judged)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "skills/agent-workflow/tests/test_check_review.py", line 1129, in test_the_folder_that_replaces_is_judged
+    self.gate(1, "orders/review-2: F1 (wrong total) is important and open")
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "skills/agent-workflow/tests/test_check_review.py", line 1031, in gate
+    self.assertIn(item, out)
+    ~~~~~~~~~~~~~^^^^^^^^^^^
+AssertionError: 'orders/review-2: F1 (wrong total) is important and open' not found in 'PENDING: 1 important finding(s) open\n  orders/review-2: F1 (wrong total): important and open\n  NOTE: orders/review is replaced by orders/review-2, decided by Ann: started over (not completed)\n'
+
+======================================================================
+FAIL: test_the_gate_judges_the_findings_as_check_does (test_check_review.PromotionGateTests.test_the_gate_judges_the_findings_as_check_does) [fixed without naming the check]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "skills/agent-workflow/tests/test_check_review.py", line 1089, in test_the_gate_judges_the_findings_as_check_does
+    self.gate(1, "PENDING: 1 problem(s)\n", message)
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "skills/agent-workflow/tests/test_check_review.py", line 1029, in gate
+    self.assertEqual(found, code, out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+AssertionError: 0 != 1 : PENDING: none
+
+
+======================================================================
+FAIL: test_the_gate_judges_the_findings_as_check_does (test_check_review.PromotionGateTests.test_the_gate_judges_the_findings_as_check_does) [is rejected without a reason]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "skills/agent-workflow/tests/test_check_review.py", line 1089, in test_the_gate_judges_the_findings_as_check_does
+    self.gate(1, "PENDING: 1 problem(s)\n", message)
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "skills/agent-workflow/tests/test_check_review.py", line 1029, in gate
+    self.assertEqual(found, code, out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+AssertionError: 0 != 1 : PENDING: none
+
+
+======================================================================
+FAIL: test_the_gate_judges_the_findings_as_check_does (test_check_review.PromotionGateTests.test_the_gate_judges_the_findings_as_check_does) [is accepted without a reason]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "skills/agent-workflow/tests/test_check_review.py", line 1089, in test_the_gate_judges_the_findings_as_check_does
+    self.gate(1, "PENDING: 1 problem(s)\n", message)
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "skills/agent-workflow/tests/test_check_review.py", line 1029, in gate
+    self.assertEqual(found, code, out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+AssertionError: 0 != 1 : PENDING: none
+
+
+======================================================================
+FAIL: test_the_gate_judges_the_findings_as_check_does (test_check_review.PromotionGateTests.test_the_gate_judges_the_findings_as_check_does) [accepted without naming who accepted it]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "skills/agent-workflow/tests/test_check_review.py", line 1089, in test_the_gate_judges_the_findings_as_check_does
+    self.gate(1, "PENDING: 1 problem(s)\n", message)
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "skills/agent-workflow/tests/test_check_review.py", line 1029, in gate
+    self.assertEqual(found, code, out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+AssertionError: 0 != 1 : PENDING: none
+
+
+======================================================================
+FAIL: test_the_gate_judges_the_findings_as_check_does (test_check_review.PromotionGateTests.test_the_gate_judges_the_findings_as_check_does) [a later round must record approach_change]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "skills/agent-workflow/tests/test_check_review.py", line 1089, in test_the_gate_judges_the_findings_as_check_does
+    self.gate(1, "PENDING: 1 problem(s)\n", message)
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "skills/agent-workflow/tests/test_check_review.py", line 1029, in gate
+    self.assertEqual(found, code, out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+AssertionError: 0 != 1 : PENDING: none
+
+
+======================================================================
+FAIL: test_the_gate_knows_the_reservations_that_the_project_forbids (test_check_review.PromotionGateTests.test_the_gate_knows_the_reservations_that_the_project_forbids)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "skills/agent-workflow/tests/test_check_review.py", line 1097, in test_the_gate_knows_the_reservations_that_the_project_forbids
+    self.gate(1, "this project forbids reservations")
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "skills/agent-workflow/tests/test_check_review.py", line 1029, in gate
+    self.assertEqual(found, code, out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+AssertionError: 0 != 1 : PENDING: none
+
+
+======================================================================
+FAIL: test_the_gate_lists_important_findings_still_open (test_check_review.PromotionGateTests.test_the_gate_lists_important_findings_still_open)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "skills/agent-workflow/tests/test_check_review.py", line 1060, in test_the_gate_lists_important_findings_still_open
+    self.gate(1, "PENDING: 1 problem(s)\n", "orders: F1 (wrong total) is important and open", absent=("F2", "deferred"))
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "skills/agent-workflow/tests/test_check_review.py", line 1031, in gate
+    self.assertIn(item, out)
+    ~~~~~~~~~~~~~^^^^^^^^^^^
+AssertionError: 'PENDING: 1 problem(s)\n' not found in 'PENDING: 1 important finding(s) open\n  orders: F1 (wrong total): important and open\n'
+
+----------------------------------------------------------------------
+Ran 137 tests in 4.033s
+
+FAILED (failures=28)
+.........FFF.......F......
+======================================================================
+FAIL: test_a_leftover_is_refused_also_without_a_layout (test_install.RealTemplateTests.test_a_leftover_is_refused_also_without_a_layout) (full=False)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "skills/agent-workflow/tests/test_install.py", line 2657, in test_a_leftover_is_refused_also_without_a_layout
+    self.assertEqual((code, data.get("refused")), (1, True), data)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Tuples differ: (0, None) != (1, True)
+
+First differing element 0:
+0
+1
+
+- (0, None)
++ (1, True) : {'operation': 'adopt', 'target': '.tmp/wf-real-b9zc97at/project', 'source': {'path': 'agent-workflow', 'version': '2.2.0'}, 'from_version': 'unknown', 'layout': {'agents': 'agents', 'instructions': 'instructions', 'skills': 'skills', 'context': 'project-context.md'}, 'layout_name': 'template', 'harness': 'local', 'options': {'with_hooks': False, 'with_docs': False, 'models': {}, 'model_policy': None, 'reasoning_effort': {}}, 'state': {'present': False, 'method_version': None}, 'legacy': {'found': True, 'categories': {'agents': {'dir': 'agents', 'found': True}, 'instructions': {'dir': None, 'found': False}, 'skills': {'dir': None, 'found': False}}, 'layout': {'agents': 'agents', 'instructions': 'instructions', 'skills': 'skills', 'context': 'project-context.md'}, 'layout_name': 'template', 'version': None, 'label': 'unknown', 'exact': False, 'pristine': 5, 'modified': 0, 'missing': 92, 'total': 97, 'warnings': []}, 'actions': [{'path': 'agents/executor.agent.md', 'kind': 'agent', 'action': 'replace', 'reason': 'pristine legacy 2.0.0; the template changed'}, {'path': 'agents/mcp-agent.agent.md', 'kind': 'agent', 'action': 'noop', 'reason': 'already up to date'}, {'path': 'agents/planner.agent.md', 'kind': 'agent', 'action': 'replace', 'reason': 'pristine legacy 2.0.0; the template changed'}, {'path': 'agents/prompter.agent.md', 'kind': 'agent', 'action': 'noop', 'reason': 'already up to date'}, {'path': 'agents/promptizer.agent.md', 'kind': 'agent', 'action': 'noop', 'reason': 'already up to date'}, {'path': 'instructions/create-prompt.instructions.md', 'kind': 'instruction', 'action': 'add', 'reason': 'new file'}, {'path': 'instructions/mcp-integration.instructions.md', 'kind': 'instruction', 'action': 'add', 'reason': 'new file'}, {'path': 'skills/acceptance-criteria-checks/SKILL.md', 'kind': 'skill', 'action': 'add', 'reason': 'new file'}, {'path': 'skills/adoption-upgrade/SKILL.md', 'kind': 'skill', 'action': 'add', 'reason': 'new file'}, {'path': 'skills/agent-workflow/SKILL.md', 'kind': 'skill', 'action': 'add', 'reason': 'new file'}, {'path': 'skills/agent-workflow/handoff.example.json', 'kind': 'skill', 'action': 'add', 'reason': 'new file'}, {'path': 'skills/agent-workflow/handoff.example.v2.json', 'kind': 'skill', 'action': 'add', 'reason': 'new file'}, {'path': 'skills/agent-workflow/handoff.schema.json', 'kind': 'skill', 'action': 'add', 'reason': 'new file'}, {'path': 'skills/agent-workflow/handoff.schema.v2.json', 'kind': 'skill', 'action': 'add', 'reason': 'new file'}, {'path': 'skills/agent-workflow/harness/profiles.json', 'kind': 'skill', 'action': 'add', 'reason': 'new file'}, {'path': 'skills/agent-workflow/hooks/hooks.example.json', 'kind': 'skill', 'action': 'add', 'reason': 'new file'}, {'path': 'skills/agent-workflow/hooks/workflow_guard.py', 'kind': 'skill', 'action': 'add', 'reason': 'new file'}, {'path': 'skills/agent-workflow/references/envelope.md', 'kind': 'skill', 'action': 'add', 'reason': 'new file'}, {'path': 'skills/agent-workflow/references/hooks.md', 'kind': 'skill', 'action': 'add', 'reason': 'new file'}, {'path': 'skills/agent-workflow/references/tooling.md', 'kind': 'skill', 'action': 'add', 'reason': 'new file'}, {'path': 'skills/agent-workflow/references/validation.md', 'kind': 'skill', 'action': 'add', 'reason': 'new file'}, {'path': 'skills/agent-workflow/templates/brief.template.json', 'kind': 'skill', 'action': 'add', 'reason': 'new file'}, {'path': 'skills/agent-workflow/templates/plan.template.json', 'kind': 'skill', 'action': 'add', 'reason': 'new file'}, {'path': 'skills/agent-workflow/templates/prompt.template.json', 'kind': 'skill', 'action': 'add', 'reason': 'new file'}, {'path': 'skills/agent-workflow/templates/report.template.json', 'kind': 'skill', 'action': 'add', 'reason': 'new file'}, {'path': 'skills/agent-workflow/tests/test_audit_log.py', 'kind': 'skill', 'action': 'add', 'reason': 'new file'}, {'path': 'skills/agent-workflow/tests/test_check_review.py', 'kind': 'skill', 'action': 'add', 'reason': 'new file'}, {'path': 'skills/agent-workflow/tests/test_common.py', 'kind': 'skill', 'action': 'add', 'reason': 'new file'}, {'path': 'skills/agent-workflow/tests/test_discovery.py', 'kind': 'skill', 'action': 'add', 'reason': 'new file'}, {'path': 'skills/agent-workflow/tests/test_guard.py', 'kind': 'skill', 'action': 'add', 'reason': 'new file'}, {'path': 'skills/agent-workflow/tests/test_install.py', 'kind': 'skill', 'action': 'add', 'reason': 'new file'}, {'path': 'skills/agent-workflow/tests/test_layout.py', 'kind': 'skill', 'action': 'add', 'reason': 'new file'}, {'path': 'skills/agent-workflow/tests/test_legacy_parity.py', 'kind': 'skill', 'action': 'add', 'reason': 'new file'}, {'path': 'skills/agent-workflow/tests/test_render_agents.py', 'kind': 'skill', 'action': 'add', 'reason': 'new file'}, {'path': 'skills/agent-workflow/tests/test_runner.py', 'kind': 'skill', 'action': 'add', 'reason': 'new file'}, {'path': 'skills/agent-workflow/tests/test_scaffold.py', 'kind': 'skill', 'action': 'add', 'reason': 'new file'}, {'path': 'skills/agent-workflow/tests/test_status.py', 'kind': 'skill', 'action': 'add', 'reason': 'new file'}, {'path': 'skills/agent-workflow/tests/test_validate_handoff.py', 'kind': 'skill', 'action': 'add', 'reason': 'new file'}, {'path': 'skills/agent-workflow/tests/test_wf_cli.py', 'kind': 'skill', 'action': 'add', 'reason': 'new file'}, {'path': 'skills/agent-workflow/tests/test_workflow_state.py', 'kind': 'skill', 'action': 'add', 'reason': 'new file'}, {'path': 'skills/agent-workflow/validate_handoff.py', 'kind': 'skill', 'action': 'add', 'reason': 'new file'}, {'path': 'skills/agent-workflow/wf.py', 'kind': 'skill', 'action': 'add', 'reason': 'new file'}, {'path': 'skills/agent-workflow/wflib/__init__.py', 'kind': 'skill', 'action': 'add', 'reason': 'new file'}, {'path': 'skills/agent-workflow/wflib/cmd_core.py', 'kind': 'skill', 'action': 'add', 'reason': 'new file'}, {'path': 'skills/agent-workflow/wflib/common.py', 'kind': 'skill', 'action': 'add', 'reason': 'new file'}, {'path': 'skills/agent-workflow/wflib/digest.py', 'kind': 'skill', 'action': 'add', 'reason': 'new file'}, {'path': 'skills/agent-workflow/wflib/discovery.py', 'kind': 'skill', 'action': 'add', 'reason': 'new file'}, {'path': 'skills/agent-workflow/wflib/frontmatter.py', 'kind': 'skill', 'action': 'add', 'reason': 'new file'}, {'path': 'skills/agent-workflow/wflib/hooks_cmd.py', 'kind': 'skill', 'action': 'add', 'reason': 'new file'}, {'path': 'skills/agent-workflow/wflib/inst_apply.py', 'kind': 'skill', 'action': 'add', 'reason': 'new file'}, {'path': 'skills/agent-workflow/wflib/inst_blocks.py', 'kind': 'skill', 'action': 'add', 'reason': 'new file'}, {'path': 'skills/agent-workflow/wflib/inst_detect.py', 'kind': 'skill', 'action': 'add', 'reason': 'new file'}, {'path': 'skills/agent-workflow/wflib/inst_doctor.py', 'kind': 'skill', 'action': 'add', 'reason': 'new file'}, {'path': 'skills/agent-workflow/wflib/inst_fs.py', 'kind': 'skill', 'action': 'add', 'reason': 'new file'}, {'path': 'skills/agent-workflow/wflib/inst_match.py', 'kind': 'skill', 'action': 'add', 'reason': 'new file'}, {'path': 'skills/agent-workflow/wflib/inst_model.py', 'kind': 'skill', 'action': 'add', 'reason': 'new file'}, {'path': 'skills/agent-workflow/wflib/inst_plan.py', 'kind': 'skill', 'action': 'add', 'reason': 'new file'}, {'path': 'skills/agent-workflow/wflib/inst_registry.py', 'kind': 'skill', 'action': 'add', 'reason': 'new file'}, {'path': 'skills/agent-workflow/wflib/inst_report.py', 'kind': 'skill', 'action': 'add', 'reason': 'new file'}, {'path': 'skills/agent-workflow/wflib/inst_scan.py', 'kind': 'skill', 'action': 'add', 'reason': 'new file'}, {'path': 'skills/agent-workflow/wflib/inst_state.py', 'kind': 'skill', 'action': 'add', 'reason': 'new file'}, {'path': 'skills/agent-workflow/wflib/inst_task.py', 'kind': 'skill', 'action': 'add', 'reason': 'new file'}, {'path': 'skills/agent-workflow/wflib/install.py', 'kind': 'skill', 'action': 'add', 'reason': 'new file'}, {'path': 'skills/agent-workflow/wflib/layout.py', 'kind': 'skill', 'action': 'add', 'reason': 'new file'}, {'path': 'skills/agent-workflow/wflib/manifest.py', 'kind': 'skill', 'action': 'add', 'reason': 'new file'}, {'path': 'skills/agent-workflow/wflib/render_agents.py', 'kind': 'skill', 'action': 'add', 'reason': 'new file'}, {'path': 'skills/agent-workflow/wflib/runner.py', 'kind': 'skill', 'action': 'add', 'reason': 'new file'}, {'path': 'skills/agent-workflow/wflib/scaffold.py', 'kind': 'skill', 'action': 'add', 'reason': 'new file'}, {'path': 'skills/agent-workflow/wflib/scf_baseline.py', 'kind': 'skill', 'action': 'add', 'reason': 'new file'}, {'path': 'skills/agent-workflow/wflib/scf_build.py', 'kind': 'skill', 'action': 'add', 'reason': 'new file'}, {'path': 'skills/agent-workflow/wflib/scf_check.py', 'kind': 'skill', 'action': 'add', 'reason': 'new file'}, {'path': 'skills/agent-workflow/wflib/scf_common.py', 'kind': 'skill', 'action': 'add', 'reason': 'new file'}, {'path': 'skills/agent-workflow/wflib/scf_next.py', 'kind': 'skill', 'action': 'add', 'reason': 'new file'}, {'path': 'skills/agent-workflow/wflib/scf_steps.py', 'kind': 'skill', 'action': 'add', 'reason': 'new file'}, {'path': 'skills/agent-workflow/wflib/scf_suite.py', 'kind': 'skill', 'action': 'add', 'reason': 'new file'}, {'path': 'skills/agent-workflow/wflib/scf_task.py', 'kind': 'skill', 'action': 'add', 'reason': 'new file'}, {'path': 'skills/agent-workflow/wflib/selftest.py', 'kind': 'skill', 'action': 'add', 'reason': 'new file'}, {'path': 'skills/agent-workflow/wflib/status.py', 'kind': 'skill', 'action': 'add', 'reason': 'new file'}, {'path': 'skills/agent-workflow/workflow_state.py', 'kind': 'skill', 'action': 'add', 'reason': 'new file'}, {'path': 'skills/approval-gate/SKILL.md', 'kind': 'skill', 'action': 'add', 'reason': 'new file'}, {'path': 'skills/ask-questions/SKILL.md', 'kind': 'skill', 'action': 'add', 'reason': 'new file'}, {'path': 'skills/audit-logging/SKILL.md', 'kind': 'skill', 'action': 'add', 'reason': 'new file'}, {'path': 'skills/audit-logging/audit_log.py', 'kind': 'skill', 'action': 'add', 'reason': 'new file'}, {'path': 'skills/change-assurance/SKILL.md', 'kind': 'skill', 'action': 'add', 'reason': 'new file'}, {'path': 'skills/change-assurance/certify_change.py', 'kind': 'skill', 'action': 'add', 'reason': 'new file'}, {'path': 'skills/change-assurance/change-record.example.json', 'kind': 'skill', 'action': 'add', 'reason': 'new file'}, {'path': 'skills/change-assurance/test_certify_change.py', 'kind': 'skill', 'action': 'add', 'reason': 'new file'}, {'path': 'skills/context-budget-tracking/SKILL.md', 'kind': 'skill', 'action': 'add', 'reason': 'new file'}, {'path': 'skills/context-efficiency/SKILL.md', 'kind': 'skill', 'action': 'add', 'reason': 'new file'}, {'path': 'skills/create-plan/SKILL.md', 'kind': 'skill', 'action': 'add', 'reason': 'new file'}, {'path': 'skills/feedback-loop/SKILL.md', 'kind': 'skill', 'action': 'add', 'reason': 'new file'}, {'path': 'skills/independent-review/SKILL.md', 'kind': 'skill', 'action': 'add', 'reason': 'new file'}, {'path': 'skills/independent-review/check_review.py', 'kind': 'skill', 'action': 'add', 'reason': 'new file'}, {'path': 'skills/independent-review/review-record.example.json', 'kind': 'skill', 'action': 'add', 'reason': 'new file'}, {'path': 'skills/model-selection/SKILL.md', 'kind': 'skill', 'action': 'add', 'reason': 'new file'}, {'path': 'skills/multi-agent-scalability/SKILL.md', 'kind': 'skill', 'action': 'add', 'reason': 'new file'}, {'path': 'skills/orchestration-guide/SKILL.md', 'kind': 'skill', 'action': 'add', 'reason': 'new file'}, {'path': 'skills/prompter/SKILL.md', 'kind': 'skill', 'action': 'add', 'reason': 'new file'}, {'path': 'skills/task-patterns/SKILL.md', 'kind': 'skill', 'action': 'add', 'reason': 'new file'}, {'path': 'skills/usage-analysis/SKILL.md', 'kind': 'skill', 'action': 'add', 'reason': 'new file'}, {'path': 'skills/validate-output/SKILL.md', 'kind': 'skill', 'action': 'add', 'reason': 'new file'}, {'path': 'project-context.md', 'kind': 'context', 'action': 'context-create', 'reason': 'draft written once from the discovery'}, {'path': '.agent-workflow/discovery.json', 'kind': 'report', 'action': 'add', 'reason': 'discovery facts of the first adoption'}, {'path': '.agent-workflow/adoption-report.md', 'kind': 'report', 'action': 'add', 'reason': 'adoption report'}, {'path': '.agent-workflow/install.json', 'kind': 'state', 'action': 'state-write', 'reason': 'record the install (install.json) and its base archive (base.zip)'}], 'summary': {'add': 98, 'context-create': 1, 'noop': 3, 'replace': 2, 'state-write': 1}, 'artifacts': {'total': 0, 'valid': 0, 'invalid': 0, 'unchecked': 0, 'message': 'in-flight artifacts untouched: 0 files (0 valid, 0 legacy/invalid)', 'items': []}, 'probes': [], 'findings': [], 'warnings': [], 'notes': ['an earlier install was detected (unknown, template layout); `wf upgrade` also handles customized files'], 'has_changes': True, 'exit_code': 0, 'dry_run': False, 'generated_at': '2026-12-22T16:01:09Z', 'backup_id': '20261222T160109Z', 'ok': True, 'applied': {'backup_id': '20261222T160109Z', 'status': 'complete', 'entries': 103}}
+
+======================================================================
+FAIL: test_a_leftover_is_refused_also_without_a_layout (test_install.RealTemplateTests.test_a_leftover_is_refused_also_without_a_layout) (full=True)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "skills/agent-workflow/tests/test_install.py", line 2657, in test_a_leftover_is_refused_also_without_a_layout
+    self.assertEqual((code, data.get("refused")), (1, True), data)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Tuples differ: (0, None) != (1, True)
+
+First differing element 0:
+0
+1
+
+- (0, None)
++ (1, True) : {'operation': 'adopt', 'target': '.tmp/wf-real-b9zc97at/project', 'source': {'path': 'agent-workflow', 'version': '2.2.0'}, 'from_version': '2.2.0', 'layout': {'agents': 'agents', 'instructions': 'instructions', 'skills': 'skills', 'context': 'project-context.md'}, 'layout_name': 'template', 'harness': 'local', 'options': {'with_hooks': False, 'with_docs': False, 'models': {}, 'model_policy': None, 'reasoning_effort': {}}, 'state': {'present': True, 'method_version': '2.2.0'}, 'legacy': None, 'actions': [{'path': 'agents/executor.agent.md', 'kind': 'agent', 'action': 'noop', 'reason': 'already up to date'}, {'path': 'agents/mcp-agent.agent.md', 'kind': 'agent', 'action': 'noop', 'reason': 'already up to date'}, {'path': 'agents/planner.agent.md', 'kind': 'agent', 'action': 'noop', 'reason': 'already up to date'}, {'path': 'agents/prompter.agent.md', 'kind': 'agent', 'action': 'noop', 'reason': 'already up to date'}, {'path': 'agents/promptizer.agent.md', 'kind': 'agent', 'action': 'noop', 'reason': 'already up to date'}, {'path': 'instructions/create-prompt.instructions.md', 'kind': 'instruction', 'action': 'noop', 'reason': 'already up to date'}, {'path': 'instructions/mcp-integration.instructions.md', 'kind': 'instruction', 'action': 'noop', 'reason': 'already up to date'}, {'path': 'skills/acceptance-criteria-checks/SKILL.md', 'kind': 'skill', 'action': 'noop', 'reason': 'already up to date'}, {'path': 'skills/adoption-upgrade/SKILL.md', 'kind': 'skill', 'action': 'noop', 'reason': 'already up to date'}, {'path': 'skills/agent-workflow/SKILL.md', 'kind': 'skill', 'action': 'noop', 'reason': 'already up to date'}, {'path': 'skills/agent-workflow/handoff.example.json', 'kind': 'skill', 'action': 'noop', 'reason': 'already up to date'}, {'path': 'skills/agent-workflow/handoff.example.v2.json', 'kind': 'skill', 'action': 'noop', 'reason': 'already up to date'}, {'path': 'skills/agent-workflow/handoff.schema.json', 'kind': 'skill', 'action': 'noop', 'reason': 'already up to date'}, {'path': 'skills/agent-workflow/handoff.schema.v2.json', 'kind': 'skill', 'action': 'noop', 'reason': 'already up to date'}, {'path': 'skills/agent-workflow/harness/profiles.json', 'kind': 'skill', 'action': 'noop', 'reason': 'already up to date'}, {'path': 'skills/agent-workflow/hooks/hooks.example.json', 'kind': 'skill', 'action': 'noop', 'reason': 'already up to date'}, {'path': 'skills/agent-workflow/hooks/workflow_guard.py', 'kind': 'skill', 'action': 'noop', 'reason': 'already up to date'}, {'path': 'skills/agent-workflow/references/envelope.md', 'kind': 'skill', 'action': 'noop', 'reason': 'already up to date'}, {'path': 'skills/agent-workflow/references/hooks.md', 'kind': 'skill', 'action': 'noop', 'reason': 'already up to date'}, {'path': 'skills/agent-workflow/references/tooling.md', 'kind': 'skill', 'action': 'noop', 'reason': 'already up to date'}, {'path': 'skills/agent-workflow/references/validation.md', 'kind': 'skill', 'action': 'noop', 'reason': 'already up to date'}, {'path': 'skills/agent-workflow/templates/brief.template.json', 'kind': 'skill', 'action': 'noop', 'reason': 'already up to date'}, {'path': 'skills/agent-workflow/templates/plan.template.json', 'kind': 'skill', 'action': 'noop', 'reason': 'already up to date'}, {'path': 'skills/agent-workflow/templates/prompt.template.json', 'kind': 'skill', 'action': 'noop', 'reason': 'already up to date'}, {'path': 'skills/agent-workflow/templates/report.template.json', 'kind': 'skill', 'action': 'noop', 'reason': 'already up to date'}, {'path': 'skills/agent-workflow/tests/test_audit_log.py', 'kind': 'skill', 'action': 'noop', 'reason': 'already up to date'}, {'path': 'skills/agent-workflow/tests/test_check_review.py', 'kind': 'skill', 'action': 'noop', 'reason': 'already up to date'}, {'path': 'skills/agent-workflow/tests/test_common.py', 'kind': 'skill', 'action': 'noop', 'reason': 'already up to date'}, {'path': 'skills/agent-workflow/tests/test_discovery.py', 'kind': 'skill', 'action': 'noop', 'reason': 'already up to date'}, {'path': 'skills/agent-workflow/tests/test_guard.py', 'kind': 'skill', 'action': 'noop', 'reason': 'already up to date'}, {'path': 'skills/agent-workflow/tests/test_install.py', 'kind': 'skill', 'action': 'noop', 'reason': 'already up to date'}, {'path': 'skills/agent-workflow/tests/test_layout.py', 'kind': 'skill', 'action': 'noop', 'reason': 'already up to date'}, {'path': 'skills/agent-workflow/tests/test_legacy_parity.py', 'kind': 'skill', 'action': 'noop', 'reason': 'already up to date'}, {'path': 'skills/agent-workflow/tests/test_render_agents.py', 'kind': 'skill', 'action': 'noop', 'reason': 'already up to date'}, {'path': 'skills/agent-workflow/tests/test_runner.py', 'kind': 'skill', 'action': 'noop', 'reason': 'already up to date'}, {'path': 'skills/agent-workflow/tests/test_scaffold.py', 'kind': 'skill', 'action': 'noop', 'reason': 'already up to date'}, {'path': 'skills/agent-workflow/tests/test_status.py', 'kind': 'skill', 'action': 'noop', 'reason': 'already up to date'}, {'path': 'skills/agent-workflow/tests/test_validate_handoff.py', 'kind': 'skill', 'action': 'noop', 'reason': 'already up to date'}, {'path': 'skills/agent-workflow/tests/test_wf_cli.py', 'kind': 'skill', 'action': 'noop', 'reason': 'already up to date'}, {'path': 'skills/agent-workflow/tests/test_workflow_state.py', 'kind': 'skill', 'action': 'noop', 'reason': 'already up to date'}, {'path': 'skills/agent-workflow/validate_handoff.py', 'kind': 'skill', 'action': 'noop', 'reason': 'already up to date'}, {'path': 'skills/agent-workflow/wf.py', 'kind': 'skill', 'action': 'noop', 'reason': 'already up to date'}, {'path': 'skills/agent-workflow/wflib/__init__.py', 'kind': 'skill', 'action': 'noop', 'reason': 'already up to date'}, {'path': 'skills/agent-workflow/wflib/cmd_core.py', 'kind': 'skill', 'action': 'noop', 'reason': 'already up to date'}, {'path': 'skills/agent-workflow/wflib/common.py', 'kind': 'skill', 'action': 'noop', 'reason': 'already up to date'}, {'path': 'skills/agent-workflow/wflib/digest.py', 'kind': 'skill', 'action': 'noop', 'reason': 'already up to date'}, {'path': 'skills/agent-workflow/wflib/discovery.py', 'kind': 'skill', 'action': 'noop', 'reason': 'already up to date'}, {'path': 'skills/agent-workflow/wflib/frontmatter.py', 'kind': 'skill', 'action': 'noop', 'reason': 'already up to date'}, {'path': 'skills/agent-workflow/wflib/hooks_cmd.py', 'kind': 'skill', 'action': 'noop', 'reason': 'already up to date'}, {'path': 'skills/agent-workflow/wflib/inst_apply.py', 'kind': 'skill', 'action': 'noop', 'reason': 'already up to date'}, {'path': 'skills/agent-workflow/wflib/inst_blocks.py', 'kind': 'skill', 'action': 'noop', 'reason': 'already up to date'}, {'path': 'skills/agent-workflow/wflib/inst_detect.py', 'kind': 'skill', 'action': 'noop', 'reason': 'already up to date'}, {'path': 'skills/agent-workflow/wflib/inst_doctor.py', 'kind': 'skill', 'action': 'noop', 'reason': 'already up to date'}, {'path': 'skills/agent-workflow/wflib/inst_fs.py', 'kind': 'skill', 'action': 'noop', 'reason': 'already up to date'}, {'path': 'skills/agent-workflow/wflib/inst_match.py', 'kind': 'skill', 'action': 'noop', 'reason': 'already up to date'}, {'path': 'skills/agent-workflow/wflib/inst_model.py', 'kind': 'skill', 'action': 'noop', 'reason': 'already up to date'}, {'path': 'skills/agent-workflow/wflib/inst_plan.py', 'kind': 'skill', 'action': 'noop', 'reason': 'already up to date'}, {'path': 'skills/agent-workflow/wflib/inst_registry.py', 'kind': 'skill', 'action': 'noop', 'reason': 'already up to date'}, {'path': 'skills/agent-workflow/wflib/inst_report.py', 'kind': 'skill', 'action': 'noop', 'reason': 'already up to date'}, {'path': 'skills/agent-workflow/wflib/inst_scan.py', 'kind': 'skill', 'action': 'noop', 'reason': 'already up to date'}, {'path': 'skills/agent-workflow/wflib/inst_state.py', 'kind': 'skill', 'action': 'noop', 'reason': 'already up to date'}, {'path': 'skills/agent-workflow/wflib/inst_task.py', 'kind': 'skill', 'action': 'noop', 'reason': 'already up to date'}, {'path': 'skills/agent-workflow/wflib/install.py', 'kind': 'skill', 'action': 'noop', 'reason': 'already up to date'}, {'path': 'skills/agent-workflow/wflib/layout.py', 'kind': 'skill', 'action': 'noop', 'reason': 'already up to date'}, {'path': 'skills/agent-workflow/wflib/manifest.py', 'kind': 'skill', 'action': 'noop', 'reason': 'already up to date'}, {'path': 'skills/agent-workflow/wflib/render_agents.py', 'kind': 'skill', 'action': 'noop', 'reason': 'already up to date'}, {'path': 'skills/agent-workflow/wflib/runner.py', 'kind': 'skill', 'action': 'noop', 'reason': 'already up to date'}, {'path': 'skills/agent-workflow/wflib/scaffold.py', 'kind': 'skill', 'action': 'noop', 'reason': 'already up to date'}, {'path': 'skills/agent-workflow/wflib/scf_baseline.py', 'kind': 'skill', 'action': 'noop', 'reason': 'already up to date'}, {'path': 'skills/agent-workflow/wflib/scf_build.py', 'kind': 'skill', 'action': 'noop', 'reason': 'already up to date'}, {'path': 'skills/agent-workflow/wflib/scf_check.py', 'kind': 'skill', 'action': 'noop', 'reason': 'already up to date'}, {'path': 'skills/agent-workflow/wflib/scf_common.py', 'kind': 'skill', 'action': 'noop', 'reason': 'already up to date'}, {'path': 'skills/agent-workflow/wflib/scf_next.py', 'kind': 'skill', 'action': 'noop', 'reason': 'already up to date'}, {'path': 'skills/agent-workflow/wflib/scf_steps.py', 'kind': 'skill', 'action': 'noop', 'reason': 'already up to date'}, {'path': 'skills/agent-workflow/wflib/scf_suite.py', 'kind': 'skill', 'action': 'noop', 'reason': 'already up to date'}, {'path': 'skills/agent-workflow/wflib/scf_task.py', 'kind': 'skill', 'action': 'noop', 'reason': 'already up to date'}, {'path': 'skills/agent-workflow/wflib/selftest.py', 'kind': 'skill', 'action': 'noop', 'reason': 'already up to date'}, {'path': 'skills/agent-workflow/wflib/status.py', 'kind': 'skill', 'action': 'noop', 'reason': 'already up to date'}, {'path': 'skills/agent-workflow/workflow_state.py', 'kind': 'skill', 'action': 'noop', 'reason': 'already up to date'}, {'path': 'skills/approval-gate/SKILL.md', 'kind': 'skill', 'action': 'noop', 'reason': 'already up to date'}, {'path': 'skills/ask-questions/SKILL.md', 'kind': 'skill', 'action': 'noop', 'reason': 'already up to date'}, {'path': 'skills/audit-logging/SKILL.md', 'kind': 'skill', 'action': 'noop', 'reason': 'already up to date'}, {'path': 'skills/audit-logging/audit_log.py', 'kind': 'skill', 'action': 'noop', 'reason': 'already up to date'}, {'path': 'skills/change-assurance/SKILL.md', 'kind': 'skill', 'action': 'noop', 'reason': 'already up to date'}, {'path': 'skills/change-assurance/certify_change.py', 'kind': 'skill', 'action': 'noop', 'reason': 'already up to date'}, {'path': 'skills/change-assurance/change-record.example.json', 'kind': 'skill', 'action': 'noop', 'reason': 'already up to date'}, {'path': 'skills/change-assurance/test_certify_change.py', 'kind': 'skill', 'action': 'noop', 'reason': 'already up to date'}, {'path': 'skills/context-budget-tracking/SKILL.md', 'kind': 'skill', 'action': 'noop', 'reason': 'already up to date'}, {'path': 'skills/context-efficiency/SKILL.md', 'kind': 'skill', 'action': 'noop', 'reason': 'already up to date'}, {'path': 'skills/create-plan/SKILL.md', 'kind': 'skill', 'action': 'noop', 'reason': 'already up to date'}, {'path': 'skills/feedback-loop/SKILL.md', 'kind': 'skill', 'action': 'noop', 'reason': 'already up to date'}, {'path': 'skills/independent-review/SKILL.md', 'kind': 'skill', 'action': 'noop', 'reason': 'already up to date'}, {'path': 'skills/independent-review/check_review.py', 'kind': 'skill', 'action': 'noop', 'reason': 'already up to date'}, {'path': 'skills/independent-review/review-record.example.json', 'kind': 'skill', 'action': 'noop', 'reason': 'already up to date'}, {'path': 'skills/model-selection/SKILL.md', 'kind': 'skill', 'action': 'noop', 'reason': 'already up to date'}, {'path': 'skills/multi-agent-scalability/SKILL.md', 'kind': 'skill', 'action': 'noop', 'reason': 'already up to date'}, {'path': 'skills/orchestration-guide/SKILL.md', 'kind': 'skill', 'action': 'noop', 'reason': 'already up to date'}, {'path': 'skills/prompter/SKILL.md', 'kind': 'skill', 'action': 'noop', 'reason': 'already up to date'}, {'path': 'skills/task-patterns/SKILL.md', 'kind': 'skill', 'action': 'noop', 'reason': 'already up to date'}, {'path': 'skills/usage-analysis/SKILL.md', 'kind': 'skill', 'action': 'noop', 'reason': 'already up to date'}, {'path': 'skills/validate-output/SKILL.md', 'kind': 'skill', 'action': 'noop', 'reason': 'already up to date'}, {'path': '.agent-workflow/adoption-report.md', 'kind': 'report', 'action': 'noop', 'reason': 'nothing changed: the last report stays'}], 'summary': {'noop': 102}, 'artifacts': {'total': 0, 'valid': 0, 'invalid': 0, 'unchecked': 0, 'message': 'in-flight artifacts untouched: 0 files (0 valid, 0 legacy/invalid)', 'items': []}, 'probes': [], 'findings': [], 'warnings': [], 'notes': [], 'has_changes': False, 'exit_code': 0, 'dry_run': False, 'ok': True, 'applied': {'backup_id': None, 'status': 'none', 'entries': 0}}
+
+======================================================================
+FAIL: test_a_link_to_the_adopted_folder_is_no_second_copy (test_install.RealTemplateTests.test_a_link_to_the_adopted_folder_is_no_second_copy) (options={'layout': 'github'})
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "skills/agent-workflow/tests/test_install.py", line 2677, in test_a_link_to_the_adopted_folder_is_no_second_copy
+    self.assertEqual(self.second_copy(engine.plan_adopt(REAL_ROOT, self.target, options)), [])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: ['an earlier install of the method was fou[138 chars] it'] != []
+
+First list contains 1 additional elements.
+First extra element 0:
+'an earlier install of the method was found in .claude/skills (2.0.0); this adoption would add a second copy in .github/skills: use `wf upgrade` instead, or remove what is left of it'
+
++ []
+- ['an earlier install of the method was found in .claude/skills (2.0.0); this '
+-  'adoption would add a second copy in .github/skills: use `wf upgrade` '
+-  'instead, or remove what is left of it']
+
+======================================================================
+FAIL: test_the_refusal_says_what_to_do (test_install.RealTemplateTests.test_the_refusal_says_what_to_do)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "skills/agent-workflow/tests/test_install.py", line 2686, in test_the_refusal_says_what_to_do
+    self.assertNotIn("use `wf upgrade` instead", found)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'use `wf upgrade` instead' unexpectedly found in 'an earlier install of the method was found in agents (2.0.0); this adoption would add a second copy in .github/agents: use `wf upgrade` instead, or remove what is left of it'
+
+----------------------------------------------------------------------
+Ran 25 tests in 9.650s
+
+FAILED (failures=4)

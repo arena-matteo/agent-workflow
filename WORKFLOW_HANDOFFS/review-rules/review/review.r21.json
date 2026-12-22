@@ -1,0 +1,193 @@
+{
+  "record_version": "1.1",
+  "task_id": "review-rules",
+  "round": 21,
+  "created_at": "2026-12-22T18:09:43Z",
+  "plan": {
+    "path": "WORKFLOW_HANDOFFS/review-rules/plan.r6.approved.json",
+    "from_revision": 1
+  },
+  "reviewer": {
+    "kind": "tool",
+    "name": "/code-review high (Claude Code) on explicit file targets"
+  },
+  "compared": "the eight listed files as in the working tree (round 21), given to the reviewer as explicit targets",
+  "limits": [
+    "The behaviour of Python 3.14 (R83) was simulated, not run.",
+    "Junctions on Windows (R77) were not run."
+  ],
+  "files": [
+    {
+      "path": "ADOPTION_GUIDE.md",
+      "sha256": "72214856825311136f60c3e2c52e9755cc54c864fd5f3d994d6ec5e965258ddb"
+    },
+    {
+      "path": "CHANGELOG.md",
+      "sha256": "8d6a84b8dba71d6427b8e506b8b67ae14629991064d90f8163c1d3ad0ac9e6ac"
+    },
+    {
+      "path": "UPGRADE_GUIDE.md",
+      "sha256": "f0e8f57976701c144657a2f086c9445ab90858efa38367647171d9de47364ad5"
+    },
+    {
+      "path": "skills/agent-workflow/tests/test_check_review.py",
+      "sha256": "4a8a5af4bda20e91d0057e7e1e997f0167284059ebc9a345732691d90a0deb9f"
+    },
+    {
+      "path": "skills/agent-workflow/tests/test_install.py",
+      "sha256": "8aee182ab1f8a5e41ca4a434f2867f2d8066bff61ee4d5718592f83270a8c258"
+    },
+    {
+      "path": "skills/agent-workflow/wflib/inst_plan.py",
+      "sha256": "018f05706f80d7b9e1ff23c3e94125597baebdcb492407aa69046e1077eb448f"
+    },
+    {
+      "path": "skills/independent-review/SKILL.md",
+      "sha256": "6be55c2da4db6872117a9aae46c5c15160a9be664db25c256d32b07c90a07d2e"
+    },
+    {
+      "path": "skills/independent-review/check_review.py",
+      "sha256": "a74f693332a9b6241b126e34eddef80789fa718cba59a2a038224c1f7e957b9d"
+    }
+  ],
+  "excluded": [],
+  "findings": [
+    {
+      "id": "R81",
+      "severity": "important",
+      "origin": "correction",
+      "from": "R72",
+      "path": "ADOPTION_GUIDE.md",
+      "summary": "On one install split over several folders the advice to name the folders creates a second copy.",
+      "status": "fixed",
+      "check": "skills/agent-workflow/tests/test_install.py test_the_refusal_lets_choose_where_a_category_is_twice"
+    },
+    {
+      "id": "R93",
+      "severity": "important",
+      "origin": "correction",
+      "from": "R65",
+      "path": "skills/independent-review/check_review.py",
+      "summary": "Evidence that wf check writes for a step called review or close is taken for a round and blocks the promotion.",
+      "status": "fixed",
+      "check": "skills/agent-workflow/tests/test_check_review.py test_evidence_of_a_step_called_review_is_not_a_round"
+    },
+    {
+      "id": "R94",
+      "severity": "important",
+      "origin": "correction",
+      "from": "R87",
+      "path": "skills/agent-workflow/wflib/inst_plan.py",
+      "summary": "With an executor.agent.md of the project in another folder the refusal of adopt sends to an upgrade that updates that folder.",
+      "status": "fixed",
+      "check": "skills/agent-workflow/tests/test_install.py test_the_refusal_names_the_folders_of_the_method_and_not_those_of_the_project"
+    },
+    {
+      "id": "R95",
+      "severity": "important",
+      "origin": "correction",
+      "from": "R81",
+      "path": "ADOPTION_GUIDE.md",
+      "summary": "When one category is in two places, the layout that the guides suggest creates a second copy of the others.",
+      "status": "fixed",
+      "check": "skills/agent-workflow/tests/test_install.py test_the_refusal_lets_choose_where_a_category_is_twice"
+    },
+    {
+      "id": "R96",
+      "severity": "important",
+      "origin": "correction",
+      "from": "R89",
+      "path": "skills/independent-review/check_review.py",
+      "summary": "Deleting the only round of a replaced folder, as the message says, leads to another block that does not say what to do.",
+      "status": "fixed",
+      "check": "skills/agent-workflow/tests/test_check_review.py test_a_replaced_folder_left_without_rounds_leaves_the_declaration"
+    },
+    {
+      "id": "R97",
+      "severity": "important",
+      "origin": "correction",
+      "from": "R87",
+      "path": "skills/agent-workflow/wflib/inst_plan.py",
+      "summary": "When a usual folder is a link to the folder of the method, the refusal names the link and the upgrade it suggests always stops.",
+      "status": "fixed",
+      "check": "skills/agent-workflow/tests/test_install.py test_the_refusal_names_the_folder_and_not_a_link_to_it"
+    },
+    {
+      "id": "R64",
+      "severity": "important",
+      "origin": "pre-existing",
+      "path": "skills/agent-workflow/wflib/inst_plan.py",
+      "summary": "The refusal sends to wf upgrade also when the adopted place has the method, and wf upgrade would then update the leftover.",
+      "status": "fixed",
+      "check": "skills/agent-workflow/tests/test_install.py test_the_refusal_lets_choose_where_a_category_is_twice"
+    },
+    {
+      "id": "R72",
+      "severity": "important",
+      "origin": "correction",
+      "from": "R64",
+      "path": "ADOPTION_GUIDE.md",
+      "summary": "The last line of a refusal and the guide still send to wf upgrade without naming the folders, which updates the leftover.",
+      "status": "fixed",
+      "check": "skills/agent-workflow/tests/test_install.py test_the_refusal_names_the_folders_of_the_method_and_not_those_of_the_project"
+    },
+    {
+      "id": "R98",
+      "severity": "important",
+      "origin": "correction",
+      "from": "R93",
+      "path": "skills/independent-review/check_review.py",
+      "summary": "A review folder whose rounds have a wrong name is not seen by the gate, which prints none; env/dev blocked it.",
+      "status": "open"
+    },
+    {
+      "id": "R99",
+      "severity": "important",
+      "origin": "correction",
+      "from": "R94",
+      "path": "skills/agent-workflow/wflib/inst_plan.py",
+      "summary": "When the main file of a category is missing, the command that adopt proposes guesses its folder and can create a second copy.",
+      "status": "open"
+    },
+    {
+      "id": "R100",
+      "severity": "important",
+      "origin": "correction",
+      "from": "R97",
+      "path": "skills/agent-workflow/wflib/inst_plan.py",
+      "summary": "When the usual folders are links to a method kept elsewhere in the project, the command that adopt proposes always stops.",
+      "status": "open"
+    },
+    {
+      "id": "R101",
+      "severity": "important",
+      "origin": "correction",
+      "from": "R97",
+      "path": "skills/agent-workflow/wflib/inst_plan.py",
+      "summary": "When the single skills are links, adopt names the folder of the links and the proposed upgrade always stops.",
+      "status": "open"
+    },
+    {
+      "id": "R102",
+      "severity": "important",
+      "origin": "correction",
+      "from": "R82",
+      "path": "skills/independent-review/check_review.py",
+      "summary": "The note on a replaced folder does not name accepted findings when the project forbids reservations.",
+      "status": "open"
+    }
+  ],
+  "acceptance": null,
+  "approach_change": {
+    "summary": "Approach 16, after R93-R97. The refusal of wf adopt no longer relies on what wf upgrade would choose: it writes the command with the three folders, taken from what it recognised, and the tests run that command. Only the exact names of rounds and closings count as a review. The messages on a replaced folder say every step to do.",
+    "approved_by": "semola",
+    "findings": [
+      "R81",
+      "R93",
+      "R94",
+      "R95",
+      "R96",
+      "R97"
+    ]
+  }
+}

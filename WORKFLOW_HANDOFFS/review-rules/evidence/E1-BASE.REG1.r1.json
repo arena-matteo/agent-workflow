@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "task_id": "review-rules",
+  "plan_path": "WORKFLOW_HANDOFFS/review-rules/plan.r8.approved.json",
+  "plan_sha256": "33bf7c1e8028a87a31d8e80c8a3a72944b4dec661bab21a4554a01326a71ceca",
+  "step_id": "E1-BASE",
+  "criterion_ref": "REG1",
+  "command": "python WORKFLOW_HANDOFFS/review-rules/change/check_baseline.py r8",
+  "cwd": ".",
+  "started_at": "2026-12-22T20:25:55Z",
+  "duration_seconds": 0.058,
+  "exit_code": 0,
+  "timed_out": false,
+  "output_tail": "baseline kept: 814 checks before, 883 in post.r7.json, 6 named by the record\n",
+  "output_sha256": "215e5808b93f4939e1a0cbd2bf2793f7e391b22fea5713148e21702e0f054811",
+  "match": {
+    "exit_code": 0,
+    "regex": "baseline kept"
+  },
+  "match_result": true
+}

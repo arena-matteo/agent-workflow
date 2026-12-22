@@ -16,7 +16,32 @@ python <template>\skills\agent-workflow\wf.py <command> --target <your project>
 | Has any earlier version, also one before 1.5.0 or copied by hand | `wf upgrade` ([UPGRADE_GUIDE.md](./UPGRADE_GUIDE.md)) |
 | You do not know | `wf detect`: it only reads, and recommends one of the two |
 
-The folders do not matter: an earlier version is found in `agents/`, `instructions/`, `skills/` at the root, under `.github/` or `.claude/`. If `wf adopt` reports "an earlier install of the method was found", use `wf upgrade`: adopting in other folders would leave two copies, so `--apply` refuses and changes nothing. For a version older than 1.5.x see the [clean restart](./UPGRADE_GUIDE.md#clean-restart-versions-older-than-15x): it removes the old method first, then adopts.
+The folders do not matter: an earlier version is found in `agents/`, `instructions/`, `skills/` at the root, under `.github/` or `.claude/`. If `wf adopt` finds one of them in folders it does not write to, see [An earlier copy in other folders](#an-earlier-copy-in-other-folders). For a version older than 1.5.x see the [clean restart](./UPGRADE_GUIDE.md#clean-restart-versions-older-than-15x): it removes the old method first, then adopts.
+
+### An earlier copy in other folders
+
+`wf adopt` never touches files in other folders, so it could leave two copies of the method. What it says depends on what it finds:
+
+- **The skills of the method:** "an earlier install of the method was found". `--apply` refuses and changes nothing.
+- **Only agents or instructions** (`executor.agent.md` or `create-prompt.instructions.md`, with at least another name of the method): a warning, because files of your project may have the same names. If they are yours, ignore it. If they are an earlier copy, settle it first, or undo the adoption with `wf rollback --apply`.
+
+What to do with an earlier copy depends on what is there:
+
+1. **A leftover**, files that no tool uses any more: delete them and run `wf adopt` again with the layout you want. First save what is yours: your own files, and the changes you made to files of the method. Nothing makes a backup of what you delete by hand.
+2. **An install in use:** run `wf upgrade` and name everything. It is the same with one copy, with two (choose the one to keep), with one split over several folders, and with one where agents, instructions or skills are missing (name the folder where they should go: they are added):
+
+   ```text
+   wf upgrade --target <project> --agents-dir <folder> --instructions-dir <folder> --skills-dir <folder> --context-file <path>
+   ```
+
+   - `--context-file` is where `project-context.md` is now, which may not be next to the other folders.
+   - Agents installed with `--harness copilot`: `wf upgrade` without `.agent-workflow/` takes them for `local` ones and has no option for it. If there is another copy, first save what is yours in it and delete it, then run `wf adopt` instead, with the same options and `--harness copilot`: in the folders of the copy it does not refuse, keeps the files that differ, writes the new ones next to them as `.new`, and later upgrades know the harness.
+   - What you do not name is guessed: the first place found (the root, `.github/`, `.claude/`), also when it holds your own files or another copy.
+   - An upgrade does not write through a link: name the real folder if it is inside the project, otherwise put the files in the place of the link.
+   - Files that you changed are kept, and the new ones are written next to them as `.new`, when the version is recognised; otherwise they are replaced, with a backup.
+   - After the upgrade the other copy, if there was one, is still there: save what is yours in it and delete it.
+
+In both cases read the dry-run before `--apply`: it lists each file that it would write.
 
 ## What adoption does and does not do
 

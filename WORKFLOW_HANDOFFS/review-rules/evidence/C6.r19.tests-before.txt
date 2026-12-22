@@ -1,0 +1,276 @@
+.............................................................FssF..FFFFF........F.......F..........................................................
+======================================================================
+FAIL: test_a_link_to_a_folder_inside_a_task_blocks (test_check_review.PromotionGateTests.test_a_link_to_a_folder_inside_a_task_blocks) (target='orders')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "skills/agent-workflow/tests/test_check_review.py", line 1252, in test_a_link_to_a_folder_inside_a_task_blocks
+    out = self.gate(2, "zeta/other: a link to a folder", "orders: F1 (wrong total) is important and open")
+  File "skills/agent-workflow/tests/test_check_review.py", line 1029, in gate
+    self.assertEqual(found, code, out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 2 : PENDING: 1 problem(s)
+  orders: F1 (wrong total) is important and open
+  NOTE: zeta/other is a link: not searched for reviews
+
+
+======================================================================
+FAIL: test_a_link_to_its_own_task_ends (test_check_review.PromotionGateTests.test_a_link_to_its_own_task_ends)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "skills/agent-workflow/tests/test_check_review.py", line 1285, in test_a_link_to_its_own_task_ends
+    self.gate(2, "orders/loop: a link to a folder", absent=("PENDING",))
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "skills/agent-workflow/tests/test_check_review.py", line 1029, in gate
+    self.assertEqual(found, code, out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+AssertionError: 0 != 2 : PENDING: none
+  NOTE: orders/loop is a link: not searched for reviews
+
+
+======================================================================
+FAIL: test_a_replaced_folder_that_cannot_be_read_whole_blocks (test_check_review.PromotionGateTests.test_a_replaced_folder_that_cannot_be_read_whole_blocks) (path='review.r1.json')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "skills/agent-workflow/tests/test_check_review.py", line 1136, in test_a_replaced_folder_that_cannot_be_read_whole_blocks
+    self.gate(2, "orders/review: %s: compared" % path.name, "delete the last round if it was never completed", absent=("PENDING", "NOTE"))
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "skills/agent-workflow/tests/test_check_review.py", line 1029, in gate
+    self.assertEqual(found, code, out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+AssertionError: 0 != 2 : PENDING: none
+  NOTE: orders/review is replaced by orders/review-2, decided by Ann: started over (not completed; left there: F9)
+
+
+======================================================================
+FAIL: test_a_replaced_folder_that_cannot_be_read_whole_blocks (test_check_review.PromotionGateTests.test_a_replaced_folder_that_cannot_be_read_whole_blocks) (path='review.r2.json')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "skills/agent-workflow/tests/test_check_review.py", line 1136, in test_a_replaced_folder_that_cannot_be_read_whole_blocks
+    self.gate(2, "orders/review: %s: compared" % path.name, "delete the last round if it was never completed", absent=("PENDING", "NOTE"))
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "skills/agent-workflow/tests/test_check_review.py", line 1029, in gate
+    self.assertEqual(found, code, out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+AssertionError: 0 != 2 : PENDING: none
+  NOTE: orders/review is replaced by orders/review-2, decided by Ann: started over (not completed)
+
+
+======================================================================
+FAIL: test_a_replaced_folder_that_cannot_be_read_whole_blocks (test_check_review.PromotionGateTests.test_a_replaced_folder_that_cannot_be_read_whole_blocks)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "skills/agent-workflow/tests/test_check_review.py", line 1139, in test_a_replaced_folder_that_cannot_be_read_whole_blocks
+    self.gate(2, "orders/review: ", absent=("PENDING", "NOTE"))
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "skills/agent-workflow/tests/test_check_review.py", line 1029, in gate
+    self.assertEqual(found, code, out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+AssertionError: 0 != 2 : PENDING: none
+  NOTE: orders/review is replaced by orders/review-2, decided by Ann: started over (not completed)
+
+
+======================================================================
+FAIL: test_a_review_folder_cannot_be_a_link (test_check_review.PromotionGateTests.test_a_review_folder_cannot_be_a_link) (place='kept')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "skills/agent-workflow/tests/test_check_review.py", line 1231, in test_a_review_folder_cannot_be_a_link
+    self.gate(2, message, absent=("PENDING",))
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "skills/agent-workflow/tests/test_check_review.py", line 1031, in gate
+    self.assertIn(item, out)
+    ~~~~~~~~~~~~~^^^^^^^^^^^
+AssertionError: 'orders/review: a link to a folder' not found in 'REVIEW: BLOCKED\n  orders/review: a review folder cannot be a link: put the rounds in its place\n'
+
+======================================================================
+FAIL: test_a_review_folder_cannot_be_a_link (test_check_review.PromotionGateTests.test_a_review_folder_cannot_be_a_link) (place='kept')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "skills/agent-workflow/tests/test_check_review.py", line 1231, in test_a_review_folder_cannot_be_a_link
+    self.gate(2, message, absent=("PENDING",))
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "skills/agent-workflow/tests/test_check_review.py", line 1031, in gate
+    self.assertIn(item, out)
+    ~~~~~~~~~~~~~^^^^^^^^^^^
+AssertionError: 'orders/review: a link to a folder' not found in 'REVIEW: BLOCKED\n  orders/review: a review folder cannot be a link: put the rounds in its place\n  zeta/kept: a review folder cannot be a link: put the rounds in its place\n'
+
+======================================================================
+FAIL: test_an_unfinished_round_of_a_replaced_folder_is_deleted (test_check_review.PromotionGateTests.test_an_unfinished_round_of_a_replaced_folder_is_deleted)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "skills/agent-workflow/tests/test_check_review.py", line 1146, in test_an_unfinished_round_of_a_replaced_folder_is_deleted
+    self.gate(2, "orders/review: review.r2.json")
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "skills/agent-workflow/tests/test_check_review.py", line 1029, in gate
+    self.assertEqual(found, code, out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+AssertionError: 0 != 2 : PENDING: none
+  NOTE: orders/review is replaced by orders/review-2, decided by Ann: started over (not completed)
+
+
+======================================================================
+FAIL: test_the_handoffs_folder_may_be_a_link_out_of_the_project (test_check_review.PromotionGateTests.test_the_handoffs_folder_may_be_a_link_out_of_the_project)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "skills/agent-workflow/tests/test_check_review.py", line 1268, in test_the_handoffs_folder_may_be_a_link_out_of_the_project
+    self.verdict(0, "PASS")
+    ~~~~~~~~~~~~^^^^^^^^^^^
+  File "skills/agent-workflow/tests/test_check_review.py", line 85, in verdict
+    self.assertEqual((found, out.splitlines()[0]), (code, "REVIEW: " + verdict), out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Tuples differ: (2, 'REVIEW: BLOCKED') != (0, 'REVIEW: PASS')
+
+First differing element 0:
+2
+0
+
+- (2, 'REVIEW: BLOCKED')
++ (0, 'REVIEW: PASS') : REVIEW: BLOCKED
+  malformed or unreadable input (ValueError: '.tmp/tmpoe97ii82/handoffs/orders/review' is not in the subpath of '.tmp/tmpph7fx0an')
+
+
+----------------------------------------------------------------------
+Ran 142 tests in 4.351s
+
+FAILED (failures=9, skipped=2)
+....EEF............FF..E
+======================================================================
+ERROR: test_a_leftover_folder_is_seen_also_when_the_adopted_place_has_the_method (test_install.RealTemplateTests.test_a_leftover_folder_is_seen_also_when_the_adopted_place_has_the_method) (args=('--layout', 'github'))
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "skills/agent-workflow/tests/test_install.py", line 2649, in test_a_leftover_folder_is_seen_also_when_the_adopted_place_has_the_method
+    self.assertIn("agents in agents and .github/agents", self.refused("agents", ".github/agents", args=args))
+                                                         ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "skills/agent-workflow/tests/test_install.py", line 2631, in refused
+    engine.plan_upgrade(REAL_ROOT, self.target, {})  # the command that the refusal names does work
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "skills/agent-workflow/wflib/inst_plan.py", line 758, in plan_upgrade
+    return _Planner("upgrade", src, root, coerce_options(options)).run()
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "skills/agent-workflow/wflib/inst_plan.py", line 691, in run
+    return self._run()
+           ~~~~~~~~~^^
+  File "skills/agent-workflow/wflib/inst_plan.py", line 697, in _run
+    self._resolve()
+    ~~~~~~~~~~~~~^^
+  File "skills/agent-workflow/wflib/inst_plan.py", line 195, in _resolve
+    self._check_upgrade_folders()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "skills/agent-workflow/wflib/inst_plan.py", line 273, in _check_upgrade_folders
+    raise WfError("the method may be in more than one place: %s; %s" % (self._describe(unclear), ask))
+wflib.common.WfError: the method may be in more than one place: agents in agents and .github/agents; name the folders of the install to upgrade (`--layout`, or `--agents-dir`, `--instructions-dir` and `--skills-dir`)
+
+======================================================================
+ERROR: test_a_leftover_folder_is_seen_also_when_the_adopted_place_has_the_method (test_install.RealTemplateTests.test_a_leftover_folder_is_seen_also_when_the_adopted_place_has_the_method) (args=())
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "skills/agent-workflow/tests/test_install.py", line 2649, in test_a_leftover_folder_is_seen_also_when_the_adopted_place_has_the_method
+    self.assertIn("agents in agents and .github/agents", self.refused("agents", ".github/agents", args=args))
+                                                         ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "skills/agent-workflow/tests/test_install.py", line 2631, in refused
+    engine.plan_upgrade(REAL_ROOT, self.target, {})  # the command that the refusal names does work
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "skills/agent-workflow/wflib/inst_plan.py", line 758, in plan_upgrade
+    return _Planner("upgrade", src, root, coerce_options(options)).run()
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "skills/agent-workflow/wflib/inst_plan.py", line 691, in run
+    return self._run()
+           ~~~~~~~~~^^
+  File "skills/agent-workflow/wflib/inst_plan.py", line 697, in _run
+    self._resolve()
+    ~~~~~~~~~~~~~^^
+  File "skills/agent-workflow/wflib/inst_plan.py", line 195, in _resolve
+    self._check_upgrade_folders()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "skills/agent-workflow/wflib/inst_plan.py", line 273, in _check_upgrade_folders
+    raise WfError("the method may be in more than one place: %s; %s" % (self._describe(unclear), ask))
+wflib.common.WfError: the method may be in more than one place: agents in agents and .github/agents; name the folders of the install to upgrade (`--layout`, or `--agents-dir`, `--instructions-dir` and `--skills-dir`)
+
+======================================================================
+ERROR: test_upgrade_takes_the_first_copy_unless_a_layout_is_named (test_install.RealTemplateTests.test_upgrade_takes_the_first_copy_unless_a_layout_is_named)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "skills/agent-workflow/tests/test_install.py", line 2698, in test_upgrade_takes_the_first_copy_unless_a_layout_is_named
+    self.assertEqual(engine.plan_upgrade(REAL_ROOT, self.target, {}).layout.agents, "agents")
+                     ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "skills/agent-workflow/wflib/inst_plan.py", line 758, in plan_upgrade
+    return _Planner("upgrade", src, root, coerce_options(options)).run()
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "skills/agent-workflow/wflib/inst_plan.py", line 691, in run
+    return self._run()
+           ~~~~~~~~~^^
+  File "skills/agent-workflow/wflib/inst_plan.py", line 697, in _run
+    self._resolve()
+    ~~~~~~~~~~~~~^^
+  File "skills/agent-workflow/wflib/inst_plan.py", line 195, in _resolve
+    self._check_upgrade_folders()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "skills/agent-workflow/wflib/inst_plan.py", line 273, in _check_upgrade_folders
+    raise WfError("the method may be in more than one place: %s; %s" % (self._describe(unclear), ask))
+wflib.common.WfError: the method may be in more than one place: agents in agents and .github/agents; instructions in instructions and .github/instructions; name the folders of the install to upgrade (`--layout`, or `--agents-dir`, `--instructions-dir` and `--skills-dir`)
+
+======================================================================
+FAIL: test_a_leftover_without_its_main_file_is_not_noticed (test_install.RealTemplateTests.test_a_leftover_without_its_main_file_is_not_noticed)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "skills/agent-workflow/tests/test_install.py", line 2705, in test_a_leftover_without_its_main_file_is_not_noticed
+    self.assertEqual(self.second_copy(engine.plan_adopt(REAL_ROOT, self.target, {"layout": "github"})), [])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: ['an earlier install of the method was fou[266 chars]ate'] != []
+
+First list contains 1 additional elements.
+First extra element 0:
+'an earlier install of the method was found: agents in agents (None). This adoption writes to .github/agents, .github/instructions, .github/skills and would leave files of the method in more than one place. To update an install use `wf upgrade`; it asks for the folders when it cannot tell which copy to update'
+
++ []
+- ['an earlier install of the method was found: agents in agents (None). This '
+-  'adoption writes to .github/agents, .github/instructions, .github/skills and '
+-  'would leave files of the method in more than one place. To update an install '
+-  'use `wf upgrade`; it asks for the folders when it cannot tell which copy to '
+-  'update']
+
+======================================================================
+FAIL: test_links_to_single_files_or_skills_are_no_second_copy (test_install.RealTemplateTests.test_links_to_single_files_or_skills_are_no_second_copy) (options={'layout': 'github'})
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "skills/agent-workflow/tests/test_install.py", line 2718, in test_links_to_single_files_or_skills_are_no_second_copy
+    self.assertEqual(self.second_copy(engine.plan_adopt(REAL_ROOT, self.target, options)), [])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: ['an earlier install of the method was fou[377 chars]ate'] != []
+
+First list contains 1 additional elements.
+First extra element 0:
+'an earlier install of the method was found: agents in .github/agents and .claude/agents; instructions in .github/instructions; skills in .github/skills and .claude/skills (2.0.0). This adoption writes to .github/agents, .github/instructions, .github/skills and would leave files of the method in more than one place. To update an install use `wf upgrade`; it asks for the folders when it cannot tell which copy to update'
+
++ []
+- ['an earlier install of the method was found: agents in .github/agents and '
+-  '.claude/agents; instructions in .github/instructions; skills in '
+-  '.github/skills and .claude/skills (2.0.0). This adoption writes to '
+-  '.github/agents, .github/instructions, .github/skills and would leave files '
+-  'of the method in more than one place. To update an install use `wf upgrade`; '
+-  'it asks for the folders when it cannot tell which copy to update']
+
+======================================================================
+FAIL: test_links_to_single_files_or_skills_are_no_second_copy (test_install.RealTemplateTests.test_links_to_single_files_or_skills_are_no_second_copy) (options={})
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "skills/agent-workflow/tests/test_install.py", line 2718, in test_links_to_single_files_or_skills_are_no_second_copy
+    self.assertEqual(self.second_copy(engine.plan_adopt(REAL_ROOT, self.target, options)), [])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: ['an earlier install of the method was fou[377 chars]ate'] != []
+
+First list contains 1 additional elements.
+First extra element 0:
+'an earlier install of the method was found: agents in .github/agents and .claude/agents; instructions in .github/instructions; skills in .github/skills and .claude/skills (2.0.0). This adoption writes to .github/agents, .github/instructions, .github/skills and would leave files of the method in more than one place. To update an install use `wf upgrade`; it asks for the folders when it cannot tell which copy to update'
+
++ []
+- ['an earlier install of the method was found: agents in .github/agents and '
+-  '.claude/agents; instructions in .github/instructions; skills in '
+-  '.github/skills and .claude/skills (2.0.0). This adoption writes to '
+-  '.github/agents, .github/instructions, .github/skills and would leave files '
+-  'of the method in more than one place. To update an install use `wf upgrade`; '
+-  'it asks for the folders when it cannot tell which copy to update']
+
+----------------------------------------------------------------------
+Ran 22 tests in 19.550s
+
+FAILED (failures=3, errors=3)

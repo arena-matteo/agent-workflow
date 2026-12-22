@@ -1,0 +1,282 @@
+{
+  "record_version": "1.1",
+  "task_id": "review-rules",
+  "round": 18,
+  "created_at": "2026-12-22T16:27:18Z",
+  "plan": {
+    "path": "WORKFLOW_HANDOFFS/review-rules/plan.r6.approved.json",
+    "from_revision": 1
+  },
+  "reviewer": {
+    "kind": "tool",
+    "name": "/code-review high (Claude Code) on explicit file targets"
+  },
+  "compared": "the eight listed files as in the working tree (round 18), given to the reviewer as explicit targets",
+  "limits": [
+    "The behaviour of Python 3.14 (R83) was simulated, not run.",
+    "Junctions on Windows (R77) were not run."
+  ],
+  "files": [
+    {
+      "path": "ADOPTION_GUIDE.md",
+      "sha256": "a7326f3351baedc8147325887dca155360f8b8be40575866f11e13b4cb303150"
+    },
+    {
+      "path": "CHANGELOG.md",
+      "sha256": "8b7ad6b5aa46da01f22ddb7d171d960db8a41244ec8e968ae993b348375b0d6c"
+    },
+    {
+      "path": "UPGRADE_GUIDE.md",
+      "sha256": "e0354dc144bb2a9c04d295ca1c1ff75d4dabe86cd0e87f4dac1d4bb475f43b9b"
+    },
+    {
+      "path": "skills/agent-workflow/tests/test_check_review.py",
+      "sha256": "981325f8ab1f4618a718608be975368064c8c4b697f20eb921fdcd090cd47e3f"
+    },
+    {
+      "path": "skills/agent-workflow/tests/test_install.py",
+      "sha256": "1aea567af145468fd0c84c5858a1ac966335acb48c8e25d0e098a22d7761513c"
+    },
+    {
+      "path": "skills/agent-workflow/wflib/inst_plan.py",
+      "sha256": "b1bdc9aba795fb9415f1bc1c53048dafd9d5c8cefef1450c315b59304da607e8"
+    },
+    {
+      "path": "skills/independent-review/SKILL.md",
+      "sha256": "ce88341a932d5bc2e78cd9f6ddd0b45554e7b88dd8e6b99f6d7c0eeed5984376"
+    },
+    {
+      "path": "skills/independent-review/check_review.py",
+      "sha256": "34d7ac88f8c6c4b25f0e64175fa4db01a840bc49ab822f244fe0fb1954575c31"
+    }
+  ],
+  "excluded": [],
+  "findings": [
+    {
+      "id": "R66",
+      "severity": "important",
+      "origin": "correction",
+      "from": "R61",
+      "path": "skills/independent-review/check_review.py",
+      "summary": "pending <slug> prints none when the review folder is a link to another place under WORKFLOW_HANDOFFS.",
+      "status": "fixed",
+      "check": "skills/agent-workflow/tests/test_check_review.py test_a_review_folder_cannot_be_a_link"
+    },
+    {
+      "id": "R67",
+      "severity": "important",
+      "origin": "correction",
+      "from": "R61",
+      "path": "skills/independent-review/check_review.py",
+      "summary": "A link to a task that is itself a link still blocks the project, and a task linked to a store inside WORKFLOW_HANDOFFS is read under the wrong name.",
+      "status": "fixed",
+      "check": "skills/agent-workflow/tests/test_check_review.py test_other_links_are_named_and_not_followed"
+    },
+    {
+      "id": "R68",
+      "severity": "important",
+      "origin": "correction",
+      "from": "R64",
+      "path": "skills/agent-workflow/wflib/inst_plan.py",
+      "summary": "wf adopt tells the owner of one install split over two places to remove a part of it.",
+      "status": "fixed",
+      "check": "skills/agent-workflow/tests/test_install.py test_one_install_in_two_places_is_not_called_two_copies"
+    },
+    {
+      "id": "R69",
+      "severity": "important",
+      "origin": "correction",
+      "from": "R58",
+      "path": "skills/agent-workflow/wflib/inst_plan.py",
+      "summary": "Without a layout the refusal names the good copy as the extra one when a leftover is at the root.",
+      "status": "fixed",
+      "check": "skills/agent-workflow/tests/test_install.py test_a_leftover_folder_is_seen_also_when_the_adopted_place_has_the_method"
+    },
+    {
+      "id": "R70",
+      "severity": "important",
+      "origin": "correction",
+      "from": "R58",
+      "path": "skills/agent-workflow/wflib/inst_plan.py",
+      "summary": "Without a layout an install with one category elsewhere is told to remove the rest.",
+      "status": "fixed",
+      "check": "skills/agent-workflow/tests/test_install.py test_a_whole_install_is_adopted_in_place_without_a_layout"
+    },
+    {
+      "id": "R71",
+      "severity": "important",
+      "origin": "correction",
+      "from": "R58",
+      "path": "skills/agent-workflow/wflib/inst_plan.py",
+      "summary": "wf adopt refuses a project that only has its own executor.agent.md, and tells it to remove the file.",
+      "status": "fixed",
+      "check": "skills/agent-workflow/tests/test_install.py test_a_file_of_the_project_with_the_name_of_a_marker_is_not_an_install"
+    },
+    {
+      "id": "R72",
+      "severity": "important",
+      "origin": "correction",
+      "from": "R64",
+      "path": "ADOPTION_GUIDE.md",
+      "summary": "The last line of a refusal and the guide still send to wf upgrade without naming the folders, which updates the leftover.",
+      "status": "fixed",
+      "check": "skills/agent-workflow/tests/test_install.py test_upgrade_asks_which_copy_when_there_are_two"
+    },
+    {
+      "id": "R73",
+      "severity": "important",
+      "origin": "correction",
+      "from": "R65",
+      "path": "skills/independent-review/check_review.py",
+      "summary": "A copy of a round at the top of the task folder blocks the gate and cannot be declared.",
+      "status": "fixed",
+      "check": "skills/agent-workflow/tests/test_check_review.py test_a_copy_of_a_round_is_renamed"
+    },
+    {
+      "id": "R74",
+      "severity": "important",
+      "origin": "correction",
+      "from": "R65",
+      "path": "skills/independent-review/check_review.py",
+      "summary": "A real review declared under not_reviews disappears from the gate with its open findings.",
+      "status": "fixed",
+      "check": "skills/agent-workflow/tests/test_check_review.py test_a_malformed_declaration_blocks (not_reviews is no longer accepted)"
+    },
+    {
+      "id": "R75",
+      "severity": "important",
+      "origin": "correction",
+      "from": "R61",
+      "path": "skills/independent-review/check_review.py",
+      "summary": "A valid declaration is refused when a link to the folder sorts before it.",
+      "status": "fixed",
+      "check": "skills/agent-workflow/tests/test_check_review.py test_a_review_folder_cannot_be_a_link"
+    },
+    {
+      "id": "R76",
+      "severity": "important",
+      "origin": "correction",
+      "from": "R61",
+      "path": "skills/independent-review/check_review.py",
+      "summary": "A link to a project folder that holds any broken link blocks the promotion.",
+      "status": "fixed",
+      "check": "skills/agent-workflow/tests/test_check_review.py test_other_links_are_named_and_not_followed"
+    },
+    {
+      "id": "R77",
+      "severity": "important",
+      "origin": "correction",
+      "from": "R61",
+      "path": "skills/independent-review/check_review.py",
+      "summary": "On Windows a junction to another task still blocks the promotion.",
+      "status": "fixed",
+      "check": "reading: links are recognised by wflib.inst_fs.is_link_like, which covers junctions; not run on Windows"
+    },
+    {
+      "id": "R40",
+      "severity": "important",
+      "origin": "pre-existing",
+      "path": "skills/independent-review/check_review.py",
+      "summary": "pending prints PENDING: none when a review folder cannot be entered or is a symbolic link: the search skips it in silence.",
+      "status": "fixed",
+      "issue": "arena-matteo/agent-workflow#12",
+      "reason": "It concerns which folders the promotion gate reads; the review can be used. To be solved with the other findings on the gate.",
+      "decided_by": "semola",
+      "check": "skills/agent-workflow/tests/test_check_review.py test_a_folder_that_cannot_be_read_is_named_and_hides_nothing and test_a_review_folder_cannot_be_a_link"
+    },
+    {
+      "id": "R43",
+      "severity": "important",
+      "origin": "pre-existing",
+      "path": "skills/independent-review/check_review.py",
+      "summary": "A file named review.r<N>.json kept elsewhere in the task, for example in evidence/, is read as a review and blocks pending.",
+      "status": "fixed",
+      "issue": "arena-matteo/agent-workflow#12",
+      "reason": "It concerns which folders the promotion gate reads; the review can be used. To be solved with the other findings on the gate.",
+      "decided_by": "semola",
+      "check": "skills/agent-workflow/tests/test_check_review.py test_a_copy_of_a_round_is_renamed"
+    },
+    {
+      "id": "R78",
+      "severity": "important",
+      "origin": "correction",
+      "from": "R64",
+      "path": "skills/agent-workflow/wflib/inst_plan.py",
+      "summary": "wf upgrade still picks a copy by itself when any single location option is given.",
+      "status": "open"
+    },
+    {
+      "id": "R79",
+      "severity": "important",
+      "origin": "correction",
+      "from": "R64",
+      "path": "skills/agent-workflow/wflib/inst_plan.py",
+      "summary": "wf upgrade does not mention a second copy whose agents or instructions were customized.",
+      "status": "open"
+    },
+    {
+      "id": "R80",
+      "severity": "important",
+      "origin": "correction",
+      "from": "R71",
+      "path": "UPGRADE_GUIDE.md",
+      "summary": "The clean restart says that adopt refuses leftovers, but files older than 1.5.2 or customized are not recognised.",
+      "status": "open"
+    },
+    {
+      "id": "R81",
+      "severity": "important",
+      "origin": "correction",
+      "from": "R72",
+      "path": "ADOPTION_GUIDE.md",
+      "summary": "On one install split over several folders the advice to name the folders creates a second copy.",
+      "status": "open"
+    },
+    {
+      "id": "R82",
+      "severity": "important",
+      "origin": "correction",
+      "from": "R74",
+      "path": "skills/independent-review/check_review.py",
+      "summary": "The note on a replaced folder with a round that cannot be loaded does not name the findings left there.",
+      "status": "open"
+    },
+    {
+      "id": "R83",
+      "severity": "important",
+      "origin": "correction",
+      "from": "R63",
+      "path": "skills/independent-review/check_review.py",
+      "summary": "From Python 3.14 the gate can print none for a task folder that cannot be entered.",
+      "status": "open"
+    },
+    {
+      "id": "R84",
+      "severity": "important",
+      "origin": "correction",
+      "from": "R71",
+      "path": "skills/agent-workflow/wflib/inst_plan.py",
+      "summary": "wf adopt does not recognise leftover agents installed for another harness.",
+      "status": "open"
+    }
+  ],
+  "acceptance": null,
+  "approach_change": {
+    "summary": "Approach 13, after R66-R77: remove instead of adding. The gate follows no link and a review folder cannot be one; the list of folders that are not reviews is gone, a copy of a round is renamed; wf adopt lists where known files of the method are and gives no advice on what to remove; wf upgrade asks for the folders when the method may be in more than one place.",
+    "approved_by": "semola",
+    "findings": [
+      "R66",
+      "R67",
+      "R68",
+      "R69",
+      "R70",
+      "R71",
+      "R72",
+      "R73",
+      "R74",
+      "R75",
+      "R76",
+      "R77"
+    ]
+  }
+}

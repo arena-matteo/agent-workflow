@@ -1,0 +1,133 @@
+.......................................................................FFFFFF...............F..........................................................
+======================================================================
+FAIL: test_a_round_with_a_wrong_name_blocks_as_check_does (test_check_review.PromotionGateTests.test_a_round_with_a_wrong_name_blocks_as_check_does) (name='review.r01.json')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "skills/agent-workflow/tests/test_check_review.py", line 1244, in test_a_round_with_a_wrong_name_blocks_as_check_does
+    self.gate(2, "orders: %s: the name must be" % name, absent=("PENDING",))
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "skills/agent-workflow/tests/test_check_review.py", line 1029, in gate
+    self.assertEqual(found, code, out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+AssertionError: 0 != 2 : PENDING: none
+
+
+======================================================================
+FAIL: test_a_round_with_a_wrong_name_blocks_as_check_does (test_check_review.PromotionGateTests.test_a_round_with_a_wrong_name_blocks_as_check_does) (name='review.r1.bak.json')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "skills/agent-workflow/tests/test_check_review.py", line 1244, in test_a_round_with_a_wrong_name_blocks_as_check_does
+    self.gate(2, "orders: %s: the name must be" % name, absent=("PENDING",))
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "skills/agent-workflow/tests/test_check_review.py", line 1029, in gate
+    self.assertEqual(found, code, out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+AssertionError: 0 != 2 : PENDING: none
+
+
+======================================================================
+FAIL: test_a_round_with_a_wrong_name_blocks_as_check_does (test_check_review.PromotionGateTests.test_a_round_with_a_wrong_name_blocks_as_check_does) (name='review.rone.json')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "skills/agent-workflow/tests/test_check_review.py", line 1244, in test_a_round_with_a_wrong_name_blocks_as_check_does
+    self.gate(2, "orders: %s: the name must be" % name, absent=("PENDING",))
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "skills/agent-workflow/tests/test_check_review.py", line 1029, in gate
+    self.assertEqual(found, code, out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+AssertionError: 0 != 2 : PENDING: none
+
+
+======================================================================
+FAIL: test_a_round_with_a_wrong_name_blocks_as_check_does (test_check_review.PromotionGateTests.test_a_round_with_a_wrong_name_blocks_as_check_does) (name='review.r1.r2.json')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "skills/agent-workflow/tests/test_check_review.py", line 1244, in test_a_round_with_a_wrong_name_blocks_as_check_does
+    self.gate(2, "orders: %s: the name must be" % name, absent=("PENDING",))
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "skills/agent-workflow/tests/test_check_review.py", line 1029, in gate
+    self.assertEqual(found, code, out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+AssertionError: 0 != 2 : PENDING: none
+
+
+======================================================================
+FAIL: test_a_round_with_a_wrong_name_blocks_as_check_does (test_check_review.PromotionGateTests.test_a_round_with_a_wrong_name_blocks_as_check_does) (name='close.r01.json')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "skills/agent-workflow/tests/test_check_review.py", line 1244, in test_a_round_with_a_wrong_name_blocks_as_check_does
+    self.gate(2, "orders: %s: the name must be" % name, absent=("PENDING",))
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "skills/agent-workflow/tests/test_check_review.py", line 1029, in gate
+    self.assertEqual(found, code, out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+AssertionError: 0 != 2 : PENDING: none
+
+
+======================================================================
+FAIL: test_a_round_with_a_wrong_name_blocks_as_check_does (test_check_review.PromotionGateTests.test_a_round_with_a_wrong_name_blocks_as_check_does)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "skills/agent-workflow/tests/test_check_review.py", line 1247, in test_a_round_with_a_wrong_name_blocks_as_check_does
+    self.gate(2, "orders/.: review.r01.json: the name must be", absent=("PENDING",))
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "skills/agent-workflow/tests/test_check_review.py", line 1029, in gate
+    self.assertEqual(found, code, out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+AssertionError: 0 != 2 : PENDING: none
+
+
+======================================================================
+FAIL: test_the_note_names_the_reservations_that_the_project_forbids (test_check_review.PromotionGateTests.test_the_note_names_the_reservations_that_the_project_forbids)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "skills/agent-workflow/tests/test_check_review.py", line 1132, in test_the_note_names_the_reservations_that_the_project_forbids
+    self.gate(0, "left there: F1")
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+  File "skills/agent-workflow/tests/test_check_review.py", line 1031, in gate
+    self.assertIn(item, out)
+    ~~~~~~~~~~~~~^^^^^^^^^^^
+AssertionError: 'left there: F1' not found in 'PENDING: none\n  NOTE: orders/review is replaced by orders/review-2, decided by Ann: started over\n'
+
+----------------------------------------------------------------------
+Ran 146 tests in 4.760s
+
+FAILED (failures=7)
+......................FFF..
+======================================================================
+FAIL: test_the_refusal_names_the_folders_of_the_method_and_not_those_of_the_project (test_install.RealTemplateTests.test_the_refusal_names_the_folders_of_the_method_and_not_those_of_the_project)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "skills/agent-workflow/tests/test_install.py", line 2730, in test_the_refusal_names_the_folders_of_the_method_and_not_those_of_the_project
+    self.assertIn("`wf upgrade --agents-dir <folder of the agents> --instructions-dir .github/instructions --skills-dir <folder of the skills>`", found)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: '`wf upgrade --agents-dir <folder of the agents> --instructions-dir .github/instructions --skills-dir <folder of the skills>`' not found in 'an earlier install of the method was found: instructions in .github/instructions (unknown). This adoption writes to agents, instructions, skills and would leave files of the method in more than one place. To update the install use `wf upgrade --agents-dir .github/agents --instructions-dir .github/instructions --skills-dir .github/skills`'
+
+======================================================================
+FAIL: test_the_refusal_names_the_real_folder_behind_a_link (test_install.RealTemplateTests.test_the_refusal_names_the_real_folder_behind_a_link)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "skills/agent-workflow/tests/test_install.py", line 2766, in test_the_refusal_names_the_real_folder_behind_a_link
+    self.assertEqual(self.named_upgrades(self.refused(*real)), [real])
+                                         ~~~~~~~~~~~~^^^^^^^
+  File "skills/agent-workflow/tests/test_install.py", line 2629, in refused
+    self.assertRegex(found[0], r"(in|and) %s[ ;.]" % folder.replace(".", "[.]"))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Regex didn't match: '(in|and) method/agents[ ;.]' not found in 'an earlier install of the method was found: agents in .claude/agents; instructions in .claude/instructions; skills in .claude/skills (2.0.0). This adoption writes to .github/agents, .github/instructions, .github/skills and would leave files of the method in more than one place. To update the install use `wf upgrade --agents-dir .claude/agents --instructions-dir .claude/instructions --skills-dir .claude/skills`'
+
+======================================================================
+FAIL: test_the_refusal_names_the_real_folder_of_skills_linked_one_by_one (test_install.RealTemplateTests.test_the_refusal_names_the_real_folder_of_skills_linked_one_by_one)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "skills/agent-workflow/tests/test_install.py", line 2772, in test_the_refusal_names_the_real_folder_of_skills_linked_one_by_one
+    self.assertEqual(self.named_upgrades(self.refused(*real, args=("--layout", "template"))), [real])
+                                         ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "skills/agent-workflow/tests/test_install.py", line 2629, in refused
+    self.assertRegex(found[0], r"(in|and) %s[ ;.]" % folder.replace(".", "[.]"))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Regex didn't match: '(in|and) [.]claude/skills[ ;.]' not found in 'an earlier install of the method was found: agents in .claude/agents; instructions in .claude/instructions; skills in .github/skills (2.0.0). This adoption writes to agents, instructions, skills and would leave files of the method in more than one place. To update the install use `wf upgrade --agents-dir .claude/agents --instructions-dir .claude/instructions --skills-dir .github/skills`'
+
+----------------------------------------------------------------------
+Ran 27 tests in 27.909s
+
+FAILED (failures=3)

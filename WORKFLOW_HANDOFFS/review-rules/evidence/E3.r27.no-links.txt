@@ -1,0 +1,14 @@
+Test files that use links, with os.symlink refused (as on Windows without the right to make links).
+== before
+['test_check_review'] run 146 skipped 13 errors 1 failures 0
+   test_a_review_folder_cannot_be_a_link (test_check_review.PromotionGateTests.test_a_review_folder_cannot_be_a_link) (place='kept') | FileNotFoundError: [Errno 2] No such file or directory: '<tmp>/WORKFLOW_HANDOFFS/orders/review'
+['test_discovery'] run 92 skipped 2 errors 0 failures 0
+['test_guard'] run 90 skipped 4 errors 0 failures 0
+['test_install'] run 170 skipped 8 errors 0 failures 0
+['test_render_agents'] run 69 skipped 2 errors 0 failures 0
+== after
+['test_check_review'] run 146 skipped 13 errors 0 failures 0
+['test_discovery'] run 92 skipped 2 errors 0 failures 0
+['test_guard'] run 90 skipped 4 errors 0 failures 0
+['test_install'] run 170 skipped 8 errors 0 failures 0
+['test_render_agents'] run 69 skipped 2 errors 0 failures 0

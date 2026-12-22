@@ -1,0 +1,188 @@
+{
+  "record_version": "1.1",
+  "change_id": "CR-001",
+  "task_id": "review-rules",
+  "kind": "fix",
+  "trigger": {
+    "source": "independent review of 2.2.0, rounds 7-10: findings deferred with rule 2 to issues 6-13",
+    "description": "Rule 1 misses raised and reopened findings, the promotion gate reads the wrong set of reviews, wf adopt misses leftover agents and instructions folders."
+  },
+  "baseline_plan": {
+    "path": "WORKFLOW_HANDOFFS/review-rules/plan.r4.approved.json",
+    "revision": 4
+  },
+  "new_plan": {
+    "path": "WORKFLOW_HANDOFFS/review-rules/plan.r6.approved.json",
+    "revision": 6
+  },
+  "impact": {
+    "affected_paths": [
+      "skills/independent-review/check_review.py",
+      "skills/agent-workflow/wflib/inst_plan.py"
+    ],
+    "expected_collateral": [
+      "skills/agent-workflow/tests/test_check_review.py",
+      "skills/agent-workflow/tests/test_install.py",
+      "MANIFEST.json",
+      "ADOPTION_GUIDE.md",
+      "CHANGELOG.md",
+      "INDEX.md",
+      "README.md",
+      "UPGRADE_GUIDE.md",
+      "agents/executor.agent.md",
+      "docs",
+      "project-context.example.md",
+      "skills/adoption-upgrade/SKILL.md",
+      "skills/agent-workflow/SKILL.md",
+      "skills/approval-gate/SKILL.md",
+      "skills/independent-review/SKILL.md",
+      "WORKFLOW_HANDOFFS/independent-review/review-folders.json",
+      "WORKFLOW_HANDOFFS/review-rules/review",
+      "WORKFLOW_HANDOFFS/review-rules/evidence"
+    ],
+    "invariants": [
+      "Schemas, validator and certifier byte-identical",
+      "Rounds and closings written earlier keep their verdict",
+      "Exit codes of check_review.py: 0, 1 and 2 keep their meaning",
+      "wf adopt in the same folders, and next to files that are not the method, behaves as before"
+    ]
+  },
+  "insertion": {
+    "policy": "immediate",
+    "anchor_step": null,
+    "rationale": "Every step of the baseline is done; the change fixes S1, S3 and S6 before the promotion."
+  },
+  "replan": [
+    {
+      "step_id": "C1-BASE",
+      "disposition": "added",
+      "role": "baseline",
+      "reason": "Freeze the regression baseline."
+    },
+    {
+      "step_id": "C2-RULE1",
+      "disposition": "added",
+      "role": "change",
+      "reason": "Issues 6, 7 and 13."
+    },
+    {
+      "step_id": "C3-GATE",
+      "disposition": "added",
+      "role": "change",
+      "reason": "Issues 8, 9, 10 and 12."
+    },
+    {
+      "step_id": "C4-ADOPT",
+      "disposition": "added",
+      "role": "change",
+      "reason": "Issue 11."
+    },
+    {
+      "step_id": "C5-TEXTS",
+      "disposition": "added",
+      "role": "change",
+      "reason": "The guides state limits that no longer hold."
+    },
+    {
+      "step_id": "C6-REVIEW",
+      "disposition": "added",
+      "role": "change",
+      "reason": "A HIGH change needs an independent review."
+    },
+    {
+      "step_id": "C7-VERIFY",
+      "disposition": "added",
+      "role": "verify",
+      "reason": "Re-verify the reopened steps."
+    },
+    {
+      "step_id": "C8-POST",
+      "disposition": "added",
+      "role": "post",
+      "reason": "Compare with the baseline."
+    },
+    {
+      "step_id": "C9-CERT",
+      "disposition": "added",
+      "role": "certify",
+      "reason": "Certify the change."
+    },
+    {
+      "step_id": "S1",
+      "disposition": "reopened",
+      "reason": "Its paths include a file that the change corrects."
+    },
+    {
+      "step_id": "S3",
+      "disposition": "reopened",
+      "reason": "Its paths include a file that the change corrects."
+    },
+    {
+      "step_id": "S5",
+      "disposition": "reopened",
+      "reason": "Its paths include a file that the change corrects."
+    },
+    {
+      "step_id": "S6",
+      "disposition": "reopened",
+      "reason": "Its paths include a file that the change corrects."
+    }
+  ],
+  "reverification": [
+    {
+      "step_id": "S1",
+      "by_step": "C7-VERIFY"
+    },
+    {
+      "step_id": "S3",
+      "by_step": "C7-VERIFY"
+    },
+    {
+      "step_id": "S5",
+      "by_step": "C7-VERIFY"
+    },
+    {
+      "step_id": "S6",
+      "by_step": "C7-VERIFY"
+    }
+  ],
+  "regression": {
+    "suite_id": "method",
+    "command": "python WORKFLOW_HANDOFFS/review-rules/change/run_suite.py",
+    "baseline_run": "WORKFLOW_HANDOFFS/review-rules/change/runs/baseline.r6.json",
+    "post_run": "WORKFLOW_HANDOFFS/review-rules/change/runs/post.r6.json",
+    "coverage_map": [
+      {
+        "path": "skills/independent-review/check_review.py",
+        "checks": [
+          "test_check_review.ReviewRulesTests.test_pending_reads_every_review_folder_of_every_task",
+          "test_check_review.ReviewRulesTests.test_rule_1_accepts_the_approach_change_in_a_later_round",
+          "test_check_review.ReviewRulesTests.test_rule_1_does_not_apply_before_round_3_nor_to_minor_or_pre_existing_findings"
+        ]
+      },
+      {
+        "path": "skills/agent-workflow/wflib/inst_plan.py",
+        "checks": [
+          "test_install.RealTemplateTests.test_adopting_in_other_folders_is_refused_on_apply_and_changes_nothing",
+          "test_install.RealTemplateTests.test_adopting_next_to_other_agents_is_no_finding"
+        ]
+      }
+    ],
+    "coverage_waivers": [],
+    "known_failures": [],
+    "allowed_removals": []
+  },
+  "change_criteria": [
+    "CR1",
+    "CR2",
+    "CR3",
+    "CR4",
+    "CR5",
+    "CR6"
+  ],
+  "dropped_criteria": [],
+  "contingencies": {
+    "mode": "as_written"
+  },
+  "rollback": "Revert the squash commit on env/dev; no schema, validator or certifier file changes."
+}
