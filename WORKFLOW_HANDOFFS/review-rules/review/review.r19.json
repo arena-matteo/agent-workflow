@@ -1,0 +1,204 @@
+{
+  "record_version": "1.1",
+  "task_id": "review-rules",
+  "round": 19,
+  "created_at": "2026-12-22T16:47:45Z",
+  "plan": {
+    "path": "WORKFLOW_HANDOFFS/review-rules/plan.r6.approved.json",
+    "from_revision": 1
+  },
+  "reviewer": {
+    "kind": "tool",
+    "name": "/code-review high (Claude Code) on explicit file targets"
+  },
+  "compared": "the seven listed files as in the working tree (round 19), given to the reviewer as explicit targets",
+  "limits": [
+    "The behaviour of Python 3.14 (R83) was simulated, not run.",
+    "Junctions on Windows (R77) were not run."
+  ],
+  "files": [
+    {
+      "path": "ADOPTION_GUIDE.md",
+      "sha256": "d9340e3f82dee73b7d20141ba43f13471333fc2817a5991a9f2a43ecd6681358"
+    },
+    {
+      "path": "CHANGELOG.md",
+      "sha256": "9eba7fe4eec957100dbee5aa9c7714631d8f1e44b82c8df7dbc217269d60dc7d"
+    },
+    {
+      "path": "UPGRADE_GUIDE.md",
+      "sha256": "74bf6bb839444d0f373e83d67173b0c3c74f0b0abef4f2726404d0d4e00a4f85"
+    },
+    {
+      "path": "skills/agent-workflow/tests/test_check_review.py",
+      "sha256": "8ba205e84f0594db878b782cd5b64da63d3279992a125c3befbfe632304c36d6"
+    },
+    {
+      "path": "skills/agent-workflow/tests/test_install.py",
+      "sha256": "546c11400cd4989ad3dbdb71cfb53b3f15164561f2953a395294a014db009aa2"
+    },
+    {
+      "path": "skills/agent-workflow/wflib/inst_plan.py",
+      "sha256": "9673b197d6cd028eab5dacd29ce2341ea9859e29151f3a9d93eea7d39668e061"
+    },
+    {
+      "path": "skills/independent-review/check_review.py",
+      "sha256": "f66831329189fcd99d1fe0aa0a7f11e4c6b8bc1c6034a83eb9c8b20f850ceb58"
+    }
+  ],
+  "excluded": [],
+  "findings": [
+    {
+      "id": "R78",
+      "severity": "important",
+      "origin": "correction",
+      "from": "R64",
+      "path": "skills/agent-workflow/wflib/inst_plan.py",
+      "summary": "wf upgrade still picks a copy by itself when any single location option is given.",
+      "status": "open"
+    },
+    {
+      "id": "R79",
+      "severity": "important",
+      "origin": "correction",
+      "from": "R64",
+      "path": "skills/agent-workflow/wflib/inst_plan.py",
+      "summary": "wf upgrade does not mention a second copy whose agents or instructions were customized.",
+      "status": "open"
+    },
+    {
+      "id": "R80",
+      "severity": "important",
+      "origin": "correction",
+      "from": "R71",
+      "path": "UPGRADE_GUIDE.md",
+      "summary": "The clean restart says that adopt refuses leftovers, but files older than 1.5.2 or customized are not recognised.",
+      "status": "fixed",
+      "check": "skills/agent-workflow/tests/test_install.py test_a_customized_or_older_copy_is_recognised_by_its_names"
+    },
+    {
+      "id": "R81",
+      "severity": "important",
+      "origin": "correction",
+      "from": "R72",
+      "path": "ADOPTION_GUIDE.md",
+      "summary": "On one install split over several folders the advice to name the folders creates a second copy.",
+      "status": "open"
+    },
+    {
+      "id": "R82",
+      "severity": "important",
+      "origin": "correction",
+      "from": "R74",
+      "path": "skills/independent-review/check_review.py",
+      "summary": "The note on a replaced folder with a round that cannot be loaded does not name the findings left there.",
+      "status": "open"
+    },
+    {
+      "id": "R83",
+      "severity": "important",
+      "origin": "correction",
+      "from": "R63",
+      "path": "skills/independent-review/check_review.py",
+      "summary": "From Python 3.14 the gate can print none for a task folder that cannot be entered.",
+      "status": "fixed",
+      "check": "skills/agent-workflow/tests/test_check_review.py test_a_task_that_cannot_be_entered_is_named_on_every_python"
+    },
+    {
+      "id": "R84",
+      "severity": "important",
+      "origin": "correction",
+      "from": "R71",
+      "path": "skills/agent-workflow/wflib/inst_plan.py",
+      "summary": "wf adopt does not recognise leftover agents installed for another harness.",
+      "status": "fixed",
+      "check": "skills/agent-workflow/tests/test_install.py test_agents_of_another_harness_are_recognised"
+    },
+    {
+      "id": "R85",
+      "severity": "important",
+      "origin": "correction",
+      "from": "R81",
+      "path": "skills/agent-workflow/wflib/inst_plan.py",
+      "summary": "wf upgrade can refuse the folder that it asked to name, when only one file of the category is left there.",
+      "status": "open"
+    },
+    {
+      "id": "R86",
+      "severity": "important",
+      "origin": "correction",
+      "from": "R84",
+      "path": "skills/agent-workflow/wflib/inst_plan.py",
+      "summary": "Links to single files or single skills of the adopted folders are taken for a second copy.",
+      "status": "open"
+    },
+    {
+      "id": "R87",
+      "severity": "important",
+      "origin": "correction",
+      "from": "R84",
+      "path": "skills/agent-workflow/wflib/inst_plan.py",
+      "summary": "For a leftover without its main file wf adopt and wf upgrade send back and forth to each other.",
+      "status": "open"
+    },
+    {
+      "id": "R88",
+      "severity": "important",
+      "origin": "correction",
+      "from": "R72",
+      "path": "skills/agent-workflow/wflib/inst_plan.py",
+      "summary": "wf upgrade with a layout where the method is not says to use wf adopt, which refuses and sends to wf upgrade.",
+      "status": "open"
+    },
+    {
+      "id": "R89",
+      "severity": "important",
+      "origin": "correction",
+      "from": "R82",
+      "path": "skills/independent-review/check_review.py",
+      "summary": "The note on a replaced folder names no finding when an earlier round cannot be read.",
+      "status": "open"
+    },
+    {
+      "id": "R90",
+      "severity": "important",
+      "origin": "correction",
+      "from": "R82",
+      "path": "skills/independent-review/check_review.py",
+      "summary": "The findings of an unfinished round of a replaced folder are missing from the note.",
+      "status": "open"
+    },
+    {
+      "id": "R91",
+      "severity": "important",
+      "origin": "correction",
+      "from": "R67",
+      "path": "skills/independent-review/check_review.py",
+      "summary": "The gate passes when a review with open findings is one level below a linked folder: only a note is printed.",
+      "status": "open"
+    },
+    {
+      "id": "R92",
+      "severity": "important",
+      "origin": "correction",
+      "from": "R66",
+      "path": "skills/independent-review/check_review.py",
+      "summary": "check and close end with an unclear error when WORKFLOW_HANDOFFS is a link out of the project.",
+      "status": "open"
+    }
+  ],
+  "acceptance": null,
+  "approach_change": {
+    "summary": "Approach 14, after R78-R84. The method is recognised by the names of its files (at least two for agents and instructions), no longer by their content. wf upgrade checks every category by itself: it stops when one was not named and may be in more than one place, or is not in the named folder but in another. The gate asks the system about a folder in one way on every Python, and names what it can read of a replaced folder.",
+    "approved_by": "semola",
+    "findings": [
+      "R78",
+      "R79",
+      "R80",
+      "R81",
+      "R82",
+      "R83",
+      "R84"
+    ]
+  }
+}

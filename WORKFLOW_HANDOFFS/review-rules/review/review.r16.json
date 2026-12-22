@@ -1,0 +1,252 @@
+{
+  "record_version": "1.1",
+  "task_id": "review-rules",
+  "round": 16,
+  "created_at": "2026-12-22T15:45:28Z",
+  "plan": {
+    "path": "WORKFLOW_HANDOFFS/review-rules/plan.r6.approved.json",
+    "from_revision": 1
+  },
+  "reviewer": {
+    "kind": "tool",
+    "name": "/code-review high (Claude Code) on explicit file targets"
+  },
+  "compared": "the ten listed files as in the working tree (round 16), given to the reviewer as explicit targets",
+  "limits": [
+    "MANIFEST.json (generated) was excluded in an earlier round and is checked by the self-test."
+  ],
+  "files": [
+    {
+      "path": "CHANGELOG.md",
+      "sha256": "9f8ebd02ff6ee00cce266b25bdc639e6e214795ff9119648327bf9762967c60a"
+    },
+    {
+      "path": "INDEX.md",
+      "sha256": "c8b965f753647dde8c40d03586ffee56ba908c417376ba4a63a518cbc562d130"
+    },
+    {
+      "path": "README.md",
+      "sha256": "a4c693eadfb9a15d7d69dd2a65126baa44ca7ad52d2ca7b8bc806bfaf91c5ac1"
+    },
+    {
+      "path": "UPGRADE_GUIDE.md",
+      "sha256": "186379d727176f3e740c955ce230b8af5574bd83d71a79a6e44f5baa31ae40f6"
+    },
+    {
+      "path": "agents/executor.agent.md",
+      "sha256": "dd5f5115d78c4bbf44a782c537e599831b4a3a46976563a1771f9e3682ddcd66"
+    },
+    {
+      "path": "skills/agent-workflow/tests/test_check_review.py",
+      "sha256": "a98fc9a9232fcae9b587a37a0279989994564b63c84404467d046aa7c7da25a6"
+    },
+    {
+      "path": "skills/agent-workflow/tests/test_install.py",
+      "sha256": "ead4ed88e82131bdc22131b15ce8042a11e6661f0af759a129905e90effdca33"
+    },
+    {
+      "path": "skills/agent-workflow/wflib/inst_plan.py",
+      "sha256": "e7565ec063281da28f0893e00016bce4eb3f3eddf80ee105b3d89605407a1ab9"
+    },
+    {
+      "path": "skills/independent-review/SKILL.md",
+      "sha256": "999bf7f7059d6f9dff3fa0f2b19b000aa1d3ae9c2e6f70d8a48ac3496caa59db"
+    },
+    {
+      "path": "skills/independent-review/check_review.py",
+      "sha256": "dc4c4270ee5484939d421daabb4e4116d74dd5d1afa31aaf48dcf06a5b0111ba"
+    }
+  ],
+  "excluded": [],
+  "findings": [
+    {
+      "id": "R23",
+      "severity": "important",
+      "origin": "pre-existing",
+      "path": "skills/independent-review/check_review.py",
+      "summary": "Rule 1 is avoided when a finding caused by a correction appears before round 3 as minor and becomes important from round 3.",
+      "status": "fixed",
+      "issue": "arena-matteo/agent-workflow#6",
+      "reason": "It needs an unusual history of rounds and does not stop the review from being used; it touches the core of rule 1, where corrections have already brought defects.",
+      "decided_by": "semola",
+      "check": "skills/agent-workflow/tests/test_check_review.py ApproachRequestTests.test_a_finding_raised_to_important_from_round_3_asks_for_a_new_approach"
+    },
+    {
+      "id": "R24",
+      "severity": "important",
+      "origin": "pre-existing",
+      "path": "skills/independent-review/check_review.py",
+      "summary": "One approach change answers a finding for ever, also when the same finding is reopened as important after it.",
+      "status": "fixed",
+      "issue": "arena-matteo/agent-workflow#7",
+      "reason": "It needs an unusual history of rounds and does not stop the review from being used; it touches the core of rule 1, where corrections have already brought defects.",
+      "decided_by": "semola",
+      "check": "skills/agent-workflow/tests/test_check_review.py ApproachRequestTests.test_a_finding_reopened_after_its_approach_change_asks_for_another"
+    },
+    {
+      "id": "R42",
+      "severity": "important",
+      "origin": "pre-existing",
+      "path": "skills/independent-review/check_review.py",
+      "summary": "After an upgrade rule 1 is applied to a finding that appeared in a round of record version 1.0, against the promise that the new rules hold for rounds of 1.1.",
+      "status": "fixed",
+      "issue": "arena-matteo/agent-workflow#13",
+      "reason": "It concerns only reviews begun with rounds of record version 1.0; new reviews are not touched.",
+      "decided_by": "semola",
+      "check": "skills/agent-workflow/tests/test_check_review.py ApproachRequestTests.test_rounds_of_1_0_never_ask and test_an_entry_of_1_0_copied_with_its_origin_asks_nothing"
+    },
+    {
+      "id": "R44",
+      "severity": "important",
+      "origin": "pre-existing",
+      "path": "skills/independent-review/check_review.py",
+      "summary": "A round of 1.0 with an extra field named origin or approach_change, ignored by 2.1.0, is now blocked.",
+      "status": "fixed",
+      "issue": "arena-matteo/agent-workflow#13",
+      "reason": "It concerns only reviews begun with rounds of record version 1.0; new reviews are not touched.",
+      "decided_by": "semola",
+      "check": "skills/agent-workflow/tests/test_check_review.py ApproachRequestTests.test_fields_of_1_1_are_ignored_in_rounds_of_1_0"
+    },
+    {
+      "id": "R29",
+      "severity": "important",
+      "origin": "pre-existing",
+      "path": "skills/independent-review/check_review.py",
+      "summary": "When the last round files are lost after a closing, pending prints PENDING: none and check passes, although the closing lists the deferred finding.",
+      "status": "fixed",
+      "issue": "arena-matteo/agent-workflow#8",
+      "reason": "It needs a lost round file, which the method forbids to remove; the review can be used. To be solved with the other findings on the promotion gate.",
+      "decided_by": "semola",
+      "check": "skills/agent-workflow/tests/test_check_review.py PromotionGateTests.test_a_round_lost_after_its_closing_blocks_every_command"
+    },
+    {
+      "id": "R30",
+      "severity": "important",
+      "origin": "pre-existing",
+      "path": "skills/independent-review/check_review.py",
+      "summary": "A deferred finding fixed and then reopened as important fails the verdict but is not listed by pending.",
+      "status": "fixed",
+      "issue": "arena-matteo/agent-workflow#9",
+      "reason": "The verdict still fails for that finding; only the gate misses it. The review can be used. To be solved with the other findings on the promotion gate.",
+      "decided_by": "semola",
+      "check": "skills/agent-workflow/tests/test_check_review.py PromotionGateTests.test_a_deferred_finding_reopened_after_its_fix_is_listed_as_open"
+    },
+    {
+      "id": "R34",
+      "severity": "important",
+      "origin": "pre-existing",
+      "path": "skills/independent-review/check_review.py",
+      "summary": "A review started over in another folder keeps blocking pending through the abandoned folder.",
+      "status": "fixed",
+      "issue": "arena-matteo/agent-workflow#10",
+      "reason": "It only blocks, it never lets a defect through, and concerns only a review started over. To be solved with the other findings on the promotion gate.",
+      "decided_by": "semola",
+      "check": "skills/agent-workflow/tests/test_check_review.py PromotionGateTests.test_a_replaced_folder_is_not_judged_and_is_named"
+    },
+    {
+      "id": "R40",
+      "severity": "important",
+      "origin": "pre-existing",
+      "path": "skills/independent-review/check_review.py",
+      "summary": "pending prints PENDING: none when a review folder cannot be entered or is a symbolic link: the search skips it in silence.",
+      "status": "fixed",
+      "issue": "arena-matteo/agent-workflow#12",
+      "reason": "It concerns which folders the promotion gate reads; the review can be used. To be solved with the other findings on the gate.",
+      "decided_by": "semola",
+      "check": "skills/agent-workflow/tests/test_check_review.py PromotionGateTests.test_a_folder_that_cannot_be_read_is_named_and_hides_nothing and test_a_linked_review_folder_is_read_once"
+    },
+    {
+      "id": "R43",
+      "severity": "important",
+      "origin": "pre-existing",
+      "path": "skills/independent-review/check_review.py",
+      "summary": "A file named review.r<N>.json kept elsewhere in the task, for example in evidence/, is read as a review and blocks pending.",
+      "status": "fixed",
+      "issue": "arena-matteo/agent-workflow#12",
+      "reason": "It concerns which folders the promotion gate reads; the review can be used. To be solved with the other findings on the gate.",
+      "decided_by": "semola",
+      "check": "skills/agent-workflow/tests/test_check_review.py PromotionGateTests.test_a_copy_kept_as_evidence_is_not_a_review"
+    },
+    {
+      "id": "R39",
+      "severity": "important",
+      "origin": "pre-existing",
+      "path": "UPGRADE_GUIDE.md",
+      "summary": "The guide and the changelog say that wf adopt refuses a second copy in other folders, but it notices only a leftover skills folder.",
+      "status": "fixed",
+      "issue": "arena-matteo/agent-workflow#11",
+      "decided_by": "semola",
+      "reason": "The guide and the changelog now state the limit and send to wf detect; the complete check changes the install engine.",
+      "check": "skills/agent-workflow/tests/test_install.py RealTemplateTests.test_adopting_next_to_any_leftover_folder_of_the_method_is_refused"
+    },
+    {
+      "id": "R58",
+      "severity": "important",
+      "origin": "pre-existing",
+      "path": "skills/agent-workflow/wflib/inst_plan.py",
+      "summary": "wf adopt without a layout option never refuses a leftover folder, although the upgrade guide gives that command and says that it refuses.",
+      "status": "open"
+    },
+    {
+      "id": "R59",
+      "severity": "important",
+      "origin": "correction",
+      "from": "R39",
+      "path": "skills/agent-workflow/wflib/inst_plan.py",
+      "summary": "wf adopt refuses as a second copy a usual folder that is only a link to the adopted one.",
+      "status": "open"
+    },
+    {
+      "id": "R60",
+      "severity": "important",
+      "origin": "pre-existing",
+      "path": "skills/independent-review/check_review.py",
+      "summary": "pending gives PENDING: none for findings on which check fails: fixed without a check, accepted or rejected without reason or name, no approach change.",
+      "status": "open"
+    },
+    {
+      "id": "R61",
+      "severity": "important",
+      "origin": "correction",
+      "from": "R40",
+      "path": "skills/independent-review/check_review.py",
+      "summary": "A link in a task folder to another task blocks the promotion of the whole project.",
+      "status": "open"
+    },
+    {
+      "id": "R62",
+      "severity": "important",
+      "origin": "pre-existing",
+      "path": "skills/independent-review/check_review.py",
+      "summary": "Rule 1 is avoided by leaving an open finding out of round 3.",
+      "status": "open"
+    },
+    {
+      "id": "R63",
+      "severity": "important",
+      "origin": "correction",
+      "from": "R40",
+      "path": "skills/independent-review/check_review.py",
+      "summary": "One link that cannot be resolved hides all the findings of its task from the gate.",
+      "status": "open"
+    },
+    {
+      "id": "R64",
+      "severity": "important",
+      "origin": "pre-existing",
+      "path": "skills/agent-workflow/wflib/inst_plan.py",
+      "summary": "The refusal sends to wf upgrade also when the adopted place has the method, and wf upgrade would then update the leftover.",
+      "status": "open"
+    },
+    {
+      "id": "R65",
+      "severity": "important",
+      "origin": "correction",
+      "from": "R43",
+      "path": "skills/independent-review/check_review.py",
+      "summary": "A review kept in evidence/ before this version disappears from the gate without a word.",
+      "status": "open"
+    }
+  ],
+  "acceptance": null
+}

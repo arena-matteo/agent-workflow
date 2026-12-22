@@ -20,8 +20,8 @@
       "path": "ADOPTION_GUIDE.md",
       "role": "doc",
       "install": false,
-      "sha256": "36792bcd2aa319e87fe9b71c1629a28da8ae7ec2b4e97364f9cc32ca0d9fbd32",
-      "bytes": 10471
+      "sha256": "354b18b8967abf6189e94284e4ed0d104b92af74069fab97c64b3ed3aa0f75a3",
+      "bytes": 13011
     },
     {
       "path": "ARCHITECTURE.md",
@@ -34,15 +34,15 @@
       "path": "CHANGELOG.md",
       "role": "doc",
       "install": false,
-      "sha256": "9f8ebd02ff6ee00cce266b25bdc639e6e214795ff9119648327bf9762967c60a",
-      "bytes": 18525
+      "sha256": "3a72c1b8836031b9b01d36166f9f7aa105c94e744bec289ac320479a4d912149",
+      "bytes": 19198
     },
     {
       "path": "INDEX.md",
       "role": "doc",
       "install": false,
-      "sha256": "c8b965f753647dde8c40d03586ffee56ba908c417376ba4a63a518cbc562d130",
-      "bytes": 8752
+      "sha256": "88ed5cf7e41ff7f8856a123a18ba2c5671510118507d1ea02005ac3d42aa2e75",
+      "bytes": 8747
     },
     {
       "path": "INTEGRATED_FLOW_EXAMPLE.md",
@@ -76,8 +76,8 @@
       "path": "UPGRADE_GUIDE.md",
       "role": "doc",
       "install": false,
-      "sha256": "186379d727176f3e740c955ce230b8af5574bd83d71a79a6e44f5baa31ae40f6",
-      "bytes": 9808
+      "sha256": "78c685748919089f59d53788b0843c5d54e9a7d2367f815936cd2b1fc3a515f8",
+      "bytes": 10176
     },
     {
       "path": "VERSION",
@@ -90,8 +90,8 @@
       "path": "agents/executor.agent.md",
       "role": "agent",
       "install": true,
-      "sha256": "dd5f5115d78c4bbf44a782c537e599831b4a3a46976563a1771f9e3682ddcd66",
-      "bytes": 9480
+      "sha256": "4c4ce08aa03dcae3d829d5e219f605793973c06c4002996ef9d30b4f99a85a98",
+      "bytes": 9489
     },
     {
       "path": "agents/mcp-agent.agent.md",
@@ -317,8 +317,8 @@
       "path": "skills/agent-workflow/tests/test_check_review.py",
       "role": "skill",
       "install": true,
-      "sha256": "6bcdb69eabc269929db44571ec06094c937439d2d77747373d9dd4812aff0494",
-      "bytes": 66667
+      "sha256": "c2abdc55dddc683f9026c1b2eb4e9d676717d6f50a65b309872d320d71fdf4e5",
+      "bytes": 75954
     },
     {
       "path": "skills/agent-workflow/tests/test_common.py",
@@ -345,8 +345,8 @@
       "path": "skills/agent-workflow/tests/test_install.py",
       "role": "skill",
       "install": true,
-      "sha256": "ead4ed88e82131bdc22131b15ce8042a11e6661f0af759a129905e90effdca33",
-      "bytes": 150018
+      "sha256": "7b005ccc76203f11409004a18ce92eb677a1db349de475d1d690e821cd33ca33",
+      "bytes": 159589
     },
     {
       "path": "skills/agent-workflow/tests/test_layout.py",
@@ -527,8 +527,8 @@
       "path": "skills/agent-workflow/wflib/inst_plan.py",
       "role": "skill",
       "install": true,
-      "sha256": "e7565ec063281da28f0893e00016bce4eb3f3eddf80ee105b3d89605407a1ab9",
-      "bytes": 38820
+      "sha256": "442d3ef6d3d358cbb9a7eeee52d7900a218d3d10a7d0f1e9a19e349392d07339",
+      "bytes": 41025
     },
     {
       "path": "skills/agent-workflow/wflib/inst_registry.py",
@@ -772,15 +772,15 @@
       "path": "skills/independent-review/SKILL.md",
       "role": "skill",
       "install": true,
-      "sha256": "999bf7f7059d6f9dff3fa0f2b19b000aa1d3ae9c2e6f70d8a48ac3496caa59db",
-      "bytes": 16083
+      "sha256": "f05e44677be388c6c945e82cd38b53b9ee66fd20ae3160a1ff4379a052c22a29",
+      "bytes": 16994
     },
     {
       "path": "skills/independent-review/check_review.py",
       "role": "skill",
       "install": true,
-      "sha256": "343b9673190f6c45c283ca6c182e4398b4c51bc0b498df6ebefd8e940aa470ed",
-      "bytes": 40883
+      "sha256": "98b9b971f8332b42e6199eed57701b5c21830f03f7f99146d46828362738d7dd",
+      "bytes": 43006
     },
     {
       "path": "skills/independent-review/review-record.example.json",

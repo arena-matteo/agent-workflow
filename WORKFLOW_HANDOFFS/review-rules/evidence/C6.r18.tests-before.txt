@@ -1,0 +1,305 @@
+.....................................................................F...........F.........................................................
+======================================================================
+FAIL: test_a_task_that_cannot_be_entered_is_named_on_every_python (test_check_review.PromotionGateTests.test_a_task_that_cannot_be_entered_is_named_on_every_python)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "skills/agent-workflow/tests/test_check_review.py", line 1279, in test_a_task_that_cannot_be_entered_is_named_on_every_python
+    self.gate(2, "orders/review: ", absent=("PENDING",))
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "skills/agent-workflow/tests/test_check_review.py", line 1029, in gate
+    self.assertEqual(found, code, out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+AssertionError: 0 != 2 : PENDING: none
+
+
+======================================================================
+FAIL: test_the_note_names_what_an_unfinished_folder_left (test_check_review.PromotionGateTests.test_the_note_names_what_an_unfinished_folder_left)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "skills/agent-workflow/tests/test_check_review.py", line 1130, in test_the_note_names_what_an_unfinished_folder_left
+    self.gate(0, "PENDING: none", "(not completed; left there: F1, F2)")
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "skills/agent-workflow/tests/test_check_review.py", line 1031, in gate
+    self.assertIn(item, out)
+    ~~~~~~~~~~~~~^^^^^^^^^^^
+AssertionError: '(not completed; left there: F1, F2)' not found in 'PENDING: none\n  NOTE: orders/review is replaced by orders/review-2, decided by Ann: started over (not completed)\n'
+
+----------------------------------------------------------------------
+Ran 139 tests in 4.209s
+
+FAILED (failures=2)
+...............................................................................................F...........F....F.F..F.................................................
+======================================================================
+FAIL: test_a_customized_or_older_copy_is_recognised_by_its_names (test_install.RealTemplateTests.test_a_customized_or_older_copy_is_recognised_by_its_names)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "skills/agent-workflow/tests/test_install.py", line 2698, in test_a_customized_or_older_copy_is_recognised_by_its_names
+    self.refused("agents", "instructions")
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "skills/agent-workflow/tests/test_install.py", line 2623, in refused
+    self.assertEqual((code, data.get("refused")), (1, True), data)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Tuples differ: (0, None) != (1, True)
+
+First differing element 0:
+0
+1
+
+- (0, None)
++ (1, True) : {'operation': 'adopt', 'target': '.tmp/wf-real-zj55zq9p/project', 'source': {'path': 'agent-workflow', 'version': '2.2.0'}, 'from_version': None, 'layout': {'agents': '.github/agents', 'instructions': '.github/instructions', 'skills': '.github/skills', 'context': '.github/project-context.md'}, 'layout_name': 'github', 'harness': 'local', 'options': {'with_hooks': False, 'with_docs': False, 'models': {}, 'model_policy': None, 'reasoning_effort': {}}, 'state': {'present': False, 'method_version': None}, 'legacy': {'found': False, 'categories': {'agents': {'dir': None, 'found': False}, 'instructions': {'dir': None, 'found': False}, 'skills': {'dir': None, 'found': False}}, 'layout': None, 'layout_name': None, 'version': None, 'label': None, 'exact': False, 'pristine': 0, 'modified': 0, 'missing': 0, 'total': 0, 'warnings': []}, 'actions': [{'path': '.github/agents/executor.agent.md', 'kind': 'agent', 'action': 'add', 'reason': 'new file'}, {'path': '.github/agents/mcp-agent.agent.md', 'kind': 'agent', 'action': 'add', 'reason': 'new file'}, {'path': '.github/agents/planner.agent.md', 'kind': 'agent', 'action': 'add', 'reason': 'new file'}, {'path': '.github/agents/prompter.agent.md', 'kind': 'agent', 'action': 'add', 'reason': 'new file'}, {'path': '.github/agents/promptizer.agent.md', 'kind': 'agent', 'action': 'add', 'reason': 'new file'}, {'path': '.github/instructions/create-prompt.instructions.md', 'kind': 'instruction', 'action': 'add', 'reason': 'new file'}, {'path': '.github/instructions/mcp-integration.instructions.md', 'kind': 'instruction', 'action': 'add', 'reason': 'new file'}, {'path': '.github/skills/acceptance-criteria-checks/SKILL.md', 'kind': 'skill', 'action': 'add', 'reason': 'new file'}, {'path': '.github/skills/adoption-upgrade/SKILL.md', 'kind': 'skill', 'action': 'add', 'reason': 'new file'}, {'path': '.github/skills/agent-workflow/SKILL.md', 'kind': 'skill', 'action': 'add', 'reason': 'new file'}, {'path': '.github/skills/agent-workflow/handoff.example.json', 'kind': 'skill', 'action': 'add', 'reason': 'new file'}, {'path': '.github/skills/agent-workflow/handoff.example.v2.json', 'kind': 'skill', 'action': 'add', 'reason': 'new file'}, {'path': '.github/skills/agent-workflow/handoff.schema.json', 'kind': 'skill', 'action': 'add', 'reason': 'new file'}, {'path': '.github/skills/agent-workflow/handoff.schema.v2.json', 'kind': 'skill', 'action': 'add', 'reason': 'new file'}, {'path': '.github/skills/agent-workflow/harness/profiles.json', 'kind': 'skill', 'action': 'add', 'reason': 'new file'}, {'path': '.github/skills/agent-workflow/hooks/hooks.example.json', 'kind': 'skill', 'action': 'add', 'reason': 'new file'}, {'path': '.github/skills/agent-workflow/hooks/workflow_guard.py', 'kind': 'skill', 'action': 'add', 'reason': 'new file'}, {'path': '.github/skills/agent-workflow/references/envelope.md', 'kind': 'skill', 'action': 'add', 'reason': 'new file'}, {'path': '.github/skills/agent-workflow/references/hooks.md', 'kind': 'skill', 'action': 'add', 'reason': 'new file'}, {'path': '.github/skills/agent-workflow/references/tooling.md', 'kind': 'skill', 'action': 'add', 'reason': 'new file'}, {'path': '.github/skills/agent-workflow/references/validation.md', 'kind': 'skill', 'action': 'add', 'reason': 'new file'}, {'path': '.github/skills/agent-workflow/templates/brief.template.json', 'kind': 'skill', 'action': 'add', 'reason': 'new file'}, {'path': '.github/skills/agent-workflow/templates/plan.template.json', 'kind': 'skill', 'action': 'add', 'reason': 'new file'}, {'path': '.github/skills/agent-workflow/templates/prompt.template.json', 'kind': 'skill', 'action': 'add', 'reason': 'new file'}, {'path': '.github/skills/agent-workflow/templates/report.template.json', 'kind': 'skill', 'action': 'add', 'reason': 'new file'}, {'path': '.github/skills/agent-workflow/tests/test_audit_log.py', 'kind': 'skill', 'action': 'add', 'reason': 'new file'}, {'path': '.github/skills/agent-workflow/tests/test_check_review.py', 'kind': 'skill', 'action': 'add', 'reason': 'new file'}, {'path': '.github/skills/agent-workflow/tests/test_common.py', 'kind': 'skill', 'action': 'add', 'reason': 'new file'}, {'path': '.github/skills/agent-workflow/tests/test_discovery.py', 'kind': 'skill', 'action': 'add', 'reason': 'new file'}, {'path': '.github/skills/agent-workflow/tests/test_guard.py', 'kind': 'skill', 'action': 'add', 'reason': 'new file'}, {'path': '.github/skills/agent-workflow/tests/test_install.py', 'kind': 'skill', 'action': 'add', 'reason': 'new file'}, {'path': '.github/skills/agent-workflow/tests/test_layout.py', 'kind': 'skill', 'action': 'add', 'reason': 'new file'}, {'path': '.github/skills/agent-workflow/tests/test_legacy_parity.py', 'kind': 'skill', 'action': 'add', 'reason': 'new file'}, {'path': '.github/skills/agent-workflow/tests/test_render_agents.py', 'kind': 'skill', 'action': 'add', 'reason': 'new file'}, {'path': '.github/skills/agent-workflow/tests/test_runner.py', 'kind': 'skill', 'action': 'add', 'reason': 'new file'}, {'path': '.github/skills/agent-workflow/tests/test_scaffold.py', 'kind': 'skill', 'action': 'add', 'reason': 'new file'}, {'path': '.github/skills/agent-workflow/tests/test_status.py', 'kind': 'skill', 'action': 'add', 'reason': 'new file'}, {'path': '.github/skills/agent-workflow/tests/test_validate_handoff.py', 'kind': 'skill', 'action': 'add', 'reason': 'new file'}, {'path': '.github/skills/agent-workflow/tests/test_wf_cli.py', 'kind': 'skill', 'action': 'add', 'reason': 'new file'}, {'path': '.github/skills/agent-workflow/tests/test_workflow_state.py', 'kind': 'skill', 'action': 'add', 'reason': 'new file'}, {'path': '.github/skills/agent-workflow/validate_handoff.py', 'kind': 'skill', 'action': 'add', 'reason': 'new file'}, {'path': '.github/skills/agent-workflow/wf.py', 'kind': 'skill', 'action': 'add', 'reason': 'new file'}, {'path': '.github/skills/agent-workflow/wflib/__init__.py', 'kind': 'skill', 'action': 'add', 'reason': 'new file'}, {'path': '.github/skills/agent-workflow/wflib/cmd_core.py', 'kind': 'skill', 'action': 'add', 'reason': 'new file'}, {'path': '.github/skills/agent-workflow/wflib/common.py', 'kind': 'skill', 'action': 'add', 'reason': 'new file'}, {'path': '.github/skills/agent-workflow/wflib/digest.py', 'kind': 'skill', 'action': 'add', 'reason': 'new file'}, {'path': '.github/skills/agent-workflow/wflib/discovery.py', 'kind': 'skill', 'action': 'add', 'reason': 'new file'}, {'path': '.github/skills/agent-workflow/wflib/frontmatter.py', 'kind': 'skill', 'action': 'add', 'reason': 'new file'}, {'path': '.github/skills/agent-workflow/wflib/hooks_cmd.py', 'kind': 'skill', 'action': 'add', 'reason': 'new file'}, {'path': '.github/skills/agent-workflow/wflib/inst_apply.py', 'kind': 'skill', 'action': 'add', 'reason': 'new file'}, {'path': '.github/skills/agent-workflow/wflib/inst_blocks.py', 'kind': 'skill', 'action': 'add', 'reason': 'new file'}, {'path': '.github/skills/agent-workflow/wflib/inst_detect.py', 'kind': 'skill', 'action': 'add', 'reason': 'new file'}, {'path': '.github/skills/agent-workflow/wflib/inst_doctor.py', 'kind': 'skill', 'action': 'add', 'reason': 'new file'}, {'path': '.github/skills/agent-workflow/wflib/inst_fs.py', 'kind': 'skill', 'action': 'add', 'reason': 'new file'}, {'path': '.github/skills/agent-workflow/wflib/inst_match.py', 'kind': 'skill', 'action': 'add', 'reason': 'new file'}, {'path': '.github/skills/agent-workflow/wflib/inst_model.py', 'kind': 'skill', 'action': 'add', 'reason': 'new file'}, {'path': '.github/skills/agent-workflow/wflib/inst_plan.py', 'kind': 'skill', 'action': 'add', 'reason': 'new file'}, {'path': '.github/skills/agent-workflow/wflib/inst_registry.py', 'kind': 'skill', 'action': 'add', 'reason': 'new file'}, {'path': '.github/skills/agent-workflow/wflib/inst_report.py', 'kind': 'skill', 'action': 'add', 'reason': 'new file'}, {'path': '.github/skills/agent-workflow/wflib/inst_scan.py', 'kind': 'skill', 'action': 'add', 'reason': 'new file'}, {'path': '.github/skills/agent-workflow/wflib/inst_state.py', 'kind': 'skill', 'action': 'add', 'reason': 'new file'}, {'path': '.github/skills/agent-workflow/wflib/inst_task.py', 'kind': 'skill', 'action': 'add', 'reason': 'new file'}, {'path': '.github/skills/agent-workflow/wflib/install.py', 'kind': 'skill', 'action': 'add', 'reason': 'new file'}, {'path': '.github/skills/agent-workflow/wflib/layout.py', 'kind': 'skill', 'action': 'add', 'reason': 'new file'}, {'path': '.github/skills/agent-workflow/wflib/manifest.py', 'kind': 'skill', 'action': 'add', 'reason': 'new file'}, {'path': '.github/skills/agent-workflow/wflib/render_agents.py', 'kind': 'skill', 'action': 'add', 'reason': 'new file'}, {'path': '.github/skills/agent-workflow/wflib/runner.py', 'kind': 'skill', 'action': 'add', 'reason': 'new file'}, {'path': '.github/skills/agent-workflow/wflib/scaffold.py', 'kind': 'skill', 'action': 'add', 'reason': 'new file'}, {'path': '.github/skills/agent-workflow/wflib/scf_baseline.py', 'kind': 'skill', 'action': 'add', 'reason': 'new file'}, {'path': '.github/skills/agent-workflow/wflib/scf_build.py', 'kind': 'skill', 'action': 'add', 'reason': 'new file'}, {'path': '.github/skills/agent-workflow/wflib/scf_check.py', 'kind': 'skill', 'action': 'add', 'reason': 'new file'}, {'path': '.github/skills/agent-workflow/wflib/scf_common.py', 'kind': 'skill', 'action': 'add', 'reason': 'new file'}, {'path': '.github/skills/agent-workflow/wflib/scf_next.py', 'kind': 'skill', 'action': 'add', 'reason': 'new file'}, {'path': '.github/skills/agent-workflow/wflib/scf_steps.py', 'kind': 'skill', 'action': 'add', 'reason': 'new file'}, {'path': '.github/skills/agent-workflow/wflib/scf_suite.py', 'kind': 'skill', 'action': 'add', 'reason': 'new file'}, {'path': '.github/skills/agent-workflow/wflib/scf_task.py', 'kind': 'skill', 'action': 'add', 'reason': 'new file'}, {'path': '.github/skills/agent-workflow/wflib/selftest.py', 'kind': 'skill', 'action': 'add', 'reason': 'new file'}, {'path': '.github/skills/agent-workflow/wflib/status.py', 'kind': 'skill', 'action': 'add', 'reason': 'new file'}, {'path': '.github/skills/agent-workflow/workflow_state.py', 'kind': 'skill', 'action': 'add', 'reason': 'new file'}, {'path': '.github/skills/approval-gate/SKILL.md', 'kind': 'skill', 'action': 'add', 'reason': 'new file'}, {'path': '.github/skills/ask-questions/SKILL.md', 'kind': 'skill', 'action': 'add', 'reason': 'new file'}, {'path': '.github/skills/audit-logging/SKILL.md', 'kind': 'skill', 'action': 'add', 'reason': 'new file'}, {'path': '.github/skills/audit-logging/audit_log.py', 'kind': 'skill', 'action': 'add', 'reason': 'new file'}, {'path': '.github/skills/change-assurance/SKILL.md', 'kind': 'skill', 'action': 'add', 'reason': 'new file'}, {'path': '.github/skills/change-assurance/certify_change.py', 'kind': 'skill', 'action': 'add', 'reason': 'new file'}, {'path': '.github/skills/change-assurance/change-record.example.json', 'kind': 'skill', 'action': 'add', 'reason': 'new file'}, {'path': '.github/skills/change-assurance/test_certify_change.py', 'kind': 'skill', 'action': 'add', 'reason': 'new file'}, {'path': '.github/skills/context-budget-tracking/SKILL.md', 'kind': 'skill', 'action': 'add', 'reason': 'new file'}, {'path': '.github/skills/context-efficiency/SKILL.md', 'kind': 'skill', 'action': 'add', 'reason': 'new file'}, {'path': '.github/skills/create-plan/SKILL.md', 'kind': 'skill', 'action': 'add', 'reason': 'new file'}, {'path': '.github/skills/feedback-loop/SKILL.md', 'kind': 'skill', 'action': 'add', 'reason': 'new file'}, {'path': '.github/skills/independent-review/SKILL.md', 'kind': 'skill', 'action': 'add', 'reason': 'new file'}, {'path': '.github/skills/independent-review/check_review.py', 'kind': 'skill', 'action': 'add', 'reason': 'new file'}, {'path': '.github/skills/independent-review/review-record.example.json', 'kind': 'skill', 'action': 'add', 'reason': 'new file'}, {'path': '.github/skills/model-selection/SKILL.md', 'kind': 'skill', 'action': 'add', 'reason': 'new file'}, {'path': '.github/skills/multi-agent-scalability/SKILL.md', 'kind': 'skill', 'action': 'add', 'reason': 'new file'}, {'path': '.github/skills/orchestration-guide/SKILL.md', 'kind': 'skill', 'action': 'add', 'reason': 'new file'}, {'path': '.github/skills/prompter/SKILL.md', 'kind': 'skill', 'action': 'add', 'reason': 'new file'}, {'path': '.github/skills/task-patterns/SKILL.md', 'kind': 'skill', 'action': 'add', 'reason': 'new file'}, {'path': '.github/skills/usage-analysis/SKILL.md', 'kind': 'skill', 'action': 'add', 'reason': 'new file'}, {'path': '.github/skills/validate-output/SKILL.md', 'kind': 'skill', 'action': 'add', 'reason': 'new file'}, {'path': '.github/project-context.md', 'kind': 'context', 'action': 'context-create', 'reason': 'draft written once from the discovery'}, {'path': '.agent-workflow/discovery.json', 'kind': 'report', 'action': 'add', 'reason': 'discovery facts of the first adoption'}, {'path': '.agent-workflow/adoption-report.md', 'kind': 'report', 'action': 'add', 'reason': 'adoption report'}, {'path': '.agent-workflow/install.json', 'kind': 'state', 'action': 'state-write', 'reason': 'record the install (install.json) and its base archive (base.zip)'}], 'summary': {'add': 103, 'context-create': 1, 'state-write': 1}, 'artifacts': {'total': 0, 'valid': 0, 'invalid': 0, 'unchecked': 0, 'message': 'in-flight artifacts untouched: 0 files (0 valid, 0 legacy/invalid)', 'items': []}, 'probes': [], 'findings': [], 'warnings': [], 'notes': [], 'has_changes': True, 'exit_code': 0, 'dry_run': False, 'generated_at': '2026-12-22T16:46:47Z', 'backup_id': '20261222T164647Z', 'ok': True, 'applied': {'backup_id': '20261222T164647Z', 'status': 'complete', 'entries': 106}}
+
+======================================================================
+FAIL: test_agents_of_another_harness_are_recognised (test_install.RealTemplateTests.test_agents_of_another_harness_are_recognised)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "skills/agent-workflow/tests/test_install.py", line 2705, in test_agents_of_another_harness_are_recognised
+    self.refused(".github/agents", args=("--layout", "template"))
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "skills/agent-workflow/tests/test_install.py", line 2623, in refused
+    self.assertEqual((code, data.get("refused")), (1, True), data)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Tuples differ: (0, None) != (1, True)
+
+First differing element 0:
+0
+1
+
+- (0, None)
++ (1, True) : {'operation': 'adopt', 'target': '.tmp/wf-real-_yllh_gx/project', 'source': {'path': 'agent-workflow', 'version': '2.2.0'}, 'from_version': None, 'layout': {'agents': 'agents', 'instructions': 'instructions', 'skills': 'skills', 'context': 'project-context.md'}, 'layout_name': 'template', 'harness': 'local', 'options': {'with_hooks': False, 'with_docs': False, 'models': {}, 'model_policy': None, 'reasoning_effort': {}}, 'state': {'present': False, 'method_version': None}, 'legacy': {'found': False, 'categories': {'agents': {'dir': None, 'found': False}, 'instructions': {'dir': None, 'found': False}, 'skills': {'dir': None, 'found': False}}, 'layout': None, 'layout_name': None, 'version': None, 'label': None, 'exact': False, 'pristine': 0, 'modified': 0, 'missing': 0, 'total': 0, 'warnings': []}, 'actions': [{'path': 'agents/executor.agent.md', 'kind': 'agent', 'action': 'add', 'reason': 'new file'}, {'path': 'agents/mcp-agent.agent.md', 'kind': 'agent', 'action': 'add', 'reason': 'new file'}, {'path': 'agents/planner.agent.md', 'kind': 'agent', 'action': 'add', 'reason': 'new file'}, {'path': 'agents/prompter.agent.md', 'kind': 'agent', 'action': 'add', 'reason': 'new file'}, {'path': 'agents/promptizer.agent.md', 'kind': 'agent', 'action': 'add', 'reason': 'new file'}, {'path': 'instructions/create-prompt.instructions.md', 'kind': 'instruction', 'action': 'add', 'reason': 'new file'}, {'path': 'instructions/mcp-integration.instructions.md', 'kind': 'instruction', 'action': 'add', 'reason': 'new file'}, {'path': 'skills/acceptance-criteria-checks/SKILL.md', 'kind': 'skill', 'action': 'add', 'reason': 'new file'}, {'path': 'skills/adoption-upgrade/SKILL.md', 'kind': 'skill', 'action': 'add', 'reason': 'new file'}, {'path': 'skills/agent-workflow/SKILL.md', 'kind': 'skill', 'action': 'add', 'reason': 'new file'}, {'path': 'skills/agent-workflow/handoff.example.json', 'kind': 'skill', 'action': 'add', 'reason': 'new file'}, {'path': 'skills/agent-workflow/handoff.example.v2.json', 'kind': 'skill', 'action': 'add', 'reason': 'new file'}, {'path': 'skills/agent-workflow/handoff.schema.json', 'kind': 'skill', 'action': 'add', 'reason': 'new file'}, {'path': 'skills/agent-workflow/handoff.schema.v2.json', 'kind': 'skill', 'action': 'add', 'reason': 'new file'}, {'path': 'skills/agent-workflow/harness/profiles.json', 'kind': 'skill', 'action': 'add', 'reason': 'new file'}, {'path': 'skills/agent-workflow/hooks/hooks.example.json', 'kind': 'skill', 'action': 'add', 'reason': 'new file'}, {'path': 'skills/agent-workflow/hooks/workflow_guard.py', 'kind': 'skill', 'action': 'add', 'reason': 'new file'}, {'path': 'skills/agent-workflow/references/envelope.md', 'kind': 'skill', 'action': 'add', 'reason': 'new file'}, {'path': 'skills/agent-workflow/references/hooks.md', 'kind': 'skill', 'action': 'add', 'reason': 'new file'}, {'path': 'skills/agent-workflow/references/tooling.md', 'kind': 'skill', 'action': 'add', 'reason': 'new file'}, {'path': 'skills/agent-workflow/references/validation.md', 'kind': 'skill', 'action': 'add', 'reason': 'new file'}, {'path': 'skills/agent-workflow/templates/brief.template.json', 'kind': 'skill', 'action': 'add', 'reason': 'new file'}, {'path': 'skills/agent-workflow/templates/plan.template.json', 'kind': 'skill', 'action': 'add', 'reason': 'new file'}, {'path': 'skills/agent-workflow/templates/prompt.template.json', 'kind': 'skill', 'action': 'add', 'reason': 'new file'}, {'path': 'skills/agent-workflow/templates/report.template.json', 'kind': 'skill', 'action': 'add', 'reason': 'new file'}, {'path': 'skills/agent-workflow/tests/test_audit_log.py', 'kind': 'skill', 'action': 'add', 'reason': 'new file'}, {'path': 'skills/agent-workflow/tests/test_check_review.py', 'kind': 'skill', 'action': 'add', 'reason': 'new file'}, {'path': 'skills/agent-workflow/tests/test_common.py', 'kind': 'skill', 'action': 'add', 'reason': 'new file'}, {'path': 'skills/agent-workflow/tests/test_discovery.py', 'kind': 'skill', 'action': 'add', 'reason': 'new file'}, {'path': 'skills/agent-workflow/tests/test_guard.py', 'kind': 'skill', 'action': 'add', 'reason': 'new file'}, {'path': 'skills/agent-workflow/tests/test_install.py', 'kind': 'skill', 'action': 'add', 'reason': 'new file'}, {'path': 'skills/agent-workflow/tests/test_layout.py', 'kind': 'skill', 'action': 'add', 'reason': 'new file'}, {'path': 'skills/agent-workflow/tests/test_legacy_parity.py', 'kind': 'skill', 'action': 'add', 'reason': 'new file'}, {'path': 'skills/agent-workflow/tests/test_render_agents.py', 'kind': 'skill', 'action': 'add', 'reason': 'new file'}, {'path': 'skills/agent-workflow/tests/test_runner.py', 'kind': 'skill', 'action': 'add', 'reason': 'new file'}, {'path': 'skills/agent-workflow/tests/test_scaffold.py', 'kind': 'skill', 'action': 'add', 'reason': 'new file'}, {'path': 'skills/agent-workflow/tests/test_status.py', 'kind': 'skill', 'action': 'add', 'reason': 'new file'}, {'path': 'skills/agent-workflow/tests/test_validate_handoff.py', 'kind': 'skill', 'action': 'add', 'reason': 'new file'}, {'path': 'skills/agent-workflow/tests/test_wf_cli.py', 'kind': 'skill', 'action': 'add', 'reason': 'new file'}, {'path': 'skills/agent-workflow/tests/test_workflow_state.py', 'kind': 'skill', 'action': 'add', 'reason': 'new file'}, {'path': 'skills/agent-workflow/validate_handoff.py', 'kind': 'skill', 'action': 'add', 'reason': 'new file'}, {'path': 'skills/agent-workflow/wf.py', 'kind': 'skill', 'action': 'add', 'reason': 'new file'}, {'path': 'skills/agent-workflow/wflib/__init__.py', 'kind': 'skill', 'action': 'add', 'reason': 'new file'}, {'path': 'skills/agent-workflow/wflib/cmd_core.py', 'kind': 'skill', 'action': 'add', 'reason': 'new file'}, {'path': 'skills/agent-workflow/wflib/common.py', 'kind': 'skill', 'action': 'add', 'reason': 'new file'}, {'path': 'skills/agent-workflow/wflib/digest.py', 'kind': 'skill', 'action': 'add', 'reason': 'new file'}, {'path': 'skills/agent-workflow/wflib/discovery.py', 'kind': 'skill', 'action': 'add', 'reason': 'new file'}, {'path': 'skills/agent-workflow/wflib/frontmatter.py', 'kind': 'skill', 'action': 'add', 'reason': 'new file'}, {'path': 'skills/agent-workflow/wflib/hooks_cmd.py', 'kind': 'skill', 'action': 'add', 'reason': 'new file'}, {'path': 'skills/agent-workflow/wflib/inst_apply.py', 'kind': 'skill', 'action': 'add', 'reason': 'new file'}, {'path': 'skills/agent-workflow/wflib/inst_blocks.py', 'kind': 'skill', 'action': 'add', 'reason': 'new file'}, {'path': 'skills/agent-workflow/wflib/inst_detect.py', 'kind': 'skill', 'action': 'add', 'reason': 'new file'}, {'path': 'skills/agent-workflow/wflib/inst_doctor.py', 'kind': 'skill', 'action': 'add', 'reason': 'new file'}, {'path': 'skills/agent-workflow/wflib/inst_fs.py', 'kind': 'skill', 'action': 'add', 'reason': 'new file'}, {'path': 'skills/agent-workflow/wflib/inst_match.py', 'kind': 'skill', 'action': 'add', 'reason': 'new file'}, {'path': 'skills/agent-workflow/wflib/inst_model.py', 'kind': 'skill', 'action': 'add', 'reason': 'new file'}, {'path': 'skills/agent-workflow/wflib/inst_plan.py', 'kind': 'skill', 'action': 'add', 'reason': 'new file'}, {'path': 'skills/agent-workflow/wflib/inst_registry.py', 'kind': 'skill', 'action': 'add', 'reason': 'new file'}, {'path': 'skills/agent-workflow/wflib/inst_report.py', 'kind': 'skill', 'action': 'add', 'reason': 'new file'}, {'path': 'skills/agent-workflow/wflib/inst_scan.py', 'kind': 'skill', 'action': 'add', 'reason': 'new file'}, {'path': 'skills/agent-workflow/wflib/inst_state.py', 'kind': 'skill', 'action': 'add', 'reason': 'new file'}, {'path': 'skills/agent-workflow/wflib/inst_task.py', 'kind': 'skill', 'action': 'add', 'reason': 'new file'}, {'path': 'skills/agent-workflow/wflib/install.py', 'kind': 'skill', 'action': 'add', 'reason': 'new file'}, {'path': 'skills/agent-workflow/wflib/layout.py', 'kind': 'skill', 'action': 'add', 'reason': 'new file'}, {'path': 'skills/agent-workflow/wflib/manifest.py', 'kind': 'skill', 'action': 'add', 'reason': 'new file'}, {'path': 'skills/agent-workflow/wflib/render_agents.py', 'kind': 'skill', 'action': 'add', 'reason': 'new file'}, {'path': 'skills/agent-workflow/wflib/runner.py', 'kind': 'skill', 'action': 'add', 'reason': 'new file'}, {'path': 'skills/agent-workflow/wflib/scaffold.py', 'kind': 'skill', 'action': 'add', 'reason': 'new file'}, {'path': 'skills/agent-workflow/wflib/scf_baseline.py', 'kind': 'skill', 'action': 'add', 'reason': 'new file'}, {'path': 'skills/agent-workflow/wflib/scf_build.py', 'kind': 'skill', 'action': 'add', 'reason': 'new file'}, {'path': 'skills/agent-workflow/wflib/scf_check.py', 'kind': 'skill', 'action': 'add', 'reason': 'new file'}, {'path': 'skills/agent-workflow/wflib/scf_common.py', 'kind': 'skill', 'action': 'add', 'reason': 'new file'}, {'path': 'skills/agent-workflow/wflib/scf_next.py', 'kind': 'skill', 'action': 'add', 'reason': 'new file'}, {'path': 'skills/agent-workflow/wflib/scf_steps.py', 'kind': 'skill', 'action': 'add', 'reason': 'new file'}, {'path': 'skills/agent-workflow/wflib/scf_suite.py', 'kind': 'skill', 'action': 'add', 'reason': 'new file'}, {'path': 'skills/agent-workflow/wflib/scf_task.py', 'kind': 'skill', 'action': 'add', 'reason': 'new file'}, {'path': 'skills/agent-workflow/wflib/selftest.py', 'kind': 'skill', 'action': 'add', 'reason': 'new file'}, {'path': 'skills/agent-workflow/wflib/status.py', 'kind': 'skill', 'action': 'add', 'reason': 'new file'}, {'path': 'skills/agent-workflow/workflow_state.py', 'kind': 'skill', 'action': 'add', 'reason': 'new file'}, {'path': 'skills/approval-gate/SKILL.md', 'kind': 'skill', 'action': 'add', 'reason': 'new file'}, {'path': 'skills/ask-questions/SKILL.md', 'kind': 'skill', 'action': 'add', 'reason': 'new file'}, {'path': 'skills/audit-logging/SKILL.md', 'kind': 'skill', 'action': 'add', 'reason': 'new file'}, {'path': 'skills/audit-logging/audit_log.py', 'kind': 'skill', 'action': 'add', 'reason': 'new file'}, {'path': 'skills/change-assurance/SKILL.md', 'kind': 'skill', 'action': 'add', 'reason': 'new file'}, {'path': 'skills/change-assurance/certify_change.py', 'kind': 'skill', 'action': 'add', 'reason': 'new file'}, {'path': 'skills/change-assurance/change-record.example.json', 'kind': 'skill', 'action': 'add', 'reason': 'new file'}, {'path': 'skills/change-assurance/test_certify_change.py', 'kind': 'skill', 'action': 'add', 'reason': 'new file'}, {'path': 'skills/context-budget-tracking/SKILL.md', 'kind': 'skill', 'action': 'add', 'reason': 'new file'}, {'path': 'skills/context-efficiency/SKILL.md', 'kind': 'skill', 'action': 'add', 'reason': 'new file'}, {'path': 'skills/create-plan/SKILL.md', 'kind': 'skill', 'action': 'add', 'reason': 'new file'}, {'path': 'skills/feedback-loop/SKILL.md', 'kind': 'skill', 'action': 'add', 'reason': 'new file'}, {'path': 'skills/independent-review/SKILL.md', 'kind': 'skill', 'action': 'add', 'reason': 'new file'}, {'path': 'skills/independent-review/check_review.py', 'kind': 'skill', 'action': 'add', 'reason': 'new file'}, {'path': 'skills/independent-review/review-record.example.json', 'kind': 'skill', 'action': 'add', 'reason': 'new file'}, {'path': 'skills/model-selection/SKILL.md', 'kind': 'skill', 'action': 'add', 'reason': 'new file'}, {'path': 'skills/multi-agent-scalability/SKILL.md', 'kind': 'skill', 'action': 'add', 'reason': 'new file'}, {'path': 'skills/orchestration-guide/SKILL.md', 'kind': 'skill', 'action': 'add', 'reason': 'new file'}, {'path': 'skills/prompter/SKILL.md', 'kind': 'skill', 'action': 'add', 'reason': 'new file'}, {'path': 'skills/task-patterns/SKILL.md', 'kind': 'skill', 'action': 'add', 'reason': 'new file'}, {'path': 'skills/usage-analysis/SKILL.md', 'kind': 'skill', 'action': 'add', 'reason': 'new file'}, {'path': 'skills/validate-output/SKILL.md', 'kind': 'skill', 'action': 'add', 'reason': 'new file'}, {'path': 'project-context.md', 'kind': 'context', 'action': 'context-create', 'reason': 'draft written once from the discovery'}, {'path': '.agent-workflow/discovery.json', 'kind': 'report', 'action': 'add', 'reason': 'discovery facts of the first adoption'}, {'path': '.agent-workflow/adoption-report.md', 'kind': 'report', 'action': 'add', 'reason': 'adoption report'}, {'path': '.agent-workflow/install.json', 'kind': 'state', 'action': 'state-write', 'reason': 'record the install (install.json) and its base archive (base.zip)'}], 'summary': {'add': 103, 'context-create': 1, 'state-write': 1}, 'artifacts': {'total': 0, 'valid': 0, 'invalid': 0, 'unchecked': 0, 'message': 'in-flight artifacts untouched: 0 files (0 valid, 0 legacy/invalid)', 'items': []}, 'probes': [], 'findings': [], 'warnings': [], 'notes': [], 'has_changes': True, 'exit_code': 0, 'dry_run': False, 'generated_at': '2026-12-22T16:46:56Z', 'backup_id': '20261222T164656Z', 'ok': True, 'applied': {'backup_id': '20261222T164656Z', 'status': 'complete', 'entries': 106}}
+
+======================================================================
+FAIL: test_upgrade_asks_for_every_category_that_was_not_named (test_install.RealTemplateTests.test_upgrade_asks_for_every_category_that_was_not_named)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "skills/agent-workflow/tests/test_install.py", line 2710, in test_upgrade_asks_for_every_category_that_was_not_named
+    self.stopped("--context-file", "docs/project-context.md", text="agents in agents and .github/agents")
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "skills/agent-workflow/tests/test_install.py", line 2690, in stopped
+    self.assertEqual(code, 2, out + err)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+AssertionError: 0 != 2 : agent-workflow upgrade (applied)
+  target:   .tmp/wf-real-j9rzetn4/project
+  template: 2.2.0 (agent-workflow)
+  current:  earlier install without state file: 2.0.0, 97 pristine / 0 modified / 0 missing of 97 known files
+  layout:   custom (agents agents, instructions instructions, skills skills, context docs/project-context.md)
+  harness:  local
+  replace           agents/executor.agent.md  [agent] pristine legacy 2.0.0; the template changed
+  replace           agents/planner.agent.md  [agent] pristine legacy 2.0.0; the template changed
+  replace           agents/prompter.agent.md  [agent] pristine legacy 2.1.0; the template changed
+  replace           agents/promptizer.agent.md  [agent] pristine legacy 2.1.0; the template changed
+  replace           skills/adoption-upgrade/SKILL.md  [skill] pristine legacy 2.0.0; the template changed
+  replace           skills/agent-workflow/SKILL.md  [skill] pristine legacy 2.0.0; the template changed
+  replace           skills/agent-workflow/references/validation.md  [skill] pristine legacy 2.0.0; the template changed
+  add               skills/agent-workflow/tests/test_check_review.py  [skill] new file
+  replace           skills/agent-workflow/tests/test_install.py  [skill] pristine legacy 2.0.0; the template changed
+  replace           skills/agent-workflow/wflib/inst_plan.py  [skill] pristine legacy 2.0.0; the template changed
+  replace           skills/agent-workflow/wflib/install.py  [skill] pristine legacy 2.1.0; the template changed
+  replace           skills/approval-gate/SKILL.md  [skill] pristine legacy 2.0.0; the template changed
+  replace           skills/change-assurance/SKILL.md  [skill] pristine legacy 2.0.0; the template changed
+  replace           skills/create-plan/SKILL.md  [skill] pristine legacy 2.0.0; the template changed
+  add               skills/independent-review/SKILL.md  [skill] new file
+  add               skills/independent-review/check_review.py  [skill] new file
+  add               skills/independent-review/review-record.example.json  [skill] new file
+  add               .agent-workflow/upgrade-report.md  [report] upgrade report
+  state-write       .agent-workflow/install.json  [state] record the install (install.json) and its base archive (base.zip)
+  (84 item(s) already up to date)
+summary: add 5, noop 84, replace 13, state-write 1
+in-flight artifacts untouched: 0 files (0 valid, 0 legacy/invalid)
+backup: .agent-workflow/backup/20261222T164659Z (undo with `wf rollback --apply`)
+report: .agent-workflow/upgrade-report.md
+
+
+======================================================================
+FAIL: test_upgrade_does_not_split_an_install_further (test_install.RealTemplateTests.test_upgrade_does_not_split_an_install_further)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "skills/agent-workflow/tests/test_install.py", line 2726, in test_upgrade_does_not_split_an_install_further
+    self.stopped("--layout", "github", text="instructions in instructions, not in .github/instructions; skills in skills, not in .github/skills")
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "skills/agent-workflow/tests/test_install.py", line 2690, in stopped
+    self.assertEqual(code, 2, out + err)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+AssertionError: 0 != 2 : agent-workflow upgrade (applied)
+  target:   .tmp/wf-real-vv3khve6/project
+  template: 2.2.0 (agent-workflow)
+  current:  earlier install without state file: unknown, 5 pristine / 0 modified / 92 missing of 97 known files
+  layout:   github (agents .github/agents, instructions .github/instructions, skills .github/skills, context .github/project-context.md)
+  harness:  local
+  replace           .github/agents/executor.agent.md  [agent] pristine legacy 2.0.0; the template changed
+  replace           .github/agents/mcp-agent.agent.md  [agent] pristine legacy 2.1.0; the template changed
+  replace           .github/agents/planner.agent.md  [agent] pristine legacy 2.0.0; the template changed
+  replace           .github/agents/prompter.agent.md  [agent] pristine legacy 2.1.0; the template changed
+  replace           .github/agents/promptizer.agent.md  [agent] pristine legacy 2.1.0; the template changed
+  add               .github/instructions/create-prompt.instructions.md  [instruction] new file
+  add               .github/instructions/mcp-integration.instructions.md  [instruction] new file
+  add               .github/skills/acceptance-criteria-checks/SKILL.md  [skill] new file
+  add               .github/skills/adoption-upgrade/SKILL.md  [skill] new file
+  add               .github/skills/agent-workflow/SKILL.md  [skill] new file
+  add               .github/skills/agent-workflow/handoff.example.json  [skill] new file
+  add               .github/skills/agent-workflow/handoff.example.v2.json  [skill] new file
+  add               .github/skills/agent-workflow/handoff.schema.json  [skill] new file
+  add               .github/skills/agent-workflow/handoff.schema.v2.json  [skill] new file
+  add               .github/skills/agent-workflow/harness/profiles.json  [skill] new file
+  add               .github/skills/agent-workflow/hooks/hooks.example.json  [skill] new file
+  add               .github/skills/agent-workflow/hooks/workflow_guard.py  [skill] new file
+  add               .github/skills/agent-workflow/references/envelope.md  [skill] new file
+  add               .github/skills/agent-workflow/references/hooks.md  [skill] new file
+  add               .github/skills/agent-workflow/references/tooling.md  [skill] new file
+  add               .github/skills/agent-workflow/references/validation.md  [skill] new file
+  add               .github/skills/agent-workflow/templates/brief.template.json  [skill] new file
+  add               .github/skills/agent-workflow/templates/plan.template.json  [skill] new file
+  add               .github/skills/agent-workflow/templates/prompt.template.json  [skill] new file
+  add               .github/skills/agent-workflow/templates/report.template.json  [skill] new file
+  add               .github/skills/agent-workflow/tests/test_audit_log.py  [skill] new file
+  add               .github/skills/agent-workflow/tests/test_check_review.py  [skill] new file
+  add               .github/skills/agent-workflow/tests/test_common.py  [skill] new file
+  add               .github/skills/agent-workflow/tests/test_discovery.py  [skill] new file
+  add               .github/skills/agent-workflow/tests/test_guard.py  [skill] new file
+  add               .github/skills/agent-workflow/tests/test_install.py  [skill] new file
+  add               .github/skills/agent-workflow/tests/test_layout.py  [skill] new file
+  add               .github/skills/agent-workflow/tests/test_legacy_parity.py  [skill] new file
+  add               .github/skills/agent-workflow/tests/test_render_agents.py  [skill] new file
+  add               .github/skills/agent-workflow/tests/test_runner.py  [skill] new file
+  add               .github/skills/agent-workflow/tests/test_scaffold.py  [skill] new file
+  add               .github/skills/agent-workflow/tests/test_status.py  [skill] new file
+  add               .github/skills/agent-workflow/tests/test_validate_handoff.py  [skill] new file
+  add               .github/skills/agent-workflow/tests/test_wf_cli.py  [skill] new file
+  add               .github/skills/agent-workflow/tests/test_workflow_state.py  [skill] new file
+  add               .github/skills/agent-workflow/validate_handoff.py  [skill] new file
+  add               .github/skills/agent-workflow/wf.py  [skill] new file
+  add               .github/skills/agent-workflow/wflib/__init__.py  [skill] new file
+  add               .github/skills/agent-workflow/wflib/cmd_core.py  [skill] new file
+  add               .github/skills/agent-workflow/wflib/common.py  [skill] new file
+  add               .github/skills/agent-workflow/wflib/digest.py  [skill] new file
+  add               .github/skills/agent-workflow/wflib/discovery.py  [skill] new file
+  add               .github/skills/agent-workflow/wflib/frontmatter.py  [skill] new file
+  add               .github/skills/agent-workflow/wflib/hooks_cmd.py  [skill] new file
+  add               .github/skills/agent-workflow/wflib/inst_apply.py  [skill] new file
+  add               .github/skills/agent-workflow/wflib/inst_blocks.py  [skill] new file
+  add               .github/skills/agent-workflow/wflib/inst_detect.py  [skill] new file
+  add               .github/skills/agent-workflow/wflib/inst_doctor.py  [skill] new file
+  add               .github/skills/agent-workflow/wflib/inst_fs.py  [skill] new file
+  add               .github/skills/agent-workflow/wflib/inst_match.py  [skill] new file
+  add               .github/skills/agent-workflow/wflib/inst_model.py  [skill] new file
+  add               .github/skills/agent-workflow/wflib/inst_plan.py  [skill] new file
+  add               .github/skills/agent-workflow/wflib/inst_registry.py  [skill] new file
+  add               .github/skills/agent-workflow/wflib/inst_report.py  [skill] new file
+  add               .github/skills/agent-workflow/wflib/inst_scan.py  [skill] new file
+  add               .github/skills/agent-workflow/wflib/inst_state.py  [skill] new file
+  add               .github/skills/agent-workflow/wflib/inst_task.py  [skill] new file
+  add               .github/skills/agent-workflow/wflib/install.py  [skill] new file
+  add               .github/skills/agent-workflow/wflib/layout.py  [skill] new file
+  add               .github/skills/agent-workflow/wflib/manifest.py  [skill] new file
+  add               .github/skills/agent-workflow/wflib/render_agents.py  [skill] new file
+  add               .github/skills/agent-workflow/wflib/runner.py  [skill] new file
+  add               .github/skills/agent-workflow/wflib/scaffold.py  [skill] new file
+  add               .github/skills/agent-workflow/wflib/scf_baseline.py  [skill] new file
+  add               .github/skills/agent-workflow/wflib/scf_build.py  [skill] new file
+  add               .github/skills/agent-workflow/wflib/scf_check.py  [skill] new file
+  add               .github/skills/agent-workflow/wflib/scf_common.py  [skill] new file
+  add               .github/skills/agent-workflow/wflib/scf_next.py  [skill] new file
+  add               .github/skills/agent-workflow/wflib/scf_steps.py  [skill] new file
+  add               .github/skills/agent-workflow/wflib/scf_suite.py  [skill] new file
+  add               .github/skills/agent-workflow/wflib/scf_task.py  [skill] new file
+  add               .github/skills/agent-workflow/wflib/selftest.py  [skill] new file
+  add               .github/skills/agent-workflow/wflib/status.py  [skill] new file
+  add               .github/skills/agent-workflow/workflow_state.py  [skill] new file
+  add               .github/skills/approval-gate/SKILL.md  [skill] new file
+  add               .github/skills/ask-questions/SKILL.md  [skill] new file
+  add               .github/skills/audit-logging/SKILL.md  [skill] new file
+  add               .github/skills/audit-logging/audit_log.py  [skill] new file
+  add               .github/skills/change-assurance/SKILL.md  [skill] new file
+  add               .github/skills/change-assurance/certify_change.py  [skill] new file
+  add               .github/skills/change-assurance/change-record.example.json  [skill] new file
+  add               .github/skills/change-assurance/test_certify_change.py  [skill] new file
+  add               .github/skills/context-budget-tracking/SKILL.md  [skill] new file
+  add               .github/skills/context-efficiency/SKILL.md  [skill] new file
+  add               .github/skills/create-plan/SKILL.md  [skill] new file
+  add               .github/skills/feedback-loop/SKILL.md  [skill] new file
+  add               .github/skills/independent-review/SKILL.md  [skill] new file
+  add               .github/skills/independent-review/check_review.py  [skill] new file
+  add               .github/skills/independent-review/review-record.example.json  [skill] new file
+  add               .github/skills/model-selection/SKILL.md  [skill] new file
+  add               .github/skills/multi-agent-scalability/SKILL.md  [skill] new file
+  add               .github/skills/orchestration-guide/SKILL.md  [skill] new file
+  add               .github/skills/prompter/SKILL.md  [skill] new file
+  add               .github/skills/task-patterns/SKILL.md  [skill] new file
+  add               .github/skills/usage-analysis/SKILL.md  [skill] new file
+  add               .github/skills/validate-output/SKILL.md  [skill] new file
+  add               .agent-workflow/upgrade-report.md  [report] upgrade report
+  state-write       .agent-workflow/install.json  [state] record the install (install.json) and its base archive (base.zip)
+summary: add 97, replace 5, state-write 1
+in-flight artifacts untouched: 0 files (0 valid, 0 legacy/invalid)
+backup: .agent-workflow/backup/20261222T164700Z (undo with `wf rollback --apply`)
+report: .agent-workflow/upgrade-report.md
+
+
+======================================================================
+FAIL: test_upgrade_sees_a_second_copy_that_was_customized (test_install.RealTemplateTests.test_upgrade_sees_a_second_copy_that_was_customized)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "skills/agent-workflow/tests/test_install.py", line 2720, in test_upgrade_sees_a_second_copy_that_was_customized
+    self.stopped(text="agents in agents and .github/agents")
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "skills/agent-workflow/tests/test_install.py", line 2690, in stopped
+    self.assertEqual(code, 2, out + err)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+AssertionError: 0 != 2 : agent-workflow upgrade (applied)
+  target:   .tmp/wf-real-mxflklgy/project
+  template: 2.2.0 (agent-workflow)
+  current:  earlier install without state file: 2.0.0, 97 pristine / 0 modified / 0 missing of 97 known files
+  layout:   custom (agents agents, instructions .github/instructions, skills .github/skills, context project-context.md)
+  harness:  local
+  replace           agents/executor.agent.md  [agent] pristine legacy 2.0.0; the template changed
+  replace           agents/mcp-agent.agent.md  [agent] pristine legacy 2.1.0; the template changed
+  replace           agents/planner.agent.md  [agent] pristine legacy 2.0.0; the template changed
+  replace           agents/prompter.agent.md  [agent] pristine legacy 2.1.0; the template changed
+  replace           agents/promptizer.agent.md  [agent] pristine legacy 2.1.0; the template changed
+  replace           .github/instructions/create-prompt.instructions.md  [instruction] pristine legacy 2.1.0; the template changed
+  replace           .github/skills/acceptance-criteria-checks/SKILL.md  [skill] pristine legacy 2.1.0; the template changed
+  replace           .github/skills/adoption-upgrade/SKILL.md  [skill] pristine legacy 2.0.0; the template changed
+  replace           .github/skills/agent-workflow/SKILL.md  [skill] pristine legacy 2.0.0; the template changed
+  replace           .github/skills/agent-workflow/handoff.example.json  [skill] pristine legacy 2.1.0; the template changed
+  replace           .github/skills/agent-workflow/handoff.example.v2.json  [skill] pristine legacy 2.1.0; the template changed
+  replace           .github/skills/agent-workflow/hooks/hooks.example.json  [skill] pristine legacy 2.1.0; the template changed
+  replace           .github/skills/agent-workflow/references/envelope.md  [skill] pristine legacy 2.1.0; the template changed
+  replace           .github/skills/agent-workflow/references/hooks.md  [skill] pristine legacy 2.1.0; the template changed
+  replace           .github/skills/agent-workflow/references/tooling.md  [skill] pristine legacy 2.1.0; the template changed
+  replace           .github/skills/agent-workflow/references/validation.md  [skill] pristine legacy 2.0.0; the template changed
+  replace           .github/skills/agent-workflow/templates/plan.template.json  [skill] pristine legacy 2.1.0; the template changed
+  add               .github/skills/agent-workflow/tests/test_check_review.py  [skill] new file
+  replace           .github/skills/agent-workflow/tests/test_guard.py  [skill] pristine legacy 2.1.0; the template changed
+  replace           .github/skills/agent-workflow/tests/test_install.py  [skill] pristine legacy 2.0.0; the template changed
+  replace           .github/skills/agent-workflow/tests/test_legacy_parity.py  [skill] pristine legacy 2.1.0; the template changed
+  replace           .github/skills/agent-workflow/wflib/inst_plan.py  [skill] pristine legacy 2.0.0; the template changed
+  replace           .github/skills/agent-workflow/wflib/install.py  [skill] pristine legacy 2.1.0; the template changed
+  replace           .github/skills/agent-workflow/wflib/scaffold.py  [skill] pristine legacy 2.1.0; the template changed
+  replace           .github/skills/agent-workflow/wflib/scf_next.py  [skill] pristine legacy 2.1.0; the template changed
+  replace           .github/skills/agent-workflow/wflib/selftest.py  [skill] pristine legacy 2.1.0; the template changed
+  replace           .github/skills/approval-gate/SKILL.md  [skill] pristine legacy 2.0.0; the template changed
+  replace           .github/skills/audit-logging/SKILL.md  [skill] pristine legacy 2.1.0; the template changed
+  replace           .github/skills/change-assurance/SKILL.md  [skill] pristine legacy 2.0.0; the template changed
+  replace           .github/skills/change-assurance/test_certify_change.py  [skill] pristine legacy 2.1.0; the template changed
+  replace           .github/skills/context-budget-tracking/SKILL.md  [skill] pristine legacy 2.1.0; the template changed
+  replace           .github/skills/create-plan/SKILL.md  [skill] pristine legacy 2.0.0; the template changed
+  replace           .github/skills/feedback-loop/SKILL.md  [skill] pristine legacy 2.1.0; the template changed
+  add               .github/skills/independent-review/SKILL.md  [skill] new file
+  add               .github/skills/independent-review/check_review.py  [skill] new file
+  add               .github/skills/independent-review/review-record.example.json  [skill] new file
+  replace           .github/skills/multi-agent-scalability/SKILL.md  [skill] pristine legacy 2.1.0; the template changed
+  replace           .github/skills/orchestration-guide/SKILL.md  [skill] pristine legacy 2.1.0; the template changed
+  replace           .github/skills/prompter/SKILL.md  [skill] pristine legacy 2.1.0; the template changed
+  replace           .github/skills/validate-output/SKILL.md  [skill] pristine legacy 2.1.0; the template changed
+  add               .agent-workflow/upgrade-report.md  [report] upgrade report
+  state-write       .agent-workflow/install.json  [state] record the install (install.json) and its base archive (base.zip)
+  (61 item(s) already up to date)
+summary: add 5, noop 61, replace 36, state-write 1
+in-flight artifacts untouched: 0 files (0 valid, 0 legacy/invalid)
+backup: .agent-workflow/backup/20261222T164702Z (undo with `wf rollback --apply`)
+report: .agent-workflow/upgrade-report.md
+
+
+----------------------------------------------------------------------
+Ran 167 tests in 30.009s
+
+FAILED (failures=5)

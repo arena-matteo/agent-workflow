@@ -1,0 +1,228 @@
+{
+  "record_version": "1.1",
+  "task_id": "review-rules",
+  "round": 23,
+  "created_at": "2026-12-22T19:09:41Z",
+  "plan": {
+    "path": "WORKFLOW_HANDOFFS/review-rules/plan.r6.approved.json",
+    "from_revision": 1
+  },
+  "reviewer": {
+    "kind": "tool",
+    "name": "/code-review high (Claude Code) on explicit file targets"
+  },
+  "compared": "the five listed files as in the working tree (round 23), given to the reviewer as explicit targets",
+  "limits": [
+    "No finding on code or tests: the four findings are on one section of ADOPTION_GUIDE.md."
+  ],
+  "files": [
+    {
+      "path": "ADOPTION_GUIDE.md",
+      "sha256": "62ba02d3763986e7ef298273e70eae792b351d1d78b9edbd4c2457634ea736ff"
+    },
+    {
+      "path": "CHANGELOG.md",
+      "sha256": "3a72c1b8836031b9b01d36166f9f7aa105c94e744bec289ac320479a4d912149"
+    },
+    {
+      "path": "UPGRADE_GUIDE.md",
+      "sha256": "30f90a5efdedc5e21757d350415c200880e9af156bddaadbe45e82ec6240b4b1"
+    },
+    {
+      "path": "skills/agent-workflow/tests/test_install.py",
+      "sha256": "c0806b6b95e2de28020cdc66a45d0d22d033694aff2168577ae1d87a594266a5"
+    },
+    {
+      "path": "skills/agent-workflow/wflib/inst_plan.py",
+      "sha256": "782278dad74b0dc200b31af217fed55b137fb6bf45093268f198ec811589d914"
+    }
+  ],
+  "excluded": [],
+  "findings": [
+    {
+      "id": "R99",
+      "severity": "important",
+      "origin": "correction",
+      "from": "R94",
+      "path": "skills/agent-workflow/wflib/inst_plan.py",
+      "summary": "When the main file of a category is missing, the command that adopt proposes guesses its folder and can create a second copy.",
+      "status": "fixed",
+      "check": "reading: wf adopt no longer writes the upgrade command that the finding is about; skills/agent-workflow/tests/test_install.py method refused checks the text"
+    },
+    {
+      "id": "R100",
+      "severity": "important",
+      "origin": "correction",
+      "from": "R97",
+      "path": "skills/agent-workflow/wflib/inst_plan.py",
+      "summary": "When the usual folders are links to a method kept elsewhere in the project, the command that adopt proposes always stops.",
+      "status": "fixed",
+      "check": "reading: wf adopt no longer writes the upgrade command that the finding is about; skills/agent-workflow/tests/test_install.py method refused checks the text"
+    },
+    {
+      "id": "R101",
+      "severity": "important",
+      "origin": "correction",
+      "from": "R97",
+      "path": "skills/agent-workflow/wflib/inst_plan.py",
+      "summary": "When the single skills are links, adopt names the folder of the links and the proposed upgrade always stops.",
+      "status": "fixed",
+      "check": "reading: wf adopt no longer writes the upgrade command that the finding is about; skills/agent-workflow/tests/test_install.py method refused checks the text"
+    },
+    {
+      "id": "R103",
+      "severity": "important",
+      "origin": "correction",
+      "from": "R84",
+      "path": "skills/agent-workflow/wflib/inst_plan.py",
+      "summary": "Two agents of the project with names of the method stop an adoption, and the proposed upgrade would replace them.",
+      "status": "fixed",
+      "check": "skills/agent-workflow/tests/test_install.py test_agents_of_the_project_do_not_stop_an_adoption_and_are_kept"
+    },
+    {
+      "id": "R104",
+      "severity": "important",
+      "origin": "correction",
+      "from": "R101",
+      "path": "skills/agent-workflow/wflib/inst_plan.py",
+      "summary": "When only the skill agent-workflow is a link, the proposed upgrade creates a second copy of the other skills.",
+      "status": "fixed",
+      "check": "reading: wf adopt no longer writes the upgrade command that the finding is about; skills/agent-workflow/tests/test_install.py method refused checks the text"
+    },
+    {
+      "id": "R105",
+      "severity": "important",
+      "origin": "correction",
+      "from": "R97",
+      "path": "skills/agent-workflow/wflib/inst_plan.py",
+      "summary": "The proposed upgrade does not name the harness and changes agents installed for another one.",
+      "status": "fixed",
+      "check": "reading: wf adopt no longer writes the upgrade command that the finding is about; skills/agent-workflow/tests/test_install.py method refused checks the text"
+    },
+    {
+      "id": "R106",
+      "severity": "important",
+      "origin": "correction",
+      "from": "R95",
+      "path": "skills/agent-workflow/wflib/install.py",
+      "summary": "The last line of a refusal names a bare wf upgrade, which with a leftover updates the leftover.",
+      "status": "fixed",
+      "check": "reading: wf adopt no longer writes the upgrade command that the finding is about; skills/agent-workflow/tests/test_install.py method refused checks the text"
+    },
+    {
+      "id": "R107",
+      "severity": "important",
+      "origin": "correction",
+      "from": "R100",
+      "path": "skills/agent-workflow/wflib/inst_plan.py",
+      "summary": "When the folders are links out of the project, the proposed upgrade always stops.",
+      "status": "fixed",
+      "check": "reading: wf adopt no longer writes the upgrade command that the finding is about; skills/agent-workflow/tests/test_install.py method refused checks the text"
+    },
+    {
+      "id": "R108",
+      "severity": "important",
+      "origin": "correction",
+      "from": "R95",
+      "path": "skills/agent-workflow/wflib/inst_plan.py",
+      "summary": "With two copies the proposed upgrade can point the files of one to the context of the other.",
+      "status": "fixed",
+      "check": "reading: wf adopt no longer writes the upgrade command that the finding is about; skills/agent-workflow/tests/test_install.py method refused checks the text"
+    },
+    {
+      "id": "R109",
+      "severity": "important",
+      "origin": "correction",
+      "from": "R101",
+      "path": "skills/agent-workflow/wflib/inst_plan.py",
+      "summary": "When the linked skill is at the project root, the proposed upgrade has an empty folder.",
+      "status": "fixed",
+      "check": "reading: wf adopt no longer writes the upgrade command that the finding is about; skills/agent-workflow/tests/test_install.py method refused checks the text"
+    },
+    {
+      "id": "R110",
+      "severity": "important",
+      "origin": "correction",
+      "from": "R100",
+      "path": "skills/agent-workflow/wflib/inst_plan.py",
+      "summary": "The proposed upgrade cannot be pasted when a folder has a space in its name.",
+      "status": "fixed",
+      "check": "reading: wf adopt no longer writes the upgrade command that the finding is about; skills/agent-workflow/tests/test_install.py method refused checks the text"
+    },
+    {
+      "id": "R64",
+      "severity": "important",
+      "origin": "pre-existing",
+      "path": "skills/agent-workflow/wflib/inst_plan.py",
+      "summary": "The refusal sends to wf upgrade also when the adopted place has the method, and wf upgrade would then update the leftover.",
+      "status": "accepted",
+      "accepted_by": "semola",
+      "reason": "With two copies of a hand-made install wf upgrade takes the first place found, as before 2.2.0, unless the folders are named: ADOPTION_GUIDE.md says how to choose."
+    },
+    {
+      "id": "R72",
+      "severity": "important",
+      "origin": "correction",
+      "from": "R64",
+      "path": "ADOPTION_GUIDE.md",
+      "summary": "The last line of a refusal and the guide still send to wf upgrade without naming the folders, which updates the leftover.",
+      "status": "accepted",
+      "accepted_by": "semola",
+      "reason": "With two copies of a hand-made install wf upgrade takes the first place found, as before 2.2.0, unless the folders are named: ADOPTION_GUIDE.md says how to choose."
+    },
+    {
+      "id": "R111",
+      "severity": "important",
+      "origin": "correction",
+      "from": "R95",
+      "path": "ADOPTION_GUIDE.md",
+      "summary": "With an executor.agent.md of the project in the first usual folder, the advice for one copy updates that folder.",
+      "status": "open"
+    },
+    {
+      "id": "R112",
+      "severity": "important",
+      "origin": "correction",
+      "from": "R108",
+      "path": "ADOPTION_GUIDE.md",
+      "summary": "The advice to name a layout can point the files to a project context that does not exist.",
+      "status": "open"
+    },
+    {
+      "id": "R113",
+      "severity": "important",
+      "origin": "correction",
+      "from": "R105",
+      "path": "ADOPTION_GUIDE.md",
+      "summary": "The advice for one copy does not say to name the harness, and changes agents installed for another one.",
+      "status": "open"
+    },
+    {
+      "id": "R114",
+      "severity": "important",
+      "origin": "correction",
+      "from": "R99",
+      "path": "ADOPTION_GUIDE.md",
+      "summary": "For a leftover the advice for one copy installs the whole method next to it.",
+      "status": "open"
+    }
+  ],
+  "acceptance": null,
+  "approach_change": {
+    "summary": "Approach 18, after R103-R110. wf adopt no longer writes an upgrade command: it says where the files are and sends to a new section of ADOPTION_GUIDE.md. It refuses only for the skills of the method, as env/dev did, and warns for agents and instructions alone, which may be of the project.",
+    "approved_by": "semola",
+    "findings": [
+      "R99",
+      "R100",
+      "R101",
+      "R103",
+      "R104",
+      "R105",
+      "R106",
+      "R107",
+      "R108",
+      "R109",
+      "R110"
+    ]
+  }
+}

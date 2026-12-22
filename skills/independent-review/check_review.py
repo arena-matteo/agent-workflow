@@ -6,7 +6,7 @@ It is the same with and without git, and contents are compared, not commits.
 ``start`` writes the skeleton of the next review round of a task; ``check`` decides, from the persisted rounds
 only, whether the work was reviewed in its present form and its important findings are settled; ``close`` records,
 when ``check`` passes, that the work is finished, so that later tasks may change the same files; ``pending``, before a
-promotion, lists the findings deferred to an issue and not fixed yet and the important ones still open, in every task.
+promotion, lists the findings deferred to an issue and not fixed yet, and the findings on which ``check`` fails, in every task.
 From record version 1.1 a finding has an origin: from round 3, one caused by a correction asks a later round for an
 approach change (rule 1); from round 6, an important pre-existing finding may be deferred to an issue (rule 2).
 It does not see edits made outside a step, and it does not prove that the review was good or that a named person is real.
@@ -19,6 +19,7 @@ from __future__ import annotations
 import argparse
 import os
 import re
+import stat
 import sys
 from pathlib import Path, PurePosixPath, PureWindowsPath
 from typing import Any, Dict, Iterable, List, Optional, Set, Tuple
@@ -29,6 +30,7 @@ from wflib.common import (  # noqa: E402
     STATE_DIR, WORKFLOW_DIR, WfError, dump_json, find_project_root, load_json, normalized_sha256_bytes, parse_ts, sha256_bytes,
     task_dir, utc_now,
 )
+from wflib.inst_fs import is_link_like  # noqa: E402
 from wflib.scf_baseline import compute_changed_paths, read_marker  # noqa: E402
 
 RECORD_VERSION = "1.1"  # written by start and close
@@ -42,8 +44,9 @@ DEFER_FROM = 6  # rule 2: from this round an important pre-existing finding may 
 NEW_FIELDS = ("origin", "from")  # of a finding, since record version 1.1
 COMPUTED = ("status_round", "deferral", "rule1", "rule2")  # derived, never written
 SETTINGS = STATE_DIR + "/review.json"  # optional, written by the project: {"forbid_reservations": true}
-EVIDENCE = "evidence"  # of the task folder: a copy of a round kept there is not a review
 REPLACED = "review-folders.json"  # optional, in the task folder, decided by a human: reviews started over in another folder
+BROKEN_LINK = "broken link: what it held cannot be judged"
+LINKED_FOLDER = "a link to a folder: a review may not be reached through it, put the folder itself here or remove the link"
 PLACEHOLDER = "<FILL"
 FOLDER = "folder"
 HOOK_FILES = (STATE_DIR + "/hook-state.json", STATE_DIR + "/hook.log")  # rewritten whenever a guard hook runs
@@ -100,8 +103,11 @@ def review_dir(root: Path, slug: str, relative: str) -> Path:
     parts = PurePosixPath(relative).parts
     need(bool(parts) and not relative.startswith("/") and ".." not in parts and "\\" not in relative and ":" not in relative,
          "--dir must be a folder inside the task folder: %s" % relative)
-    need(parts[0].lower() != EVIDENCE, "--dir cannot be in %s/: copies of rounds may be kept there, so it is not searched for reviews" % EVIDENCE)
-    return task_dir(root, slug).joinpath(*parts)
+    folder = task_dir(root, slug)
+    for part in parts:
+        folder = folder / part
+        need(not is_link_like(folder), "%s/%s: %s" % (slug, "/".join(parts), LINKED_FOLDER))
+    return folder
 
 
 def numbered(folder: Path, kind: str) -> List[Path]:
@@ -291,21 +297,23 @@ def approach_requests(records: List[Dict[str, Any]], name: str) -> List[int]:
     """The rounds where a finding caused by a correction asks for a new approach (rule 1), whatever becomes of it later.
 
     A round of 1.1, from round 3, where the finding is important and it appears, is raised from minor, or is open while no
-    earlier request is still running. A request runs as long as the finding stays open: reopened, it asks again.
+    earlier request is still running. A request runs as long as the finding stays open: reopened, it asks again. A round that
+    does not name the finding leaves it as it was.
     """
     asked: List[int] = []
-    severity, running = None, False
+    before: Dict[str, Any] = {}
+    running = False
     for record in records:
-        item = next((item for item in record.get("findings", []) if item["id"] == name), None)
-        if item is None:
+        item = next((item for item in record.get("findings", []) if item["id"] == name), before)  # not named: as it was
+        if not item:
             continue
         is_open = item["status"] == "open"
         if item["severity"] == "important" and record["round"] >= APPROACH_FROM and record["record_version"] != "1.0":
-            if severity != "important" or (is_open and not running):
+            if before.get("severity") != "important" or (is_open and not running):
                 asked.append(record["round"])
                 running = True
         running = running and is_open
-        severity = item["severity"]
+        before = item
     return asked
 
 
@@ -358,9 +366,60 @@ def outstanding_deferrals(findings: Dict[str, Dict[str, Any]]) -> List[Dict[str,
             for name, item in findings.items() if item["deferral"] is not None]
 
 
-def rule2_problems(findings: Dict[str, Dict[str, Any]]) -> List[str]:
-    """The deferrals that break rule 2, in words: the verdict fails on them and the promotion gate stops on them."""
-    return ["%s (%s) %s" % (name, item["summary"], reason) for name, item in findings.items() for reason in item["rule2"]]
+class Judgement:
+    """What the findings of a review are worth. The check and the promotion gate use this one judgement."""
+
+    def __init__(self) -> None:
+        self.problems: List[Tuple[str, str]] = []  # id of the finding, and the problem in words
+        self.reservations: List[str] = []
+        self.deferred: List[str] = []
+        self.notes: List[str] = []
+
+
+def forbidden_reservation(message: str) -> str:
+    return "%s: this project forbids reservations (%s)" % (message, SETTINGS)
+
+
+def judge(records: List[Dict[str, Any]], forbidden: bool, closed_round: int) -> Judgement:
+    """The findings at the last round. ``forbidden``: no acceptance after ``closed_round``, the last round of a closing."""
+    found = Judgement()
+    findings = last_status(records)
+    for name, item in findings.items():
+        for asked in item["rule1"]:
+            if not any(name in (record.get("approach_change") or {}).get("findings", []) for record in records if record["round"] > asked):
+                found.problems.append((name, "round %d found %s (%s), caused by a correction: a later round must record approach_change, a "
+                                             "different implementation that removes the cause (rule 1)" % (asked, name, item["summary"])))
+    for record in records:
+        change = record.get("approach_change")
+        if change is not None:
+            found.notes.append("approach changed in round %d: %s%s" % (
+                record["round"], change["summary"], ", approved by %s" % change["approved_by"] if change["approved_by"] else ""))
+    for name, item in findings.items():
+        status, title = item["status"], "%s (%s)" % (name, item["summary"])
+        if status == "deferred" or item["rule2"]:
+            found.problems.extend((name, "%s %s" % (title, reason)) for reason in item["rule2"])
+        elif status == "fixed" and not text(item.get("check")):
+            found.problems.append((name, "%s is fixed without naming the check that proves it" % title))
+        elif status in ("rejected", "accepted") and not text(item.get("reason")):
+            found.problems.append((name, "%s is %s without a reason" % (title, status)))
+        elif item["severity"] != "important":
+            if status in ("open", "accepted"):
+                found.notes.append("minor, %s: %s" % (status, title))
+        elif status == "open":
+            found.problems.append((name, "%s is important and open" % title))
+        elif status == "accepted":
+            if not text(item.get("accepted_by")):
+                found.problems.append((name, "%s is important and accepted without naming who accepted it" % title))
+            else:
+                message = "%s is important and accepted by %s" % (title, item["accepted_by"])
+                if forbidden and item["status_round"] > closed_round:
+                    found.problems.append((name, forbidden_reservation(message)))
+                else:
+                    found.reservations.append(message)
+    for item in outstanding_deferrals(findings):
+        state = "" if item["status"] == "deferred" else " (now %s, %s)" % (item["status"], item["severity"])
+        found.deferred.append("%s (%s): %s, decided by %s%s" % (item["id"], item["summary"], item["issue"], item["decided_by"], state))
+    return found
 
 
 def forbids_reservations(root: Path) -> bool:
@@ -438,7 +497,7 @@ def check(root: Path, slug: str, folder: Path) -> Dict[str, List[str]]:
     def reserve(message: str, open_work: bool) -> None:
         """A reservation that a review could avoid: a problem where the project forbids it, unless a closing covers it."""
         if forbidden and open_work:
-            problems.append("%s: this project forbids reservations (%s)" % (message, SETTINGS))
+            problems.append(forbidden_reservation(message))
         else:
             reservations.append(message)
 
@@ -491,39 +550,11 @@ def check(root: Path, slug: str, folder: Path) -> Dict[str, List[str]]:
         else:
             reservations.append("every changed path is excluded: nothing was reviewed, accepted by %s" % person)
 
-    findings = last_status(records)
-    for name, item in findings.items():
-        for asked in item["rule1"]:
-            if not any(name in (record.get("approach_change") or {}).get("findings", []) for record in records[asked:]):
-                problems.append("round %d found %s (%s), caused by a correction: a later round must record approach_change, a "
-                                "different implementation that removes the cause (rule 1)" % (asked, name, item["summary"]))
-    for record in records:
-        change = record.get("approach_change")
-        if change is not None:
-            notes.append("approach changed in round %d: %s%s" % (
-                record["round"], change["summary"], ", approved by %s" % change["approved_by"] if change["approved_by"] else ""))
-    for name, item in findings.items():
-        status, title = item["status"], "%s (%s)" % (name, item["summary"])
-        if status == "deferred" or item["rule2"]:
-            continue  # judged by rule 2 below
-        if status == "fixed" and not text(item.get("check")):
-            problems.append("%s is fixed without naming the check that proves it" % title)
-        elif status in ("rejected", "accepted") and not text(item.get("reason")):
-            problems.append("%s is %s without a reason" % (title, status))
-        elif item["severity"] != "important":
-            if status in ("open", "accepted"):
-                notes.append("minor, %s: %s" % (status, title))
-        elif status == "open":
-            problems.append("%s is important and open" % title)
-        elif status == "accepted":
-            if text(item.get("accepted_by")):
-                reserve("%s is important and accepted by %s" % (title, item["accepted_by"]), item["status_round"] > last_round)
-            else:
-                problems.append("%s is important and accepted without naming who accepted it" % title)
-    problems.extend(rule2_problems(findings))
-    for item in outstanding_deferrals(findings):
-        state = "" if item["status"] == "deferred" else " (now %s, %s)" % (item["status"], item["severity"])
-        result["deferred"].append("%s (%s): %s, decided by %s%s" % (item["id"], item["summary"], item["issue"], item["decided_by"], state))
+    found = judge(records, forbidden, last_round)
+    problems.extend(problem for _, problem in found.problems)
+    reservations.extend(found.reservations)
+    notes.extend(found.notes)
+    result["deferred"].extend(found.deferred)
     return result
 
 
@@ -544,46 +575,57 @@ def close(root: Path, slug: str, folder: Path, result: Dict[str, List[str]]) -> 
     return destination
 
 
-def review_folders(task: Path) -> Tuple[List[Path], List[str]]:
-    """The review folders of a task, and what could not be read while looking for them.
+def is_folder(path: Path) -> bool:
+    """``Path.is_dir`` with its errors: which of them it hides depends on the version of Python."""
+    return stat.S_ISDIR(os.stat(str(path)).st_mode)
 
-    A review folder holds rounds or closings, at any depth and also through a link (each real folder once). Only the
-    folder ``evidence`` at the top of the task is not searched: ``--dir`` refuses it.
+
+def is_round(name: str, evidence: bool) -> bool:
+    """A round or a closing, also with a wrong number: that one cannot be judged, so it must not be skipped.
+
+    In ``evidence/`` of the task ``wf check`` writes ``review.result.r1.json`` for the criterion ``result`` of a step ``review``.
+    """
+    return (re.match(r"(review|close)\.r.*\.json$", name) is not None
+            and not (evidence and re.fullmatch(r"(review|close)\.r.*\.r[1-9]\d*\.json", name) is not None))
+
+
+def review_folders(task: Path) -> Tuple[List[Path], List[str]]:
+    """The folders of a task that hold rounds or closings, at any depth and whatever their name, and what cannot be judged.
+
+    No link is followed: a link to a folder, or a broken one, cannot be judged.
     """
     found: List[Path] = []
     unreadable: List[str] = []
-    seen: Set[str] = set()
 
     def visit(folder: Path) -> None:
-        real = os.path.realpath(str(folder))
-        if real in seen:
-            return
-        seen.add(real)
         where = folder.relative_to(task.parent).as_posix()
-        inside: List[Path] = []
         try:
-            entries = sorted(os.scandir(str(folder)), key=lambda entry: (entry.is_symlink(), entry.name))
-            for entry in entries:
-                if folder == task and entry.name == EVIDENCE:
-                    continue
-                if entry.is_dir():
-                    inside.append(folder / entry.name)
-                elif entry.is_symlink() and not os.path.exists(entry.path):
-                    unreadable.append("%s/%s: broken link: what it held cannot be judged" % (where, entry.name))
+            names = sorted(os.listdir(str(folder)))
         except OSError as error:
             unreadable.append("%s: %s" % (where, explain(error)))
             return
-        if any(re.match(r"(review|close)\.r.*\.json$", entry.name) for entry in entries):
+        if any(is_round(name, folder == task / "evidence") for name in names):
             found.append(folder)
-        for path in inside:
-            visit(path)
+        for name in names:
+            path, label = folder / name, "%s/%s" % (where, name)
+            try:
+                link = is_link_like(path)
+                if link and not os.path.exists(str(path)):
+                    unreadable.append("%s: %s" % (label, BROKEN_LINK))
+                elif is_folder(path):
+                    if link:
+                        unreadable.append("%s: %s" % (label, LINKED_FOLDER))
+                    else:
+                        visit(path)
+            except OSError as error:  # this entry alone: the others are still read
+                unreadable.append("%s: %s" % (label, explain(error)))
 
     visit(task)
     return found, unreadable
 
 
 def replaced_folders(task: Path, reviews: List[Path]) -> Dict[Path, Dict[str, Any]]:
-    """The folders of reviews started over, as a human declared them; a declaration that does not hold is Blocked."""
+    """The reviews started over in another folder, as a human declared them; when one item does not hold, none counts."""
     path = task / REPLACED
     if not os.path.lexists(str(path)):
         return {}
@@ -600,7 +642,7 @@ def replaced_folders(task: Path, reviews: List[Path]) -> Dict[Path, Dict[str, An
         folder, by = (task / project_path(item[key], REPLACED) for key in ("folder", "by"))
         need(folder not in replaced, "%s: %s is replaced twice" % (REPLACED, item["folder"]))
         for name, place in ((item["folder"], folder), (item["by"], by)):
-            need(place in reviews, "%s: %s holds no review" % (REPLACED, name))
+            need(place in reviews, "%s: %s holds no review: correct or remove the item" % (REPLACED, name))
         replaced[folder] = dict(item, by=by)
     for folder, item in replaced.items():
         by, passed = item["by"], {folder}
@@ -617,22 +659,18 @@ def replaced_folders(task: Path, reviews: List[Path]) -> Dict[Path, Dict[str, An
     return replaced
 
 
-def unsettled(findings: Dict[str, Dict[str, Any]]) -> Tuple[List[str], List[str]]:
-    """What stops a promotion, in words: the deferrals (outstanding or against rule 2) and the important findings still open."""
-    deferred = ["%s (%s): %s" % (item["id"], item["summary"], item["issue"]) for item in outstanding_deferrals(findings)]
-    still_open = ["%s (%s): important and open" % (name, item["summary"]) for name, item in findings.items()
-                  if item["severity"] == "important" and item["status"] == "open" and item["deferral"] is None]
-    return deferred + rule2_problems(findings), still_open
-
-
 class Gate:
     """What stands between the work and its promotion, for one task or for every task."""
 
-    def __init__(self) -> None:
+    def __init__(self, forbidden: bool) -> None:
+        self.forbidden = forbidden
         self.deferred: List[str] = []
-        self.open: List[str] = []
-        self.unreadable: List[str] = []  # reviews that cannot be judged: they do not hide the findings of the others
+        self.problems: List[str] = []
+        self.unreadable: List[str] = []  # what cannot be judged: it does not hide the findings of the others
         self.notes: List[str] = []
+
+    def judge(self, task: Path, folder: Path) -> Judgement:
+        return judge(load_rounds(folder, task.name), self.forbidden, closed_work(folder, task.name)[1])
 
     def read(self, task: Path) -> None:
         reviews, unreadable = review_folders(task)
@@ -643,46 +681,60 @@ class Gate:
             self.unreadable.append("%s: %s" % (task.name, explain(error)))
             replaced = {}
         for folder in reviews:
+            path = folder.relative_to(task.parent).as_posix()
             if folder in replaced:
-                self.notes.append(self.replacement(task, folder, replaced[folder]))
+                item = replaced[folder]
+                try:
+                    left = self.left(task, folder)
+                except INPUT_ERRORS as error:
+                    self.unreadable.append("%s: %s (it is replaced, but what it left must be readable: restore the file, or delete the last "
+                                           "round if it was never completed; if it was the only one, remove its item from %s too)" % (
+                                               path, explain(error), REPLACED))
+                    continue
+                self.notes.append("%s is replaced by %s, decided by %s: %s%s" % (
+                    path, item["by"].relative_to(task.parent).as_posix(), item["decided_by"], item["reason"], left))
                 continue
-            where = task.name if folder == task / "review" else folder.relative_to(task.parent).as_posix()
+            where = task.name if folder == task / "review" else path + "/." if folder == task else path
             try:
-                deferred, still_open = unsettled(last_status(load_rounds(folder, task.name)))
+                found = self.judge(task, folder)
             except INPUT_ERRORS as error:
-                self.unreadable.append("%s: %s" % (where, explain(error)))
+                self.unreadable.append("%s: %s (if it is a copy, rename the file)" % (where, explain(error)))
                 continue
-            self.deferred.extend("%s: %s" % (where, item) for item in deferred)
-            self.open.extend("%s: %s" % (where, item) for item in still_open)
+            self.deferred.extend("%s: %s" % (where, item) for item in found.deferred)
+            self.problems.extend("%s: %s" % (where, problem) for _, problem in found.problems)
 
-    @staticmethod
-    def replacement(task: Path, folder: Path, item: Dict[str, Any]) -> str:
-        """A replaced folder is not judged, but what it left unsettled is named for the person who promotes."""
-        note = "%s is replaced by %s, decided by %s: %s" % (
-            folder.relative_to(task.parent).as_posix(), item["by"].relative_to(task.parent).as_posix(), item["decided_by"], item["reason"])
-        try:
-            findings = last_status(load_rounds(folder, task.name))
-        except INPUT_ERRORS:
-            return note + " (not completed)"
-        left = [name for name, found in findings.items()
-                if found["deferral"] is not None or found["rule2"] or (found["severity"] == "important" and found["status"] == "open")]
-        return note + (" (left there: %s)" % ", ".join(left) if left else "")
+    def left(self, task: Path, folder: Path) -> str:
+        """The findings that a replaced folder left unsettled: named, not judged."""
+        records = load_rounds(folder, task.name)
+        names = {name for name, _ in self.judge(task, folder).problems}
+        names.update(item["id"] for item in outstanding_deferrals(last_status(records)))
+        return " (left there: %s)" % ", ".join(sorted(names)) if names else ""
 
 
 def pending(root: Path, slug: Optional[str]) -> Gate:
     """The promotion gate, over every review folder of one task or of every task."""
     base = root / WORKFLOW_DIR
     need(base.is_dir(), "no %s folder in %s: is it the project?" % (WORKFLOW_DIR, root))
-    gate = Gate()
-    for task in [task_dir(root, slug)] if slug else sorted(path for path in base.iterdir() if path.is_dir()):
-        gate.read(task)
+    try:
+        gate = Gate(forbids_reservations(root))
+    except Blocked as error:
+        gate = Gate(False)
+        gate.unreadable.append(explain(error))
+    for task in [task_dir(root, slug)] if slug else sorted(base.iterdir()):
+        try:
+            if task.is_symlink() and not task.exists():
+                gate.unreadable.append("%s: %s" % (task.name, BROKEN_LINK))
+            elif is_folder(task):
+                gate.read(task)
+        except OSError as error:
+            gate.unreadable.append("%s: %s" % (task.name, explain(error)))
     return gate
 
 
 def render_gate(gate: Gate) -> str:
-    counts = [text % len(items) for text, items in (("%d deferred finding(s)", gate.deferred), ("%d important finding(s) open", gate.open)) if items]
+    counts = [words % len(items) for words, items in (("%d deferred finding(s)", gate.deferred), ("%d problem(s)", gate.problems)) if items]
     lines = [] if gate.unreadable and not counts else ["PENDING: " + (", ".join(counts) or "none")]
-    lines.extend("  " + item for item in gate.deferred + gate.open)
+    lines.extend("  " + item for item in gate.deferred + gate.problems)
     lines.extend("  NOTE: " + item for item in gate.notes)
     return "\n".join(lines)
 
@@ -699,7 +751,7 @@ def main(argv: Optional[List[str]] = None) -> int:
     parser = argparse.ArgumentParser(description="Record and check the independent review of a task.")
     parser.add_argument("command", choices=("start", "check", "close", "pending"),
                         help="start: write the next round's skeleton; check: give the verdict; close: check, then record that the work "
-                             "is finished; pending: list the deferred and the open important findings (before a promotion)")
+                             "is finished; pending: list the deferred and the unsettled findings of every task (before a promotion)")
     parser.add_argument("slug", nargs="?", help="task folder under WORKFLOW_HANDOFFS (pending: optional, default every task)")
     parser.add_argument("--root", type=Path, help="project root (default: found from the current folder)")
     parser.add_argument("--dir", default="review", help="folder of the rounds inside the task folder (default: review)")
@@ -719,7 +771,7 @@ def main(argv: Optional[List[str]] = None) -> int:
             if gate.unreadable:
                 print("REVIEW: BLOCKED\n" + "\n".join("  %s" % item for item in gate.unreadable), file=sys.stderr)
                 return 2
-            return 1 if gate.deferred or gate.open else 0
+            return 1 if gate.deferred or gate.problems else 0
         need(args.slug is not None, "the command %s needs the task" % args.command)
         folder = review_dir(root, args.slug, args.dir)
         need(task_dir(root, args.slug).is_dir(), "task folder not found: %s" % args.slug)
