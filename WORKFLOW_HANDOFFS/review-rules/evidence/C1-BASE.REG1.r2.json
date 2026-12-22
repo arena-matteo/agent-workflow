@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "task_id": "review-rules",
+  "plan_path": "WORKFLOW_HANDOFFS/review-rules/plan.r6.approved.json",
+  "plan_sha256": "823ac0ea28d5d43d88f54b11b6d5addb04eccc2e5845645e700aaee5a73d3237",
+  "step_id": "C1-BASE",
+  "criterion_ref": "REG1",
+  "command": "python -c \"import glob,json; r={f:json.load(open(f))['tests'] for f in glob.glob('WORKFLOW_HANDOFFS/review-rules/change/runs/*.r6.json')}; assert any('baseline' in f for f in r) and all(t and all(x['status']!='FAIL' for x in t) for t in r.values()); print(len(r), 'run(s) without failures')\"",
+  "cwd": ".",
+  "started_at": "2026-12-22T15:38:41Z",
+  "duration_seconds": 0.04,
+  "exit_code": 0,
+  "timed_out": false,
+  "output_tail": "1 run(s) without failures\n",
+  "output_sha256": "38acf50a5eae71bb87e2c0e86f4eadbeee8e2f0cd39583e96de7922ff3781777",
+  "match": {
+    "exit_code": 0,
+    "regex": "without failures"
+  },
+  "match_result": true
+}
