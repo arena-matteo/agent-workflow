@@ -39,7 +39,8 @@ STATUSES = ("open", "fixed", "rejected", "accepted", "deferred")
 ORIGINS = ("correction", "pre-existing")
 APPROACH_FROM = 3  # rule 1: from this round a defect caused by a correction changes the approach
 DEFER_FROM = 6  # rule 2: from this round an important pre-existing finding may be deferred to an issue
-COMPUTED = ("first_round", "status_round", "ever_important", "deferral", "rule1", "rule2")  # derived, never written
+NEW_FIELDS = ("origin", "from")  # of a finding, since record version 1.1
+COMPUTED = ("status_round", "deferral", "rule1", "rule2")  # derived, never written
 SETTINGS = STATE_DIR + "/review.json"  # optional, written by the project: {"forbid_reservations": true}
 PLACEHOLDER = "<FILL"
 FOLDER = "folder"
@@ -124,6 +125,11 @@ def load_round(path: Path, number: int, slug: str) -> Dict[str, Any]:
     need(record.get("record_version") in READ_VERSIONS, "%s: unsupported record_version" % label)
     need(record.get("task_id") == slug, "%s: belongs to another task" % label)
     need(record.get("round") == number, "%s: round differs from the file name" % label)
+    if record["record_version"] == "1.0":  # written under the old rules: what 1.1 added has no meaning there
+        record.pop("approach_change", None)
+        for item in rows(record, "findings", label):
+            for key in NEW_FIELDS:
+                item.pop(key, None)
     try:
         parse_ts(record.get("created_at"))
     except ValueError as error:
@@ -274,13 +280,35 @@ def deferral_problems(item: Dict[str, Any], origin: Optional[str], number: int) 
     return found
 
 
+def approach_requests(records: List[Dict[str, Any]], name: str) -> List[int]:
+    """The rounds where a finding caused by a correction asks for a new approach (rule 1), whatever becomes of it later.
+
+    A round of 1.1, from round 3, where the finding is important and it appears, is raised from minor, or is open while no
+    earlier request is still running. A request runs as long as the finding stays open: reopened, it asks again.
+    """
+    asked: List[int] = []
+    severity, running = None, False
+    for record in records:
+        item = next((item for item in record.get("findings", []) if item["id"] == name), None)
+        if item is None:
+            continue
+        is_open = item["status"] == "open"
+        if item["severity"] == "important" and record["round"] >= APPROACH_FROM and record["record_version"] != "1.0":
+            if severity != "important" or (is_open and not running):
+                asked.append(record["round"])
+                running = True
+        running = running and is_open
+        severity = item["severity"]
+    return asked
+
+
 def last_status(records: List[Dict[str, Any]]) -> Dict[str, Dict[str, Any]]:
     """Every finding as the last round that names it left it, with the facts of its whole history.
 
     The rules of the rounds are judged here, once, from the history and never from the last status alone:
-    ``first_round`` (where it appeared), ``status_round`` (the last round that names it), ``ever_important``,
+    ``status_round`` (the last round that names it),
     ``deferral`` (``issue`` and ``decided_by`` of a valid deferral that no fix with a check has closed since),
-    ``rule1`` (it needs an approach change) and ``rule2`` (why its deferral breaks rule 2). The verdict, the closing and
+    ``rule1`` (the rounds where it asks for an approach change) and ``rule2`` (why its deferral breaks rule 2). The verdict, the closing and
     the promotion gate only read these facts.
     """
     findings: Dict[str, Dict[str, Any]] = {}
@@ -301,15 +329,12 @@ def last_status(records: List[Dict[str, Any]]) -> Dict[str, Dict[str, Any]]:
             elif item["status"] == "deferred" and not deferral_problems(item, origin, record["round"]):
                 deferral = {"issue": item["issue"], "decided_by": item["decided_by"]}
             findings[item["id"]] = dict(
-                item, origin=origin, first_round=earlier.get("first_round", record["round"]), status_round=record["round"],
-                ever_important=earlier.get("ever_important", False) or item["severity"] == "important",
-                deferral=deferral)
+                item, origin=origin, status_round=record["round"], deferral=deferral)
     for name, item in findings.items():
         if item["origin"] == "correction":
             need(item.get("from") in findings and item.get("from") != name,
                  "%s: caused by a correction, but from names no finding of this review" % name)
-        # Rule 1: a defect that a correction brought from round 3 is answered by a new approach, whatever its later status.
-        item["rule1"] = item["origin"] == "correction" and item["ever_important"] and item["first_round"] >= APPROACH_FROM
+        item["rule1"] = approach_requests(records, name) if item["origin"] == "correction" else []
         # Rule 2: a deferral is judged on the last status; one that was valid is settled only by a fix with a check.
         if item["status"] == "deferred":
             item["rule2"] = deferral_problems(item, item["origin"], item["status_round"])
@@ -461,10 +486,10 @@ def check(root: Path, slug: str, folder: Path) -> Dict[str, List[str]]:
 
     findings = last_status(records)
     for name, item in findings.items():
-        if item["rule1"]:
-            if not any(name in (record.get("approach_change") or {}).get("findings", []) for record in records[item["first_round"]:]):
+        for asked in item["rule1"]:
+            if not any(name in (record.get("approach_change") or {}).get("findings", []) for record in records[asked:]):
                 problems.append("round %d found %s (%s), caused by a correction: a later round must record approach_change, a "
-                                "different implementation that removes the cause (rule 1)" % (item["first_round"], name, item["summary"]))
+                                "different implementation that removes the cause (rule 1)" % (asked, name, item["summary"]))
     for record in records:
         change = record.get("approach_change")
         if change is not None:

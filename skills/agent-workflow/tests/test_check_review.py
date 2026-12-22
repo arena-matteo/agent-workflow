@@ -617,13 +617,30 @@ class MethodTests(unittest.TestCase):
 FIXED_F1 = finding(origin="pre-existing", status="fixed", check="test_total")
 
 
-class ReviewRulesTests(ReviewCase):
-    """Method 2.2.0: the origin of a finding, the approach change from round 3, deferral from round 6, the promotion gate."""
-
+class ReviewRulesBase(ReviewCase):
     def rounds(self, last, **fields):
         for number in range(1, last + 1):
             record = self.round(number, **(fields if number == last else {}))
         return record
+
+    def relabel(self, number):
+        """Round ``number`` as if it was written before method 2.2.0."""
+        rel = "%s/review/review.r%d.json" % (TASK, number)
+        self.put(rel, dict(json.loads((self.root / rel).read_text(encoding="utf-8")), record_version="1.0"))
+
+    def deferred(self, **fields):
+        return finding(**dict({"origin": "pre-existing", "status": "deferred", "issue": "owner/repo#12",
+                               "reason": "rare edge case, the feature works", "decided_by": "Ann"}, **fields))
+
+    def pending(self, *args):
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out), contextlib.redirect_stderr(out):
+            code = cr.main(["pending", *args, "--root", str(self.root)])
+        return code, out.getvalue()
+
+
+class ReviewRulesTests(ReviewRulesBase):
+    """Method 2.2.0: the origin of a finding, the approach change from round 3, deferral from round 6, the promotion gate."""
 
     def test_start_writes_version_1_1_and_rounds_of_1_0_stay_valid(self):
         self.assertEqual(self.round()["record_version"], "1.1")
@@ -641,11 +658,6 @@ class ReviewRulesTests(ReviewCase):
         for number in (1, 2, 3):
             self.relabel(number)
         self.verdict(0, "PASS")
-
-    def relabel(self, number):
-        """Round ``number`` as if it was written before method 2.2.0."""
-        rel = "%s/review/review.r%d.json" % (TASK, number)
-        self.put(rel, dict(json.loads((self.root / rel).read_text(encoding="utf-8")), record_version="1.0"))
 
     def test_a_round_of_1_0_does_not_follow_one_of_1_1(self):
         self.rounds(4, findings=[finding(status="fixed", check="t")])
@@ -722,10 +734,6 @@ class ReviewRulesTests(ReviewCase):
                 self.round(approach_change=value)
                 self.verdict(2, "BLOCKED", "approach_change")
 
-    def deferred(self, **fields):
-        return finding(**dict({"origin": "pre-existing", "status": "deferred", "issue": "owner/repo#12",
-                               "reason": "rare edge case, the feature works", "decided_by": "Ann"}, **fields))
-
     def test_rule_2_from_round_6_a_pre_existing_finding_is_deferred_to_an_issue(self):
         self.rounds(6, findings=[self.deferred()])
         self.verdict(0, "PASS", "DEFERRED: F1 (wrong total): owner/repo#12, decided by Ann")
@@ -751,12 +759,6 @@ class ReviewRulesTests(ReviewCase):
         record = self.rounds(6, findings=[self.deferred()])
         self.put(TASK + "/review/review.r6.json", dict(record, record_version="1.0"))
         self.verdict(2, "BLOCKED", "deferred needs record version 1.1")
-
-    def pending(self, *args):
-        out = io.StringIO()
-        with contextlib.redirect_stdout(out), contextlib.redirect_stderr(out):
-            code = cr.main(["pending", *args, "--root", str(self.root)])
-        return code, out.getvalue()
 
     def test_pending_lists_deferred_findings_until_a_later_round_fixes_them(self):
         self.assertEqual(self.pending(), (0, "PENDING: none\n"))
@@ -906,6 +908,91 @@ class ReviewRulesTests(ReviewCase):
         code, out = self.pending()
         self.assertEqual(code, 1, out)
         self.assertIn("orders/review-2: F1", out)
+
+
+class ApproachRequestTests(ReviewRulesBase):
+    """Rule 1 looks at the rounds that ask for an answer, not at the round where the finding was born."""
+
+    ASKS = "round %d found F2 (wrong total), caused by a correction: a later round must record approach_change"
+
+    def caused(self, **fields):
+        return finding(**dict({"id": "F2", "origin": "correction", "from": "F1"}, **fields))
+
+    def history(self, *rounds):
+        """One round for each item: the state of F2 in that round, None when the round does not name it."""
+        for number, item in enumerate(rounds, 1):
+            fields = dict(item or {})
+            change = fields.pop("change", None)
+            version = fields.pop("version", None)
+            extra = {} if change is None else {"approach_change": {"summary": "one place for totals", "approved_by": None, "findings": ["F2"]}}
+            found = [FIXED_F1] if number == 1 else []
+            self.round(number, findings=found + ([self.caused(**fields)] if fields else []), **extra)
+            if version:
+                self.relabel(number)
+
+    FIXED = {"status": "fixed", "check": "t"}
+    OPEN = {"status": "open"}
+
+    def test_a_finding_raised_to_important_from_round_3_asks_for_a_new_approach(self):
+        self.history(None, dict(self.OPEN, severity="minor"), None, self.OPEN, self.FIXED)
+        self.verdict(1, "FAIL", self.ASKS % 4)
+        self.round(6, approach_change={"summary": "one place", "approved_by": None, "findings": ["F2"]})
+        self.verdict(0, "PASS")
+
+    def test_a_finding_reopened_after_its_approach_change_asks_for_another(self):
+        self.history(None, None, self.OPEN, dict(self.FIXED, change=1), self.OPEN, self.FIXED)
+        self.verdict(1, "FAIL", self.ASKS % 5)
+        self.assertNotIn(self.ASKS % 3, self.run_tool("check")[1])
+        self.round(7, approach_change={"summary": "another place", "approved_by": None, "findings": ["F2"]})
+        self.verdict(0, "PASS")
+
+    def test_a_finding_of_round_2_still_open_in_round_3_asks_for_a_new_approach(self):
+        self.history(None, self.OPEN, self.OPEN, self.FIXED)
+        self.verdict(1, "FAIL", self.ASKS % 3)
+
+    def test_a_finding_of_round_2_fixed_in_round_3_asks_nothing(self):
+        self.history(None, self.OPEN, self.FIXED)
+        self.verdict(0, "PASS")
+
+    def test_a_request_runs_while_the_finding_stays_open(self):
+        self.history(None, None, self.OPEN, dict(self.OPEN, change=1), self.OPEN, self.FIXED)
+        self.verdict(0, "PASS")
+
+    def test_a_finding_reopened_as_minor_asks_nothing_more(self):
+        self.history(None, None, self.OPEN, dict(self.FIXED, change=1), dict(self.OPEN, severity="minor", reason="small"))
+        self.verdict(0, "PASS")
+
+    def test_rounds_of_1_0_never_ask(self):
+        old = {"version": "1.0"}
+        self.history(old, old, dict(self.OPEN, **old), self.FIXED)
+        self.verdict(0, "PASS")
+
+    def test_a_finding_of_1_0_still_open_in_a_round_of_1_1_asks_there(self):
+        old = {"version": "1.0"}
+        self.history(old, old, dict(self.OPEN, **old), self.OPEN, self.FIXED)
+        self.verdict(1, "FAIL", self.ASKS % 4)
+
+    def test_an_entry_of_1_0_copied_with_its_origin_asks_nothing(self):
+        old = {"version": "1.0"}
+        self.history(old, old, old, {"status": "accepted", "reason": "rare", "accepted_by": "Ann", "version": "1.0"}, self.FIXED)
+        self.verdict(0, "PASS")
+
+    def test_fields_of_1_1_are_ignored_in_rounds_of_1_0(self):
+        for fields, extra in (({"origin": "correction"}, {}), ({"origin": 7, "from": []}, {}), ({}, {"approach_change": "we changed it"})):
+            with self.subTest(fields=fields, extra=extra):
+                self.setUp()
+                self.round(findings=[finding(status="fixed", check="t", **fields)], **extra)
+                self.relabel(1)
+                self.verdict(0, "PASS")
+                self.assertEqual(self.pending(), (0, "PENDING: none\n"))
+                self.round(2)
+                self.verdict(0, "PASS")
+
+    def test_the_origin_given_after_1_0_may_differ_from_the_one_ignored(self):
+        self.round(findings=[finding(origin="correction")])
+        self.relabel(1)
+        self.round(2, findings=[finding(origin="pre-existing", status="fixed", check="t")])
+        self.verdict(0, "PASS")
 
 
 class ForbiddenReservationsTests(ReviewCase):
