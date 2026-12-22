@@ -1,0 +1,26 @@
+"""REG1 of plan revision 7: the baseline taken before the change is there, green, and no check of it is lost or worse.
+
+Usage, from the project root: python WORKFLOW_HANDOFFS/review-rules/change/check_baseline.py
+"""
+import json
+import sys
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+
+
+def statuses(name):
+    tests = json.loads((HERE / "runs" / name).read_text(encoding="utf-8"))["tests"]
+    return {item["id"]: item["status"] for item in tests}
+
+
+base = statuses("baseline.r6.json")
+last = "post.r7.json" if (HERE / "runs" / "post.r7.json").is_file() else "post.r6.json"
+now = statuses(last)
+record = json.loads((HERE / "change-record.r7.json").read_text(encoding="utf-8"))
+named = [check for entry in record["regression"]["coverage_map"] for check in entry["checks"]]
+problems = ["%s: %s -> %s" % (check, status, now.get(check, "missing")) for check, status in base.items() if status == "PASS" and now.get(check) != "PASS"]
+problems += ["%s: %s" % (check, status) for run in (base, now) for check, status in run.items() if status == "FAIL"]
+problems += ["%s: named by the record, not PASS before and after" % check for check in named if not base.get(check) == now.get(check) == "PASS"]
+print("\n".join(problems) if problems else "baseline kept: %d checks before, %d in %s, %d named by the record" % (len(base), len(now), last, len(named)))
+sys.exit(bool(problems) or not base)
